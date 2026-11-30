@@ -12,6 +12,7 @@ mkdir -p "$W" && rsync -a --exclude=/projects --exclude=/studio --exclude=/engin
 # a throwaway studio from the example overlay, so the test never reads or writes the real studio
 cd "$W"; cp -R studio.example studio; mkdir -p projects; cp -r engine/fixtures/sample projects/fx
 cp engine/fixtures/registry.jsonl studio/registry/fingerprints.jsonl; : > studio/registry/usage-log.jsonl
+# the planted widow is literal text in the partial: build.py binds the last two words of every {{field}}
 # the kit holds no images: the fixture's one photo is drawn here, so the golden files test the real-image path
 mkdir -p projects/fx/images
 printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32"/></svg>\n' > projects/fx/images/favicon.svg
@@ -55,7 +56,7 @@ cp -r ../projects/fx ../projects/fx.bak
 plant() { rm -rf ../projects/fx; cp -r ../projects/fx.bak ../projects/fx; }
 python3 - <<'PY'
 import json; f='../projects/fx/pages/about.json'; d=json.load(open(f)); d['sections'].append({"id":"s9","partial":"widow","text":{"raw":"aaaa bbbb cccc dddd eeeeeeeeeeeee"}}); json.dump(d,open(f,'w'))
-open('../projects/fx/partials/widow.html','w').write('<section class="wd-sec" id="wd"><p class="wd-p">{{raw}}</p></section>')
+open('../projects/fx/partials/widow.html','w').write('<section class="wd-sec" id="wd"><p class="wd-p">aaaa bbbb cccc dddd eeeeeeeeeeeee</p></section>')
 open('../projects/fx/partials/widow.css','w').write('.wd-p{font-family:monospace;width:20ch;font-size:16px}')
 PY
 step "pass.py fails a planted widow"                  bash -c 'python3 tools/pass.py --page about | grep -q "FAIL widow"'
@@ -67,7 +68,7 @@ plant; python3 -c "import json;f='../projects/fx/brief.json';d=json.load(open(f)
 step "pass.py fails an over-weight page"              bash -c 'python3 tools/pass.py --page home | grep -q "FAIL weight"'
 plant; python3 -c "
 import json;f='../projects/fx/pages/about.json';d=json.load(open(f));d['sections'].append({'id':'s9','partial':'widow','text':{'raw':'aaaa bbbb cccc dddd eeeeeeeeeeeee'}});json.dump(d,open(f,'w'))
-open('../projects/fx/partials/widow.html','w').write('<section class=\"wd-sec\" id=\"wd\"><p class=\"wd-p\">{{raw}}</p></section>')
+open('../projects/fx/partials/widow.html','w').write('<section class=\"wd-sec\" id=\"wd\"><p class=\"wd-p\">aaaa bbbb cccc dddd eeeeeeeeeeeee</p></section>')
 open('../projects/fx/partials/widow.css','w').write('.wd-p{font-family:monospace;width:20ch;font-size:16px}')"
 step "pass.py honours a CD override"                  bash -c 'python3 tools/gate.py --override pass --target widow --reason test >/dev/null && python3 tools/pass.py --page about | grep -q "OVERRIDDEN widow"'
 plant; sedi 's/"ink-2": "#454b52"/"ink-2": "#666666"/' ../projects/fx/tokens.json

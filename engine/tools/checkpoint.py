@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Packaging (stage 9): runs on the last G8 approval. No gate; the creative director can still reopen any page.
 
-    checkpoint.py [--ship-open]
+    checkpoint.py [--ship-open] [--draft]
+
+--draft (test builds, or a review copy before the client's facts arrive): blockers and client items are listed, not
+fatal; out/package/ is exported with a DRAFT banner and DRAFT.md naming every blocker; nothing is written to the
+studio (no pack, no registry fingerprint, no usage roll-up, no library promotion), so a draft never steers a later
+project's uniqueness checks. State becomes "packaged" with "draft": true; a later run without --draft packages for real.
 
 1. Blocker check: a [NEW] figure, a placeholder image, a missing image or font licence, an unresolved fact flag
    ([CONFLICT] or UNRESOLVED in research.md), a missing rationale.md, a failed pass.py --package, or a failed
@@ -164,6 +169,26 @@ def export(proj, brief):
     return pk, len(pages)
 
 
+def draft(proj, brief, b):
+    for x in b[:15]:
+        print('DRAFT ' + x)
+    pk, n = export(proj, brief)
+    write_atomic(os.path.join(pk, 'DRAFT.md'), '# Draft package\n\nNot for release. Open blockers at export:\n\n'
+                 + ''.join(f'- {x}\n' for x in b) + ('' if b else '- none\n'))
+    ix = os.path.join(pk, 'index.html')
+    if os.path.exists(ix):
+        t = open(ix, encoding='utf-8').read()
+        banner = (f'<p style="margin:0;padding:12px 20px;background:#1b1c1a;color:#f4f4f1;font:600 15px/1.4 system-ui,sans-serif">'
+                  f'DRAFT, not for release: {len(b)} blocker(s) open. See <a style="color:inherit" href="DRAFT.md">DRAFT.md</a>.</p>')
+        write_atomic(ix, re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + banner, t, count=1))
+    st = read_json(P('state.json'), {})
+    st.update({'status': 'packaged', 'stage': '9', 'packaged': now(), 'draft': True})
+    write_json(P('state.json'), st)
+    append_jsonl(P('audit.jsonl'), {'time': now(), 'person': 'kit', 'gate': 'G8', 'action': 'package-draft', 'detail': f'{n} pages, {len(b)} blocker(s) open'})
+    print(f'checkpoint: DRAFT package, {n} page(s) -> {os.path.relpath(pk, P())}; {len(b)} blocker(s) listed in DRAFT.md; nothing written to the studio.')
+    return 0
+
+
 def main(a):
     if a and a[0] in ('-h', '--help'):
         print(__doc__); return 0
@@ -171,6 +196,8 @@ def main(a):
     brief = read_json(P('brief.json'), {})
     b = []
     blockers(b)
+    if '--draft' in a:
+        return draft(proj, brief, b)
     if b:
         for x in b[:15]:
             print('BLOCKED ' + x)

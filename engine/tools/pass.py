@@ -16,7 +16,8 @@ copy-advice:<id>. Slop and copy checks are named per rule (slop:<rule>, copy:<id
 time. --system also checks motion in the CSS: no transition on "all", no animated layout properties, no scale(0),
 no ease-in on interface motion, interface transitions at 500ms or less (Emil Kowalski's standards; ref/motion/).
 Accessibility runs at WCAG 2.2 AAA unless brief.json says "wcag": "AA". A check the CD overrode
-(gate.py --override pass --target <check> --reason "..") is reported as OVERRIDDEN and does not fail.
+(gate.py --override pass --target <check> --reason "..") is reported as OVERRIDDEN and does not fail; a target
+<check>~<text> overrides only that check's findings whose detail contains <text>.
 --all and --package also fail a page no visitor can reach from the key page (reach).
 """
 import glob, json, os, re, subprocess, sys
@@ -25,12 +26,36 @@ from kitlib import J, P, Out, die, event, node_env, read_json, write_json, curre
 import tells
 
 S = read_json(J('settings.json'))
-WARN = {'height', 'rules', 'numerals'}
+WARN = {'height', 'rules', 'numerals', 'words'}
 ADVICE = ('slop-advice:', 'copy-advice:')
 
 
 def is_warn(check):
     return check in WARN or check.startswith(ADVICE)
+
+
+def word_counts(ids):
+    """Each section's written words against its planned count in content.json (S5: within 10%). A warning, never a
+    failure: production may merge or rename sections, and a section with no plan is skipped."""
+    plan = {p.get('id'): {x.get('id'): x.get('words') for x in p.get('sections') or []} for p in read_json(P('content.json'), {}).get('pages') or []}
+    out = []
+    def count(v):
+        if isinstance(v, dict):
+            return sum(count(x) for x in v.values())
+        if isinstance(v, list):
+            return sum(count(x) for x in v)
+        t = re.sub(r'\|\s*\S+$', '', str(v))   # "Label | href": the label only
+        return len(re.findall(r"[\w'’\[\]-]+", t))
+    for pid in ids:
+        pj = read_json(P('pages', f'{pid}.json'), {})
+        for sec in pj.get('sections') or []:
+            want = (plan.get(pid) or {}).get(sec.get('id'))
+            if not isinstance(want, (int, float)) or not want:
+                continue
+            n = count(sec.get('text') or {})
+            if abs(n - want) > 0.1 * want:
+                out.append({'page': pid, 'width': '-', 'check': 'words', 'detail': f'section {sec.get("id")}: {n} words, planned {want} (within 10%)'})
+    return out
 
 
 def slop(files):
@@ -40,8 +65,10 @@ def slop(files):
     if not os.path.exists(exe):
         return [{'page': '-', 'width': '-', 'check': 'slop', 'detail': 'impeccable not installed: run tools/setup.sh'}]
     out, urls = [], ['file://' + os.path.abspath(f) for f in files]
+    if not urls:   # with no files impeccable reads stdin and waits for ever
+        return out
     for w, vp in ((1440, '1440x900'), (390, '390x844')):
-        r = subprocess.run([exe, 'detect', '--json', '--no-config', '--viewport', vp] + urls, capture_output=True, text=True, env=env)
+        r = subprocess.run([exe, 'detect', '--json', '--no-config', '--viewport', vp] + urls, capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL)
         try:
             found = json.loads(r.stdout or '[]')
         except ValueError:
@@ -176,15 +203,26 @@ def summarise(o, d, label):
     counts = {}
     for f in d['findings']:
         counts[f['check']] = counts.get(f['check'], 0) + 1
-    by = {}
-    for f in d['findings']:
-        by.setdefault(f['check'], []).append(f)
+    # an override target is a whole check ("keyboard") or one finding within it ("keyboard~closed menu": the
+    # findings of that check whose detail contains the text); anything it does not name still fails
     over = {x['target']: x['reason'] for x in read_json(P('overrides.json'), {}).get('pass', [])}
+    def why(f):
+        if f['check'] in over:
+            return over[f['check']]
+        for t, r in over.items():
+            c, _, needle = t.partition('~')
+            if needle and c == f['check'] and needle.lower() in str(f.get('detail', '')).lower():
+                return r
+        return None
+    by, done = {}, {}
+    for f in d['findings']:
+        r = why(f)
+        (done if r is not None else by).setdefault(f['check'], []).append((f, r))
+    for check, fs in sorted(done.items()):
+        ex, r = fs[0]
+        o.add(f'OVERRIDDEN {check} x{len(fs)}: {ex["page"]}@{ex["width"]} (CD: {r[:60]})')
     for check, fs in sorted(by.items()):
-        ex = fs[0]
-        if check in over:
-            o.add(f'OVERRIDDEN {check} x{len(fs)}: {ex["page"]}@{ex["width"]} (CD: {over[check][:60]})')
-            continue
+        ex = fs[0][0]
         o.add(f'{"warn" if is_warn(check) else "FAIL"} {check} x{len(fs)}: {ex["page"]}@{ex["width"]} {ex["detail"]}', not is_warn(check))
     for f in d['findings']:   # the full list goes to the report only
         o.lines.append(f'  - {f["check"]} {f["page"]}@{f["width"]}: {f["detail"]}') if len(o.lines) < 400 else None
@@ -227,7 +265,7 @@ def main(a):
                 die(f'pass: {os.path.relpath(f, P())} not built')
         d = probe(files, S['widths'], 'page')
         pages_only = [f for f in files if not f.endswith('specimen.html')]
-        d['findings'] += slop(pages_only) + copy_tells(pages_only, read_json(P('brief.json'), {}))
+        d['findings'] += slop(pages_only) + copy_tells(pages_only, read_json(P('brief.json'), {})) + word_counts(ids)
         counts = summarise(o, d, mode)
         brief = read_json(P('brief.json'), {})
         b = brief.get('budget') or {}
