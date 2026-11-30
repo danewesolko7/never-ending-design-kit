@@ -75,7 +75,7 @@ def main(a):
         figs.append(f'<figure class="f-fig"><img src="{fn}" alt="{html.escape(cap)}"><figcaption class="f-cap">{html.escape(cap)}</figcaption></figure>')
     packet = open(P('out', 'packet.md'), encoding='utf-8').read() if os.path.exists(P('out', 'packet.md')) else 'no packet yet: run gate.py --ready'
     cl = (sorted(glob.glob(P('out', f'checklist-{slug}.md'))) or [None])[-1]
-    cli = ''.join(f'<li>{html.escape(l)}</li>' for l in open(cl, encoding='utf-8').read().splitlines()[1:]) if cl else '<li>run gate.py --checklist</li>'
+    cli = ''.join('<li>' + html.escape(re.sub(r'^\d+\.\s*', '', l)) + '</li>' for l in open(cl, encoding='utf-8').read().splitlines()[1:]) if cl else '<li>run gate.py --checklist</li>'
     frame = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
              f'<title>{html.escape(proj)} · {g}</title><style>{CSS}</style></head><body><main class="f-wrap">'
              f'<p class="f-nav"><a href="index.html">All gates</a></p>'
