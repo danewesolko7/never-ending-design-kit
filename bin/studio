@@ -12,6 +12,8 @@
 ROOT="$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/.." && pwd)"
 E="$ROOT/engine"
 export KIT_HOME="${KIT_HOME:-${CLAUDE_PROJECT_DIR:-$PWD}}"
+# run from inside a project (or any folder under the workspace): walk up to the folder that holds studio/
+if [ ! -d "$KIT_HOME/studio" ]; then d="$PWD"; while [ "$d" != "/" ]; do [ -d "$d/studio" ] && [ -d "$d/projects" ] && { KIT_HOME="$d"; break; }; d="$(dirname "$d")"; done; export KIT_HOME; fi
 cmd="$1"; shift 2>/dev/null
 proj() { echo "${KIT_PROJECT:-$(cat "$KIT_HOME/.current" 2>/dev/null)}"; }
 inproj() { local p; p="$(proj)"; if [ -n "$p" ] && [ -d "$KIT_HOME/projects/$p" ]; then cd "$KIT_HOME/projects/$p"; else cd "$KIT_HOME"; fi; }
@@ -20,6 +22,8 @@ case "$cmd" in
   gate)  inproj; exec python3 "$E/tools/gate.py" "$@" ;;
   tool)
     t="$1"; shift
+    # a bare name finds its tool: build -> build.py, shot -> shot.js, setup -> setup.sh
+    [ -f "$E/tools/$t" ] || for x in py js sh; do [ -f "$E/tools/$t.$x" ] && { t="$t.$x"; break; }; done
     [ -f "$E/tools/$t" ] || { echo "studio: no tool $t (see $E/tools)"; exit 1; }
     inproj
     case "$t" in

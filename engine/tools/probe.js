@@ -162,8 +162,10 @@ for (const base of [process.env.KIT_NODE, path.join(__dirname, 'node_modules')].
         const k = await b.newPage({ viewport: { width: kw, height: 900 }, reducedMotion: 'reduce' });
         await k.goto('file://' + file); await k.waitForTimeout(150);
         const all = await k.evaluate(() => {
-          const vis = e => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden'; };
-          const els = [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(e => !e.disabled && e.tabIndex >= 0 && vis(e) && !e.closest('[hidden],[inert]'));
+          const vis = e => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden' && (!e.checkVisibility || e.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true })); };
+          // a closed <details> hides its content from Tab (only its summary takes focus), so its links are not "never reached"
+          const shut = e => { const d = e.closest('details:not([open])'); return !!d && !e.closest('summary'); };
+          const els = [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex],summary')].filter(e => !e.disabled && e.tabIndex >= 0 && vis(e) && !shut(e) && !e.closest('[hidden],[inert]'));
           els.forEach((e, i) => e.setAttribute('data-kk', i));
           return { n: els.length, positive: [...document.querySelectorAll('[tabindex]')].filter(e => e.tabIndex > 0).length };
         });
@@ -172,9 +174,11 @@ for (const base of [process.env.KIT_NODE, path.join(__dirname, 'node_modules')].
         for (let i = 0; i < Math.min(all.n + 3, 120); i++) {
           await k.keyboard.press('Tab');
           await k.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));   // focus styles settle
-          const f = await k.evaluate(() => {
+          const f = await k.evaluate(async () => {
             const e = document.activeElement; if (!e || e === document.body) return { body: true };
-            const r = e.getBoundingClientRect(); const c = getComputedStyle(e);
+            let r = e.getBoundingClientRect();
+            if (r.right <= 0 || r.left >= innerWidth) { await new Promise(ok => setTimeout(ok, 150)); r = e.getBoundingClientRect(); }   // :focus styles can land a frame late
+            const c = getComputedStyle(e);
             const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1);
             const top = document.elementFromPoint(x, y);
             const inView = r.bottom > 0 && r.top < innerHeight;

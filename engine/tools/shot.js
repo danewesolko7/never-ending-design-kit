@@ -11,7 +11,9 @@ if (!src || src.startsWith('--')) { console.log('usage: node tools/shot.js <file
 const url = /^https?:|^file:/.test(src) ? src : 'file://' + path.resolve(src);
 const widths = opt('--widths', '1440,390').split(',').map(Number);
 const out = path.resolve(opt('--out', path.join(path.dirname(path.resolve(src)), 'png')));
-const name = opt('--name', path.basename(src).replace(/\.html?$/, ''));
+// URLs are named after host and path (two sites ending in /workshop must not collide); files after their basename.
+const slug = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname).replace(/\.html?$/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'page'; } catch (e) { return 'page'; } };
+const name = opt('--name', /^https?:/.test(src) ? slug(src) : path.basename(src).replace(/\.html?$/, ''));
 const first = a.includes('--first'); const MAXPX = 1000; const SCREEN = 900;
 fs.mkdirSync(out, { recursive: true });
 (async () => {
@@ -23,6 +25,16 @@ fs.mkdirSync(out, { recursive: true });
   const ctx = async (o) => { const c = await b.newContext({ ...o, ignoreHTTPSErrors: !!(remote && px) });
     if (!remote) await c.addInitScript(() => { try { if (!localStorage.getItem('k-consent')) localStorage.setItem('k-consent', JSON.stringify({ v: 1, time: '', gpc: false })); } catch (e) { } });
     return c; };
+  // Before a capture: hide common consent banners on remote pages, load lazy images, and wait until every image decodes
+  // (a capture taken before the photo decodes shows an empty block).
+  const settle = async (p) => {
+    if (remote) await p.addStyleTag({ content: '#onetrust-consent-sdk,#CybotCookiebotDialog,#didomi-host,#usercentrics-root,.qc-cmp2-container,#truste-consent-track,.cc-window,.cookie-banner,#cookie-banner,[id*="cookie-consent"],[class*="cookie-consent"],[aria-label*="cookie" i][role="dialog"]{display:none!important}' }).catch(() => {});
+    await p.evaluate(async () => {
+      document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+      await Promise.race([Promise.all([...document.images].map(i => (i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode && i.decode().catch(() => {})))), new Promise(r => setTimeout(r, 8000))]);
+      if (document.fonts) await document.fonts.ready;
+    }).catch(() => {});
+  };
   for (const w of widths) {
     const p = await (await ctx({ viewport: { width: w, height: SCREEN }, reducedMotion: 'reduce' })).newPage();
     let err = ''; const r = await p.goto(url, { waitUntil: 'load', timeout: 45000 }).catch(e => { err = String(e); return null; });
@@ -30,13 +42,13 @@ fs.mkdirSync(out, { recursive: true });
       console.log('shot: page did not load: ' + src + (/TUNNEL|PROXY|403/.test(err) ? ' (blocked by the environment\'s network access: set it to Full, or add this domain under Custom; or ask the CD for screenshots)' : ' ' + err.slice(0, 120)));
       process.exit(1);
     }
-    await p.evaluate(() => document.fonts && document.fonts.ready); await p.waitForTimeout(120);
+    await settle(p); await p.waitForTimeout(120);
     if (first) { const f = path.join(out, `${name}-${w}-first.png`); await p.screenshot({ path: f }); made.push(f); await p.close(); continue; }
     const full = path.join(out, `${name}-${w}.png`); await p.screenshot({ path: full, fullPage: true }); made.push(full);
     await p.close();
     const scale = Math.min(1, MAXPX / Math.max(w, SCREEN));
     const c = await ctx({ viewport: { width: w, height: SCREEN }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
-    const q = await c.newPage(); await q.goto(url, { waitUntil: 'load' }).catch(() => {}); await q.waitForTimeout(120);
+    const q = await c.newPage(); await q.goto(url, { waitUntil: 'load' }).catch(() => {}); await settle(q); await q.waitForTimeout(120);
     const m = path.join(out, `${name}-${w}-m.png`); await q.screenshot({ path: m }); made.push(m); await c.close();
   }
   await b.close();

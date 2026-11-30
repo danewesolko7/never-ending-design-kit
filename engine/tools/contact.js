@@ -11,15 +11,15 @@ const opts = { '--w': 200, '--hmax': 1500, '--cols': 0 }; const files = []; cons
 for (let i = 1; i < a.length; i++) {
   if (a[i] in opts) { opts[a[i]] = parseInt(a[++i], 10); continue; }
   const f = path.resolve(a[i]);
-  if (f.toLowerCase().endsWith('.png') && f !== out && fs.existsSync(f) && !files.includes(f)) files.push(f);
+  if (/\.(png|jpe?g|webp)$/i.test(f) && f !== out && fs.existsSync(f) && !files.includes(f)) files.push(f);
 }
-if (!files.length) { console.log('contact: no PNGs matched'); process.exit(0); }
+if (!files.length) { console.log('contact: no images matched (png, jpg, webp)'); process.exit(0); }
 const MAX = 1000;
 (async () => {
   const b = await chromium.launch();
   try {
     const page = await b.newPage();
-    const imgs = files.map(f => ({ name: path.basename(f, path.extname(f)), src: 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') }));
+    const imgs = files.map(f => ({ name: path.basename(f, path.extname(f)), src: 'data:image/' + ({ '.jpg': 'jpeg', '.jpeg': 'jpeg', '.webp': 'webp' }[path.extname(f).toLowerCase()] || 'png') + ';base64,' + fs.readFileSync(f).toString('base64') }));
     const res = await page.evaluate(async ({ imgs, W, HM, COLS, MAX }) => {
       const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('bad png')); i.src = src; });
       const gap = 12, lab = 22;

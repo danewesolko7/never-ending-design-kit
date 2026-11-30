@@ -70,14 +70,15 @@ def parse_handoff(text):
                     else:
                         out['stage'] = part.strip()
                 continue
-            out[key] = rest
+            out[key] = (out[key] + '\n' + rest).strip() if out.get(key) and rest else (rest or out.get(key, ''))   # a repeated key adds lines, never overwrites
         elif key and line.strip():
             out[key] = (out.get(key, '') + '\n' + line.strip()).strip()
     return out
 
 
-def split_list(v):
-    return [x.strip(' -') for x in re.split(r'[\n,]', v or '') if x.strip(' -') and x.strip().lower() != 'none']
+def split_list(v, commas=True):
+    # file lists split on commas too; open items are one per line (an item may contain commas)
+    return [x.strip(' -') for x in re.split(r'[\n,]' if commas else r'\n', v or '') if x.strip(' -') and x.strip().lower() != 'none']
 
 
 # ---------- usage ----------
@@ -163,11 +164,14 @@ def cmd_ready(a):
     ev = events_since(rec['start'])
     read_w = ev['read'] or sum(file_words(resolve(x)) for x in rec.get('reads', []))   # measured reads (hooks), else the planned list
     written = n + sum(file_words(P(x)) for x in newf)
-    choices = [c for c in re.split(r'\s*/\s*', (h.get('decide', '').split('choices:')[1].split('|')[0] if 'choices:' in h.get('decide', '') else '')) if c.strip()]
+    choices = [c.strip() for c in re.split(r'\s*/\s*', (h.get('decide', '').split('choices:')[1].split('|')[0] if 'choices:' in h.get('decide', '') else '')) if c.strip()]
     made = int(re.match(r'\d+', h.get('options', '')).group(0)) if re.match(r'\d+', h.get('options', '')) else max(1, len(choices) if len(choices) > 1 and 'approve' not in (h.get('decide') or '').lower() else 1)
     caps = caps_for(stage)
     hit = []
-    if caps.get('read') and read_w > caps['read'] * (1 if not caps.get('per_page') else max(1, len(newf))):
+    # a per-page cap scales with the pages this stage worked on (the batch, else the page files it wrote), never with
+    # every new file: a batch of 4 pages that also wrote 9 partials still gets 4 pages' worth of reading
+    pages_n = len(st.get('batch') or []) or len([x for x in newf if re.match(r'^pages/[^/]+\.json$', x)]) or 1
+    if caps.get('read') and read_w > caps['read'] * (1 if not caps.get('per_page') else pages_n):
         hit.append('words read')
     if ev['image'] > caps.get('images', 99):
         hit.append('images viewed')
@@ -179,7 +183,7 @@ def cmd_ready(a):
     left = budget_left(brief)
     nxt = S['gates'].get(close['gate'], {}).get('next')
     st.update({'stage': stage, 'status': 'waiting', 'gate_pending': close['gate'], 'last_handoff': os.path.relpath(hp, P()),
-               'open': split_list(h.get('open'))})
+               'open': split_list(h.get('open'), commas=False)})
     save_state(st)
     usage = (f"usage: S{stage} | renders {ev['render']} | images viewed {ev['image']} | "
              f"read {read_w / 1000:.1f}k words | options {made}/- | next typical {typical(nxt) if nxt is not None else 'n/a'} | "
@@ -190,7 +194,7 @@ def cmd_ready(a):
               f'decide: {close["gate"]}: {q}',
               f"choices: {' / '.join(choices) if choices else 'approve / change / stop'}",
               f"unlocks: {(dq.split('unlocks:')[1].strip() if 'unlocks:' in dq else S['gates'].get(close['gate'], {}).get('unlocks', ''))[:120]}",
-              f"open: {(split_list(h.get('open')) or ['none'])[0][:120]}" + (f' (+{len(split_list(h.get("open"))) - 1})' if len(split_list(h.get('open'))) > 1 else ''),
+              f"open: {(split_list(h.get('open'), commas=False) or ['none'])[0][:120]}" + (f' (+{len(split_list(h.get("open"), commas=False)) - 1})' if len(split_list(h.get('open'), commas=False)) > 1 else ''),
               usage]
     if hit:
         packet.append(f'caps hit: {", ".join(hit)}')
@@ -311,7 +315,7 @@ QUESTIONS = ['Own subject, or like the last project?', 'Designed page or placed 
 
 def cmd_checklist(a):
     st = state()
-    g = st.get('gate_pending') or arg(a, '--gate') or 'G6'
+    g = arg(a, '--gate') or st.get('gate_pending') or gate_for(st.get('stage', 6), {})   # no gate pending yet: the current stage's gate
     ans = ['CD'] * len(QUESTIONS)
     u = read_json(P('out', 'uniq.json'))
     if u:
@@ -328,8 +332,8 @@ def cmd_checklist(a):
     if pr:
         f = pr.get('counts', {})
         ans[7] = (ans[7] + '; ' if ans[7] != 'CD' else '') + f"overlaps {f.get('overlap', 0)}, widows {f.get('widow', 0)} (CD: balance)"
-    bm = [x for x in os.listdir(P('out', 'bench')) if x.endswith('.png')] if os.path.isdir(P('out', 'bench')) else []
-    ans[8] = f'{len(bm)} benchmark capture(s) this project (CD)'
+    bm = {re.sub(r'-\d+(-m|-first)?\.png$', '', x) for x in os.listdir(P('out', 'bench')) if x.endswith('.png')} if os.path.isdir(P('out', 'bench')) else set()
+    ans[8] = f'{len(bm)} benchmark site(s) captured this project (CD)'
     if pr:
         ans[9] = f"reach: {pr.get('counts', {}).get('reach', 0)} page(s) with no way in (CD: main action and phone in the header?)"
     lines = [f'GATE CHECKLIST {g}'] + [f'{i + 1}. {q}: {ans[i]}' for i, q in enumerate(QUESTIONS)]

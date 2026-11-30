@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Uniqueness check of one fingerprint against every past project, before anyone sees the option.
 
-    uniq.py <fingerprint.json> [--name <option>]      fails when, against any one past project, the option:
+    uniq.py [<fingerprint.json>] [--name <option>]    (no file: fingerprints/chosen.json) fails when, against any one past project, the option:
         - shares more than one signature move
         - repeats the type pair or the display face
         - matches both page form and grid
@@ -116,9 +116,13 @@ def defaults_check(fp):
 
 
 def main(a):
-    if not a or a[0] in ('-h', '--help'):
+    if a and a[0] in ('-h', '--help'):
         print(__doc__); return 0
     proj = current_project()
+    if not a:   # no argument: check the chosen direction's fingerprint, as the stages after G3b/G4a do
+        if not os.path.exists(P('fingerprints', 'chosen.json')):
+            print(__doc__); return 0
+        a = [P('fingerprints', 'chosen.json')]
     event('call')
     ov = read_json(P('overrides.json'), {}).get('uniq', [])
     if a[0] == '--pages':
