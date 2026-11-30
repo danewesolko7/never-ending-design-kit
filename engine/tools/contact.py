@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One labelled contact sheet from a set of PNGs, 1000px or less on its long side (the only size a model views).
+"""One labelled contact sheet from a set of images (png, jpg, webp), 1000px or less on its long side (the only size a model views).
 
     contact.py <out.png> <png or glob> [more ...] [--w 200] [--hmax 1500] [--cols N]
 
@@ -22,7 +22,7 @@ def main(a):
     r = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'contact.js'), *args],
                        capture_output=True, text=True, env=node_env())
     sys.stdout.write(r.stdout); sys.stderr.write(r.stderr)
-    if r.returncode == 0 and 'no PNGs matched' not in r.stdout:
+    if r.returncode == 0 and 'no images matched' not in r.stdout:
         event('render')
     return r.returncode
 

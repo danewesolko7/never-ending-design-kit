@@ -27,7 +27,9 @@ print(' '.join(sorted(s)))" "$H/projects/$P")"
 fi
 need=""; for p in $fonts; do [ -d "$C/node_modules/${p%@[0-9]*}" ] || need="$need $p"; done
 if [ -n "$need" ]; then
-  ( cd "$C" && npm i --no-save --silent --no-audit --no-fund $need >/dev/null 2>&1 ) || { echo "setup: npm install failed for:$need"; exit 1; }
+  # npm prunes packages it did not save, so faces installed earlier go in again with the new ones
+  have="$(cd "$C" && ls -d node_modules/@fontsource/* node_modules/@fontsource-variable/* 2>/dev/null | sed 's#^node_modules/##' | tr '\n' ' ')"
+  ( cd "$C" && npm i --no-save --silent --no-audit --no-fund $have $need >/dev/null 2>&1 ) || { echo "setup: npm install failed for:$need"; exit 1; }
   did="$did faces installed:$need;"
 fi
 echo "$C/node_modules" > "$H/.node"
