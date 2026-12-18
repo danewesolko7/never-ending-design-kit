@@ -1,17 +1,18 @@
-# Adapter: Claude Code
+# Adapter: Claude Code (optional / legacy)
 
-How the neutral steps the tools print ("save", "publish") are done in Claude Code, with the studio plugin installed.
+Optional host notes if you still attach the kit to Claude Code. The product path is the **kit
+explorer** and **`bin/studio`** on your machine—not slash commands or plugin skills.
 
-- **Workspace.** Open Claude Code in the studio's workspace: the folder holding `studio/` (a private repository) and
-  `projects/`. That folder is `KIT_HOME`; the `studio` command on PATH finds the engine inside the plugin.
-- **Commands.** `/design-studio-kit:new`, `/design-studio-kit:next`, `/design-studio-kit:decide`, `/design-studio-kit:status`, `/design-studio-kit:sweep`, `/design-studio-kit:retro`.
-- **Hooks** enforce the gates, rebuild after page edits, and log every Read, so words read and images viewed are
-  measured, not reported. Nothing to log by hand.
-- **Publish a gate canvas.** milestone.py prints a page and its files. Publish `out/canvas/index.html` with the Artifact
-  tool, passing each listed file under `files` at the same name. The first time, write the artifact's link to the
-  project's `canvas.json` as `{"link": "..."}`; later gates republish to that link.
-- **Publish the Design System (G7) and the package (stage 9)** the same way: the specimen page with `out/site/site.css`
-  and its fonts; `out/package/index.html` with its images and notes.
-- **Save a project.** The project folder is its own record. Keep `projects/<p>/` in a private repository (or the
-  studio's), committing at each gate; `pack.py <p> <out.py>` makes a one-file copy without photos when one is needed.
-- **Save the kit.** Never during a project. Kit changes go through G10 on a branch of the kit repository.
+How the neutral steps the tools print ("save", "publish") map when that host is used:
+
+- **Workspace.** Open the host in the studio's workspace: the folder holding `studio/` (a private
+  repository) and `projects/`. That folder is `KIT_HOME`. Prefer calling `bin/studio` from the kit
+  checkout with `KIT_HOME` set.
+- **CLI.** Use `bin/studio start`, `gate`, `tool`, `explore`, `status`/`paths` instead of IDE slash
+  commands. Stage prompts remain under `engine/prompts/`.
+- **Hooks.** If the host loads `hooks/hooks.json`, they enforce gates, rebuild after page edits, and
+  log reads for usage. Outside a studio workspace the hook exits at once.
+- **Save.** Commit `projects/<p>/` and `studio/` at each gate when the CD asks (private repository).
+- **Publish.** Serve `out/canvas/`, `out/site/` and `out/package/` as static files (any static host).
+- **Kit changes.** Only after an approved G10 (or explicit CD kit-dev), with `KIT_DEV=1` and
+  `engine/tools/selftest.sh` green.

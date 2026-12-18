@@ -15,7 +15,7 @@ unless they already said the outcome.
 | Stage prompt | `engine/prompts/S0.md` |
 | Brief schema | `engine/prompts/templates.md` (brief.json) |
 | Hand-off template | `engine/prompts/templates.md` (HAND-OFF) |
-| Claude Code twin | none (account lead lives only in `S0.md`) |
+| Role twin | none (account lead lives only in `S0.md`) |
 
 Follow `S0.md` LIMITS (one question round). Prefer kit tools over inventing
 paths or compliance lists.

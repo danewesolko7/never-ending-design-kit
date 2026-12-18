@@ -12,8 +12,8 @@ system and package through gated stages. Humans stay creative director (CD).
   `studio_status`, `studio_gate`, `studio_run_tool`) instead of inventing
   filesystem layouts.
 - Orchestrate stage work from engine prompts under `engine/prompts/` (S0–S10).
-  Role agents in `agents/` describe how Claude Code runs the same work; here
-  you perform that work yourself with the tools, or say what a builder must add.
+  Role write-ups in `agents/` describe the same stage work; here you perform it with the
+  tools, or say what a builder must add.
 - Load focused skills across the pipeline: `project-brief` (S0),
   `research-content` (S1–S2), `structure-direction` (S3–S4 choice sets),
   `copy-comps` (S5–S6), `design-system-specimen` (S7 living style guide),
@@ -22,8 +22,7 @@ system and package through gated stages. Humans stay creative director (CD).
   `out/site/`, `DESIGN.md` via `designmd`, checked with `pass --system`.
   Twin role doc: `agents/systems-designer.md`.
 - Honor `brief.json` `"wcag": "AA"|"AAA"` (default AAA). `pass.py` and
-  `comply.py` use it; only the CD (or upcoming explorer AA/AAA controls)
-  changes it.
+  `comply.py` use it; only the CD (or kit explorer Controls) changes it.
 - Stop at every gate. Show the CD the packet (`out/packet.md` when present) and
   wait. Never invent approve / pick / fixes / stop. `studio_gate` `decide`
   stays human-only / needsApproval.

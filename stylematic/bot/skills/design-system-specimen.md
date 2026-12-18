@@ -14,7 +14,7 @@ outcome.
 | Role | Path |
 | --- | --- |
 | Stage prompt | `engine/prompts/S7.md` |
-| Claude Code role twin | `agents/systems-designer.md` (same work; here use Stylematic tools) |
+| Role twin | `agents/systems-designer.md` (same work; here use Stylematic tools) |
 | Hand-off template | `engine/prompts/templates.md` (HAND-OFF) |
 | Compliance / motion | `engine/ref/compliance/` (consent, forms, security); `engine/ref/motion/` |
 

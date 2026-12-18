@@ -1,15 +1,16 @@
 ---
 name: studio
-description: Design or redesign a multi-page website with the never-ending design kit, an agentic studio gated by a creative director. Use when someone asks to design a website with the studio kit, start or resume a studio project, run the next stage, record a gate decision, or run an inspiration sweep.
+description: Drive a never-ending design kit project with bin/studio (start, gate, tools, explore). Use when building or advancing a gated studio project.
 ---
 
-The studio kit runs a website project through ten stages, each ending at a gate the creative director (CD) decides.
-Agents do each stage's work from the engine's stage prompts; hooks refuse writes a project's state does not allow.
+# Studio
 
-- New project: `/design-studio-kit:new <project>` (runs the brief, S0, and stops at G0).
-- Continue: `/design-studio-kit:next [project]` runs the current stage with its agents and stops at the next gate.
-- Decide: only when the CD gives a decision, `/design-studio-kit:decide <gate> approve | pick <n> | fixes "..." | stop`.
-- Inspiration: `/design-studio-kit:sweep <A|B|C> [project]` (the libraries first, then the web for what they lack).
-- Where things stand: `/design-studio-kit:status [project]`. Retro after packaging: `/design-studio-kit:retro [project]`.
+Product path: kit explorer + `bin/studio` on your machine (set `KIT_HOME` to the workspace that holds `studio/` and `projects/`).
 
-Never record a gate decision the CD did not give, and never edit the engine during a project.
+- New / resume: `bin/studio start <project>` (runs setup as needed, prints stage and status).
+- Gate: `bin/studio gate --ready | --decide … | --status | --checklist | --reopen … | --retro`.
+- Tools: `bin/studio tool <name> …` (`pass`, `build`, `comply`, `refs`, `uniq`, …).
+- Explore: `bin/studio explore` (Controls → Components → Compliance).
+- Paths: `bin/studio paths`.
+
+Stage prompts: `engine/prompts/S0.md`–`S10.md`. Role write-ups: `agents/`. Do not invent CD gate decisions.

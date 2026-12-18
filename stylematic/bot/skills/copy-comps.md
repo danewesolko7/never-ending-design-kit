@@ -11,7 +11,7 @@ ride with G6 or G8 when the packet says so.
 
 ## Source of truth
 
-| Stage | Prompt | Claude Code twin |
+| Stage | Prompt | Role twin |
 | --- | --- | --- |
 | S5 | `engine/prompts/S5.md` | `agents/copywriter.md` |
 | S6 | `engine/prompts/S6.md` | `agents/comp-designer.md` |
