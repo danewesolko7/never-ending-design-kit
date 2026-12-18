@@ -29,15 +29,23 @@ for f in studio.json taste.md taste-checks.md library.md registry/fingerprints.j
   [ -f "$H/studio/$f" ] || say MISSING "studio/$f (copy it from studio.example/)"; done
 [ -f "$H/studio/taste-checks.md" ] && { n=$(wc -w < "$H/studio/taste-checks.md"); [ "$n" -le 150 ] || say LONG "studio/taste-checks.md is $n words (cap 150)"; }
 [ -d fixtures/sample ] || say MISSING fixtures/sample
-for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-agents.md deps/package-lock.json; do
+for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-agents.md deps/package-lock.json \
+         explorer/index.html explorer/controls.html explorer/primitives.html explorer/components.html \
+         explorer/components-atoms.html explorer/components-molecules.html explorer/components-organisms.html \
+         explorer/components-templates.html explorer/components-pages.html \
+         explorer/jurisdictions.html explorer/consent.html \
+         explorer/css/explorer.css explorer/css/primitives.css explorer/css/components.css \
+         explorer/js/explorer.js explorer/js/controls.js explorer/js/components.js explorer/js/components-live.js \
+         components/catalog.json components/components.css components/README.md components/ia.md ../commands/explore.md; do
   [ -f "$f" ] || say MISSING "$f"; done
+python3 tools/explorer.py --build >/dev/null 2>&1 || say BROKEN "tools/explorer.py --build"
+for c in new next decide status sweep retro explore; do [ -f "../commands/$c.md" ] || say MISSING "commands/$c.md"; done
 # the plugin: manifest and hooks parse, every stage agent and command exists and is named for its file, the launcher runs
 for f in ../.claude-plugin/plugin.json ../.claude-plugin/marketplace.json ../hooks/hooks.json; do
   python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" 2>/dev/null || say BROKEN "$f (missing or not JSON)"; done
 for a in inspiration-scout researcher content-strategist layout-designer art-director copywriter comp-designer \
          systems-designer production-designer studio-director; do
   grep -q "^name: $a$" "../agents/$a.md" 2>/dev/null || say MISSING "agents/$a.md (or its name line)"; done
-for c in new next decide status sweep retro; do [ -f "../commands/$c.md" ] || say MISSING "commands/$c.md"; done
 [ -x ../bin/studio ] || say MISSING "bin/studio (executable)"
 NM="$(cat "$H/.node" 2>/dev/null)"; [ -n "$NM" ] && [ -d "$NM/axe-core" ] || say MISSING "setup cache (axe-core): run bash tools/setup.sh"
 for x in "$H/studio/registry/thumbs" "$H/studio/registry/library"; do [ -e "$x" ] && say STRAY "$x: the kit keeps no images (move captures to projects/<p>/out/)"; done

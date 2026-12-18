@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
+  <script src="/js/components.js" defer></script>
+  <script src="/js/components-live.js" defer></script>
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/components.html" aria-current="page">Components</a>
+          <div class="subnav" role="group" aria-label="Atomic design">
+          <a class="subnav__link" href="/components.html" aria-current="page">Overview</a>
+          <a class="subnav__link" href="/components-atoms.html">Atoms</a>
+          <a class="subnav__link" href="/components-molecules.html">Molecules</a>
+          <a class="subnav__link" href="/components-organisms.html">Organisms</a>
+          <a class="subnav__link" href="/components-templates.html">Templates</a>
+          <a class="subnav__link" href="/components-pages.html">Pages</a>
+          </div>
+          <a class="nav" href="/jurisdictions.html">Compliance</a>
+      </nav>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>.</p>
+    </aside>
+    <main class="main">
+
+      <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><span aria-current="page">Components</span></li></ol></nav>
+      <header>
+        <p class="eyebrow">Information architecture</p>
+        <h2>Components</h2>
+        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout lives under Primitives. UI is token-styled.</p>
+        <p class="hint mono">Coverage: 42 Carbon core targets · 131 entries (13 aliases) · 20 groups.</p>
+      </header>
+      <div class="tile-grid ia-layers">
+        <a class="tile" href="/components-atoms.html"><strong>Atoms<span class="pill-count">41</span></strong><span>Smallest UI units — buttons, inputs, tags, feedback atoms.</span></a><a class="tile" href="/components-molecules.html"><strong>Molecules<span class="pill-count">55</span></strong><span>Simple combinations — fields, tabs, accordions, notifications.</span></a><a class="tile" href="/components-organisms.html"><strong>Organisms<span class="pill-count">15</span></strong><span>Distinct sections — forms, modals, tables, UI shell.</span></a><a class="tile" href="/components-templates.html"><strong>Templates<span class="pill-count">10</span></strong><span>Page-level layouts composing organisms into structure.</span></a><a class="tile" href="/components-pages.html"><strong>Pages<span class="pill-count">10</span></strong><span>Specific instances of templates with representative content.</span></a>
+      </div>
+      <section class="section">
+        <h3>Groups index</h3>
+        <p class="hint">Groups nest under each atomic layer. Use the rail subnav to move between layers without losing place.</p>
+        <div class="toolbar">
+          <label class="mono" for="ia-q">Filter groups</label>
+          <input id="ia-q" type="search" data-filter placeholder="form, navigation, shell…" autocomplete="off">
+        </div>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th>Group</th><th>Layer</th><th>Count</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr data-filter-row="Actions atom"><td><a href="/components-atoms.html#actions">Actions</a></td><td class="mono">atom</td><td class="mono">6</td><td class="hint">Triggers and navigational text</td></tr><tr data-filter-row="Form controls atom"><td><a href="/components-atoms.html#form-controls">Form controls</a></td><td class="mono">atom</td><td class="mono">15</td><td class="hint">Inputs and binary choices</td></tr><tr data-filter-row="Status &amp; labels atom"><td><a href="/components-atoms.html#status">Status &amp; labels</a></td><td class="mono">atom</td><td class="mono">5</td><td class="hint">Tags, badges, AI markers</td></tr><tr data-filter-row="Content atom"><td><a href="/components-atoms.html#content">Content</a></td><td class="mono">atom</td><td class="mono">8</td><td class="hint">Type, lists, code, dividers</td></tr><tr data-filter-row="Feedback atom"><td><a href="/components-atoms.html#feedback-atoms">Feedback</a></td><td class="mono">atom</td><td class="mono">7</td><td class="hint">Loading, skeleton, tooltip, progress</td></tr><tr data-filter-row="Form patterns molecule"><td><a href="/components-molecules.html#form-patterns">Form patterns</a></td><td class="mono">molecule</td><td class="mono">21</td><td class="hint">Fields, search, pickers, groups</td></tr><tr data-filter-row="Navigation molecule"><td><a href="/components-molecules.html#navigation">Navigation</a></td><td class="mono">molecule</td><td class="mono">11</td><td class="hint">Wayfinding across views</td></tr><tr data-filter-row="Disclosure molecule"><td><a href="/components-molecules.html#disclosure">Disclosure</a></td><td class="mono">molecule</td><td class="mono">5</td><td class="hint">Reveal related content in place</td></tr><tr data-filter-row="Feedback molecule"><td><a href="/components-molecules.html#feedback-molecules">Feedback</a></td><td class="mono">molecule</td><td class="mono">5</td><td class="hint">Notifications and step progress</td></tr><tr data-filter-row="Data display molecule"><td><a href="/components-molecules.html#data-molecules">Data display</a></td><td class="mono">molecule</td><td class="mono">13</td><td class="hint">Tiles, lists, trees</td></tr><tr data-filter-row="Forms organism"><td><a href="/components-organisms.html#forms">Forms</a></td><td class="mono">organism</td><td class="mono">3</td><td class="hint">Complete form compositions</td></tr><tr data-filter-row="Overlays organism"><td><a href="/components-organisms.html#overlays">Overlays</a></td><td class="mono">organism</td><td class="mono">3</td><td class="hint">Modals and focus traps</td></tr><tr data-filter-row="Data organism"><td><a href="/components-organisms.html#data-organisms">Data</a></td><td class="mono">organism</td><td class="mono">1</td><td class="hint">Tables and dense data</td></tr><tr data-filter-row="Chrome &amp; shell organism"><td><a href="/components-organisms.html#chrome">Chrome &amp; shell</a></td><td class="mono">organism</td><td class="mono">8</td><td class="hint">Headers, nav, UI shell, consent</td></tr><tr data-filter-row="Layout templates template"><td><a href="/components-templates.html#layout-templates">Layout templates</a></td><td class="mono">template</td><td class="mono">5</td><td class="hint">App and content skeletons</td></tr><tr data-filter-row="Flow templates template"><td><a href="/components-templates.html#flow-templates">Flow templates</a></td><td class="mono">template</td><td class="mono">3</td><td class="hint">Auth, checkout, and multi-step frames</td></tr><tr data-filter-row="Marketing templates template"><td><a href="/components-templates.html#marketing-templates">Marketing templates</a></td><td class="mono">template</td><td class="mono">2</td><td class="hint">Campaign and content marketing frames</td></tr><tr data-filter-row="Marketing pages page"><td><a href="/components-pages.html#marketing-pages">Marketing pages</a></td><td class="mono">page</td><td class="mono">3</td><td class="hint">Public landing and content instances</td></tr><tr data-filter-row="App pages page"><td><a href="/components-pages.html#app-pages">App pages</a></td><td class="mono">page</td><td class="mono">4</td><td class="hint">Signed-in product screens</td></tr><tr data-filter-row="Utility pages page"><td><a href="/components-pages.html#utility-pages">Utility pages</a></td><td class="mono">page</td><td class="mono">3</td><td class="hint">Auth, errors, and system screens</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>

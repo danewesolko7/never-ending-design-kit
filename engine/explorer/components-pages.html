@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pages · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
+  <script src="/js/components.js" defer></script>
+  <script src="/js/components-live.js" defer></script>
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/components.html" aria-current="true">Components</a>
+          <div class="subnav" role="group" aria-label="Atomic design">
+          <a class="subnav__link" href="/components.html">Overview</a>
+          <a class="subnav__link" href="/components-atoms.html">Atoms</a>
+          <a class="subnav__link" href="/components-molecules.html">Molecules</a>
+          <a class="subnav__link" href="/components-organisms.html">Organisms</a>
+          <a class="subnav__link" href="/components-templates.html">Templates</a>
+          <a class="subnav__link" href="/components-pages.html" aria-current="page">Pages</a>
+          </div>
+          <a class="nav" href="/jurisdictions.html">Compliance</a>
+      </nav>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>.</p>
+    </aside>
+    <main class="main">
+
+      <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Pages</span></li></ol></nav>
+      <header>
+        <p class="eyebrow">Atomic design · page</p>
+        <h2>Pages</h2>
+        <p class="lede">Specific instances of templates with representative content — what users actually open.</p>
+        <p class="hint mono"><span data-comp-count>10</span> components on this layer</p>
+      </header>
+      <div class="toolbar">
+        <label class="mono" for="comp-q">Filter</label>
+        <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
+      </div>
+      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
+<li><a href="#marketing-pages">Marketing pages</a> <span class="mono">(3)</span></li>
+<li><a href="#app-pages">App pages</a> <span class="mono">(4)</span></li>
+<li><a href="#utility-pages">Utility pages</a> <span class="mono">(3)</span></li>
+</ul></div>
+<section class="section ia-group" id="marketing-pages">
+<h3>Marketing pages <span class="pill-count">3</span></h3>
+<p class="hint">Public landing and content instances</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="page" data-group="marketing-pages" data-filter-row="home-page home page page stable marketing landing instance of the hero template. marketing default marketing-pages marketing pages" id="home-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Marketing pages · <span class="mono">stable</span></p>
+    <h3>Home page <span class="pill-count mono">home-page</span></h3>
+    <p class="hint">Marketing landing instance of the hero template.</p>
+    <p class="hint mono">states: default · tags: marketing</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Home page">
+<div class="k-tpl__bar"><a href="#">Never-ending kit</a><nav class="k-tpl__nav"><a href="#" aria-current="page">Home</a><a href="#">Components</a><a href="#">Pricing</a></nav></div>
+<div class="k-tpl__hero">
+<h3>Ship a living style guide</h3>
+<p>Token-styled atoms through pages — without a React shell.</p>
+<button type="button" class="k-btn">Browse components</button>
+</div>
+<section class="k-tpl__section"><h4>Why teams use it</h4><div class="k-tpl__grid">
+<div class="k-stat"><p class="k-stat__value">5</p><p class="k-stat__label">Atomic layers</p></div>
+<div class="k-stat"><p class="k-stat__value">AA/AAA</p><p class="k-stat__label">WCAG controls</p></div>
+<div class="k-stat"><p class="k-stat__value">1</p><p class="k-stat__label">Static explorer</p></div>
+</div></section>
+<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><p class="k-helper" style="margin:0">© Never-ending design kit</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a></nav></footer>
+</div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="marketing-pages" data-filter-row="pricing-page pricing page page stable plan comparison built on the marketing frame. marketing default marketing-pages marketing pages" id="pricing-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Marketing pages · <span class="mono">stable</span></p>
+    <h3>Pricing page <span class="pill-count mono">pricing-page</span></h3>
+    <p class="hint">Plan comparison built on the marketing frame.</p>
+    <p class="hint mono">states: default · tags: marketing</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Pricing page">
+<div class="k-tpl__bar"><a href="#">Never-ending kit</a><nav class="k-tpl__nav"><a href="#">Home</a><a href="#" aria-current="page">Pricing</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Simple pricing</p>
+<p class="k-helper">Pick a plan that matches your studio cadence.</p>
+<div class="k-tpl__grid">
+<div class="k-tile"><p class="k-heading k-heading--h3" style="margin:0">Starter</p><p class="k-stat__value">$0</p><p class="k-helper">Local explorer</p><button type="button" class="k-btn k-btn--secondary k-btn--sm">Start</button></div>
+<div class="k-tile"><p class="k-heading k-heading--h3" style="margin:0">Studio</p><p class="k-stat__value">$49</p><p class="k-helper">Hosted catalog</p><button type="button" class="k-btn k-btn--sm">Choose</button></div>
+<div class="k-tile"><p class="k-heading k-heading--h3" style="margin:0">Team</p><p class="k-stat__value">$199</p><p class="k-helper">Shared controls</p><button type="button" class="k-btn k-btn--secondary k-btn--sm">Contact</button></div>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="marketing-pages" data-filter-row="article-page article page page stable documentation article with toc. content default marketing-pages marketing pages" id="article-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Marketing pages · <span class="mono">stable</span></p>
+    <h3>Article page <span class="pill-count mono">article-page</span></h3>
+    <p class="hint">Documentation article with TOC.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Article page">
+<div class="k-tpl__bar"><a href="#">Docs</a><nav class="k-tpl__nav"><a href="#">Guides</a><a href="#" aria-current="page">Atomic layers</a></nav></div>
+<div class="k-tpl__body k-tpl__body--aside">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Atomic layers in the kit</p>
+<p>Atoms compose into molecules, then organisms, templates, and pages. Templates hold structure; pages hold content.</p>
+<p class="k-helper">Use the Components rail to move between layers without losing place.</p>
+</div>
+<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">On this page</p><ul class="k-toc"><li><a href="#" aria-current="true">Overview</a></li><li><a href="#">Templates</a></li><li><a href="#">Pages</a></li></ul></aside>
+</div></div></div></div>
+</article>
+</div></section>
+<section class="section ia-group" id="app-pages">
+<h3>App pages <span class="pill-count">4</span></h3>
+<p class="hint">Signed-in product screens</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="dashboard-page dashboard page page stable operational home with live-looking metrics and activity. app, data default app-pages app pages" id="dashboard-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
+    <h3>Dashboard page <span class="pill-count mono">dashboard-page</span></h3>
+    <p class="hint">Operational home with live-looking metrics and activity.</p>
+    <p class="hint mono">states: default · tags: app, data</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Dashboard page">
+<div class="k-tpl__bar"><a href="#">Kit Studio</a><button type="button" class="k-btn k-btn--sm">New project</button></div>
+<div class="k-tpl__body k-tpl__body--split">
+<aside class="k-tpl__side"><a href="#" aria-current="page">Dashboard</a><a href="#">Projects</a><a href="#">Library</a><a href="#">Settings</a></aside>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Good afternoon</p>
+<div class="k-tpl__grid">
+<div class="k-stat"><p class="k-stat__value">24</p><p class="k-stat__label">Active projects</p></div>
+<div class="k-stat"><p class="k-stat__value">8</p><p class="k-stat__label">Pending reviews</p></div>
+<div class="k-stat"><p class="k-stat__value">99%</p><p class="k-stat__label">Build health</p></div>
+</div>
+<div class="k-tile" style="max-width:none"><p class="k-label">Recent</p><p style="margin:0.35rem 0 0">Northwind redesign · waiting on AA check</p><p class="k-helper" style="margin:0.25rem 0 0">Updated 2 hours ago</p></div>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="settings-page settings page page stable account profile settings instance. app, form default app-pages app pages" id="settings-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
+    <h3>Settings page <span class="pill-count mono">settings-page</span></h3>
+    <p class="hint">Account profile settings instance.</p>
+    <p class="hint mono">states: default · tags: app, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Settings page">
+<div class="k-tpl__bar"><a href="#">Settings</a></div>
+<div class="k-tpl__body k-tpl__body--split">
+<aside class="k-tpl__side"><a href="#" aria-current="page">Profile</a><a href="#">Security</a><a href="#">Billing</a></aside>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Profile</p>
+<div class="k-field"><label class="k-label" for="sp-name">Display name</label><input class="k-input" id="sp-name" type="text" value="Alex Rivera"></div>
+<div class="k-field"><label class="k-label" for="sp-email">Email</label><input class="k-input" id="sp-email" type="email" value="alex@example.com"></div>
+<button type="button" class="k-btn">Save changes</button>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="project-detail-page project detail page page stable single project view with meta aside. app, content default app-pages app pages" id="project-detail-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
+    <h3>Project detail page <span class="pill-count mono">project-detail-page</span></h3>
+    <p class="hint">Single project view with meta aside.</p>
+    <p class="hint mono">states: default · tags: app, content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Project detail page">
+<div class="k-tpl__bar"><nav class="k-tpl__nav"><a href="#">Projects</a><span aria-hidden="true">/</span><a href="#" aria-current="page">Northwind</a></nav><button type="button" class="k-btn k-btn--sm">Share</button></div>
+<div class="k-tpl__body k-tpl__body--aside">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Northwind redesign</p>
+<p>Retail design system refresh with AA contrast locked in Controls.</p>
+<div class="k-banner" role="status"><div class="k-banner__text"><p class="k-banner__title">Review due Friday</p><p class="k-helper" style="margin:0">Compliance pack is ready for sign-off.</p></div></div>
+</div>
+<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Status</p><p class="k-status k-status--ok"><span class="k-status__dot" aria-hidden="true"></span> On track</p><p class="k-helper">Owner · A. Rivera</p></aside>
+</div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="search-results-page search results page page stable filtered library listing with sample hits. app, data default app-pages app pages" id="search-results-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
+    <h3>Search results page <span class="pill-count mono">search-results-page</span></h3>
+    <p class="hint">Filtered library listing with sample hits.</p>
+    <p class="hint mono">states: default · tags: app, data</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Search results page">
+<div class="k-tpl__bar"><a href="#">Library</a></div>
+<div class="k-tpl__main">
+<form class="k-toolbar" role="search" data-search-clear><input class="k-input" type="search" value="button" data-search-input aria-label="Search library"><button type="button" class="k-btn k-btn--ghost k-btn--sm" data-search-clear-btn>Clear</button></form>
+<p class="k-helper">3 results for “button”</p>
+<ul class="k-list" style="margin:0;padding:0;list-style:none;display:grid;gap:0.5rem">
+<li class="k-tile" style="max-width:none"><strong>Button</strong><p class="k-helper" style="margin:0.2rem 0 0">Atom · actions</p></li>
+<li class="k-tile" style="max-width:none"><strong>Icon button</strong><p class="k-helper" style="margin:0.2rem 0 0">Atom · actions</p></li>
+<li class="k-tile" style="max-width:none"><strong>Button group</strong><p class="k-helper" style="margin:0.2rem 0 0">Molecule · form patterns</p></li>
+</ul>
+</div></div></div></div>
+</article>
+</div></section>
+<section class="section ia-group" id="utility-pages">
+<h3>Utility pages <span class="pill-count">3</span></h3>
+<p class="hint">Auth, errors, and system screens</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="sign-in-page sign-in page page stable email/password sign-in instance of the auth template. auth default utility-pages utility pages" id="sign-in-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h3>Sign-in page <span class="pill-count mono">sign-in-page</span></h3>
+    <p class="hint">Email/password sign-in instance of the auth template.</p>
+    <p class="hint mono">states: default · tags: auth</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Sign-in page">
+<div class="k-tpl__main k-tpl__main--center">
+<div class="k-tpl__card">
+<p class="k-heading k-heading--h3" style="margin:0">Sign in</p>
+<p class="k-helper" style="margin:0">Use your studio account.</p>
+<div class="k-field"><label class="k-label" for="si-email">Email</label><input class="k-input" id="si-email" type="email" autocomplete="username" value="alex@example.com"></div>
+<div class="k-field"><label class="k-label" for="si-pass">Password</label><input class="k-input" id="si-pass" type="password" autocomplete="current-password" value="••••••••"></div>
+<button type="button" class="k-btn">Sign in</button>
+<p class="k-helper" style="margin:0"><a class="k-link" href="#">Forgot password?</a></p>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-404-page 404 page page stable not-found utility screen with recovery actions. utility default utility-pages utility pages" id="error-404-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h3>404 page <span class="pill-count mono">error-404-page</span></h3>
+    <p class="hint">Not-found utility screen with recovery actions.</p>
+    <p class="hint mono">states: default · tags: utility</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="404 page">
+<div class="k-tpl__main k-tpl__main--center">
+<p class="k-heading k-heading--h3" style="margin:0">Page not found</p>
+<p class="k-helper">That route is not in this kit build.</p>
+<div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center">
+<button type="button" class="k-btn">Go home</button>
+<button type="button" class="k-btn k-btn--secondary">Browse components</button>
+</div>
+</div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="empty-collection-page empty collection page page stable first-run empty state inside the app shell. app, utility empty utility-pages utility pages" id="empty-collection-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h3>Empty collection page <span class="pill-count mono">empty-collection-page</span></h3>
+    <p class="hint">First-run empty state inside the app shell.</p>
+    <p class="hint mono">states: empty · tags: app, utility</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Empty collection page">
+<div class="k-tpl__bar"><a href="#">Projects</a><button type="button" class="k-btn k-btn--sm">New project</button></div>
+<div class="k-tpl__body k-tpl__body--split">
+<aside class="k-tpl__side"><a href="#">Dashboard</a><a href="#" aria-current="page">Projects</a></aside>
+<div class="k-tpl__main k-tpl__main--center">
+<p class="k-heading k-heading--h3" style="margin:0">No projects yet</p>
+<p class="k-helper">Create a project to start composing templates into pages.</p>
+<button type="button" class="k-btn">Create project</button>
+</div></div></div></div></div>
+</article>
+</div></section>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>
