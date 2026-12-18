@@ -7,6 +7,9 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): atomic components catalog. engine/components/ (atoms/molecules/organisms + catalog.json)
+  with token-styled starter UI; explorer Components page filters by layer. Layout stays in primitives/;
+  project signatures remain partials/ at S6–S8.
 2026-12-18 (CD): kit explorer specimen plate. Explorer page built from fixtures/sample tokens.json and
   pages/specimen.json — colour, type, space, states and component specimen as a static S7 living style guide demo.
 2026-12-18 (CD): kit explorer. Static HTML catalog under engine/explorer/ (primitives demos, searchable

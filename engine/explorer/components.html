@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
+  <script src="/js/components.js" defer></script>
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/components.html" aria-current="page">Components</a>
+          <a class="nav" href="/specimen.html">Specimen plate</a>
+          <a class="nav" href="/tokens.html">Fixture tokens</a>
+          <a class="nav" href="/consent.html">Consent banner</a>
+          <a class="nav" href="/jurisdictions.html">Jurisdictions</a>
+          <a class="nav" href="/library.html">Technique library</a>
+          <a class="nav" href="/catalogue.html">Catalogue seeds</a>
+          <a class="nav" href="/pipeline.html">Stages &amp; agents</a>
+          <a class="nav" href="/tools.html">Tools</a>
+      </nav>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>. Specimens still build per project at S7.</p>
+    </aside>
+    <main class="main">
+
+      <header>
+        <p class="eyebrow">Atomic design</p>
+        <h2>Components</h2>
+        <p class="lede">Carbon-like catalog for the kit: atoms → molecules → organisms. Layout stays in Primitives; signature project pieces still land in <code>partials/</code> at S6–S8. These components paint with project token CSS variables.</p>
+      </header>
+      <div class="control-bar" role="group" aria-label="Component layer">
+        <button type="button" class="control-btn is-active" data-comp-layer="all" aria-pressed="true">All</button>
+        <button type="button" class="control-btn" data-comp-layer="atom" aria-pressed="false">Atoms</button>
+        <button type="button" class="control-btn" data-comp-layer="molecule" aria-pressed="false">Molecules</button>
+        <button type="button" class="control-btn" data-comp-layer="organism" aria-pressed="false">Organisms</button>
+        <p class="control-status mono"><span data-comp-count>19</span> components</p>
+      </div>
+      <div class="toolbar">
+        <label class="mono" for="comp-q">Filter</label>
+        <input id="comp-q" type="search" data-comp-filter placeholder="button, form-field, nav…" autocomplete="off">
+      </div>
+      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <div class="comp-grid">
+        <article class="comp-card" data-comp-card data-layer="atom" data-filter-row="button button atom stable primary, secondary, ghost actions with disabled and focus states. action, form default, hover, focus, disabled, secondary, ghost" id="button">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Button <span class="pill-count mono">button</span></h3>
+    <p class="hint">Primary, secondary, ghost actions with disabled and focus states.</p>
+    <p class="hint mono">states: default, hover, focus, disabled, secondary, ghost · tags: action, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo k-btn-group">
+  <button type="button" class="k-btn">Primary</button>
+  <button type="button" class="k-btn k-btn--secondary">Secondary</button>
+  <button type="button" class="k-btn k-btn--ghost">Ghost</button>
+  <button type="button" class="k-btn" disabled>Disabled</button>
+</div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="link link atom stable inline text link using accent colour and underline thickness on hover. navigation, inline default, hover, focus" id="link">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Link <span class="pill-count mono">link</span></h3>
+    <p class="hint">Inline text link using accent colour and underline thickness on hover.</p>
+    <p class="hint mono">states: default, hover, focus · tags: navigation, inline</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p>Inline <a class="k-link" href="#demo">text link</a> with focusable target.</p></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="label label atom stable visible label for a control (always associated via for/id). form default" id="label">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Label <span class="pill-count mono">label</span></h3>
+    <p class="hint">Visible label for a control (always associated via for/id).</p>
+    <p class="hint mono">states: default · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-label-input">Email</label>
+<input class="k-input" id="demo-label-input" type="email" autocomplete="email" placeholder="you@example.com"></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="text-input text input atom stable single-line text field with 44px minimum target height. form default, focus, invalid" id="text-input">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Text input <span class="pill-count mono">text-input</span></h3>
+    <p class="hint">Single-line text field with 44px minimum target height.</p>
+    <p class="hint mono">states: default, focus, invalid · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-text">Name</label>
+<input class="k-input" id="demo-text" type="text" autocomplete="name"></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="textarea textarea atom stable multi-line text field. form default, focus" id="textarea">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Textarea <span class="pill-count mono">textarea</span></h3>
+    <p class="hint">Multi-line text field.</p>
+    <p class="hint mono">states: default, focus · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-ta">Message</label>
+<textarea class="k-textarea" id="demo-ta" rows="3"></textarea></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="checkbox checkbox atom stable binary choice with visible label. form unchecked, checked" id="checkbox">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Checkbox <span class="pill-count mono">checkbox</span></h3>
+    <p class="hint">Binary choice with visible label.</p>
+    <p class="hint mono">states: unchecked, checked · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-check"><input type="checkbox" checked> Subscribe to updates</label></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="radio radio atom stable single choice within a named group. form unchecked, checked" id="radio">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Radio <span class="pill-count mono">radio</span></h3>
+    <p class="hint">Single choice within a named group.</p>
+    <p class="hint mono">states: unchecked, checked · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo">
+<label class="k-radio"><input type="radio" name="demo-r" checked> Option A</label>
+<label class="k-radio"><input type="radio" name="demo-r"> Option B</label>
+</div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="select select atom draft native select styled to tokens. form default, focus" id="select">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">draft</span></p>
+    <h3>Select <span class="pill-count mono">select</span></h3>
+    <p class="hint">Native select styled to tokens.</p>
+    <p class="hint mono">states: default, focus · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-sel">Region</label>
+<select class="k-select" id="demo-sel"><option>North</option><option>South</option><option>East</option></select></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="badge badge atom stable compact status or category chip. status default, accent" id="badge">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Badge <span class="pill-count mono">badge</span></h3>
+    <p class="hint">Compact status or category chip.</p>
+    <p class="hint mono">states: default, accent · tags: status</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo k-btn-group">
+<span class="k-badge">Draft</span><span class="k-badge k-badge--accent">Live</span>
+</div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="heading heading atom stable display / section / subsection roles. type h1, h2, h3" id="heading">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Heading <span class="pill-count mono">heading</span></h3>
+    <p class="hint">Display / section / subsection roles.</p>
+    <p class="hint mono">states: h1, h2, h3 · tags: type</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo">
+<p class="k-heading k-heading--h1">Display heading</p>
+<p class="k-heading k-heading--h2">Section heading</p>
+<p class="k-heading k-heading--h3">Subsection</p>
+</div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="helper-text helper text atom stable hint or error text under a field. form hint, error" id="helper-text">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Helper text <span class="pill-count mono">helper-text</span></h3>
+    <p class="hint">Hint or error text under a field.</p>
+    <p class="hint mono">states: hint, error · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo">
+<label class="k-label" for="demo-help">Password</label>
+<input class="k-input" id="demo-help" type="password" autocomplete="new-password">
+<span class="k-helper">At least 12 characters.</span>
+<span class="k-helper k-helper--error">Passwords do not match.</span>
+</div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="atom" data-filter-row="divider divider atom stable horizontal rule separating content. layout default" id="divider">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · <span class="mono">stable</span></p>
+    <h3>Divider <span class="pill-count mono">divider</span></h3>
+    <p class="hint">Horizontal rule separating content.</p>
+    <p class="hint mono">states: default · tags: layout</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p>Above</p><hr class="k-divider"><p>Below</p></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="molecule" data-filter-row="form-field form field molecule stable label + input + helper as one unit. form default" id="form-field">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · <span class="mono">stable</span></p>
+    <h3>Form field <span class="pill-count mono">form-field</span></h3>
+    <p class="hint">Label + input + helper as one unit.</p>
+    <p class="hint mono">states: default · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field">
+<label class="k-label" for="demo-ff">Company</label>
+<input class="k-input" id="demo-ff" type="text" autocomplete="organization" aria-describedby="demo-ff-h">
+<span class="k-helper" id="demo-ff-h">As it should appear publicly.</span>
+</div></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="molecule" data-filter-row="search-field search field molecule stable search input paired with a submit button. form, navigation default" id="search-field">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · <span class="mono">stable</span></p>
+    <h3>Search field <span class="pill-count mono">search-field</span></h3>
+    <p class="hint">Search input paired with a submit button.</p>
+    <p class="hint mono">states: default · tags: form, navigation</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><form class="k-search" role="search" action="#">
+<label class="k-label" for="demo-search" style="width:100%">Search the catalog</label>
+<input class="k-input" id="demo-search" type="search" name="q" placeholder="Button, form-field…">
+<button type="submit" class="k-btn">Search</button>
+</form></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="molecule" data-filter-row="button-group button group molecule stable related actions in a row. action default" id="button-group">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · <span class="mono">stable</span></p>
+    <h3>Button group <span class="pill-count mono">button-group</span></h3>
+    <p class="hint">Related actions in a row.</p>
+    <p class="hint mono">states: default · tags: action</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-btn-group" role="group" aria-label="Actions">
+<button type="button" class="k-btn">Save</button>
+<button type="button" class="k-btn k-btn--secondary">Preview</button>
+<button type="button" class="k-btn k-btn--ghost">Cancel</button>
+</div></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="molecule" data-filter-row="choice-group choice group molecule stable fieldset of checkboxes or radios. form default" id="choice-group">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · <span class="mono">stable</span></p>
+    <h3>Choice group <span class="pill-count mono">choice-group</span></h3>
+    <p class="hint">Fieldset of checkboxes or radios.</p>
+    <p class="hint mono">states: default · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><fieldset class="k-choice-group">
+<legend>Notify me about</legend>
+<label class="k-check"><input type="checkbox"> Product updates</label>
+<label class="k-check"><input type="checkbox" checked> Security alerts</label>
+</fieldset></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="organism" data-filter-row="page-header page header organism draft title, description and primary actions. chrome, page default" id="page-header">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · <span class="mono">draft</span></p>
+    <h3>Page header <span class="pill-count mono">page-header</span></h3>
+    <p class="hint">Title, description and primary actions.</p>
+    <p class="hint mono">states: default · tags: chrome, page</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><header class="k-page-header">
+<div class="k-page-header__text">
+<p class="k-heading k-heading--h2">Components</p>
+<span class="k-helper">Atomic catalog for the never-ending design kit.</span>
+</div>
+<div class="k-page-header__actions">
+<button type="button" class="k-btn k-btn--secondary">Export</button>
+<button type="button" class="k-btn">New component</button>
+</div>
+</header></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="organism" data-filter-row="site-nav site nav organism draft brand + primary navigation list. chrome, navigation default" id="site-nav">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · <span class="mono">draft</span></p>
+    <h3>Site nav <span class="pill-count mono">site-nav</span></h3>
+    <p class="hint">Brand + primary navigation list.</p>
+    <p class="hint mono">states: default · tags: chrome, navigation</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav class="k-site-nav" aria-label="Site">
+<a class="k-site-nav__brand" href="#">Acme</a>
+<ul class="k-site-nav__list">
+<li><a href="#" aria-current="page">Overview</a></li>
+<li><a href="#">Products</a></li>
+<li><a href="#">Pricing</a></li>
+</ul>
+</nav></div>
+</div>
+</article><article class="comp-card" data-comp-card data-layer="organism" data-filter-row="consent consent banner organism stable tracking consent ui (kit primitive). compliance reject, accept, customize" id="consent">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · <span class="mono">stable</span></p>
+    <h3>Consent banner <span class="pill-count mono">consent</span></h3>
+    <p class="hint">Tracking consent UI (kit primitive). <a class="k-link" href="/consent.html">Open full demo →</a></p>
+    <p class="hint mono">states: reject, accept, customize · tags: compliance</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-helper">Organism shipped as kit primitive — open the <a class="k-link" href="/consent.html">Consent banner</a> page for the live interactive demo (<code>engine/primitives/consent.*</code>).</p></div>
+</div>
+</article>
+      </div>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>

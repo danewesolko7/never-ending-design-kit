@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build and optionally serve the kit explorer: a static catalog of primitives,
-jurisdictions, the technique library, catalogue seeds, stages and tools.
+components (atomic design), jurisdictions, the technique library, catalogue seeds, stages and tools.
 
 Usage:
   python3 tools/explorer.py --build
@@ -38,6 +38,9 @@ CONSENT_CSS = ROOT / "primitives" / "consent.css"
 CONSENT_JS = ROOT / "primitives" / "consent.js"
 WCAG22 = ROOT / "ref" / "compliance" / "wcag22.json"
 JURISDICTIONS = ROOT / "ref" / "compliance" / "jurisdictions.json"
+COMPONENTS = ROOT / "components"
+COMPONENTS_CSS = COMPONENTS / "components.css"
+COMPONENTS_CATALOG = COMPONENTS / "catalog.json"
 # Source chrome lives beside generated HTML; copied on each build.
 SRC_CSS = EXP / "css" / "explorer.css"
 SRC_JS = EXP / "js" / "explorer.js"
@@ -46,6 +49,7 @@ NAV = [
     ("/", "Overview"),
     ("/controls.html", "Controls"),
     ("/primitives.html", "Primitives"),
+    ("/components.html", "Components"),
     ("/specimen.html", "Specimen plate"),
     ("/tokens.html", "Fixture tokens"),
     ("/consent.html", "Consent banner"),
@@ -179,11 +183,12 @@ def page_index() -> str:
       <header>
         <p class="eyebrow">Kit surface</p>
         <h2>Browse the kit like a living catalog</h2>
-        <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: kit controls (including WCAG AA/AAA), layout primitives, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
+        <p class="lede">A Carbon-shaped explorer, built as static HTML inside the engine: kit controls (including WCAG AA/AAA), layout primitives, an atomic components catalog, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
       </header>
       <div class="tile-grid">
         <a class="tile" href="/controls.html"><strong>Controls</strong><span>Customize kit output targets — start with WCAG 2.2 AA vs AAA. Projects write <code>brief.json</code> <code>wcag</code>.</span></a>
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
+        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design catalog — atoms, molecules and organisms in <code>engine/components/</code>.</span></a>
         <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Fixture tokens and component states — the shape of S7’s living style guide, from <code>fixtures/sample/</code>.</span></a>
         <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>
         <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Interactive kit consent primitive: equal reject/accept, category choices.</span></a>
@@ -469,6 +474,87 @@ def page_specimen(tokens: dict, brief: dict, specimen: dict) -> str:
       </div>
 """
     return shell("Specimen plate", "/specimen.html", body)
+
+
+
+def page_components(catalog: dict) -> str:
+    """Atomic design catalog: atoms, molecules, organisms with live demos."""
+    comps = catalog.get("components") or []
+    cards = []
+    for c in comps:
+        cid = c.get("id") or ""
+        name = c.get("name") or cid
+        layer = c.get("layer") or ""
+        status = c.get("status") or "draft"
+        summary = c.get("summary") or ""
+        tags = ", ".join(c.get("tags") or [])
+        states = ", ".join(c.get("states") or [])
+        files = c.get("files") or {}
+        demo_rel = files.get("demo") or ""
+        demo_html = ""
+        if demo_rel:
+            demo_path = COMPONENTS / demo_rel
+            if demo_path.is_file():
+                demo_html = demo_path.read_text(encoding="utf-8")
+        more = ""
+        if c.get("explorer"):
+            more = (
+                ' <a class="k-link" href="'
+                + esc(c["explorer"])
+                + '">Open full demo →</a>'
+            )
+        hay = esc(
+            f"{cid} {name} {layer} {status} {summary} {tags} {states}".lower()
+        )
+        cards.append(
+            "\n".join(
+                [
+                    f'<article class="comp-card" data-comp-card data-layer="{esc(layer)}" data-filter-row="{hay}" id="{esc(cid)}">',
+                    '  <header class="comp-card__head">',
+                    f'    <p class="eyebrow">{esc(layer)} · <span class="mono">{esc(status)}</span></p>',
+                    f'    <h3>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h3>',
+                    f'    <p class="hint">{esc(summary)}{more}</p>',
+                    f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}</p>',
+                    "  </header>",
+                    '  <p class="demo-label">demo</p>',
+                    f'  <div class="demo k-comp-root">{demo_html}</div>',
+                    "</article>",
+                ]
+            )
+        )
+
+    n = len(comps)
+    body = f"""
+      <header>
+        <p class="eyebrow">Atomic design</p>
+        <h2>Components</h2>
+        <p class="lede">Carbon-like catalog for the kit: atoms → molecules → organisms. Layout stays in Primitives; signature project pieces still land in <code>partials/</code> at S6–S8. These components paint with project token CSS variables.</p>
+      </header>
+      <div class="control-bar" role="group" aria-label="Component layer">
+        <button type="button" class="control-btn is-active" data-comp-layer="all" aria-pressed="true">All</button>
+        <button type="button" class="control-btn" data-comp-layer="atom" aria-pressed="false">Atoms</button>
+        <button type="button" class="control-btn" data-comp-layer="molecule" aria-pressed="false">Molecules</button>
+        <button type="button" class="control-btn" data-comp-layer="organism" aria-pressed="false">Organisms</button>
+        <p class="control-status mono"><span data-comp-count>{n}</span> components</p>
+      </div>
+      <div class="toolbar">
+        <label class="mono" for="comp-q">Filter</label>
+        <input id="comp-q" type="search" data-comp-filter placeholder="button, form-field, nav…" autocomplete="off">
+      </div>
+      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <div class="comp-grid">
+        {"".join(cards) or '<p class="hint">Catalog is empty.</p>'}
+      </div>
+"""
+    return shell(
+        "Components",
+        "/components.html",
+        body,
+        extra_head=(
+            '  <link rel="stylesheet" href="/css/components.css">\n'
+            '  <script src="/js/components.js" defer></script>\n'
+        ),
+    )
 
 
 def page_primitives() -> str:
@@ -989,6 +1075,10 @@ def build() -> None:
         die(f"missing {CAT}")
     if not PRIM.is_file():
         die(f"missing {PRIM}")
+    if not COMPONENTS_CSS.is_file():
+        die(f"missing {COMPONENTS_CSS}")
+    if not COMPONENTS_CATALOG.is_file():
+        die(f"missing {COMPONENTS_CATALOG}")
     for path in (FIX_TOKENS, FIX_BRIEF, FIX_SPECIMEN, WCAG22, JURISDICTIONS):
         if not path.is_file():
             die(f"missing {path}")
@@ -1001,6 +1091,9 @@ def build() -> None:
     controls_js = JS / "controls.js"
     if not controls_js.is_file():
         die(f"missing {controls_js}")
+    components_js = JS / "components.js"
+    if not components_js.is_file():
+        die(f"missing {components_js}")
     for path, label in (
         (TOKENS, "fixture tokens"),
         (CONSENT_JSON, "consent.json"),
@@ -1012,6 +1105,7 @@ def build() -> None:
             die(f"missing {path} ({label})")
     # Copy layout + consent primitives into explorer css/js so hosted paths stay self-contained.
     (CSS / "primitives.css").write_text(PRIM.read_text(encoding="utf-8"), encoding="utf-8")
+    (CSS / "components.css").write_text(COMPONENTS_CSS.read_text(encoding="utf-8"), encoding="utf-8")
     (CSS / "consent.css").write_text(CONSENT_CSS.read_text(encoding="utf-8"), encoding="utf-8")
     (JS / "consent.js").write_text(CONSENT_JS.read_text(encoding="utf-8"), encoding="utf-8")
 
@@ -1023,11 +1117,13 @@ def build() -> None:
     consent = json.loads(CONSENT_JSON.read_text(encoding="utf-8"))
     wcag_doc = json.loads(WCAG22.read_text(encoding="utf-8"))
     jurisdictions = json.loads(JURISDICTIONS.read_text(encoding="utf-8"))
+    components_catalog = json.loads(COMPONENTS_CATALOG.read_text(encoding="utf-8"))
 
     pages = {
         "index.html": page_index(),
         "controls.html": page_controls(wcag_doc),
         "primitives.html": page_primitives(),
+        "components.html": page_components(components_catalog),
         "specimen.html": page_specimen(tokens, brief, specimen),
         "tokens.html": page_tokens(tokens),
         "consent.html": page_consent(consent),
@@ -1043,7 +1139,7 @@ def build() -> None:
     print(
         f"explorer: wrote {len(pages)} pages · {len(sections)} library sections · "
         f"{sum(1 for k, v in catalogue.items() if k != '_about' and isinstance(v, list))} catalogue lists · "
-        f"{market_n} jurisdictions · specimen plate from fixtures/sample"
+        f"{market_n} jurisdictions · {len(components_catalog.get('components') or [])} components · specimen plate from fixtures/sample"
     )
 
 

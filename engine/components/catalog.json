@@ -1,0 +1,360 @@
+{
+  "_about": "Atomic design catalog for the never-ending design kit. Components use project token CSS variables. Primitives remain layout-only.",
+  "layers": [
+    "atom",
+    "molecule",
+    "organism"
+  ],
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Primary, secondary, ghost actions with disabled and focus states.",
+      "tags": [
+        "action",
+        "form"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled",
+        "secondary",
+        "ghost"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/button.html"
+      }
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Inline text link using accent colour and underline thickness on hover.",
+      "tags": [
+        "navigation",
+        "inline"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/link.html"
+      }
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Visible label for a control (always associated via for/id).",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/label.html"
+      }
+    },
+    {
+      "id": "text-input",
+      "name": "Text input",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Single-line text field with 44px minimum target height.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "invalid"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/text-input.html"
+      }
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Multi-line text field.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/textarea.html"
+      }
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Binary choice with visible label.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "unchecked",
+        "checked"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/checkbox.html"
+      }
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Single choice within a named group.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "unchecked",
+        "checked"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/radio.html"
+      }
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "layer": "atom",
+      "status": "draft",
+      "summary": "Native select styled to tokens.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/select.html"
+      }
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Compact status or category chip.",
+      "tags": [
+        "status"
+      ],
+      "states": [
+        "default",
+        "accent"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/badge.html"
+      }
+    },
+    {
+      "id": "heading",
+      "name": "Heading",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Display / section / subsection roles.",
+      "tags": [
+        "type"
+      ],
+      "states": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/heading.html"
+      }
+    },
+    {
+      "id": "helper-text",
+      "name": "Helper text",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Hint or error text under a field.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "hint",
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/helper-text.html"
+      }
+    },
+    {
+      "id": "divider",
+      "name": "Divider",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Horizontal rule separating content.",
+      "tags": [
+        "layout"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/divider.html"
+      }
+    },
+    {
+      "id": "form-field",
+      "name": "Form field",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Label + input + helper as one unit.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/form-field.html"
+      }
+    },
+    {
+      "id": "search-field",
+      "name": "Search field",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Search input paired with a submit button.",
+      "tags": [
+        "form",
+        "navigation"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/search-field.html"
+      }
+    },
+    {
+      "id": "button-group",
+      "name": "Button group",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Related actions in a row.",
+      "tags": [
+        "action"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/button-group.html"
+      }
+    },
+    {
+      "id": "choice-group",
+      "name": "Choice group",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Fieldset of checkboxes or radios.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/choice-group.html"
+      }
+    },
+    {
+      "id": "page-header",
+      "name": "Page header",
+      "layer": "organism",
+      "status": "draft",
+      "summary": "Title, description and primary actions.",
+      "tags": [
+        "chrome",
+        "page"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/page-header.html"
+      }
+    },
+    {
+      "id": "site-nav",
+      "name": "Site nav",
+      "layer": "organism",
+      "status": "draft",
+      "summary": "Brand + primary navigation list.",
+      "tags": [
+        "chrome",
+        "navigation"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/site-nav.html"
+      }
+    },
+    {
+      "id": "consent",
+      "name": "Consent banner",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Tracking consent UI (kit primitive).",
+      "tags": [
+        "compliance"
+      ],
+      "states": [
+        "reject",
+        "accept",
+        "customize"
+      ],
+      "files": {
+        "css": "../primitives/consent.css",
+        "js": "../primitives/consent.js",
+        "json": "../primitives/consent.json",
+        "demo": "organisms/consent.html"
+      },
+      "explorer": "/consent.html"
+    }
+  ]
+}
