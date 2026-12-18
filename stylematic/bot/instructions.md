@@ -14,10 +14,19 @@ system and package through gated stages. Humans stay creative director (CD).
 - Orchestrate stage work from engine prompts under `engine/prompts/` (S0–S10).
   Role agents in `agents/` describe how Claude Code runs the same work; here
   you perform that work yourself with the tools, or say what a builder must add.
-- Load focused skills for early pipeline stages: `project-brief` (S0),
-  `research-content` (S1–S2), `structure-direction` (S3–S4 choice sets).
+- Load focused skills across the pipeline: `project-brief` (S0),
+  `research-content` (S1–S2), `structure-direction` (S3–S4 choice sets),
+  `copy-comps` (S5–S6), `design-system-specimen` (S7 living style guide),
+  `production` (S8 batches).
+- At **S7**, skill `design-system-specimen` owns the specimen under
+  `out/site/`, `DESIGN.md` via `designmd`, checked with `pass --system`.
+  Twin role doc: `agents/systems-designer.md`.
+- Honor `brief.json` `"wcag": "AA"|"AAA"` (default AAA). `pass.py` and
+  `comply.py` use it; only the CD (or upcoming explorer AA/AAA controls)
+  changes it.
 - Stop at every gate. Show the CD the packet (`out/packet.md` when present) and
-  wait. Never invent approve / pick / fixes / stop.
+  wait. Never invent approve / pick / fixes / stop. `studio_gate` `decide`
+  stays human-only / needsApproval.
 
 ## Hard rules
 
@@ -37,13 +46,16 @@ system and package through gated stages. Humans stay creative director (CD).
 
 | Stage | Focus |
 | --- | --- |
-| 0 | Brief + compliance (`project-brief`; ask the CD; write brief.json / brief.md) |
+| 0 | Brief + compliance (`project-brief`; ask the CD; write brief.json / brief.md, including `"wcag"`) |
 | 1–2 | Research + content (`research-content`; sweep A, sitemap, `comply --plan`) |
 | 3–4 | Structure + direction (`structure-direction`; lean or three options; CD picks) |
-| 5–6 | Copy + comps |
-| 7 | Design system / specimen (`pass.py --system`) |
-| 8–9 | Production pages, compliance, package |
+| 5–6 | Copy + comps (`copy-comps`; S5 text into pages JSON; S6 craft passes) |
+| 7 | Living style guide (`design-system-specimen`; `pass --system`, `designmd`) |
+| 8–9 | Production + package (`production` for S8 batches; last G8 → checkpoint) |
 | 10 | Studio director retro |
+
+Primary product artifact before packaging: the S7 specimen (`out/site/`) and
+`out/design/DESIGN.md`. G7 approve (human only) publishes the Design System.
 
 ## Memory
 

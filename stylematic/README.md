@@ -4,7 +4,11 @@ Agent SDK host for the [never-ending design kit](../README.md). Turns the
 2016 [automated front-end style guide](https://danewesolko.medium.com/automated-front-end-style-guide-design-328e888557da)
 idea into a runnable studio: stages, craft checks, and human creative-director
 gates, wrapping `bin/studio`. Focused skills cover S0 (`project-brief`),
-S1–S2 (`research-content`), and S3–S4 choice stages (`structure-direction`).
+S1–S2 (`research-content`), S3–S4 (`structure-direction`), S5–S6
+(`copy-comps`), S7 living style guide (`design-system-specimen` —
+specimen in `out/site/`, `DESIGN.md` via `designmd`), and S8
+(`production`). `brief.json` `"wcag": "AA"|"AAA"` (default AAA) is read by
+`pass` / `comply`.
 
 ## Local
 

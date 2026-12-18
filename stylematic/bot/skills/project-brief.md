@@ -35,6 +35,11 @@ paths or compliance lists.
    security contact). Do not invent answers the CD did not give.
 5. Write `brief.json` (schema in `templates.md`) and `brief.md` (≤300
    words, including the credit budget). Leave unknowns under `open[]`.
+   Set `"wcag": "AA"` or `"wcag": "AAA"` explicitly — default **AAA** when
+   the CD does not choose. Only `"AA"` | `"AAA"` are valid; `pass.py` and
+   `comply.py` honor this field (axe level + ACR). Upcoming explorer UI
+   controls will also read/write this key for AA/AAA customization — do
+   not invent a level the CD did not state.
 6. Run compliance listing:
    - `studio_run_tool` `tool: "policy"` (args as `S0.md` / `policy.py`
      require for the project's markets)
@@ -43,7 +48,7 @@ paths or compliance lists.
 
 ## Outputs before G0
 
-- `projects/<name>/brief.json` and `brief.md`
+- `projects/<name>/brief.json` and `brief.md` (including `"wcag": "AA"|"AAA"`)
 - Policy notes in the brief / hand-off for required pages and features
 - Packet via `studio_gate` ready — await approve or correct
 

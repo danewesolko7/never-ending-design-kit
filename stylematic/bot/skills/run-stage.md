@@ -19,12 +19,17 @@ description: Use when starting or advancing a never-ending design kit project th
    - **0** → `project-brief`
    - **1–2** → `research-content`
    - **3–4** → `structure-direction` (choice stages; stop for pick)
-6. Write the hand-off to `docs/stages/<n>.md` using
+   - **5–6** → `copy-comps`
+   - **7** → `design-system-specimen` (specimen / `pass --system` / `designmd`)
+   - **8** → `production` (batches; copy then layout; `pass --all` / `comply`)
+6. Honor `brief.json` `"wcag": "AA"|"AAA"` (default AAA). `pass` and
+   `comply` read it — never invent a level.
+7. Write the hand-off to `docs/stages/<n>.md` using
    `engine/prompts/templates.md` (HAND-OFF).
-7. Call `studio_gate` with `action: "ready"`. At visual gates also run
+8. Call `studio_gate` with `action: "ready"`. At visual gates also run
    `action: "checklist"` and `studio_run_tool` milestone when the prompt
    requires it.
-8. Show the CD the packet and every check you did not run. Stop.
+9. Show the CD the packet and every check you did not run. Stop.
 
 Choice stages (S3 concepts, S4 directions): load `structure-direction`;
 produce the lean or three-option set the brief asks for; run uniq once per
