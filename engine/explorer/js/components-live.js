@@ -335,6 +335,9 @@
     rootEl.querySelectorAll("[data-drawer-open]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
     rootEl.querySelectorAll("[data-drawer-close]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
     if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel && !panel.hidden) setOpen(false);
+    });
   });
 
   // Autocomplete / combobox
@@ -384,6 +387,8 @@
     stars.forEach((s) => {
       s.addEventListener("click", () => paint(Number(s.getAttribute("data-star") || 0)));
     });
+    const initial = stars.find((s) => s.getAttribute("aria-checked") === "true");
+    paint(initial ? Number(initial.getAttribute("data-star") || 0) : 0);
   });
 
   // Color swatches
@@ -555,18 +560,91 @@
     const panel = wrap.querySelector("[data-cmd-panel]");
     const backdrop = wrap.querySelector("[data-cmd-backdrop]");
     const input = wrap.querySelector("[data-cmd-input]");
+    const options = panel ? Array.from(panel.querySelectorAll('[role="option"]')) : [];
     const setOpen = (on) => {
       if (panel) panel.hidden = !on;
       if (backdrop) backdrop.hidden = !on;
-      if (on && input) input.focus();
+      if (on && input) {
+        input.value = "";
+        options.forEach((opt) => {
+          const li = opt.closest("li");
+          if (li) li.hidden = false;
+        });
+        input.focus();
+      }
+    };
+    const filter = () => {
+      const q = (input && input.value ? input.value : "").toLowerCase();
+      options.forEach((opt) => {
+        const show = !q || (opt.textContent || "").toLowerCase().includes(q);
+        const li = opt.closest("li");
+        if (li) li.hidden = !show;
+      });
     };
     wrap.querySelectorAll("[data-cmd-open]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
     if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
-    if (panel) {
-      panel.querySelectorAll('[role="option"]').forEach((opt) => {
-        opt.addEventListener("click", () => setOpen(false));
+    if (input) input.addEventListener("input", filter);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel && !panel.hidden) setOpen(false);
+    });
+    options.forEach((opt) => {
+      opt.addEventListener("click", () => setOpen(false));
+    });
+  });
+
+  // Wizard
+  root.querySelectorAll("[data-wizard]").forEach((wrap) => {
+    const steps = Array.from(wrap.querySelectorAll("[data-wizard-steps] li"));
+    const panel = wrap.querySelector("[data-wizard-panel]");
+    const back = wrap.querySelector("[data-wizard-back]");
+    const next = wrap.querySelector("[data-wizard-next]");
+    const panels = [
+      { label: "Email", id: "wiz-email", type: "email", value: "alex@example.com" },
+      { label: "Display name", id: "wiz-name", type: "text", value: "Alex" },
+      { label: "Review", id: "wiz-review", type: "text", value: "Ready to submit", readonly: true },
+    ];
+    let i = Math.max(
+      0,
+      steps.findIndex((s) => s.getAttribute("data-state") === "current")
+    );
+    const paint = () => {
+      steps.forEach((s, idx) => {
+        s.setAttribute("data-state", idx < i ? "complete" : idx === i ? "current" : "future");
+        const dot = s.querySelector(".k-progress-steps__dot");
+        if (dot) dot.textContent = idx < i ? "✓" : String(idx + 1);
       });
-    }
+      if (panel) {
+        while (panel.firstChild) panel.removeChild(panel.firstChild);
+        const conf = panels[i] || panels[0];
+        const lab = document.createElement("label");
+        lab.className = "k-label";
+        lab.setAttribute("for", conf.id);
+        lab.textContent = conf.label;
+        const input = document.createElement("input");
+        input.className = "k-input";
+        input.id = conf.id;
+        input.type = conf.type;
+        input.value = conf.value;
+        if (conf.readonly) input.readOnly = true;
+        panel.appendChild(lab);
+        panel.appendChild(input);
+      }
+      if (back) back.disabled = i === 0;
+      if (next) next.textContent = i >= panels.length - 1 ? "Finish" : "Continue";
+    };
+    if (back) back.addEventListener("click", () => {
+      if (i > 0) {
+        i -= 1;
+        paint();
+      }
+    });
+    if (next) next.addEventListener("click", () => {
+      if (i < panels.length - 1) {
+        i += 1;
+        paint();
+      }
+    });
+    paint();
   });
 
   // PIN input advance

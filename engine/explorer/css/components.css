@@ -564,7 +564,9 @@
 .k-avatar {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  background: var(--kc-tint); color: var(--kc-ink); font-weight: 700; font-size: 0.9rem;
+  background: color-mix(in srgb, var(--kc-accent) 18%, var(--kc-tint));
+  color: var(--kc-ink); font-weight: 700; font-size: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--kc-ink-2) 35%, transparent);
   overflow: hidden; vertical-align: middle;
 }
 .k-avatar--lg { width: 3.5rem; height: 3.5rem; font-size: 1.15rem; }
@@ -608,10 +610,15 @@
   display: grid; gap: 0.35rem; max-width: 16rem;
 }
 .k-meter meter {
-  width: 100%; height: 0.65rem; appearance: none; border-radius: 999px; overflow: hidden;
+  width: 100%; height: 0.75rem; appearance: none; border-radius: 999px; overflow: hidden;
+  background: color-mix(in srgb, var(--kc-ink-2) 22%, var(--kc-tint));
+  border: 1px solid color-mix(in srgb, var(--kc-ink-2) 35%, transparent);
 }
-.k-meter meter::-webkit-meter-bar { background: var(--kc-tint); border-radius: 999px; }
+.k-meter meter::-webkit-meter-bar {
+  background: color-mix(in srgb, var(--kc-ink-2) 22%, var(--kc-tint)); border-radius: 999px;
+}
 .k-meter meter::-webkit-meter-optimum-value { background: var(--kc-accent); }
+.k-meter meter::-moz-meter-bar { background: var(--kc-accent); border-radius: 999px; }
 
 .k-rating { display: inline-flex; gap: 0.15rem; }
 .k-rating button {
@@ -872,13 +879,13 @@
 }
 .k-carousel__controls { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; }
 
-.k-cmd { position: relative; min-height: 10rem; }
+.k-cmd { position: relative; min-height: 14rem; overflow: hidden; }
 .k-cmd__backdrop {
-  position: absolute; inset: 0; background: color-mix(in srgb, var(--kc-ink) 35%, transparent);
+  position: absolute; inset: 0; background: color-mix(in srgb, var(--kc-ink) 35%, transparent); z-index: 1;
 }
 .k-cmd__panel {
-  position: absolute; left: 50%; top: 1.5rem; transform: translateX(-50%);
-  width: min(28rem, 92%); background: var(--kc-paper); border-radius: var(--kc-r2);
+  position: absolute; left: 0.75rem; right: 0.75rem; top: 1.25rem;
+  width: auto; max-width: none; background: var(--kc-paper); border-radius: var(--kc-r2);
   border: 1px solid color-mix(in srgb, var(--kc-ink-2) 30%, transparent);
   box-shadow: 0 16px 40px color-mix(in srgb, var(--kc-ink) 20%, transparent);
   padding: 0.75rem; z-index: 2; display: grid; gap: 0.5rem;
