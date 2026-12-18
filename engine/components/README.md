@@ -7,6 +7,8 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 | **Atoms** | Smallest UI units | button, toggle, tag, text-input, tooltip |
 | **Molecules** | Combinations of atoms | form-field, tabs, accordion, notification |
 | **Organisms** | Page sections / shell | form, modal, data-table, UI shell |
+| **Templates** | Page-level layouts | app shell, dashboard, auth, marketing hero |
+| **Pages** | Template instances | home, sign-in, settings, 404 |
 
 ## Explorer path (end goal)
 
@@ -14,7 +16,7 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 Controls → Primitives → Components → Compliance
 ```
 
-Components subnav is **Overview / Atoms / Molecules / Organisms** only. See [`ia.md`](ia.md).
+Components subnav: **Overview / Atoms / Molecules / Organisms / Templates / Pages**. See [`ia.md`](ia.md).
 
 ## Build order
 
@@ -24,6 +26,8 @@ Components subnav is **Overview / Atoms / Molecules / Organisms** only. See [`ia
 4. Navigation / disclosure  
 5. Data display  
 6. Shell  
+7. Templates  
+8. Pages  
 
 ## Tokens
 
@@ -34,7 +38,7 @@ Components use `build.py` CSS variables from each project’s `tokens.json`. WCA
 ## vs primitives vs project partials
 
 - **Primitives** — layout only  
-- **Kit components** — reusable Carbon-aligned UI  
+- **Kit components** — reusable Carbon-aligned UI through pages  
 - **Project partials** — signatures at S6–S8; S7 specimen shows kit + partials  
 
 Consent stays in `engine/primitives/consent.*` and is listed under Organisms → chrome.

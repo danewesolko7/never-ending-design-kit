@@ -7,6 +7,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): atomic stack completes with Templates and Pages layers in the explorer
+  (10 templates, 10 pages) — app/marketing/flow frames plus home, dashboard, auth, 404, etc.
 2026-12-18 (CD): common interface coverage complete pass. Primary catalog ~110+ with time/color
   pickers, calendar, date-range, wizard, command palette, transfer list, carousel, PIN, splitter,
   plus synonym aliases (chip, card, navbar, combobox, snackbar, …).

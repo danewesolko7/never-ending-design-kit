@@ -105,7 +105,7 @@ def page_index() -> str:
       <header>
         <p class="eyebrow">Living catalog</p>
         <h2>Never-ending design kit</h2>
-        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls, browse layout primitives and atomic components. No React or Storybook shell.</p>
+        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls, browse layout primitives and the full atomic stack through pages. No React or Storybook shell.</p>
       </header>
       <div class="tile-grid">
         <a class="tile" href="/controls.html"><strong>Controls</strong><span>WCAG 2.2 AA vs AAA (and more studio targets next). Projects store <code>brief.json</code> <code>wcag</code>.</span></a>
@@ -273,14 +273,24 @@ def render_grouped_components(catalog: dict, layer: str) -> str:
     return "\n".join(parts)
 
 
+LAYER_PAGE_HREF = {
+    "atom": "/components-atoms.html",
+    "molecule": "/components-molecules.html",
+    "organism": "/components-organisms.html",
+    "template": "/components-templates.html",
+    "page": "/components-pages.html",
+}
+
+
 def page_components(catalog: dict) -> str:
     """Atomic design hub: layers, groups, and counts."""
     comps = catalog.get("components") or []
     primary = [c for c in comps if not c.get("alias_of")]
     layers = (catalog.get("ia") or {}).get("layers") or []
-    counts = {"atom": 0, "molecule": 0, "organism": 0}
+    counts: dict[str, int] = {}
     for c in primary:
-        counts[c.get("layer") or ""] = counts.get(c.get("layer") or "", 0) + 1
+        lid = c.get("layer") or ""
+        counts[lid] = counts.get(lid, 0) + 1
     cards = []
     for layer in layers:
         lid = layer.get("id") or ""
@@ -298,11 +308,7 @@ def page_components(catalog: dict) -> str:
         for gid in gids:
             g = groups.get(gid) or {}
             n = sum(1 for c in primary if c.get("group") == gid)
-            href = {
-                "atom": "/components-atoms.html",
-                "molecule": "/components-molecules.html",
-                "organism": "/components-organisms.html",
-            }.get(layer_id, "/components.html")
+            href = LAYER_PAGE_HREF.get(layer_id, "/components.html")
             group_rows.append(
                 f'<tr data-filter-row="{esc((g.get("label") or gid) + " " + layer_id)}">'
                 f'<td><a href="{esc(href)}#{esc(gid)}">{esc(g.get("label") or gid)}</a></td>'
@@ -315,8 +321,8 @@ def page_components(catalog: dict) -> str:
       <header>
         <p class="eyebrow">Information architecture</p>
         <h2>Components</h2>
-        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms</strong>. Layout lives under Primitives. UI is token-styled.</p>
-        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(primary)} components ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
+        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout lives under Primitives. UI is token-styled.</p>
+        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(primary)} entries ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
       </header>
       <div class="tile-grid ia-layers">
         {"".join(cards)}
@@ -403,6 +409,24 @@ def page_components_organisms(catalog: dict) -> str:
     )
 
 
+def page_components_templates(catalog: dict) -> str:
+    return page_components_layer(
+        catalog,
+        "template",
+        "Templates",
+        "/components-templates.html",
+        "Page-level layouts that place organisms into structure — content is still placeholder.",
+    )
+
+
+def page_components_pages(catalog: dict) -> str:
+    return page_components_layer(
+        catalog,
+        "page",
+        "Pages",
+        "/components-pages.html",
+        "Specific instances of templates with representative content — what users actually open.",
+    )
 
 
 def page_primitives() -> str:
@@ -732,6 +756,8 @@ def build() -> None:
         "components-atoms.html": page_components_atoms(components_catalog),
         "components-molecules.html": page_components_molecules(components_catalog),
         "components-organisms.html": page_components_organisms(components_catalog),
+        "components-templates.html": page_components_templates(components_catalog),
+        "components-pages.html": page_components_pages(components_catalog),
         "jurisdictions.html": page_jurisdictions(jurisdictions),
         # Consent demo kept for Components → chrome deep link (not on the rail).
         "consent.html": page_consent(consent),

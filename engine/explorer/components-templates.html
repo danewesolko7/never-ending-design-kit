@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Templates · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
+  <script src="/js/components.js" defer></script>
+  <script src="/js/components-live.js" defer></script>
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/components.html" aria-current="true">Components</a>
+          <div class="subnav" role="group" aria-label="Atomic design">
+          <a class="subnav__link" href="/components.html">Overview</a>
+          <a class="subnav__link" href="/components-atoms.html">Atoms</a>
+          <a class="subnav__link" href="/components-molecules.html">Molecules</a>
+          <a class="subnav__link" href="/components-organisms.html">Organisms</a>
+          <a class="subnav__link" href="/components-templates.html" aria-current="page">Templates</a>
+          <a class="subnav__link" href="/components-pages.html">Pages</a>
+          </div>
+          <a class="nav" href="/jurisdictions.html">Compliance</a>
+      </nav>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>.</p>
+    </aside>
+    <main class="main">
+
+      <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Templates</span></li></ol></nav>
+      <header>
+        <p class="eyebrow">Atomic design · template</p>
+        <h2>Templates</h2>
+        <p class="lede">Page-level layouts that place organisms into structure — content is still placeholder.</p>
+        <p class="hint mono"><span data-comp-count>10</span> components on this layer</p>
+      </header>
+      <div class="toolbar">
+        <label class="mono" for="comp-q">Filter</label>
+        <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
+      </div>
+      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
+<li><a href="#layout-templates">Layout templates</a> <span class="mono">(5)</span></li>
+<li><a href="#flow-templates">Flow templates</a> <span class="mono">(3)</span></li>
+<li><a href="#marketing-templates">Marketing templates</a> <span class="mono">(2)</span></li>
+</ul></div>
+<section class="section ia-group" id="layout-templates">
+<h3>Layout templates <span class="pill-count">5</span></h3>
+<p class="hint">App and content skeletons</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="app-shell-template app shell template template stable signed-in chrome with side nav and main content region. layout, chrome default layout-templates layout templates" id="app-shell-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <h3>App shell template <span class="pill-count mono">app-shell-template</span></h3>
+    <p class="hint">Signed-in chrome with side nav and main content region.</p>
+    <p class="hint mono">states: default · tags: layout, chrome</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="App shell template">
+<div class="k-frame__bar"><a href="#">Product</a><nav class="k-frame__nav" aria-label="Utility"><a href="#">Help</a><a href="#">Account</a></nav></div>
+<div class="k-frame__body k-frame__body--split">
+<aside class="k-frame__side" aria-label="Primary"><a href="#" aria-current="page">Overview</a><a href="#">Library</a><a href="#">Settings</a></aside>
+<div class="k-frame__main">
+<p class="k-heading k-heading--h3" style="margin:0">Main region</p>
+<p class="k-helper" style="margin:0">Compose organisms into the content column.</p>
+<div class="k-frame__ph">Content slot</div>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="dashboard-template dashboard template template stable header, sidebar, and metric/content grid for operational views. layout, data default layout-templates layout templates" id="dashboard-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <h3>Dashboard template <span class="pill-count mono">dashboard-template</span></h3>
+    <p class="hint">Header, sidebar, and metric/content grid for operational views.</p>
+    <p class="hint mono">states: default · tags: layout, data</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Dashboard template">
+<div class="k-frame__bar"><a href="#">Studio</a><button type="button" class="k-btn k-btn--sm">New</button></div>
+<div class="k-frame__body k-frame__body--split">
+<aside class="k-frame__side"><a href="#" aria-current="page">Dashboard</a><a href="#">Projects</a><a href="#">Reports</a></aside>
+<div class="k-frame__main">
+<p class="k-heading k-heading--h3" style="margin:0">Dashboard</p>
+<div class="k-frame__grid">
+<div class="k-stat"><p class="k-stat__value">128</p><p class="k-stat__label">Metric A</p></div>
+<div class="k-stat"><p class="k-stat__value">64</p><p class="k-stat__label">Metric B</p></div>
+<div class="k-stat"><p class="k-stat__value">12</p><p class="k-stat__label">Metric C</p></div>
+</div>
+<div class="k-frame__ph">Primary data region</div>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="settings-template settings template template stable secondary nav plus settings content column. layout, form default layout-templates layout templates" id="settings-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <h3>Settings template <span class="pill-count mono">settings-template</span></h3>
+    <p class="hint">Secondary nav plus settings content column.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Settings template">
+<div class="k-frame__bar"><a href="#">Settings</a></div>
+<div class="k-frame__body k-frame__body--split">
+<aside class="k-frame__side"><a href="#" aria-current="page">Profile</a><a href="#">Security</a><a href="#">Billing</a></aside>
+<div class="k-frame__main">
+<p class="k-heading k-heading--h3" style="margin:0">Section title</p>
+<div class="k-field"><label class="k-label" for="st-a">Field</label><input class="k-input" id="st-a" type="text" placeholder="Placeholder"></div>
+<div class="k-frame__ph">Additional settings slot</div>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="listing-template listing template template stable filter bar over a results list or table region. layout, data default layout-templates layout templates" id="listing-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <h3>Listing template <span class="pill-count mono">listing-template</span></h3>
+    <p class="hint">Filter bar over a results list or table region.</p>
+    <p class="hint mono">states: default · tags: layout, data</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Listing template">
+<div class="k-frame__bar"><a href="#">Library</a><button type="button" class="k-btn k-btn--sm">Import</button></div>
+<div class="k-frame__main">
+<div class="k-toolbar" role="toolbar"><input class="k-input" type="search" placeholder="Filter…" aria-label="Filter"><button type="button" class="k-btn k-btn--secondary k-btn--sm">Filters</button></div>
+<div class="k-frame__ph" style="min-height:8rem">Results region</div>
+</div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="detail-template detail template template stable page header, primary content, and contextual aside. layout, content default layout-templates layout templates" id="detail-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <h3>Detail template <span class="pill-count mono">detail-template</span></h3>
+    <p class="hint">Page header, primary content, and contextual aside.</p>
+    <p class="hint mono">states: default · tags: layout, content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Detail template">
+<div class="k-frame__bar"><nav class="k-frame__nav" aria-label="Breadcrumb"><a href="#">Library</a><span aria-hidden="true">/</span><a href="#" aria-current="page">Item</a></nav><button type="button" class="k-btn k-btn--sm">Edit</button></div>
+<div class="k-frame__body k-frame__body--aside">
+<div class="k-frame__main">
+<p class="k-heading k-heading--h3" style="margin:0">Detail title</p>
+<p class="k-helper" style="margin:0">Primary narrative and supporting modules.</p>
+<div class="k-frame__ph" style="min-height:7rem">Body content</div>
+</div>
+<aside class="k-frame__side k-frame__side--right"><p class="k-label">Meta</p><p class="k-helper" style="margin:0">Status, owners, dates.</p><div class="k-frame__ph">Aside slot</div></aside>
+</div></div></div></div>
+</article>
+</div></section>
+<section class="section ia-group" id="flow-templates">
+<h3>Flow templates <span class="pill-count">3</span></h3>
+<p class="hint">Auth, checkout, and multi-step frames</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="template" data-group="flow-templates" data-filter-row="auth-template auth template template stable centered card frame for sign-in and recovery flows. layout, form default flow-templates flow templates" id="auth-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Flow templates · <span class="mono">stable</span></p>
+    <h3>Auth template <span class="pill-count mono">auth-template</span></h3>
+    <p class="hint">Centered card frame for sign-in and recovery flows.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Auth template">
+<div class="k-frame__main k-frame__main--center">
+<div class="k-frame__card">
+<p class="k-heading k-heading--h3" style="margin:0">Auth title</p>
+<p class="k-helper" style="margin:0">Short supporting line.</p>
+<div class="k-field"><label class="k-label" for="auth-a">Email</label><input class="k-input" id="auth-a" type="email"></div>
+<div class="k-field"><label class="k-label" for="auth-b">Password</label><input class="k-input" id="auth-b" type="password"></div>
+<button type="button" class="k-btn">Continue</button>
+</div></div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="flow-templates" data-filter-row="wizard-template wizard template template stable multi-step frame with progress and action footer. layout, form default flow-templates flow templates" id="wizard-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Flow templates · <span class="mono">stable</span></p>
+    <h3>Wizard template <span class="pill-count mono">wizard-template</span></h3>
+    <p class="hint">Multi-step frame with progress and action footer.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Wizard template">
+<div class="k-frame__bar"><a href="#">Setup</a><p class="k-frame__meta">Step 2 of 3</p></div>
+<div class="k-frame__main">
+<ol class="k-progress-steps"><li data-state="complete"><span class="k-progress-steps__dot" aria-hidden="true">✓</span> Account</li><li data-state="current"><span class="k-progress-steps__dot" aria-hidden="true">2</span> Profile</li><li data-state="future"><span class="k-progress-steps__dot" aria-hidden="true">3</span> Review</li></ol>
+<div class="k-frame__ph" style="min-height:6rem">Step panel</div>
+<div class="k-wizard__actions"><button type="button" class="k-btn k-btn--ghost">Back</button><button type="button" class="k-btn">Continue</button></div>
+</div></div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="flow-templates" data-filter-row="checkout-template checkout template template stable purchase flow with summary aside and payment main. layout, form default flow-templates flow templates" id="checkout-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Flow templates · <span class="mono">stable</span></p>
+    <h3>Checkout template <span class="pill-count mono">checkout-template</span></h3>
+    <p class="hint">Purchase flow with summary aside and payment main.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Checkout template">
+<div class="k-frame__bar"><a href="#">Checkout</a></div>
+<div class="k-frame__body k-frame__body--aside">
+<div class="k-frame__main">
+<p class="k-heading k-heading--h3" style="margin:0">Payment</p>
+<div class="k-frame__ph" style="min-height:7rem">Payment form slot</div>
+</div>
+<aside class="k-frame__side k-frame__side--right"><p class="k-label">Order summary</p><div class="k-frame__ph">Line items</div><button type="button" class="k-btn" style="width:100%">Pay now</button></aside>
+</div></div></div></div>
+</article>
+</div></section>
+<section class="section ia-group" id="marketing-templates">
+<h3>Marketing templates <span class="pill-count">2</span></h3>
+<p class="hint">Campaign and content marketing frames</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="template" data-group="marketing-templates" data-filter-row="marketing-hero-template marketing hero template template stable full-bleed hero with supporting sections below. layout, marketing default marketing-templates marketing templates" id="marketing-hero-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Marketing templates · <span class="mono">stable</span></p>
+    <h3>Marketing hero template <span class="pill-count mono">marketing-hero-template</span></h3>
+    <p class="hint">Full-bleed hero with supporting sections below.</p>
+    <p class="hint mono">states: default · tags: layout, marketing</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Marketing hero template">
+<div class="k-frame__bar"><a href="#">Brand</a><nav class="k-frame__nav"><a href="#">Product</a><a href="#">Pricing</a><a href="#">Docs</a></nav></div>
+<div class="k-frame__hero">
+<h3>Headline slot</h3>
+<p>One supporting sentence for the offer.</p>
+<button type="button" class="k-btn">Primary CTA</button>
+</div>
+<section class="k-frame__section"><h4>Section</h4><div class="k-frame__grid"><div class="k-frame__ph">Feature</div><div class="k-frame__ph">Feature</div><div class="k-frame__ph">Feature</div></div></section>
+</div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="marketing-templates" data-filter-row="content-template content template template stable long-form reading layout with optional toc aside. layout, content default marketing-templates marketing templates" id="content-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Marketing templates · <span class="mono">stable</span></p>
+    <h3>Content template <span class="pill-count mono">content-template</span></h3>
+    <p class="hint">Long-form reading layout with optional TOC aside.</p>
+    <p class="hint mono">states: default · tags: layout, content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-frame" aria-label="Content template">
+<div class="k-frame__bar"><a href="#">Docs</a></div>
+<div class="k-frame__body k-frame__body--aside">
+<div class="k-frame__main">
+<p class="k-heading k-heading--h3" style="margin:0">Article title</p>
+<p class="k-helper">Lead paragraph for the document.</p>
+<div class="k-frame__ph" style="min-height:9rem">Prose region</div>
+</div>
+<aside class="k-frame__side k-frame__side--right"><p class="k-label">On this page</p><ul class="k-toc"><li><a href="#">Intro</a></li><li><a href="#">Details</a></li></ul></aside>
+</div></div></div></div>
+</article>
+</div></section>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>

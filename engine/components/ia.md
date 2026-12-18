@@ -6,15 +6,25 @@ Explorer path for the living catalog:
 Controls → Primitives → Components → Compliance
 ```
 
-Components rail (atomic design only):
+Components rail (full atomic design):
 
 ```
 Components
 ├── Overview
 ├── Atoms
 ├── Molecules
-└── Organisms
+├── Organisms
+├── Templates
+└── Pages
 ```
+
+| Layer | Role |
+| --- | --- |
+| **Atoms** | Smallest UI units |
+| **Molecules** | Combinations of atoms |
+| **Organisms** | Distinct interface sections |
+| **Templates** | Page-level layouts (organisms in structure, placeholder content) |
+| **Pages** | Specific template instances with representative content |
 
 Engine-only (not explorer pages): S0–S10 studio pipeline, per-project S7 specimens, technique library / catalogue seeds / tools. Consent keeps a deep-link demo for Components → chrome.
 

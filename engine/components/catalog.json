@@ -3,7 +3,9 @@
   "layers": [
     "atom",
     "molecule",
-    "organism"
+    "organism",
+    "template",
+    "page"
   ],
   "carbon_core_targets": [
     "AI label",
@@ -2748,13 +2750,428 @@
       "group": "navigation",
       "group_label": "Navigation",
       "alias_of": "content-switcher"
+    },
+    {
+      "id": "app-shell-template",
+      "name": "App shell template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Signed-in chrome with side nav and main content region.",
+      "tags": [
+        "layout",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "layout-templates",
+      "group_label": "Layout templates",
+      "order": 114,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/app-shell-template.html"
+      }
+    },
+    {
+      "id": "dashboard-template",
+      "name": "Dashboard template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Header, sidebar, and metric/content grid for operational views.",
+      "tags": [
+        "layout",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "layout-templates",
+      "group_label": "Layout templates",
+      "order": 115,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/dashboard-template.html"
+      }
+    },
+    {
+      "id": "settings-template",
+      "name": "Settings template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Secondary nav plus settings content column.",
+      "tags": [
+        "layout",
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "layout-templates",
+      "group_label": "Layout templates",
+      "order": 116,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/settings-template.html"
+      }
+    },
+    {
+      "id": "listing-template",
+      "name": "Listing template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Filter bar over a results list or table region.",
+      "tags": [
+        "layout",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "layout-templates",
+      "group_label": "Layout templates",
+      "order": 117,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/listing-template.html"
+      }
+    },
+    {
+      "id": "detail-template",
+      "name": "Detail template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Page header, primary content, and contextual aside.",
+      "tags": [
+        "layout",
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "layout-templates",
+      "group_label": "Layout templates",
+      "order": 118,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/detail-template.html"
+      }
+    },
+    {
+      "id": "auth-template",
+      "name": "Auth template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Centered card frame for sign-in and recovery flows.",
+      "tags": [
+        "layout",
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "flow-templates",
+      "group_label": "Flow templates",
+      "order": 119,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/auth-template.html"
+      }
+    },
+    {
+      "id": "wizard-template",
+      "name": "Wizard template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Multi-step frame with progress and action footer.",
+      "tags": [
+        "layout",
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "flow-templates",
+      "group_label": "Flow templates",
+      "order": 120,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/wizard-template.html"
+      }
+    },
+    {
+      "id": "checkout-template",
+      "name": "Checkout template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Purchase flow with summary aside and payment main.",
+      "tags": [
+        "layout",
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "flow-templates",
+      "group_label": "Flow templates",
+      "order": 121,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/checkout-template.html"
+      }
+    },
+    {
+      "id": "marketing-hero-template",
+      "name": "Marketing hero template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Full-bleed hero with supporting sections below.",
+      "tags": [
+        "layout",
+        "marketing"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "marketing-templates",
+      "group_label": "Marketing templates",
+      "order": 122,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/marketing-hero-template.html"
+      }
+    },
+    {
+      "id": "content-template",
+      "name": "Content template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Long-form reading layout with optional TOC aside.",
+      "tags": [
+        "layout",
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "marketing-templates",
+      "group_label": "Marketing templates",
+      "order": 123,
+      "files": {
+        "css": "components.css",
+        "demo": "templates/content-template.html"
+      }
+    },
+    {
+      "id": "home-page",
+      "name": "Home page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Marketing landing instance of the hero template.",
+      "tags": [
+        "marketing"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "marketing-pages",
+      "group_label": "Marketing pages",
+      "order": 124,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/home-page.html"
+      }
+    },
+    {
+      "id": "pricing-page",
+      "name": "Pricing page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Plan comparison built on the marketing frame.",
+      "tags": [
+        "marketing"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "marketing-pages",
+      "group_label": "Marketing pages",
+      "order": 125,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/pricing-page.html"
+      }
+    },
+    {
+      "id": "article-page",
+      "name": "Article page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Documentation article with TOC.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "marketing-pages",
+      "group_label": "Marketing pages",
+      "order": 126,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/article-page.html"
+      }
+    },
+    {
+      "id": "dashboard-page",
+      "name": "Dashboard page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Operational home with live-looking metrics and activity.",
+      "tags": [
+        "app",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "app-pages",
+      "group_label": "App pages",
+      "order": 127,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/dashboard-page.html"
+      }
+    },
+    {
+      "id": "settings-page",
+      "name": "Settings page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Account profile settings instance.",
+      "tags": [
+        "app",
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "app-pages",
+      "group_label": "App pages",
+      "order": 128,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/settings-page.html"
+      }
+    },
+    {
+      "id": "project-detail-page",
+      "name": "Project detail page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Single project view with meta aside.",
+      "tags": [
+        "app",
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "app-pages",
+      "group_label": "App pages",
+      "order": 129,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/project-detail-page.html"
+      }
+    },
+    {
+      "id": "search-results-page",
+      "name": "Search results page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Filtered library listing with sample hits.",
+      "tags": [
+        "app",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "app-pages",
+      "group_label": "App pages",
+      "order": 130,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/search-results-page.html"
+      }
+    },
+    {
+      "id": "sign-in-page",
+      "name": "Sign-in page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Email/password sign-in instance of the auth template.",
+      "tags": [
+        "auth"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "utility-pages",
+      "group_label": "Utility pages",
+      "order": 131,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/sign-in-page.html"
+      }
+    },
+    {
+      "id": "error-404-page",
+      "name": "404 page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Not-found utility screen with recovery actions.",
+      "tags": [
+        "utility"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "utility-pages",
+      "group_label": "Utility pages",
+      "order": 132,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/error-404-page.html"
+      }
+    },
+    {
+      "id": "empty-collection-page",
+      "name": "Empty collection page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "First-run empty state inside the app shell.",
+      "tags": [
+        "app",
+        "utility"
+      ],
+      "states": [
+        "empty"
+      ],
+      "group": "utility-pages",
+      "group_label": "Utility pages",
+      "order": 133,
+      "files": {
+        "css": "components.css",
+        "demo": "pages/empty-collection-page.html"
+      }
     }
   ],
   "_coverage": {
     "mapped": 58,
     "targets": 42,
     "unmapped": [],
-    "primary": 111,
+    "primary": 131,
     "aliases": 13
   },
   "groups": {
@@ -2841,6 +3258,42 @@
       "label": "Chrome & shell",
       "summary": "Headers, nav, UI shell, consent",
       "layer": "organism"
+    },
+    "layout-templates": {
+      "id": "layout-templates",
+      "label": "Layout templates",
+      "summary": "App and content skeletons",
+      "layer": "template"
+    },
+    "flow-templates": {
+      "id": "flow-templates",
+      "label": "Flow templates",
+      "summary": "Auth, checkout, and multi-step frames",
+      "layer": "template"
+    },
+    "marketing-templates": {
+      "id": "marketing-templates",
+      "label": "Marketing templates",
+      "summary": "Campaign and content marketing frames",
+      "layer": "template"
+    },
+    "marketing-pages": {
+      "id": "marketing-pages",
+      "label": "Marketing pages",
+      "summary": "Public landing and content instances",
+      "layer": "page"
+    },
+    "app-pages": {
+      "id": "app-pages",
+      "label": "App pages",
+      "summary": "Signed-in product screens",
+      "layer": "page"
+    },
+    "utility-pages": {
+      "id": "utility-pages",
+      "label": "Utility pages",
+      "summary": "Auth, errors, and system screens",
+      "layer": "page"
     }
   },
   "layer_groups": {
@@ -2863,6 +3316,16 @@
       "overlays",
       "data-organisms",
       "chrome"
+    ],
+    "template": [
+      "layout-templates",
+      "flow-templates",
+      "marketing-templates"
+    ],
+    "page": [
+      "marketing-pages",
+      "app-pages",
+      "utility-pages"
     ]
   },
   "ia": {
@@ -2885,6 +3348,18 @@
         "label": "Organisms",
         "href": "/components-organisms.html",
         "summary": "Distinct sections \u2014 forms, modals, tables, UI shell."
+      },
+      {
+        "id": "template",
+        "label": "Templates",
+        "href": "/components-templates.html",
+        "summary": "Page-level layouts composing organisms into structure."
+      },
+      {
+        "id": "page",
+        "label": "Pages",
+        "href": "/components-pages.html",
+        "summary": "Specific instances of templates with representative content."
       }
     ],
     "nav": [
@@ -2903,8 +3378,16 @@
       {
         "href": "/components-organisms.html",
         "label": "Organisms"
+      },
+      {
+        "href": "/components-templates.html",
+        "label": "Templates"
+      },
+      {
+        "href": "/components-pages.html",
+        "label": "Pages"
       }
     ],
-    "notes": "Templates/pages are not separate explorer layers: use Primitives + Specimen and Pipeline. Consent is an organism (chrome), not a top-level nav peer."
+    "notes": "Full atomic design stack in the explorer: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. Primitives stay layout-only; S7 specimens stay project builds."
   }
 }

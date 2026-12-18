@@ -408,6 +408,12 @@ table.spec tr.is-hidden {
   border-bottom: 1px solid var(--line);
 }
 
+.comp-card[data-layer="template"] .demo,
+.comp-card[data-layer="page"] .demo {
+  max-width: none;
+  overflow: auto;
+}
+
 .comp-card__head h3 {
   margin: 0.2rem 0 0.4rem;
   font-size: 1.25rem;
