@@ -38,7 +38,7 @@
         <p class="eyebrow">Atomic design · molecule</p>
         <h2>Molecules</h2>
         <p class="lede">Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.</p>
-        <p class="hint mono"><span data-comp-count>22</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>23</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -46,19 +46,19 @@
       </div>
       <p class="hint" data-comp-empty hidden>No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#form-patterns">Form patterns</a> <span class="mono">(7)</span></li>
+<li><a href="#form-patterns">Form patterns</a> <span class="mono">(8)</span></li>
 <li><a href="#navigation">Navigation</a> <span class="mono">(6)</span></li>
 <li><a href="#disclosure">Disclosure</a> <span class="mono">(3)</span></li>
 <li><a href="#feedback-molecules">Feedback</a> <span class="mono">(2)</span></li>
 <li><a href="#data-molecules">Data display</a> <span class="mono">(4)</span></li>
 </ul></div>
 <section class="section ia-group" id="form-patterns">
-<h3>Form patterns <span class="pill-count">7</span></h3>
+<h3>Form patterns <span class="pill-count">8</span></h3>
 <p class="hint">Fields, search, pickers, groups</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="dropdown dropdown molecule draft custom single-select menu (vs native select). form closed, open form-patterns form patterns" id="dropdown">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="dropdown dropdown molecule stable custom single-select menu (vs native select). form closed, open form-patterns form patterns" id="dropdown">
   <header class="comp-card__head">
-    <p class="eyebrow">molecule · Form patterns · <span class="mono">draft</span></p>
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
     <h3>Dropdown <span class="pill-count mono">dropdown</span></h3>
     <p class="hint">Custom single-select menu (vs native Select).</p>
     <p class="hint mono">states: closed, open · tags: form · Carbon: Dropdown</p>
@@ -74,35 +74,39 @@
 </ul></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="multiselect multiselect molecule draft select several values shown as tags. form empty, selected form-patterns form patterns" id="multiselect">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="multiselect multiselect molecule stable select several values shown as tags. form empty, selected form-patterns form patterns" id="multiselect">
   <header class="comp-card__head">
-    <p class="eyebrow">molecule · Form patterns · <span class="mono">draft</span></p>
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
     <h3>Multiselect <span class="pill-count mono">multiselect</span></h3>
     <p class="hint">Select several values shown as tags.</p>
     <p class="hint mono">states: empty, selected · tags: form · Carbon: Multiselect</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-multiselect">
-<span class="k-label">Markets</span>
-<div class="k-multiselect__box">
-<span class="k-tag k-tag--filter">EU <button type="button" class="k-tag__close" aria-label="Remove EU">×</button></span>
-<span class="k-tag k-tag--filter">US <button type="button" class="k-tag__close" aria-label="Remove US">×</button></span>
-<input class="k-input" style="border:0;min-height:32px;max-width:8rem;padding:0.25rem" placeholder="Add…" aria-label="Add market">
-</div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-multiselect" data-multiselect>
+<span class="k-label" id="ms-label">Markets</span>
+<div class="k-multiselect__box" aria-labelledby="ms-label">
+<span class="k-tag k-tag--filter">EU <button type="button" class="k-tag__close" data-tag-remove aria-label="Remove EU">×</button></span>
+<span class="k-tag k-tag--filter">US <button type="button" class="k-tag__close" data-tag-remove aria-label="Remove US">×</button></span>
+<input class="k-input" style="border:0;min-height:32px;max-width:8rem;padding:0.25rem" placeholder="Add…" aria-label="Add market" data-multiselect-input list="ms-opts">
+<datalist id="ms-opts"><option value="CA"><option value="UK"><option value="AU"></datalist>
+</div>
+<span class="k-helper">Press Enter to add a market tag.</span>
+</div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="file-uploader file uploader molecule draft choose files via input or drop zone chrome. form empty, selected form-patterns form patterns" id="file-uploader">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="file-uploader file uploader molecule stable choose files via input or drop zone chrome. form empty, selected form-patterns form patterns" id="file-uploader">
   <header class="comp-card__head">
-    <p class="eyebrow">molecule · Form patterns · <span class="mono">draft</span></p>
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
     <h3>File uploader <span class="pill-count mono">file-uploader</span></h3>
     <p class="hint">Choose files via input or drop zone chrome.</p>
     <p class="hint mono">states: empty, selected · tags: form · Carbon: File uploader</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-file">
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-file" data-file>
 <label class="k-label" for="demo-file">Brand assets</label>
 <div class="k-file__drop">Drop files here or choose below</div>
-<input id="demo-file" type="file" multiple>
+<input id="demo-file" type="file" multiple data-file-input>
+<ul class="k-file__list" data-file-list aria-live="polite"></ul>
 </div></div>
 </div>
 </article>
@@ -160,6 +164,25 @@
 <legend>Notify me about</legend>
 <label class="k-check"><input type="checkbox"> Product updates</label>
 <label class="k-check"><input type="checkbox" checked> Security alerts</label></fieldset></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="combo-button combo button molecule stable primary action paired with a menu of related actions. action default, open form-patterns form patterns" id="combo-button">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h3>Combo button <span class="pill-count mono">combo-button</span></h3>
+    <p class="hint">Primary action paired with a menu of related actions.</p>
+    <p class="hint mono">states: default, open · tags: action · Carbon: Menu buttons</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-combo" data-combo>
+<button type="button" class="k-btn">Save</button>
+<button type="button" class="k-btn" aria-haspopup="true" aria-expanded="false" data-overflow-trigger aria-label="More save options">▾</button>
+</div>
+<div class="k-overflow" data-overflow style="display:inline-block;margin-left:.35rem">
+<ul class="k-overflow__menu" role="menu" hidden data-overflow-menu style="position:relative;top:0;right:auto">
+<li><button type="button" role="menuitem">Save as draft</button></li>
+<li><button type="button" role="menuitem">Save and publish</button></li>
+</ul></div></div>
 </div>
 </article>
 </div></section>
@@ -248,18 +271,22 @@
 </ul></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="menu menu molecule draft list of interactive options (menu pattern). navigation, action default navigation navigation" id="menu">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="menu menu molecule stable list of interactive options (menu pattern). navigation, action default navigation navigation" id="menu">
   <header class="comp-card__head">
-    <p class="eyebrow">molecule · Navigation · <span class="mono">draft</span></p>
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
     <h3>Menu <span class="pill-count mono">menu</span></h3>
     <p class="hint">List of interactive options (menu pattern).</p>
     <p class="hint mono">states: default · tags: navigation, action · Carbon: Menu</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><ul class="k-overflow__menu" role="menu" style="position:static;box-shadow:none">
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-overflow" data-overflow>
+<button type="button" class="k-btn k-btn--secondary" aria-haspopup="true" aria-expanded="false" data-overflow-trigger>Actions</button>
+<ul class="k-overflow__menu" role="menu" hidden data-overflow-menu>
 <li><button type="button" role="menuitem">Open</button></li>
 <li><button type="button" role="menuitem">Rename</button></li>
-<li><button type="button" role="menuitem">Share</button></li></ul></div>
+<li><button type="button" role="menuitem">Share</button></li>
+<li><button type="button" role="menuitem">Delete</button></li>
+</ul></div></div>
 </div>
 </article>
 </div></section>
@@ -267,9 +294,9 @@
 <h3>Disclosure <span class="pill-count">3</span></h3>
 <p class="hint">Reveal related content in place</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="toggletip toggletip molecule draft disclosure tip that can hold interactive content. feedback closed, open disclosure disclosure" id="toggletip">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="toggletip toggletip molecule stable disclosure tip that can hold interactive content. feedback closed, open disclosure disclosure" id="toggletip">
   <header class="comp-card__head">
-    <p class="eyebrow">molecule · Disclosure · <span class="mono">draft</span></p>
+    <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
     <h3>Toggletip <span class="pill-count mono">toggletip</span></h3>
     <p class="hint">Disclosure tip that can hold interactive content.</p>
     <p class="hint mono">states: closed, open · tags: feedback · Carbon: Toggletip</p>
@@ -283,9 +310,9 @@
 <a class="k-link" href="/controls.html">Open Controls</a></div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="popover popover molecule draft floating layer for extra context or actions. feedback, overlay closed, open disclosure disclosure" id="popover">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="popover popover molecule stable floating layer for extra context or actions. feedback, overlay closed, open disclosure disclosure" id="popover">
   <header class="comp-card__head">
-    <p class="eyebrow">molecule · Disclosure · <span class="mono">draft</span></p>
+    <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
     <h3>Popover <span class="pill-count mono">popover</span></h3>
     <p class="hint">Floating layer for extra context or actions.</p>
     <p class="hint mono">states: closed, open · tags: feedback, overlay · Carbon: Popover</p>
@@ -404,9 +431,9 @@
 </tbody></table></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="tree-view tree view molecule draft hierarchical nested navigation. navigation, data collapsed, expanded data-molecules data display" id="tree-view">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="tree-view tree view molecule stable hierarchical nested navigation. navigation, data collapsed, expanded data-molecules data display" id="tree-view">
   <header class="comp-card__head">
-    <p class="eyebrow">molecule · Data display · <span class="mono">draft</span></p>
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
     <h3>Tree view <span class="pill-count mono">tree-view</span></h3>
     <p class="hint">Hierarchical nested navigation.</p>
     <p class="hint mono">states: collapsed, expanded · tags: navigation, data · Carbon: Tree view</p>
@@ -417,7 +444,9 @@
 <ul role="group">
 <li role="treeitem"><button type="button">Atoms</button></li>
 <li role="treeitem" aria-expanded="false"><button type="button" data-tree-toggle>Molecules</button>
-<ul role="group" hidden><li role="treeitem"><button type="button">Form field</button></li></ul></li>
+<ul role="group" hidden><li role="treeitem"><button type="button">Form field</button></li>
+<li role="treeitem"><button type="button">Tabs</button></li></ul></li>
+<li role="treeitem"><button type="button">Organisms</button></li>
 </ul></li></ul></div>
 </div>
 </article>

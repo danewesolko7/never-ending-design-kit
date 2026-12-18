@@ -101,20 +101,39 @@
 <h3>Data <span class="pill-count">1</span></h3>
 <p class="hint">Tables and dense data</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="data-table data table organism stable tabular data with header row and hover states. data default data-organisms data" id="data-table">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="data-table data table organism stable tabular data with selection, batch toolbar and expandable rows. data default, selected, expanded data-organisms data" id="data-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
     <h3>Data table <span class="pill-count mono">data-table</span></h3>
-    <p class="hint">Tabular data with header row and hover states.</p>
-    <p class="hint mono">states: default · tags: data · Carbon: Data table</p>
+    <p class="hint">Tabular data with selection, batch toolbar and expandable rows.</p>
+    <p class="hint mono">states: default, selected, expanded · tags: data · Carbon: Data table</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><table class="k-table">
-<thead><tr><th scope="col">Component</th><th scope="col">Layer</th><th scope="col">Status</th></tr></thead>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap" data-table>
+<div class="k-table-toolbar">
+<div class="k-table-toolbar__default"><span class="k-helper" style="margin:0">3 components</span></div>
+<div class="k-table-toolbar__batch"><span class="k-helper" style="margin:0" data-table-count>0 selected</span>
+<button type="button" class="k-btn k-btn--sm k-btn--danger">Delete</button>
+<button type="button" class="k-btn k-btn--sm k-btn--ghost" data-table-clear>Cancel</button></div>
+</div>
+<table class="k-table">
+<thead><tr>
+<th class="k-table__check" scope="col"><label class="k-check"><input type="checkbox" data-table-all aria-label="Select all"></label></th>
+<th scope="col">Component</th><th scope="col">Layer</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Expand</span></th>
+</tr></thead>
 <tbody>
-<tr><td>Button</td><td>Atom</td><td>Stable</td></tr>
-<tr><td>Modal</td><td>Organism</td><td>Stable</td></tr>
-<tr><td>Data table</td><td>Organism</td><td>Stable</td></tr>
+<tr><td class="k-table__check"><label class="k-check"><input type="checkbox" data-table-row aria-label="Select Button"></label></td>
+<td>Button</td><td>Atom</td><td>Stable</td>
+<td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="tr-1">▸</button></td></tr>
+<tr class="k-table__detail" id="tr-1" hidden><td colspan="5">Primary actions with secondary, tertiary, ghost and danger variants.</td></tr>
+<tr><td class="k-table__check"><label class="k-check"><input type="checkbox" data-table-row aria-label="Select Modal"></label></td>
+<td>Modal</td><td>Organism</td><td>Stable</td>
+<td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="tr-2">▸</button></td></tr>
+<tr class="k-table__detail" id="tr-2" hidden><td colspan="5">Focus-trapping dialog for a single task.</td></tr>
+<tr><td class="k-table__check"><label class="k-check"><input type="checkbox" data-table-row aria-label="Select Data table"></label></td>
+<td>Data table</td><td>Organism</td><td>Stable</td>
+<td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="tr-3">▸</button></td></tr>
+<tr class="k-table__detail" id="tr-3" hidden><td colspan="5">Selection, batch actions and expandable rows.</td></tr>
 </tbody></table></div></div>
 </div>
 </article>
@@ -123,25 +142,28 @@
 <h3>Chrome &amp; shell <span class="pill-count">7</span></h3>
 <p class="hint">Headers, nav, UI shell, consent</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="page-header page header organism draft title, description and primary actions. chrome, page default chrome chrome &amp; shell" id="page-header">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="page-header page header organism stable title, description and primary actions. chrome, page default chrome chrome &amp; shell" id="page-header">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">draft</span></p>
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h3>Page header <span class="pill-count mono">page-header</span></h3>
     <p class="hint">Title, description and primary actions.</p>
     <p class="hint mono">states: default · tags: chrome, page</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><header class="k-page-header">
-<div class="k-page-header__text"><p class="k-heading k-heading--h2">Components</p>
-<span class="k-helper">Atomic catalog aligned to Carbon depth.</span></div>
+<div class="k-page-header__text">
+<p class="k-heading k-heading--h2">Components</p>
+<span class="k-helper">Atomic catalog for the never-ending design kit.</span>
+</div>
 <div class="k-page-header__actions">
 <button type="button" class="k-btn k-btn--secondary">Export</button>
-<button type="button" class="k-btn">New</button></div></header></div>
+<button type="button" class="k-btn">New</button>
+</div></header></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-nav site nav organism draft brand + primary navigation list. chrome, navigation default chrome chrome &amp; shell" id="site-nav">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-nav site nav organism stable brand + primary navigation list. chrome, navigation default chrome chrome &amp; shell" id="site-nav">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">draft</span></p>
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h3>Site nav <span class="pill-count mono">site-nav</span></h3>
     <p class="hint">Brand + primary navigation list.</p>
     <p class="hint mono">states: default · tags: chrome, navigation</p>
@@ -152,12 +174,15 @@
 <ul class="k-site-nav__list">
 <li><a href="#" aria-current="page">Overview</a></li>
 <li><a href="#">Products</a></li>
-<li><a href="#">Pricing</a></li></ul></nav></div>
+<li><a href="#">Pricing</a></li>
+</ul>
+<div class="k-btn-group"><button type="button" class="k-btn k-btn--sm k-btn--ghost">Sign in</button></div>
+</nav></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-header ui shell header organism draft product header bar (carbon ui shell). chrome, shell default chrome chrome &amp; shell" id="ui-shell-header">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-header ui shell header organism stable product header bar (carbon ui shell). chrome, shell default chrome chrome &amp; shell" id="ui-shell-header">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">draft</span></p>
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h3>UI shell header <span class="pill-count mono">ui-shell-header</span></h3>
     <p class="hint">Product header bar (Carbon UI shell).</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell header</p>
@@ -165,13 +190,15 @@
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell__header" style="border-radius:var(--kc-r2)">
 <a href="#">Product name</a>
-<div class="k-btn-group"><button type="button" class="k-btn k-btn--sm k-btn--ghost" style="color:#fff;border-color:transparent">Help</button>
-<button type="button" class="k-btn k-btn--sm" style="background:#fff;color:#16191d">Account</button></div></div></div>
+<div class="k-btn-group">
+<button type="button" class="k-btn k-btn--sm k-btn--ghost">Help</button>
+<button type="button" class="k-btn k-btn--sm" style="background:var(--kc-paper);color:var(--kc-ink)">Account</button>
+</div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-left-panel ui shell left panel organism draft side navigation panel for product ia. chrome, shell default chrome chrome &amp; shell" id="ui-shell-left-panel">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-left-panel ui shell left panel organism stable side navigation panel for product ia. chrome, shell default chrome chrome &amp; shell" id="ui-shell-left-panel">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">draft</span></p>
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h3>UI shell left panel <span class="pill-count mono">ui-shell-left-panel</span></h3>
     <p class="hint">Side navigation panel for product IA.</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell left panel</p>
@@ -183,9 +210,9 @@
 <a href="#">Settings</a></aside></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-right-panel ui shell right panel organism draft contextual right panel for details or filters. chrome, shell default chrome chrome &amp; shell" id="ui-shell-right-panel">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-right-panel ui shell right panel organism stable contextual right panel for details or filters. chrome, shell default chrome chrome &amp; shell" id="ui-shell-right-panel">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">draft</span></p>
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h3>UI shell right panel <span class="pill-count mono">ui-shell-right-panel</span></h3>
     <p class="hint">Contextual right panel for details or filters.</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell right panel</p>
@@ -193,23 +220,26 @@
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><aside class="k-panel" aria-label="Details">
 <h4>Details</h4>
-<p class="k-helper" style="margin:0">Selected component metadata and links.</p>
+<p class="k-helper" style="margin:0">Selected component metadata and token links.</p>
 <button type="button" class="k-btn k-btn--secondary k-btn--sm" style="margin-top:.75rem">Close</button>
 </aside></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell ui shell organism draft header + left panel + main composed shell. chrome, shell default chrome chrome &amp; shell" id="ui-shell">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell ui shell organism stable header + left panel + main composed shell. chrome, shell default chrome chrome &amp; shell" id="ui-shell">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">draft</span></p>
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h3>UI shell <span class="pill-count mono">ui-shell</span></h3>
     <p class="hint">Header + left panel + main composed shell.</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell header</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell" aria-label="UI shell demo">
-<div class="k-shell__header"><a href="#">Kit Studio</a><button type="button" class="k-btn k-btn--sm">New</button></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell k-shell--with-right" aria-label="UI shell demo">
+<div class="k-shell__header"><a href="#">Kit Studio</a>
+<div class="k-combo"><button type="button" class="k-btn k-btn--sm">New</button>
+<button type="button" class="k-btn k-btn--sm" aria-label="More new options">▾</button></div></div>
 <aside class="k-shell__left" aria-label="Side"><a href="#" aria-current="page">Components</a><a href="#">Tokens</a><a href="#">Controls</a></aside>
 <main class="k-shell__main"><p class="k-heading k-heading--h3">Main</p><p class="k-helper">Compose pages from shell + components.</p></main>
+<aside class="k-shell__right" aria-label="Context"><h4 style="margin:0 0 .35rem">Inspector</h4><p class="k-helper" style="margin:0">Selection details.</p></aside>
 </div></div>
 </div>
 </article>

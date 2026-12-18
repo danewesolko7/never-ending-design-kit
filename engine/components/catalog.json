@@ -1,5 +1,5 @@
 {
-  "_about": "Carbon-depth atomic catalog. Explorer IA is atoms \u2192 molecules \u2192 organisms. Primitives = layout; Specimen = S7 plate; Pipeline = S0\u2013S10. Alias entries are hidden from layer pages.",
+  "_about": "Carbon-depth atomic catalog. Explorer IA is atoms \u2192 molecules \u2192 organisms. components.css ships with build.py site.css. Alias entries are hidden from layer pages.",
   "layers": [
     "atom",
     "molecule",
@@ -151,7 +151,7 @@
       "id": "ai-label",
       "name": "AI label",
       "layer": "atom",
-      "status": "draft",
+      "status": "stable",
       "summary": "Marks AI-generated or AI-assisted content for transparency.",
       "tags": [
         "ai",
@@ -304,7 +304,7 @@
       "id": "skeleton",
       "name": "Skeleton",
       "layer": "atom",
-      "status": "draft",
+      "status": "stable",
       "summary": "Placeholder shimmer for loading content.",
       "tags": [
         "feedback"
@@ -543,7 +543,7 @@
       "id": "date-picker",
       "name": "Date picker",
       "layer": "atom",
-      "status": "draft",
+      "status": "stable",
       "summary": "Native date input (calendar UI is browser-native for now).",
       "tags": [
         "form"
@@ -564,7 +564,7 @@
       "id": "dropdown",
       "name": "Dropdown",
       "layer": "molecule",
-      "status": "draft",
+      "status": "stable",
       "summary": "Custom single-select menu (vs native Select).",
       "tags": [
         "form"
@@ -586,7 +586,7 @@
       "id": "multiselect",
       "name": "Multiselect",
       "layer": "molecule",
-      "status": "draft",
+      "status": "stable",
       "summary": "Select several values shown as tags.",
       "tags": [
         "form"
@@ -608,7 +608,7 @@
       "id": "file-uploader",
       "name": "File uploader",
       "layer": "molecule",
-      "status": "draft",
+      "status": "stable",
       "summary": "Choose files via input or drop zone chrome.",
       "tags": [
         "form"
@@ -802,7 +802,7 @@
       "id": "toggletip",
       "name": "Toggletip",
       "layer": "molecule",
-      "status": "draft",
+      "status": "stable",
       "summary": "Disclosure tip that can hold interactive content.",
       "tags": [
         "feedback"
@@ -824,7 +824,7 @@
       "id": "popover",
       "name": "Popover",
       "layer": "molecule",
-      "status": "draft",
+      "status": "stable",
       "summary": "Floating layer for extra context or actions.",
       "tags": [
         "feedback",
@@ -1045,7 +1045,7 @@
       "id": "menu",
       "name": "Menu",
       "layer": "molecule",
-      "status": "draft",
+      "status": "stable",
       "summary": "List of interactive options (menu pattern).",
       "tags": [
         "navigation",
@@ -1135,12 +1135,14 @@
       "name": "Data table",
       "layer": "organism",
       "status": "stable",
-      "summary": "Tabular data with header row and hover states.",
+      "summary": "Tabular data with selection, batch toolbar and expandable rows.",
       "tags": [
         "data"
       ],
       "states": [
-        "default"
+        "default",
+        "selected",
+        "expanded"
       ],
       "files": {
         "css": "components.css",
@@ -1155,7 +1157,7 @@
       "id": "tree-view",
       "name": "Tree view",
       "layer": "molecule",
-      "status": "draft",
+      "status": "stable",
       "summary": "Hierarchical nested navigation.",
       "tags": [
         "navigation",
@@ -1178,7 +1180,7 @@
       "id": "page-header",
       "name": "Page header",
       "layer": "organism",
-      "status": "draft",
+      "status": "stable",
       "summary": "Title, description and primary actions.",
       "tags": [
         "chrome",
@@ -1199,7 +1201,7 @@
       "id": "site-nav",
       "name": "Site nav",
       "layer": "organism",
-      "status": "draft",
+      "status": "stable",
       "summary": "Brand + primary navigation list.",
       "tags": [
         "chrome",
@@ -1220,7 +1222,7 @@
       "id": "ui-shell-header",
       "name": "UI shell header",
       "layer": "organism",
-      "status": "draft",
+      "status": "stable",
       "summary": "Product header bar (Carbon UI shell).",
       "tags": [
         "chrome",
@@ -1242,7 +1244,7 @@
       "id": "ui-shell-left-panel",
       "name": "UI shell left panel",
       "layer": "organism",
-      "status": "draft",
+      "status": "stable",
       "summary": "Side navigation panel for product IA.",
       "tags": [
         "chrome",
@@ -1264,7 +1266,7 @@
       "id": "ui-shell-right-panel",
       "name": "UI shell right panel",
       "layer": "organism",
-      "status": "draft",
+      "status": "stable",
       "summary": "Contextual right panel for details or filters.",
       "tags": [
         "chrome",
@@ -1286,7 +1288,7 @@
       "id": "ui-shell",
       "name": "UI shell",
       "layer": "organism",
-      "status": "draft",
+      "status": "stable",
       "summary": "Header + left panel + main composed shell.",
       "tags": [
         "chrome",
@@ -1328,6 +1330,50 @@
       "explorer": "/consent.html",
       "group": "chrome",
       "group_label": "Chrome & shell"
+    },
+    {
+      "id": "password-input",
+      "name": "Password input",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Password field with show/hide control and helper text.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "hidden",
+        "visible"
+      ],
+      "group": "form-controls",
+      "group_label": "Form controls",
+      "carbon": "Text input",
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/password-input.html"
+      },
+      "order": 59
+    },
+    {
+      "id": "combo-button",
+      "name": "Combo button",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Primary action paired with a menu of related actions.",
+      "tags": [
+        "action"
+      ],
+      "states": [
+        "default",
+        "open"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "carbon": "Menu buttons",
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/combo-button.html"
+      },
+      "order": 60
     }
   ],
   "_coverage": {

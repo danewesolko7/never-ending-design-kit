@@ -29,6 +29,8 @@ Components subnav is **Overview / Atoms / Molecules / Organisms** only. See [`ia
 
 Components use `build.py` CSS variables from each project’s `tokens.json`. WCAG **AA vs AAA** is a brief control (`brief.json` → `wcag`).
 
+`build.py` appends `components/components.css` into each project’s `site.css` after layout primitives, so kit components are available in built pages.
+
 ## vs primitives vs project partials
 
 - **Primitives** — layout only  

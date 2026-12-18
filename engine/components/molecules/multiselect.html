@@ -1,7 +1,10 @@
-<div class="k-comp-demo"><div class="k-multiselect">
-<span class="k-label">Markets</span>
-<div class="k-multiselect__box">
-<span class="k-tag k-tag--filter">EU <button type="button" class="k-tag__close" aria-label="Remove EU">×</button></span>
-<span class="k-tag k-tag--filter">US <button type="button" class="k-tag__close" aria-label="Remove US">×</button></span>
-<input class="k-input" style="border:0;min-height:32px;max-width:8rem;padding:0.25rem" placeholder="Add…" aria-label="Add market">
-</div></div></div>
+<div class="k-comp-demo"><div class="k-multiselect" data-multiselect>
+<span class="k-label" id="ms-label">Markets</span>
+<div class="k-multiselect__box" aria-labelledby="ms-label">
+<span class="k-tag k-tag--filter">EU <button type="button" class="k-tag__close" data-tag-remove aria-label="Remove EU">×</button></span>
+<span class="k-tag k-tag--filter">US <button type="button" class="k-tag__close" data-tag-remove aria-label="Remove US">×</button></span>
+<input class="k-input" style="border:0;min-height:32px;max-width:8rem;padding:0.25rem" placeholder="Add…" aria-label="Add market" data-multiselect-input list="ms-opts">
+<datalist id="ms-opts"><option value="CA"><option value="UK"><option value="AU"></datalist>
+</div>
+<span class="k-helper">Press Enter to add a market tag.</span>
+</div></div>

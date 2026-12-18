@@ -447,3 +447,55 @@
   border: 1px solid color-mix(in srgb, var(--kc-ink-2) 35%, transparent); border-radius: var(--kc-r2);
 }
 .k-panel h4 { margin: 0 0 0.5rem; }
+
+
+/* ----- Depth pass: table toolbar, shell polish, file list, combo ----- */
+.k-table-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--kc-s1); padding: 0.5rem 0; margin-bottom: 0.35rem;
+}
+.k-table-toolbar__batch {
+  display: none; align-items: center; gap: var(--kc-s1); flex-wrap: wrap;
+}
+.k-table-wrap[data-selected] .k-table-toolbar__batch { display: flex; }
+.k-table-wrap[data-selected] .k-table-toolbar__default { display: none; }
+.k-table th.k-table__check, .k-table td.k-table__check { width: 2.75rem; }
+.k-table__expand {
+  border: 0; background: transparent; font: inherit; cursor: pointer;
+  min-width: 44px; min-height: 44px; color: var(--kc-accent);
+}
+.k-table__detail td { background: var(--kc-tint); font-size: 0.9rem; color: var(--kc-ink-2); }
+.k-table__detail[hidden] { display: none; }
+
+.k-file__list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.k-file__list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  min-height: 44px; padding: 0.35rem 0.5rem; border: 1px solid color-mix(in srgb, var(--kc-ink-2) 30%, transparent);
+  border-radius: var(--kc-r2); margin-top: 0.35rem;
+}
+
+.k-shell {
+  position: relative;
+}
+.k-shell--with-right {
+  grid-template-columns: 13rem minmax(0, 1fr) 14rem;
+}
+.k-shell__right {
+  position: static; background: var(--kc-paper); padding: var(--kc-s2);
+  border-left: 1px solid color-mix(in srgb, var(--kc-ink-2) 30%, transparent);
+}
+.k-shell__header .k-btn--ghost { color: inherit; }
+
+.k-combo {
+  display: inline-flex; align-items: stretch;
+}
+.k-combo .k-btn { border-radius: 0; }
+.k-combo .k-btn:first-child { border-radius: var(--kc-r2) 0 0 var(--kc-r2); }
+.k-combo .k-btn:last-child { border-radius: 0 var(--kc-r2) var(--kc-r2) 0; border-left: 1px solid color-mix(in srgb, var(--kc-paper) 35%, transparent); }
+
+.k-time { max-width: 12rem; }
+.k-password-wrap { position: relative; max-width: 28rem; }
+.k-password-wrap .k-input { padding-right: 5.5rem; }
+.k-password-wrap .k-btn {
+  position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+}

@@ -156,4 +156,110 @@
     input.addEventListener("change", sync);
     sync();
   });
+
+  // Password show/hide
+  root.querySelectorAll("[data-password-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".k-password-wrap");
+      const input = wrap && wrap.querySelector("[data-password]");
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    });
+  });
+
+  // Tag remove (multiselect)
+  root.querySelectorAll("[data-tag-remove]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tag = btn.closest(".k-tag");
+      if (tag) tag.remove();
+    });
+  });
+
+  // Multiselect add on Enter
+  root.querySelectorAll("[data-multiselect-input]").forEach((input) => {
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const val = (input.value || "").trim();
+      if (!val) return;
+      const box = input.closest(".k-multiselect__box");
+      if (!box) return;
+      const tag = document.createElement("span");
+      tag.className = "k-tag k-tag--filter";
+      tag.innerHTML =
+        val.replace(/</g, "&lt;") +
+        ' <button type="button" class="k-tag__close" data-tag-remove aria-label="Remove ' +
+        val.replace(/"/g, "&quot;") +
+        '">×</button>';
+      box.insertBefore(tag, input);
+      tag.querySelector("[data-tag-remove]").addEventListener("click", () => tag.remove());
+      input.value = "";
+    });
+  });
+
+  // File list
+  root.querySelectorAll("[data-file]").forEach((file) => {
+    const input = file.querySelector("[data-file-input]");
+    const list = file.querySelector("[data-file-list]");
+    if (!input || !list) return;
+    input.addEventListener("change", () => {
+      list.innerHTML = "";
+      Array.from(input.files || []).forEach((f) => {
+        const li = document.createElement("li");
+        li.innerHTML =
+          "<span>" +
+          (f.name || "file").replace(/</g, "&lt;") +
+          '</span><span class="k-helper" style="margin:0">' +
+          Math.max(1, Math.round(f.size / 1024)) +
+          " KB</span>";
+        list.appendChild(li);
+      });
+    });
+  });
+
+  // Data table selection + expand
+  root.querySelectorAll("[data-table]").forEach((wrap) => {
+    const rows = Array.from(wrap.querySelectorAll("[data-table-row]"));
+    const all = wrap.querySelector("[data-table-all]");
+    const count = wrap.querySelector("[data-table-count]");
+    const paint = () => {
+      const n = rows.filter((r) => r.checked).length;
+      if (n) wrap.setAttribute("data-selected", "");
+      else wrap.removeAttribute("data-selected");
+      if (count) count.textContent = n + " selected";
+      if (all) all.checked = n > 0 && n === rows.length;
+      if (all) all.indeterminate = n > 0 && n < rows.length;
+    };
+    rows.forEach((r) => r.addEventListener("change", paint));
+    if (all) {
+      all.addEventListener("change", () => {
+        rows.forEach((r) => {
+          r.checked = all.checked;
+        });
+        paint();
+      });
+    }
+    const clear = wrap.querySelector("[data-table-clear]");
+    if (clear) {
+      clear.addEventListener("click", () => {
+        rows.forEach((r) => {
+          r.checked = false;
+        });
+        paint();
+      });
+    }
+    wrap.querySelectorAll("[data-table-expand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("aria-controls");
+        const detail = id && wrap.querySelector("#" + id);
+        const open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        btn.textContent = open ? "▸" : "▾";
+        if (detail) detail.hidden = open;
+      });
+    });
+    paint();
+  });
 })();

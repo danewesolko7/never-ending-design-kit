@@ -38,7 +38,7 @@
         <p class="eyebrow">Atomic design · atom</p>
         <h2>Atoms</h2>
         <p class="lede">Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.</p>
-        <p class="hint mono"><span data-comp-count>24</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>25</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -47,7 +47,7 @@
       <p class="hint" data-comp-empty hidden>No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#actions">Actions</a> <span class="mono">(2)</span></li>
-<li><a href="#form-controls">Form controls</a> <span class="mono">(11)</span></li>
+<li><a href="#form-controls">Form controls</a> <span class="mono">(12)</span></li>
 <li><a href="#status">Status &amp; labels</a> <span class="mono">(2)</span></li>
 <li><a href="#content">Content</a> <span class="mono">(4)</span></li>
 <li><a href="#feedback-atoms">Feedback</a> <span class="mono">(5)</span></li>
@@ -87,7 +87,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="form-controls">
-<h3>Form controls <span class="pill-count">11</span></h3>
+<h3>Form controls <span class="pill-count">12</span></h3>
 <p class="hint">Inputs and binary choices</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="label label atom stable visible label associated via for/id. form default form-controls form controls" id="label">
@@ -219,16 +219,36 @@ Dark preview</label></div>
 <input id="demo-slider" type="range" min="0" max="100" value="40" data-slider></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="date-picker date picker atom draft native date input (calendar ui is browser-native for now). form single form-controls form controls" id="date-picker">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="date-picker date picker atom stable native date input (calendar ui is browser-native for now). form single form-controls form controls" id="date-picker">
   <header class="comp-card__head">
-    <p class="eyebrow">atom · Form controls · <span class="mono">draft</span></p>
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
     <h3>Date picker <span class="pill-count mono">date-picker</span></h3>
     <p class="hint">Native date input (calendar UI is browser-native for now).</p>
     <p class="hint mono">states: single · tags: form · Carbon: Date picker</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-date">Start date</label>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:1rem">
+<div class="k-field"><label class="k-label" for="demo-date">Start date</label>
 <input class="k-input k-date" id="demo-date" type="date"></div>
+<div class="k-field"><label class="k-label" for="demo-time">Time</label>
+<input class="k-input k-time" id="demo-time" type="time"></div>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="password-input password input atom stable password field with show/hide control and helper text. form hidden, visible form-controls form controls" id="password-input">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Password input <span class="pill-count mono">password-input</span></h3>
+    <p class="hint">Password field with show/hide control and helper text.</p>
+    <p class="hint mono">states: hidden, visible · tags: form · Carbon: Text input</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field"><label class="k-label" for="demo-pw">Password</label>
+<div class="k-password-wrap">
+<input class="k-input" id="demo-pw" type="password" autocomplete="new-password" data-password>
+<button type="button" class="k-btn k-btn--ghost k-btn--sm" data-password-toggle>Show</button>
+</div>
+<span class="k-helper">At least 12 characters.</span></div></div>
 </div>
 </article>
 </div></section>
@@ -251,15 +271,19 @@ Dark preview</label></div>
 </div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="ai-label ai label atom draft marks ai-generated or ai-assisted content for transparency. ai, status default status status &amp; labels" id="ai-label">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="ai-label ai label atom stable marks ai-generated or ai-assisted content for transparency. ai, status default status status &amp; labels" id="ai-label">
   <header class="comp-card__head">
-    <p class="eyebrow">atom · Status &amp; labels · <span class="mono">draft</span></p>
+    <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
     <h3>AI label <span class="pill-count mono">ai-label</span></h3>
     <p class="hint">Marks AI-generated or AI-assisted content for transparency.</p>
     <p class="hint mono">states: default · tags: ai, status · Carbon: AI label</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><span class="k-ai-label">AI generated</span></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+<span class="k-ai-label">AI generated</span>
+<span class="k-ai-label" title="Model assisted this copy">AI assisted</span>
+<p class="k-helper" style="margin:0;width:100%">Use on content the model wrote or heavily edited.</p>
+</div>
 </div>
 </article>
 </div></section>
@@ -347,18 +371,20 @@ Dark preview</label></div>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-inline-loading" role="status"><span class="k-spinner" aria-hidden="true"></span> Submitting…</div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="skeleton skeleton atom draft placeholder shimmer for loading content. feedback line, block feedback-atoms feedback" id="skeleton">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="skeleton skeleton atom stable placeholder shimmer for loading content. feedback line, block feedback-atoms feedback" id="skeleton">
   <header class="comp-card__head">
-    <p class="eyebrow">atom · Feedback · <span class="mono">draft</span></p>
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
     <h3>Skeleton <span class="pill-count mono">skeleton</span></h3>
     <p class="hint">Placeholder shimmer for loading content.</p>
     <p class="hint mono">states: line, block · tags: feedback</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:.5rem;max-width:20rem">
-<span class="k-skeleton" style="width:60%"></span>
-<span class="k-skeleton"></span>
-<span class="k-skeleton k-skeleton--block"></span></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:.5rem;max-width:22rem" aria-busy="true" aria-live="polite">
+<span class="k-skeleton" style="width:40%"></span>
+<span class="k-skeleton" style="width:100%"></span>
+<span class="k-skeleton" style="width:85%"></span>
+<span class="k-skeleton k-skeleton--block"></span>
+</div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="tooltip tooltip atom stable nonessential hint on hover/focus. feedback default feedback-atoms feedback" id="tooltip">
