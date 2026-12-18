@@ -8,6 +8,5 @@
   otherwise the planned reads are counted.
 - **Publish** the canvas, Design System and package as static files from `out/canvas/`, `out/site/` and
   `out/package/` (any static host). **Save** projects and the studio in private repositories.
-- **Browse the kit.** `studio explore` builds and serves `engine/explorer/` (primitives, specimen plate from
-  `fixtures/sample/`, jurisdictions, technique library, catalogue, stages, tools) as a static catalog. Project specimens still
-  come from S7.
+- **Browse the kit.** `studio explore` builds and serves `engine/explorer/` (Controls → Components → Compliance)
+  as a static catalog. Project specimens still come from S7.
