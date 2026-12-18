@@ -10,7 +10,12 @@ How the never-ending design kit runs under the Agent SDK host in
 - **Command surface.** The Stylematic agent wraps `bin/studio` as tools:
   `studio_paths`, `studio_start`, `studio_status`, `studio_gate`,
   `studio_run_tool`. Stage flow and CD protocol live in
-  `stylematic/bot/skills/`.
+  `stylematic/bot/skills/` (`run-stage`, `creative-director-gate`,
+  `design-system-specimen` for S7).
+- **Living style guide (S7).** Skill `design-system-specimen` follows
+  `engine/prompts/S7.md` / `agents/systems-designer.md`: build specimen,
+  `studio_run_tool` `pass` with `--system`, `designmd` → `out/design/DESIGN.md`,
+  specimen under `out/site/`. Stop at G7 for human approve.
 - **Gates.** The agent stops with a packet for the creative director.
   `studio_gate` `decide` requires an explicit human decision (and host
   approval on that tool call). Never auto-approve.
