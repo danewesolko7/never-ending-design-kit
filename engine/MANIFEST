@@ -7,6 +7,10 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): WCAG AA/AAA as a first-class brief control. Document brief.json `"wcag": "AA"|"AAA"`
+  (default AAA) in prompts/templates.md, S0, ref/compliance/brief.md and new wcag-levels.md (axe tags,
+  pass.py, reading level, contrast enhanced; no hex in ref/). Sample fixture and studio.example/history
+  name the control.
 2026-12-18 (CD): README reflects current kit: civic / 2028 accessibility aim, interactive Controls
   (presets, AA/AAA, contrast-safe export), atomic Components rail, Compliance markets, Stylematic
   Agent SDK host; explorer command path Controls → Components → Compliance.
