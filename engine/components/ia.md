@@ -1,9 +1,9 @@
 # Component information architecture
 
-Explorer path for the living catalog (end goal):
+Explorer path for the living catalog:
 
 ```
-Controls → Primitives → Components → Specimen → Compliance → Pipeline → References
+Controls → Primitives → Components → Compliance → Pipeline → References
 ```
 
 Components rail (atomic design only):
@@ -16,9 +16,9 @@ Components
 └── Organisms    → forms, overlays, data, chrome & shell
 ```
 
-Not separate Components layers (avoid link-farm “Templates/Pages”):
-- **Layout templates** → Primitives + Specimen
-- **Built pages** → Pipeline + Catalogue (under References)
-- **Consent** → Organisms / chrome (full demo still at `/consent.html` via References)
+Not explorer surfaces:
+- **S7 project specimen** — still built per project at Systems (`out/site/specimen.html`); not duplicated in the kit explorer
+- **Consent** — organism under chrome; full demo via References
+- Technique library / catalogue / tools / tokens — References
 
 Source: `catalog.json` → `ia`, `groups`, `layer_groups`. Alias entries (`alias_of`) stay in the catalog but are omitted from layer demos.
