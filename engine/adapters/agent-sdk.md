@@ -15,7 +15,13 @@ How the never-ending design kit runs under the Agent SDK host in
 - **Command surface.** The Stylematic agent wraps `bin/studio` as tools:
   `studio_paths`, `studio_setup`, `studio_start`, `studio_status`,
   `studio_gate`, `studio_run_tool`. Stage flow and CD protocol live in
-  `stylematic/bot/skills/`.
+  `stylematic/bot/skills/` (`run-stage`, `creative-director-gate`,
+  `project-brief` for S0, `research-content` for S1–S2,
+  `structure-direction` for S3–S4 choice stages).
+- **Early pipeline.** Skills point at `engine/prompts/S0.md`–`S4.md` and
+  twin role docs in `agents/` (researcher, content-strategist,
+  layout-designer, art-director, inspiration-scout). S3 needs
+  `studio_run_tool` `seed`.
 - **Gates.** The agent stops with a packet for the creative director.
   `studio_gate` `decide` requires an explicit human decision (and host
   approval on that tool call). Never auto-approve.

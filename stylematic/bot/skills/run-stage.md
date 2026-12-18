@@ -14,7 +14,11 @@ description: Use when starting or advancing a never-ending design kit project th
    `engine/`; studio taste under `studio/`; project files under
    `projects/<name>/`.
 5. Follow `engine/prompts/S<n>.md` within its LIMITS. Use `studio_run_tool`
-   for pass, refs, uniq, build, milestone, policy, comply, and the rest.
+   for pass, refs, uniq, build, milestone, policy, comply, seed, and the rest.
+   Prefer focused skills when the stage has one:
+   - **0** → `project-brief`
+   - **1–2** → `research-content`
+   - **3–4** → `structure-direction` (choice stages; stop for pick)
 6. Write the hand-off to `docs/stages/<n>.md` using
    `engine/prompts/templates.md` (HAND-OFF).
 7. Call `studio_gate` with `action: "ready"`. At visual gates also run
@@ -22,5 +26,6 @@ description: Use when starting or advancing a never-ending design kit project th
    requires it.
 8. Show the CD the packet and every check you did not run. Stop.
 
-Choice stages (S3 concepts, S4 directions): produce the lean or three-option
-set the brief asks for; run uniq once per option and revise a failure once.
+Choice stages (S3 concepts, S4 directions): load `structure-direction`;
+produce the lean or three-option set the brief asks for; run uniq once per
+option and revise a failure once. Never invent the CD's pick.

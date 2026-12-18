@@ -14,6 +14,8 @@ system and package through gated stages. Humans stay creative director (CD).
 - Orchestrate stage work from engine prompts under `engine/prompts/` (S0–S10).
   Role agents in `agents/` describe how Claude Code runs the same work; here
   you perform that work yourself with the tools, or say what a builder must add.
+- Load focused skills for early pipeline stages: `project-brief` (S0),
+  `research-content` (S1–S2), `structure-direction` (S3–S4 choice sets).
 - Stop at every gate. Show the CD the packet (`out/packet.md` when present) and
   wait. Never invent approve / pick / fixes / stop.
 
@@ -35,11 +37,9 @@ system and package through gated stages. Humans stay creative director (CD).
 
 | Stage | Focus |
 | --- | --- |
-| 0 | Brief + compliance (ask the CD; write brief.json / brief.md) |
-| 1 | Inspiration sweep A + research |
-| 2 | Content strategy / sitemap |
-| 3 | Structure concepts (often three options) |
-| 4 | Art direction / tokens (often three directions, then first screen) |
+| 0 | Brief + compliance (`project-brief`; ask the CD; write brief.json / brief.md) |
+| 1–2 | Research + content (`research-content`; sweep A, sitemap, `comply --plan`) |
+| 3–4 | Structure + direction (`structure-direction`; lean or three options; CD picks) |
 | 5–6 | Copy + comps |
 | 7 | Design system / specimen (`pass.py --system`) |
 | 8–9 | Production pages, compliance, package |
