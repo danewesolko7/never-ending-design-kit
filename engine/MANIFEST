@@ -7,6 +7,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): Product docs lead with kit explorer + bin/studio for a local/web product path; Claude Code
+  plugin install, slash commands and skills are no longer the primary surface (optional adapter remains).
 2026-12-18 (CD): WCAG AA/AAA as a first-class brief control. Document brief.json `"wcag": "AA"|"AAA"`
   (default AAA) in prompts/templates.md, S0, ref/compliance/brief.md and new wcag-levels.md (axe tags,
   pass.py, reading level, contrast enhanced; no hex in ref/). Sample fixture and studio.example/history

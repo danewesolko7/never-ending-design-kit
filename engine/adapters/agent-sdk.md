@@ -25,14 +25,13 @@ How the never-ending design kit runs under the Agent SDK host in
   living style guide: specimen under `out/site/`, `pass --system`,
   `designmd` → `out/design/DESIGN.md`.
 - **WCAG.** `brief.json` `"wcag": "AA"|"AAA"` (default AAA). `pass.py` and
-  `comply.py` honor it. Skills teach read/write of this field for upcoming
-  explorer AA/AAA controls; agents must not invent a level.
+  `comply.py` honor it. Stage guides teach read/write of this field; the
+  kit explorer Controls UI also sets it. Agents must not invent a level.
 - **Gates.** The agent stops with a packet for the creative director.
   `studio_gate` `decide` requires an explicit human decision (and host
   approval on that tool call — `needsApproval`). Never auto-approve.
-- **Hooks.** Agent SDK does not load the Claude Code `hooks/hooks.json`
-  path. Prefer `studio_gate` / engine tools for state; treat writes the
-  project's stage does not allow as errors and report them.
+- **State.** Prefer `studio_gate` / engine tools for project state; treat
+  writes the project's stage does not allow as errors and report them.
 - **Publish.** Serve `out/canvas/`, `out/site/`, and `out/package/` as
   static files (any static host), same as the shell adapter.
 - **Save.** Keep `projects/<p>/` and `studio/` in a private repository;

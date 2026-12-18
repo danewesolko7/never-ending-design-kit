@@ -15,7 +15,7 @@ only after the CD says it is the last batch.
 | Role | Path |
 | --- | --- |
 | Stage prompt | `engine/prompts/S8.md` |
-| Claude Code twin | `agents/production-designer.md` |
+| Role twin | `agents/production-designer.md` |
 | Batch copy (text only) | `engine/prompts/S5.md` / `agents/copywriter.md` (via skill `copy-comps` text path) |
 | Hand-off | `engine/prompts/templates.md` (HAND-OFF; batches: `8-1.md`, `8-2.md`, …) |
 | Library / stress | `engine/ref/library.md`, `studio/library.md` §§8–10; `engine/ref/copy/stress.md` |

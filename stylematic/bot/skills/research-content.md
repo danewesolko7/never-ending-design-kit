@@ -11,7 +11,7 @@ said the outcome. G1 may ride with G2 when the packet says so.
 
 ## Source of truth
 
-| Stage | Prompt | Claude Code twin |
+| Stage | Prompt | Role twin |
 | --- | --- | --- |
 | S1 | `engine/prompts/S1.md` | `agents/researcher.md` |
 | Sweep A (before / with S1) | `engine/ref/inspiration-sweep/A.md` | `agents/inspiration-scout.md` |

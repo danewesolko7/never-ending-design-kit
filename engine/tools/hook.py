@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Code hooks for the studio plugin: the gates and the measuring, enforced by the kit instead of by the prompt.
+"""Optional host hooks for the studio: the gates and the measuring, enforced by the kit instead of by the prompt.
 
     hook.py pre     PreToolUse (Write|Edit|NotebookEdit): refuses a write the project's state does not allow yet
     hook.py post    PostToolUse (Write|Edit): rebuilds after a page, partial or token change; reports a schema error
@@ -7,7 +7,8 @@
     hook.py stop    Stop: a stage that wrote its hand-off may not stop before gate.py --ready has run
 
 Reads the hook event on stdin. Acts only inside a studio workspace ($KIT_HOME, else $CLAUDE_PROJECT_DIR, else the
-working directory, holding studio/ or projects/); anywhere else it does nothing.
+working directory, holding studio/ or projects/); anywhere else it does nothing. The product path is
+`bin/studio` + the kit explorer; this hook is for agent hosts that load it.
 Writes refused: the engine (it changes only through G10; KIT_DEV=1 allows kit work), the studio registry and the
 files tools own (state, usage, audit, events, packet), anything while a gate waits for the CD or after packaging,
 and a project file before the stage that makes it (structure at S3, tokens at S4, page JSON at S5 ...).
@@ -62,7 +63,7 @@ def pre():
     w = where(path)
     if w[0] == 'engine' and os.environ.get('KIT_DEV') != '1':
         return deny('the engine changes only through an approved G10 (S10 retro). Projects never edit it. '
-                    'For kit work, start Claude Code with KIT_DEV=1.')
+                    'For kit work, set KIT_DEV=1.')
     if w[0] == 'registry':
         return deny('the studio registry is written by checkpoint.py only.')
     if w[0] != 'project':

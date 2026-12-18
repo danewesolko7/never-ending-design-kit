@@ -11,7 +11,7 @@ picks or combines. Never invent pick / approve / fixes / stop. Call
 
 ## Source of truth
 
-| Stage | Prompt | Claude Code twin |
+| Stage | Prompt | Role twin |
 | --- | --- | --- |
 | S3 | `engine/prompts/S3.md` | `agents/layout-designer.md` |
 | Sweep B | `engine/ref/inspiration-sweep/B.md` | `agents/inspiration-scout.md` |
