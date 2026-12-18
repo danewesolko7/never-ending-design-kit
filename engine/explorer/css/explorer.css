@@ -290,7 +290,8 @@ table.spec tr.is-hidden {
   margin: 0 0 var(--s-3);
 }
 
-.chips a {
+.chips a,
+.chips .filter-chip {
   display: inline-block;
   padding: 0.25rem 0.55rem;
   border: 1px solid var(--line);
@@ -298,13 +299,63 @@ table.spec tr.is-hidden {
   background: var(--panel);
   color: var(--ink-soft);
   text-decoration: none;
+  font: inherit;
   font-size: 0.82rem;
+  cursor: pointer;
 }
 
 .chips a:hover,
-.chips a:focus-visible {
+.chips a:focus-visible,
+.chips .filter-chip:hover,
+.chips .filter-chip:focus-visible {
   border-color: var(--accent);
   color: var(--accent-ink);
+}
+
+.chips .filter-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.consent-mode {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.2rem;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.consent-mode[data-mode="opt-in"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--accent-ink);
+}
+
+.consent-mode[data-mode="opt-out"] {
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--line));
+  color: var(--warn);
+}
+
+.consent-mode[data-mode="notice"] {
+  color: var(--mute);
+}
+
+.law-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.law-list li {
+  margin: 0 0 0.25rem;
+}
+
+.law-list li:last-child {
+  margin-bottom: 0;
 }
 
 .stage-list {
