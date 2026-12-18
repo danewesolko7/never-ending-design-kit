@@ -3388,6 +3388,6 @@
         "label": "Pages"
       }
     ],
-    "notes": "Full atomic design stack in the explorer: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. Primitives stay layout-only; S7 specimens stay project builds."
+    "notes": "Full atomic design stack in the explorer: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. Layout primitives stay in engine/primitives/ (not on the rail); S7 specimens stay project builds."
   }
 }
