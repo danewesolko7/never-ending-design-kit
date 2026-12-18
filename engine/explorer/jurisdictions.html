@@ -18,25 +18,21 @@
           <a class="nav" href="/controls.html">Controls</a>
           <a class="nav" href="/primitives.html">Primitives</a>
           <a class="nav" href="/components.html">Components</a>
-          <a class="nav" href="/specimen.html">Specimen plate</a>
-          <a class="nav" href="/tokens.html">Fixture tokens</a>
-          <a class="nav" href="/consent.html">Consent banner</a>
-          <a class="nav" href="/jurisdictions.html" aria-current="page">Jurisdictions</a>
-          <a class="nav" href="/library.html">Technique library</a>
-          <a class="nav" href="/catalogue.html">Catalogue seeds</a>
-          <a class="nav" href="/pipeline.html">Stages &amp; agents</a>
-          <a class="nav" href="/tools.html">Tools</a>
+          <a class="nav" href="/specimen.html">Specimen</a>
+          <a class="nav" href="/jurisdictions.html" aria-current="page">Compliance</a>
+          <a class="nav" href="/pipeline.html">Pipeline</a>
+          <a class="nav" href="/references.html">References</a>
       </nav>
       <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>. Specimens still build per project at S7.</p>
     </aside>
     <main class="main">
 
       <header>
-        <p class="eyebrow">Compliance data</p>
-        <h2>Jurisdictions</h2>
+        <p class="eyebrow">Compliance</p>
+        <h2>Markets &amp; jurisdictions</h2>
         <p class="lede">Markets, tracking consent modes and named laws from <code>engine/ref/compliance/jurisdictions.json</code>. Filter by code, market, parent, consent mode or statute. Read by <code>policy.py</code> and <code>comply.py</code> — design-level coverage, not legal advice.</p>
       </header>
-      <p class="hint">Accessibility criteria (WCAG 2.2 AA / AAA) will live on the forthcoming <a href="/controls.html">Controls</a> page.</p>
+      <p class="hint">Accessibility level is set on <a href="/controls.html">Controls</a> (<code>brief.json</code> <code>wcag</code>). Markets and consent modes here feed <code>policy.py</code> / <code>comply.py</code>.</p>
       <p class="hint">Compliance rules as data, read by tools/policy.py (build.py and comply.py). brief.json compliance.jurisdictions names codes from &#x27;jurisdictions&#x27; (or &#x27;all&#x27;); a code also brings in its parent. A requirement applies when &#x27;w…</p>
       <div class="toolbar">
         <label class="mono" for="q">Filter</label>

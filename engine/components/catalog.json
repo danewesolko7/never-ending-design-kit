@@ -1,5 +1,5 @@
 {
-  "_about": "Carbon-depth atomic catalog for the never-ending design kit. Components use project token CSS variables. Order follows foundations \u2192 forms \u2192 feedback \u2192 navigation \u2192 data \u2192 shell.",
+  "_about": "Carbon-depth atomic catalog. Explorer IA is atoms \u2192 molecules \u2192 organisms. Primitives = layout; Specimen = S7 plate; Pipeline = S0\u2013S10. Alias entries are hidden from layer pages.",
   "layers": [
     "atom",
     "molecule",
@@ -129,7 +129,7 @@
       "id": "badge",
       "name": "Badge",
       "layer": "atom",
-      "status": "stable",
+      "status": "alias",
       "summary": "Compact status chip (kit alias alongside Tag).",
       "tags": [
         "status"
@@ -144,7 +144,8 @@
       },
       "order": 4,
       "group": "status",
-      "group_label": "Status & labels"
+      "group_label": "Status & labels",
+      "alias_of": "tag"
     },
     {
       "id": "ai-label",
@@ -671,7 +672,7 @@
       "id": "search-field",
       "name": "Search field",
       "layer": "molecule",
-      "status": "stable",
+      "status": "alias",
       "summary": "Alias of Search (kit naming).",
       "tags": [
         "form",
@@ -687,7 +688,8 @@
       "order": 29,
       "carbon": "Search",
       "group": "form-patterns",
-      "group_label": "Form patterns"
+      "group_label": "Form patterns",
+      "alias_of": "search"
     },
     {
       "id": "button-group",
@@ -1461,18 +1463,6 @@
         "label": "Organisms",
         "href": "/components-organisms.html",
         "summary": "Distinct sections \u2014 forms, modals, tables, UI shell."
-      },
-      {
-        "id": "template",
-        "label": "Templates",
-        "href": "/components-templates.html",
-        "summary": "Page scaffolds \u2014 layout primitives + specimen plate structure."
-      },
-      {
-        "id": "page",
-        "label": "Pages",
-        "href": "/components-pages.html",
-        "summary": "Built outcomes \u2014 catalogue seeds and stage pipeline pages."
       }
     ],
     "nav": [
@@ -1491,15 +1481,8 @@
       {
         "href": "/components-organisms.html",
         "label": "Organisms"
-      },
-      {
-        "href": "/components-templates.html",
-        "label": "Templates"
-      },
-      {
-        "href": "/components-pages.html",
-        "label": "Pages"
       }
-    ]
+    ],
+    "notes": "Templates/pages are not separate explorer layers: use Primitives + Specimen and Pipeline. Consent is an organism (chrome), not a top-level nav peer."
   }
 }

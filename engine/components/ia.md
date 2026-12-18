@@ -1,31 +1,24 @@
 # Component information architecture
 
-Atomic design layers for the kit explorer. Components are browsed **by layer**, then **by group**.
+Explorer path for the living catalog (end goal):
+
+```
+Controls → Primitives → Components → Specimen → Compliance → Pipeline → References
+```
+
+Components rail (atomic design only):
 
 ```
 Components
-├── Overview          → /components.html
-├── Atoms             → /components-atoms.html
-│   ├── Actions
-│   ├── Form controls
-│   ├── Status & labels
-│   ├── Content
-│   └── Feedback
-├── Molecules         → /components-molecules.html
-│   ├── Form patterns
-│   ├── Navigation
-│   ├── Disclosure
-│   ├── Feedback
-│   └── Data display
-├── Organisms         → /components-organisms.html
-│   ├── Forms
-│   ├── Overlays
-│   ├── Data
-│   └── Chrome & shell
-├── Templates         → /components-templates.html  (primitives + specimen)
-└── Pages             → /components-pages.html      (catalogue + pipeline)
+├── Overview
+├── Atoms        → actions, form controls, status, content, feedback
+├── Molecules    → form patterns, navigation, disclosure, feedback, data
+└── Organisms    → forms, overlays, data, chrome & shell
 ```
 
-Layout primitives stay under **Primitives** (not coloured UI). Project signatures stay in `partials/` and appear on the S7 specimen.
+Not separate Components layers (avoid link-farm “Templates/Pages”):
+- **Layout templates** → Primitives + Specimen
+- **Built pages** → Pipeline + Catalogue (under References)
+- **Consent** → Organisms / chrome (full demo still at `/consent.html` via References)
 
-Source of truth: `catalog.json` → `ia`, `groups`, `layer_groups`, and each component’s `group`.
+Source: `catalog.json` → `ia`, `groups`, `layer_groups`. Alias entries (`alias_of`) stay in the catalog but are omitted from layer demos.

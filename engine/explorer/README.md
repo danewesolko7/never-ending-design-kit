@@ -1,19 +1,16 @@
 # Kit explorer
 
-Static catalog of never-ending design kit pieces: layout primitives, an atomic
-components catalog (`engine/components/` — atoms → molecules → organisms), a
-sample S7 specimen / design-system plate (from `fixtures/sample/`), compliance
-jurisdictions (markets, consent modes, laws), the starter technique library,
-catalogue seeds, stages/agents and tools.
+Living catalog for the never-ending design kit (static HTML, no React/Storybook).
 
-Regenerate from sources (always before commit when `library.md`,
-`catalogue.json`, or the sample fixture tokens/specimen change):
+**Primary rail:** Controls → Primitives → Components → Specimen → Compliance → Pipeline → References
+
+- **Components** subnav: Overview / Atoms / Molecules / Organisms (`engine/components/`)
+- **References** holds technique library, catalogue seeds, tools, fixture tokens sheet, consent demo
+- Specimen is the S7 plate shape from `fixtures/sample/`
 
 ```bash
 python3 engine/tools/explorer.py --build
 studio explore
 ```
 
-Project living style guides still build per project at S7
-(`out/site/specimen.html`). The explorer’s specimen plate is a static demo of
-that shape, using the sample fixture — not a substitute for a project build.
+Project living style guides still build per project at S7 (`out/site/specimen.html`).

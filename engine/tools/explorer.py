@@ -50,14 +50,10 @@ NAV = [
     ("/controls.html", "Controls"),
     ("/primitives.html", "Primitives"),
     ("/components.html", "Components"),
-    ("/specimen.html", "Specimen plate"),
-    ("/tokens.html", "Fixture tokens"),
-    ("/consent.html", "Consent banner"),
-    ("/jurisdictions.html", "Jurisdictions"),
-    ("/library.html", "Technique library"),
-    ("/catalogue.html", "Catalogue seeds"),
-    ("/pipeline.html", "Stages & agents"),
-    ("/tools.html", "Tools"),
+    ("/specimen.html", "Specimen"),
+    ("/jurisdictions.html", "Compliance"),
+    ("/pipeline.html", "Pipeline"),
+    ("/references.html", "References"),
 ]
 
 STAGES = [
@@ -191,22 +187,18 @@ def parse_library(md: str) -> list[dict]:
 def page_index() -> str:
     body = """
       <header>
-        <p class="eyebrow">Kit surface</p>
-        <h2>Browse the kit like a living catalog</h2>
-        <p class="lede">A Carbon-shaped explorer, built as static HTML inside the engine: kit controls (including WCAG AA/AAA), layout primitives, an atomic components catalog, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
+        <p class="eyebrow">Living catalog</p>
+        <h2>Never-ending design kit</h2>
+        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls, browse layout primitives and atomic components, review the S7 specimen, then run the stage pipeline. No React or Storybook shell.</p>
       </header>
       <div class="tile-grid">
-        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Customize kit output targets — start with WCAG 2.2 AA vs AAA. Projects write <code>brief.json</code> <code>wcag</code>.</span></a>
-        <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
-        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic IA — atoms → molecules → organisms → templates → pages, with grouped navigation.</span></a>
-        <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Fixture tokens and component states — the shape of S7’s living style guide, from <code>fixtures/sample/</code>.</span></a>
-        <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>
-        <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Interactive kit consent primitive: equal reject/accept, category choices.</span></a>
-        <a class="tile" href="/jurisdictions.html"><strong>Jurisdictions</strong><span>Markets, consent modes and laws from <code>ref/compliance/jurisdictions.json</code>.</span></a>
-        <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code>, rebuilt when you run the explorer.</span></a>
-        <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids, type classes and motions from <code>catalogue.json</code>.</span></a>
-        <a class="tile" href="/pipeline.html"><strong>Stages &amp; agents</strong><span>S0–S10 map and which role agent runs each stage.</span></a>
-        <a class="tile" href="/tools.html"><strong>Tools</strong><span>Engine scripts called via <code>studio tool</code>.</span></a>
+        <a class="tile" href="/controls.html"><strong>Controls</strong><span>WCAG 2.2 AA vs AAA (and more studio targets next). Projects store <code>brief.json</code> <code>wcag</code>.</span></a>
+        <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Layout-only building blocks from <code>engine/primitives/</code>.</span></a>
+        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms (Carbon-depth catalog).</span></a>
+        <a class="tile" href="/specimen.html"><strong>Specimen</strong><span>S7 living style-guide plate from <code>fixtures/sample/</code> (tokens + states).</span></a>
+        <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes and laws for <code>policy.py</code> / <code>comply.py</code>.</span></a>
+        <a class="tile" href="/pipeline.html"><strong>Pipeline</strong><span>S0–S10 stages, role agents and CD gates.</span></a>
+        <a class="tile" href="/references.html"><strong>References</strong><span>Technique library, catalogue seeds, tools, tokens sheet, consent demo.</span></a>
       </div>
 """
     return shell("Overview", "/", body)
@@ -408,8 +400,8 @@ def page_specimen(tokens: dict, brief: dict, specimen: dict) -> str:
     body = f"""
       <header>
         <p class="eyebrow">S7 living style guide</p>
-        <h2>Specimen plate</h2>
-        <p class="lede">What the systems stage publishes: tokens as a readable plate, then every component state on one page. Built from <code>fixtures/sample/tokens.json</code> and <code>pages/specimen.json</code> — the same shape as a project’s <code>out/site/specimen.html</code>, kept static inside the explorer.</p>
+        <h2>Specimen</h2>
+        <p class="lede">What the systems stage publishes: tokens as a readable plate, then component states. Built from <code>fixtures/sample/tokens.json</code> and <code>pages/specimen.json</code> — the same shape as a project’s <code>out/site/specimen.html</code>. Full token sheet also under <a href="/tokens.html">References → Fixture tokens</a>.</p>
       </header>
 
       <p class="hint">Fixture project: <strong>{esc(site)}</strong>. Plate title: {esc(meta_title)}. {esc(meta_desc)}</p>
@@ -483,7 +475,7 @@ def page_specimen(tokens: dict, brief: dict, specimen: dict) -> str:
         </section>
       </div>
 """
-    return shell("Specimen plate", "/specimen.html", body)
+    return shell("Specimen", "/specimen.html", body)
 
 
 
@@ -502,8 +494,6 @@ def components_subnav(current: str, catalog: dict) -> str:
         {"href": "/components-atoms.html", "label": "Atoms"},
         {"href": "/components-molecules.html", "label": "Molecules"},
         {"href": "/components-organisms.html", "label": "Organisms"},
-        {"href": "/components-templates.html", "label": "Templates"},
-        {"href": "/components-pages.html", "label": "Pages"},
     ]
     bits = ['<div class="subnav" role="group" aria-label="Atomic design">']
     for it in items:
@@ -575,7 +565,11 @@ def component_card(c: dict) -> str:
 
 
 def components_by_layer(catalog: dict, layer: str) -> list[dict]:
-    comps = [c for c in (catalog.get("components") or []) if c.get("layer") == layer]
+    comps = [
+        c
+        for c in (catalog.get("components") or [])
+        if c.get("layer") == layer and not c.get("alias_of")
+    ]
     return sorted(comps, key=lambda c: (c.get("order") or 999, c.get("name") or ""))
 
 
@@ -623,9 +617,10 @@ def render_grouped_components(catalog: dict, layer: str) -> str:
 def page_components(catalog: dict) -> str:
     """Atomic design hub: layers, groups, and counts."""
     comps = catalog.get("components") or []
+    primary = [c for c in comps if not c.get("alias_of")]
     layers = (catalog.get("ia") or {}).get("layers") or []
     counts = {"atom": 0, "molecule": 0, "organism": 0}
-    for c in comps:
+    for c in primary:
         counts[c.get("layer") or ""] = counts.get(c.get("layer") or "", 0) + 1
     cards = []
     for layer in layers:
@@ -643,7 +638,7 @@ def page_components(catalog: dict) -> str:
     for layer_id, gids in layer_groups.items():
         for gid in gids:
             g = groups.get(gid) or {}
-            n = sum(1 for c in comps if c.get("group") == gid)
+            n = sum(1 for c in primary if c.get("group") == gid)
             href = {
                 "atom": "/components-atoms.html",
                 "molecule": "/components-molecules.html",
@@ -661,8 +656,8 @@ def page_components(catalog: dict) -> str:
       <header>
         <p class="eyebrow">Information architecture</p>
         <h2>Components</h2>
-        <p class="lede">Atomic design navigation for the kit: <strong>atoms → molecules → organisms → templates → pages</strong>. Pick a layer in the rail, or jump a group below. UI is token-styled; layout primitives stay separate.</p>
-        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(comps)} kit entries · {len(groups)} groups.</p>
+        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms</strong>. Layout templates live under Primitives + Specimen; built pages under Pipeline. UI is token-styled.</p>
+        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(primary)} components ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
       </header>
       <div class="tile-grid ia-layers">
         {"".join(cards)}
@@ -748,51 +743,6 @@ def page_components_organisms(catalog: dict) -> str:
         "Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.",
     )
 
-
-def page_components_templates(catalog: dict) -> str:
-    body = f"""
-      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", "Templates")])}
-      <header>
-        <p class="eyebrow">Atomic design · templates</p>
-        <h2>Templates</h2>
-        <p class="lede">Page scaffolds before content is bound. In this kit, templates are <strong>layout primitives</strong> plus the <strong>S7 specimen plate</strong> structure — not separate React templates.</p>
-      </header>
-      <div class="tile-grid">
-        <a class="tile" href="/primitives.html"><strong>Layout primitives</strong><span>stack, grid, cover, frame, switcher — structure without colour.</span></a>
-        <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Living style-guide scaffold from fixtures/sample (S7 shape).</span></a>
-        <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>The token sheet templates paint with.</span></a>
-      </div>
-"""
-    return shell(
-        "Templates",
-        "/components-templates.html",
-        body,
-        extra_head=components_extra_head(),
-        subnav=components_subnav("/components-templates.html", catalog),
-    )
-
-
-def page_components_pages(catalog: dict) -> str:
-    body = f"""
-      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", "Pages")])}
-      <header>
-        <p class="eyebrow">Atomic design · pages</p>
-        <h2>Pages</h2>
-        <p class="lede">Built outcomes: catalogue page forms and the stage pipeline that produces real project pages from components + partials.</p>
-      </header>
-      <div class="tile-grid">
-        <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids and motions projects pick from.</span></a>
-        <a class="tile" href="/pipeline.html"><strong>Stages &amp; agents</strong><span>S0–S10 path from brief to packaged site.</span></a>
-        <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Compliance organism injected on tracking pages.</span></a>
-      </div>
-"""
-    return shell(
-        "Pages",
-        "/components-pages.html",
-        body,
-        extra_head=components_extra_head(),
-        subnav=components_subnav("/components-pages.html", catalog),
-    )
 
 
 
@@ -1116,11 +1066,11 @@ def page_jurisdictions(data: dict) -> str:
     )
     body = f"""
       <header>
-        <p class="eyebrow">Compliance data</p>
-        <h2>Jurisdictions</h2>
+        <p class="eyebrow">Compliance</p>
+        <h2>Markets &amp; jurisdictions</h2>
         <p class="lede">Markets, tracking consent modes and named laws from <code>engine/ref/compliance/jurisdictions.json</code>. Filter by code, market, parent, consent mode or statute. Read by <code>policy.py</code> and <code>comply.py</code> — design-level coverage, not legal advice.</p>
       </header>
-      <p class="hint">Accessibility criteria (WCAG 2.2 AA / AAA) will live on the forthcoming <a href="/controls.html">Controls</a> page.</p>
+      <p class="hint">Accessibility level is set on <a href="/controls.html">Controls</a> (<code>brief.json</code> <code>wcag</code>). Markets and consent modes here feed <code>policy.py</code> / <code>comply.py</code>.</p>
       {about_bit}
       <div class="toolbar">
         <label class="mono" for="q">Filter</label>
@@ -1260,6 +1210,26 @@ def page_catalogue(data: dict) -> str:
     return shell("Catalogue seeds", "/catalogue.html", body)
 
 
+
+def page_references() -> str:
+    """Demoted surfaces that support the kit but are not the living-catalog spine."""
+    body = """
+      <header>
+        <p class="eyebrow">Supporting material</p>
+        <h2>References</h2>
+        <p class="lede">Technique library, catalogue seeds, engine tools, the fixture token sheet, and the interactive consent demo. Kept off the main rail so the path stays Controls → Primitives → Components → Specimen → Compliance → Pipeline.</p>
+      </header>
+      <div class="tile-grid">
+        <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code> for inspiration sweeps.</span></a>
+        <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids, type classes and motions from <code>catalogue.json</code>.</span></a>
+        <a class="tile" href="/tools.html"><strong>Tools</strong><span>Engine scripts called via <code>studio tool</code>.</span></a>
+        <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample <code>tokens.json</code> (also on Specimen).</span></a>
+        <a class="tile" href="/consent.html"><strong>Consent demo</strong><span>Interactive kit consent banner (organism under Components → chrome).</span></a>
+      </div>
+"""
+    return shell("References", "/references.html", body)
+
+
 def page_pipeline() -> str:
     stages = []
     for sid, name, blurb, agents in STAGES:
@@ -1283,7 +1253,7 @@ def page_pipeline() -> str:
         {''.join(stages)}
       </div>
 """
-    return shell("Stages & agents", "/pipeline.html", body)
+    return shell("Pipeline", "/pipeline.html", body)
 
 
 def page_tools() -> str:
@@ -1366,15 +1336,15 @@ def build() -> None:
         "components-atoms.html": page_components_atoms(components_catalog),
         "components-molecules.html": page_components_molecules(components_catalog),
         "components-organisms.html": page_components_organisms(components_catalog),
-        "components-templates.html": page_components_templates(components_catalog),
-        "components-pages.html": page_components_pages(components_catalog),
         "specimen.html": page_specimen(tokens, brief, specimen),
+        "jurisdictions.html": page_jurisdictions(jurisdictions),
+        "pipeline.html": page_pipeline(),
+        "references.html": page_references(),
+        # Demoted from the rail — linked from References (and in-page cross-links).
         "tokens.html": page_tokens(tokens),
         "consent.html": page_consent(consent),
-        "jurisdictions.html": page_jurisdictions(jurisdictions),
         "library.html": page_library(sections),
         "catalogue.html": page_catalogue(catalogue),
-        "pipeline.html": page_pipeline(),
         "tools.html": page_tools(),
     }
     for name, content in pages.items():
