@@ -81,7 +81,10 @@
   }
 
   const input = document.querySelector("[data-filter]");
-  if (!input) return;
+  // controls.js owns the criteria table: WCAG level and this search box together.
+  // Running the generic filter here re-shows every text hit, including AAA rows
+  // the AA target just hid (on load and on each keystroke).
+  if (!input || document.querySelector("[data-wcag-set]")) return;
 
   const rows = Array.from(document.querySelectorAll("[data-filter-row]"));
   const empty = document.querySelector("[data-filter-empty]");

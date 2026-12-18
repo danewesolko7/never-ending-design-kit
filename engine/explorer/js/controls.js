@@ -56,6 +56,7 @@
   const countEl = document.querySelector("[data-wcag-count]");
   const rows = Array.from(document.querySelectorAll("#wcag-table [data-wcag-level]"));
   const input = document.querySelector("[data-filter]");
+  const empty = document.querySelector("[data-filter-empty]");
   const contrastBody = document.querySelector("[data-contrast-body]");
   const banner = document.querySelector("[data-studio-banner]");
   const bannerTitle = document.querySelector("[data-studio-banner-title]");
@@ -508,6 +509,7 @@
       row.classList.toggle("is-hidden", !show);
       if (show) shown += 1;
     }
+    if (empty) empty.hidden = shown !== 0;
     if (status) {
       status.textContent =
         level === "AAA"

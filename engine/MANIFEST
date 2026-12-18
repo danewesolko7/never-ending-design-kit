@@ -7,6 +7,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): Explorer Controls: the shared row filter no longer re-shows
+  WCAG criteria that the AA/AAA target hid, on load or on search.
 2026-12-18 (CD): product copy is kit-native. Catalog coverage_targets replace the outside
   component map; explorer hints and component docs name the civic atomic kit.
 2026-12-18 (CD): Visual design director pass: municipal drafting-table chrome (AAA surfaces),
