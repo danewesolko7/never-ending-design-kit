@@ -3,7 +3,8 @@ Copyright 2026 Dane Wesolko
 
 Licensing
 - Code: Apache License 2.0 (LICENSE). Covers engine/tools/, engine/primitives/, engine/explorer/ (static kit catalog),
-  engine/fixtures/, engine/deps/, engine/settings.json, engine/MANIFEST, bin/, hooks/, .claude-plugin/ and .github/.
+  engine/fixtures/, engine/deps/, engine/settings.json, engine/MANIFEST, bin/, hooks/, .claude-plugin/, .github/ and
+  stylematic/ (Agent SDK host; its node_modules stay untracked and are not redistributed).
   engine/primitives/ includes consent.js and consent.css, which projects ship in their sites.
 - Content: Creative Commons Attribution 4.0 International (LICENSE-CONTENT). Covers engine/prompts/, engine/rules/,
   engine/ref/ (including library.md, catalogue.json and defaults.json), engine/adapters/, agents/, commands/,
