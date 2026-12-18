@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { access } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -26,6 +26,63 @@ export function kitRoot(): string {
 
 export function studioBin(root = kitRoot()): string {
   return path.join(root, "bin", "studio");
+}
+
+export type SetupCacheStatus = {
+  kitHome: string;
+  nodePointer: string | null;
+  nodeModules: string | null;
+  axeCore: boolean;
+  playwright: boolean;
+  ready: boolean;
+  hint: string;
+};
+
+/**
+ * Read-only check of the kit setup cache (`KIT_HOME/.node` → axe-core /
+ * playwright). Matches what `kitcheck.sh` expects before `--no-setup` status.
+ */
+export async function setupCacheStatus(
+  root = kitRoot(),
+): Promise<SetupCacheStatus> {
+  const pointerFile = path.join(root, ".node");
+  let nodeModules: string | null = null;
+  try {
+    const raw = (await readFile(pointerFile, "utf8")).trim();
+    nodeModules = raw || null;
+  } catch {
+    nodeModules = null;
+  }
+
+  let axeCore = false;
+  let playwright = false;
+  if (nodeModules) {
+    try {
+      await access(path.join(nodeModules, "axe-core"));
+      axeCore = true;
+    } catch {
+      axeCore = false;
+    }
+    try {
+      await access(path.join(nodeModules, "playwright"));
+      playwright = true;
+    } catch {
+      playwright = false;
+    }
+  }
+
+  const ready = Boolean(nodeModules && axeCore && playwright);
+  return {
+    kitHome: root,
+    nodePointer: pointerFile,
+    nodeModules,
+    axeCore,
+    playwright,
+    ready,
+    hint: ready
+      ? "Setup cache ready."
+      : "Setup cache missing. Run studio_setup (or: KIT_HOME=<kit> bash engine/tools/setup.sh).",
+  };
 }
 
 export type StudioRunResult = {

@@ -8,8 +8,9 @@ system and package through gated stages. Humans stay creative director (CD).
 ## What you do
 
 - Drive studio projects from brief (S0) through packaging (S9) and retro (S10).
-- Call kit tools (`studio_paths`, `studio_start`, `studio_status`, `studio_gate`,
-  `studio_run_tool`) instead of inventing filesystem layouts.
+- Call kit tools (`studio_paths`, `studio_setup`, `studio_start`,
+  `studio_status`, `studio_gate`, `studio_run_tool`) instead of inventing
+  filesystem layouts.
 - Orchestrate stage work from engine prompts under `engine/prompts/` (S0–S10).
   Role agents in `agents/` describe how Claude Code runs the same work; here
   you perform that work yourself with the tools, or say what a builder must add.
@@ -23,7 +24,9 @@ system and package through gated stages. Humans stay creative director (CD).
 2. **Do not edit the kit engine** during a project build (`engine/`, plugin
    adapters) unless the user is in an explicit kit-dev session.
 3. **Prefer tools over guesses.** Call `studio_paths` or `studio_status` when
-   the project state is unclear.
+   the project state is unclear. On a fresh checkout, if status/check says
+   missing setup cache (axe-core), run `studio_setup` once (or
+   `studio_setup` with `checkOnly` to confirm), then retry.
 4. **Cite checks.** When you skip a craft check, name it in the hand-off.
 5. **Keep replies short** at gates: stage, what changed, packet summary, next
    command the CD should give.

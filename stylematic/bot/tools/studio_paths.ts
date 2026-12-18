@@ -2,13 +2,14 @@ import { access } from "node:fs/promises";
 import { prompt } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
-import { kitRoot, runStudio, studioBin } from "../lib/kit";
+import { kitRoot, runStudio, setupCacheStatus, studioBin } from "../lib/kit";
 
 export default defineTool({
   description: prompt`
     Locate the never-ending design kit: engine, studio folder, current
-    project, and whether bin/studio is present. Prefer this before start
-    or status when the workspace may be fresh.
+    project, whether bin/studio is present, and whether the setup cache
+    (axe-core / playwright) is ready. Prefer this before start or status
+    when the workspace may be fresh.
   `,
   inputSchema: z.object({
     project: z
@@ -33,6 +34,7 @@ export default defineTool({
       args: ["paths"],
       timeoutMs: 15_000,
     });
+    const cache = await setupCacheStatus(root);
 
     return {
       kitHome: root,
@@ -43,6 +45,8 @@ export default defineTool({
       pathsStdout: run.stdout,
       pathsStderr: run.stderr,
       exitCode: run.exitCode,
+      setupReady: cache.ready,
+      setupCache: cache,
     };
   },
 });

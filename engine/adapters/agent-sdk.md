@@ -7,9 +7,14 @@ How the never-ending design kit runs under the Agent SDK host in
   or `STYLEMATIC_KIT_ROOT` / `KIT_HOME` when set. Sessions use that folder
   as `local.workspaceDir`, so `studio/` and `projects/` live beside
   `engine/`.
+- **First run.** Once per machine, install the pinned cache (axe-core,
+  playwright + Chromium) with `bash engine/tools/setup.sh` from the kit
+  root (`KIT_HOME` set), or Stylematic `studio_setup`. Status and start
+  `--check` skip setup on purpose; without the cache, kitcheck reports
+  missing axe-core. `studio_paths` reports `setupReady`.
 - **Command surface.** The Stylematic agent wraps `bin/studio` as tools:
-  `studio_paths`, `studio_start`, `studio_status`, `studio_gate`,
-  `studio_run_tool`. Stage flow and CD protocol live in
+  `studio_paths`, `studio_setup`, `studio_start`, `studio_status`,
+  `studio_gate`, `studio_run_tool`. Stage flow and CD protocol live in
   `stylematic/bot/skills/`.
 - **Gates.** The agent stops with a packet for the creative director.
   `studio_gate` `decide` requires an explicit human decision (and host
