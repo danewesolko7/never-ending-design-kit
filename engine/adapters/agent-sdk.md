@@ -17,14 +17,19 @@ How the never-ending design kit runs under the Agent SDK host in
   `studio_gate`, `studio_run_tool`. Stage flow and CD protocol live in
   `stylematic/bot/skills/` (`run-stage`, `creative-director-gate`,
   `project-brief` for S0, `research-content` for S1–S2,
-  `structure-direction` for S3–S4 choice stages).
-- **Early pipeline.** Skills point at `engine/prompts/S0.md`–`S4.md` and
-  twin role docs in `agents/` (researcher, content-strategist,
-  layout-designer, art-director, inspiration-scout). S3 needs
-  `studio_run_tool` `seed`.
+  `structure-direction` for S3–S4, `copy-comps` for S5–S6,
+  `design-system-specimen` for S7, `production` for S8).
+- **Pipeline skills.** Skills point at `engine/prompts/S0.md`–`S8.md` and
+  twin role docs in `agents/` (researcher through production-designer,
+  inspiration-scout). S3 needs `studio_run_tool` `seed`. S7 builds the
+  living style guide: specimen under `out/site/`, `pass --system`,
+  `designmd` → `out/design/DESIGN.md`.
+- **WCAG.** `brief.json` `"wcag": "AA"|"AAA"` (default AAA). `pass.py` and
+  `comply.py` honor it. Skills teach read/write of this field for upcoming
+  explorer AA/AAA controls; agents must not invent a level.
 - **Gates.** The agent stops with a packet for the creative director.
   `studio_gate` `decide` requires an explicit human decision (and host
-  approval on that tool call). Never auto-approve.
+  approval on that tool call — `needsApproval`). Never auto-approve.
 - **Hooks.** Agent SDK does not load the Claude Code `hooks/hooks.json`
   path. Prefer `studio_gate` / engine tools for state; treat writes the
   project's stage does not allow as errors and report them.
