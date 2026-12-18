@@ -23,18 +23,22 @@ from kitlib import J, die  # noqa: E402
 
 ROOT = Path(J())
 EXP = ROOT / "explorer"
-ASSETS = EXP / "assets"
+CSS = EXP / "css"
+JS = EXP / "js"
 PRIM = ROOT / "primitives" / "primitives.css"
 LIB = ROOT / "ref" / "library.md"
 CAT = ROOT / "ref" / "catalogue.json"
+# Source chrome lives beside generated HTML; copied on each build.
+SRC_CSS = EXP / "css" / "explorer.css"
+SRC_JS = EXP / "js" / "explorer.js"
 
 NAV = [
-    ("index.html", "Overview"),
-    ("primitives.html", "Primitives"),
-    ("library.html", "Technique library"),
-    ("catalogue.html", "Catalogue seeds"),
-    ("pipeline.html", "Stages & agents"),
-    ("tools.html", "Tools"),
+    ("/", "Overview"),
+    ("/primitives.html", "Primitives"),
+    ("/library.html", "Technique library"),
+    ("/catalogue.html", "Catalogue seeds"),
+    ("/pipeline.html", "Stages & agents"),
+    ("/tools.html", "Tools"),
 ]
 
 STAGES = [
@@ -80,14 +84,14 @@ def shell(title: str, current: str, body: str, extra_head: str = "") -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)} · Kit explorer</title>
-  <link rel="stylesheet" href="assets/primitives.css">
-  <link rel="stylesheet" href="assets/explorer.css">
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
   {extra_head}
 </head>
 <body>
   <div class="shell">
     <aside class="rail">
-      <a class="brand" href="index.html">Never-ending design kit</a>
+      <a class="brand" href="/">Never-ending design kit</a>
       <h1>Explorer</h1>
       <nav aria-label="Explorer">
           {nav}
@@ -98,7 +102,7 @@ def shell(title: str, current: str, body: str, extra_head: str = "") -> str:
 {body}
     </main>
   </div>
-  <script src="assets/explorer.js" defer></script>
+  <script src="/js/explorer.js" defer></script>
 </body>
 </html>
 """
@@ -163,14 +167,14 @@ def page_index() -> str:
         <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: layout primitives, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
       </header>
       <div class="tile-grid">
-        <a class="tile" href="primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
-        <a class="tile" href="library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code>, rebuilt when you run the explorer.</span></a>
-        <a class="tile" href="catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids, type classes and motions from <code>catalogue.json</code>.</span></a>
-        <a class="tile" href="pipeline.html"><strong>Stages &amp; agents</strong><span>S0–S10 map and which role agent runs each stage.</span></a>
-        <a class="tile" href="tools.html"><strong>Tools</strong><span>Engine scripts called via <code>studio tool</code>.</span></a>
+        <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
+        <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code>, rebuilt when you run the explorer.</span></a>
+        <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids, type classes and motions from <code>catalogue.json</code>.</span></a>
+        <a class="tile" href="/pipeline.html"><strong>Stages &amp; agents</strong><span>S0–S10 map and which role agent runs each stage.</span></a>
+        <a class="tile" href="/tools.html"><strong>Tools</strong><span>Engine scripts called via <code>studio tool</code>.</span></a>
       </div>
 """
-    return shell("Overview", "index.html", body)
+    return shell("Overview", "/", body)
 
 
 def page_primitives() -> str:
@@ -245,7 +249,7 @@ def page_primitives() -> str:
         <p class="hint">Behaviour and markup live in <code>primitives/consent.js</code>, <code>consent.css</code>, <code>consent.json</code>. Built into tracking sites by <code>build.py</code>; open those files for the full component.</p>
       </section>
 """
-    return shell("Primitives", "primitives.html", body)
+    return shell("Primitives", "/primitives.html", body)
 
 
 def page_library(sections: list[dict]) -> str:
@@ -313,7 +317,7 @@ def page_library(sections: list[dict]) -> str:
       </div>
       {''.join(blocks)}
 """
-    return shell("Technique library", "library.html", body)
+    return shell("Technique library", "/library.html", body)
 
 
 def page_catalogue(data: dict) -> str:
@@ -354,7 +358,7 @@ def page_catalogue(data: dict) -> str:
       <p class="hint" data-filter-empty hidden>No seeds match.</p>
       {''.join(blocks)}
 """
-    return shell("Catalogue seeds", "catalogue.html", body)
+    return shell("Catalogue seeds", "/catalogue.html", body)
 
 
 def page_pipeline() -> str:
@@ -380,7 +384,7 @@ def page_pipeline() -> str:
         {''.join(stages)}
       </div>
 """
-    return shell("Stages & agents", "pipeline.html", body)
+    return shell("Stages & agents", "/pipeline.html", body)
 
 
 def page_tools() -> str:
@@ -401,7 +405,7 @@ def page_tools() -> str:
         </table>
       </div>
 """
-    return shell("Tools", "tools.html", body)
+    return shell("Tools", "/tools.html", body)
 
 
 def build() -> None:
@@ -411,10 +415,14 @@ def build() -> None:
         die(f"missing {CAT}")
     if not PRIM.is_file():
         die(f"missing {PRIM}")
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    # Keep primitives.css next to explorer assets so relative URLs stay stable.
-    dest_prim = ASSETS / "primitives.css"
-    dest_prim.write_text(PRIM.read_text(encoding="utf-8"), encoding="utf-8")
+    CSS.mkdir(parents=True, exist_ok=True)
+    JS.mkdir(parents=True, exist_ok=True)
+    if not SRC_CSS.is_file():
+        die(f"missing {SRC_CSS}")
+    if not SRC_JS.is_file():
+        die(f"missing {SRC_JS}")
+    # Copy layout primitives into explorer css/ so /css/primitives.css is self-contained.
+    (CSS / "primitives.css").write_text(PRIM.read_text(encoding="utf-8"), encoding="utf-8")
 
     sections = parse_library(LIB.read_text(encoding="utf-8"))
     catalogue = json.loads(CAT.read_text(encoding="utf-8"))
