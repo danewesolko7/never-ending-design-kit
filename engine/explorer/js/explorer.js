@@ -1,12 +1,50 @@
 (() => {
-  // Apply customized kit theme from Controls across the explorer.
+  // Apply customized kit theme from Controls across the explorer — only when
+  // the user explicitly applied a contrast-safe theme (themeApplied).
   const STUDIO_KEY = "kit-explorer-studio";
+  const THEME_VARS = [
+    "--c-paper",
+    "--paper",
+    "--kc-paper",
+    "--c-ink",
+    "--ink",
+    "--kc-ink",
+    "--c-ink-2",
+    "--mute",
+    "--kc-ink-2",
+    "--c-tint",
+    "--panel",
+    "--kc-tint",
+    "--c-accent",
+    "--accent",
+    "--kc-accent",
+    "--c-focus",
+    "--kc-focus",
+  ];
+
+  function clearTheme() {
+    const root = document.documentElement;
+    THEME_VARS.forEach((v) => root.style.removeProperty(v));
+    root.removeAttribute("data-kit-theme-applied");
+    try {
+      const raw = localStorage.getItem(STUDIO_KEY);
+      if (!raw) return;
+      const studio = JSON.parse(raw);
+      if (studio && typeof studio === "object") {
+        studio.themeApplied = false;
+        localStorage.setItem(STUDIO_KEY, JSON.stringify(studio));
+      }
+    } catch (_) {
+      /* private mode / bad JSON */
+    }
+  }
+
   try {
     const raw = localStorage.getItem(STUDIO_KEY);
     if (raw) {
       const studio = JSON.parse(raw);
       const color = studio && studio.color;
-      if (color && typeof color === "object") {
+      if (studio && studio.themeApplied && color && typeof color === "object") {
         const root = document.documentElement;
         const map = {
           paper: ["--c-paper", "--paper", "--kc-paper"],
@@ -24,10 +62,22 @@
         if (studio.wcag === "AA" || studio.wcag === "AAA") {
           root.setAttribute("data-kit-wcag", studio.wcag);
         }
+        root.setAttribute("data-kit-theme-applied", "1");
       }
     }
   } catch (_) {
     /* private mode / bad JSON */
+  }
+
+  const clearBtn = document.querySelector("[data-clear-theme]");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      clearTheme();
+      clearBtn.textContent = "Session theme cleared";
+      window.setTimeout(() => {
+        clearBtn.textContent = "Clear session theme";
+      }, 2000);
+    });
   }
 
   const input = document.querySelector("[data-filter]");

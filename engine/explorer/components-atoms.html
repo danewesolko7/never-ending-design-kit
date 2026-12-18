@@ -12,10 +12,11 @@
 
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
@@ -30,14 +31,15 @@
           </div>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Atoms</span></li></ol></nav>
       <header>
         <p class="eyebrow">Atomic design · atom</p>
-        <h2>Atoms</h2>
+        <h1>Atoms</h1>
         <p class="lede">Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.</p>
         <p class="hint mono"><span data-comp-count>41</span> components on this layer</p>
       </header>
@@ -45,7 +47,7 @@
         <label class="mono" for="comp-q">Filter</label>
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
-      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#actions">Actions</a> <span class="mono">(6)</span></li>
 <li><a href="#form-controls">Form controls</a> <span class="mono">(15)</span></li>
@@ -60,7 +62,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="button button atom stable primary actions with secondary, tertiary, ghost and danger variants. action, form primary, secondary, tertiary, ghost, danger, disabled actions actions" id="button">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
-    <h3>Button <span class="pill-count mono">button</span></h3>
+    <h4>Button <span class="pill-count mono">button</span></h4>
     <p class="hint">Primary actions with secondary, tertiary, ghost and danger variants.</p>
     <p class="hint mono">states: primary, secondary, tertiary, ghost, danger, disabled · tags: action, form · Carbon: Button</p>
   </header>
@@ -78,7 +80,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="link link atom stable inline navigational text link. navigation, inline default, hover, focus actions actions" id="link">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
-    <h3>Link <span class="pill-count mono">link</span></h3>
+    <h4>Link <span class="pill-count mono">link</span></h4>
     <p class="hint">Inline navigational text link.</p>
     <p class="hint mono">states: default, hover, focus · tags: navigation, inline · Carbon: Link</p>
   </header>
@@ -89,7 +91,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="icon-button icon button atom stable icon-only control with accessible name. action default, pressed actions actions" id="icon-button">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
-    <h3>Icon button <span class="pill-count mono">icon-button</span></h3>
+    <h4>Icon button <span class="pill-count mono">icon-button</span></h4>
     <p class="hint">Icon-only control with accessible name.</p>
     <p class="hint mono">states: default, pressed · tags: action</p>
   </header>
@@ -104,7 +106,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="skip-link skip link atom stable skip to main content (focus to reveal). navigation, a11y hidden, focused actions actions" id="skip-link">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
-    <h3>Skip link <span class="pill-count mono">skip-link</span></h3>
+    <h4>Skip link <span class="pill-count mono">skip-link</span></h4>
     <p class="hint">Skip to main content (focus to reveal).</p>
     <p class="hint mono">states: hidden, focused · tags: navigation, a11y</p>
   </header>
@@ -118,7 +120,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="copy-button copy button atom stable copies a value to the clipboard with confirmation. action, developer idle, copied actions actions" id="copy-button">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
-    <h3>Copy button <span class="pill-count mono">copy-button</span></h3>
+    <h4>Copy button <span class="pill-count mono">copy-button</span></h4>
     <p class="hint">Copies a value to the clipboard with confirmation.</p>
     <p class="hint mono">states: idle, copied · tags: action, developer</p>
   </header>
@@ -132,7 +134,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="fab floating action button atom stable primary circular action for a view. action default actions actions" id="fab">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
-    <h3>Floating action button <span class="pill-count mono">fab</span></h3>
+    <h4>Floating action button <span class="pill-count mono">fab</span></h4>
     <p class="hint">Primary circular action for a view.</p>
     <p class="hint mono">states: default · tags: action</p>
   </header>
@@ -149,7 +151,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="label label atom stable visible label associated via for/id. form default form-controls form controls" id="label">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Label <span class="pill-count mono">label</span></h3>
+    <h4>Label <span class="pill-count mono">label</span></h4>
     <p class="hint">Visible label associated via for/id.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -161,7 +163,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="helper-text helper text atom stable hint or error text under a field. form hint, error form-controls form controls" id="helper-text">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Helper text <span class="pill-count mono">helper-text</span></h3>
+    <h4>Helper text <span class="pill-count mono">helper-text</span></h4>
     <p class="hint">Hint or error text under a field.</p>
     <p class="hint mono">states: hint, error · tags: form</p>
   </header>
@@ -175,7 +177,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="text-input text input atom stable single-line free-form text. form default, focus, invalid form-controls form controls" id="text-input">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Text input <span class="pill-count mono">text-input</span></h3>
+    <h4>Text input <span class="pill-count mono">text-input</span></h4>
     <p class="hint">Single-line free-form text.</p>
     <p class="hint mono">states: default, focus, invalid · tags: form · Carbon: Text input</p>
   </header>
@@ -187,7 +189,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="textarea text area atom stable multi-line free-form text. form default, focus form-controls form controls" id="textarea">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Text area <span class="pill-count mono">textarea</span></h3>
+    <h4>Text area <span class="pill-count mono">textarea</span></h4>
     <p class="hint">Multi-line free-form text.</p>
     <p class="hint mono">states: default, focus · tags: form · Carbon: Text input</p>
   </header>
@@ -199,7 +201,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="number-input number input atom stable numeric value with increment controls. form default, step form-controls form controls" id="number-input">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Number input <span class="pill-count mono">number-input</span></h3>
+    <h4>Number input <span class="pill-count mono">number-input</span></h4>
     <p class="hint">Numeric value with increment controls.</p>
     <p class="hint mono">states: default, step · tags: form · Carbon: Number input</p>
   </header>
@@ -215,7 +217,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="checkbox checkbox atom stable multi-select binary choice. form unchecked, checked form-controls form controls" id="checkbox">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Checkbox <span class="pill-count mono">checkbox</span></h3>
+    <h4>Checkbox <span class="pill-count mono">checkbox</span></h4>
     <p class="hint">Multi-select binary choice.</p>
     <p class="hint mono">states: unchecked, checked · tags: form · Carbon: Checkbox</p>
   </header>
@@ -226,7 +228,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="radio radio button atom stable single choice in a mutually exclusive group. form unchecked, checked form-controls form controls" id="radio">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Radio button <span class="pill-count mono">radio</span></h3>
+    <h4>Radio button <span class="pill-count mono">radio</span></h4>
     <p class="hint">Single choice in a mutually exclusive group.</p>
     <p class="hint mono">states: unchecked, checked · tags: form · Carbon: Radio button</p>
   </header>
@@ -239,7 +241,7 @@
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="toggle toggle atom stable on/off switch for a setting. form, settings off, on form-controls form controls" id="toggle">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Toggle <span class="pill-count mono">toggle</span></h3>
+    <h4>Toggle <span class="pill-count mono">toggle</span></h4>
     <p class="hint">On/off switch for a setting.</p>
     <p class="hint mono">states: off, on · tags: form, settings · Carbon: Toggle</p>
   </header>
@@ -253,7 +255,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="select select atom stable native single-select from a list. form default, focus form-controls form controls" id="select">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Select <span class="pill-count mono">select</span></h3>
+    <h4>Select <span class="pill-count mono">select</span></h4>
     <p class="hint">Native single-select from a list.</p>
     <p class="hint mono">states: default, focus · tags: form · Carbon: Select</p>
   </header>
@@ -265,7 +267,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="slider slider atom stable continuous value within a range. form default form-controls form controls" id="slider">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Slider <span class="pill-count mono">slider</span></h3>
+    <h4>Slider <span class="pill-count mono">slider</span></h4>
     <p class="hint">Continuous value within a range.</p>
     <p class="hint mono">states: default · tags: form · Carbon: Slider</p>
   </header>
@@ -278,7 +280,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="date-picker date picker atom stable native date input (calendar ui is browser-native for now). form single form-controls form controls" id="date-picker">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Date picker <span class="pill-count mono">date-picker</span></h3>
+    <h4>Date picker <span class="pill-count mono">date-picker</span></h4>
     <p class="hint">Native date input (calendar UI is browser-native for now).</p>
     <p class="hint mono">states: single · tags: form · Carbon: Date picker</p>
   </header>
@@ -294,7 +296,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="password-input password input atom stable password field with show/hide control and helper text. form hidden, visible form-controls form controls" id="password-input">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Password input <span class="pill-count mono">password-input</span></h3>
+    <h4>Password input <span class="pill-count mono">password-input</span></h4>
     <p class="hint">Password field with show/hide control and helper text.</p>
     <p class="hint mono">states: hidden, visible · tags: form · Carbon: Text input</p>
   </header>
@@ -310,7 +312,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="rating rating atom stable star rating input. form 0, 1, 2, 3, 4, 5 form-controls form controls" id="rating">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Rating <span class="pill-count mono">rating</span></h3>
+    <h4>Rating <span class="pill-count mono">rating</span></h4>
     <p class="hint">Star rating input.</p>
     <p class="hint mono">states: 0, 1, 2, 3, 4, 5 · tags: form</p>
   </header>
@@ -327,7 +329,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="color-swatch color swatch atom stable swatch picker for brand or theme colours. form selected form-controls form controls" id="color-swatch">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Color swatch <span class="pill-count mono">color-swatch</span></h3>
+    <h4>Color swatch <span class="pill-count mono">color-swatch</span></h4>
     <p class="hint">Swatch picker for brand or theme colours.</p>
     <p class="hint mono">states: selected · tags: form</p>
   </header>
@@ -343,7 +345,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="inline-error inline error atom stable field-level validation message for errors. form, feedback error form-controls form controls" id="inline-error">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
-    <h3>Inline error <span class="pill-count mono">inline-error</span></h3>
+    <h4>Inline error <span class="pill-count mono">inline-error</span></h4>
     <p class="hint">Field-level validation message for errors.</p>
     <p class="hint mono">states: error · tags: form, feedback</p>
   </header>
@@ -362,7 +364,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="tag tag atom stable labels for categories and filters (carbon tag). status, filter default, accent, filter status status &amp; labels" id="tag">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
-    <h3>Tag <span class="pill-count mono">tag</span></h3>
+    <h4>Tag <span class="pill-count mono">tag</span></h4>
     <p class="hint">Labels for categories and filters (Carbon Tag).</p>
     <p class="hint mono">states: default, accent, filter · tags: status, filter · Carbon: Tag</p>
   </header>
@@ -377,7 +379,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="ai-label ai label atom stable marks ai-generated or ai-assisted content for transparency. ai, status default status status &amp; labels" id="ai-label">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
-    <h3>AI label <span class="pill-count mono">ai-label</span></h3>
+    <h4>AI label <span class="pill-count mono">ai-label</span></h4>
     <p class="hint">Marks AI-generated or AI-assisted content for transparency.</p>
     <p class="hint mono">states: default · tags: ai, status · Carbon: AI label</p>
   </header>
@@ -392,7 +394,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="avatar avatar atom stable user or entity avatar with initials or image. status, chrome sm, md, lg status status &amp; labels" id="avatar">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
-    <h3>Avatar <span class="pill-count mono">avatar</span></h3>
+    <h4>Avatar <span class="pill-count mono">avatar</span></h4>
     <p class="hint">User or entity avatar with initials or image.</p>
     <p class="hint mono">states: sm, md, lg · tags: status, chrome</p>
   </header>
@@ -407,7 +409,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="avatar-group avatar group atom stable stacked avatars for collaborators. status, chrome default status status &amp; labels" id="avatar-group">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
-    <h3>Avatar group <span class="pill-count mono">avatar-group</span></h3>
+    <h4>Avatar group <span class="pill-count mono">avatar-group</span></h4>
     <p class="hint">Stacked avatars for collaborators.</p>
     <p class="hint mono">states: default · tags: status, chrome</p>
   </header>
@@ -422,7 +424,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="badge-count badge count atom stable numeric notification badge. status default status status &amp; labels" id="badge-count">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
-    <h3>Badge count <span class="pill-count mono">badge-count</span></h3>
+    <h4>Badge count <span class="pill-count mono">badge-count</span></h4>
     <p class="hint">Numeric notification badge.</p>
     <p class="hint mono">states: default · tags: status</p>
   </header>
@@ -438,7 +440,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="heading heading atom stable display / section / subsection type roles. type h1, h2, h3 content content" id="heading">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>Heading <span class="pill-count mono">heading</span></h3>
+    <h4>Heading <span class="pill-count mono">heading</span></h4>
     <p class="hint">Display / section / subsection type roles.</p>
     <p class="hint mono">states: h1, h2, h3 · tags: type</p>
   </header>
@@ -452,7 +454,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="divider divider atom stable horizontal rule separating content. layout default content content" id="divider">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>Divider <span class="pill-count mono">divider</span></h3>
+    <h4>Divider <span class="pill-count mono">divider</span></h4>
     <p class="hint">Horizontal rule separating content.</p>
     <p class="hint mono">states: default · tags: layout</p>
   </header>
@@ -463,7 +465,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="list list atom stable ordered and unordered lists for related content. content unordered, ordered content content" id="list">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>List <span class="pill-count mono">list</span></h3>
+    <h4>List <span class="pill-count mono">list</span></h4>
     <p class="hint">Ordered and unordered lists for related content.</p>
     <p class="hint mono">states: unordered, ordered · tags: content · Carbon: List</p>
   </header>
@@ -476,7 +478,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="code-snippet code snippet atom stable copyable code string or block. content, developer single, multi content content" id="code-snippet">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>Code snippet <span class="pill-count mono">code-snippet</span></h3>
+    <h4>Code snippet <span class="pill-count mono">code-snippet</span></h4>
     <p class="hint">Copyable code string or block.</p>
     <p class="hint mono">states: single, multi · tags: content, developer · Carbon: Code snippet</p>
   </header>
@@ -490,7 +492,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="kbd keyboard shortcut atom stable keyboard key affordance for shortcuts. content, developer default content content" id="kbd">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>Keyboard shortcut <span class="pill-count mono">kbd</span></h3>
+    <h4>Keyboard shortcut <span class="pill-count mono">kbd</span></h4>
     <p class="hint">Keyboard key affordance for shortcuts.</p>
     <p class="hint mono">states: default · tags: content, developer</p>
   </header>
@@ -501,7 +503,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="vertical-divider vertical divider atom stable inline vertical rule for toolbars. layout default content content" id="vertical-divider">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>Vertical divider <span class="pill-count mono">vertical-divider</span></h3>
+    <h4>Vertical divider <span class="pill-count mono">vertical-divider</span></h4>
     <p class="hint">Inline vertical rule for toolbars.</p>
     <p class="hint mono">states: default · tags: layout</p>
   </header>
@@ -516,7 +518,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="aspect-ratio aspect ratio atom stable media frame locked to a ratio. layout, content 16:9 content content" id="aspect-ratio">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>Aspect ratio <span class="pill-count mono">aspect-ratio</span></h3>
+    <h4>Aspect ratio <span class="pill-count mono">aspect-ratio</span></h4>
     <p class="hint">Media frame locked to a ratio.</p>
     <p class="hint mono">states: 16:9 · tags: layout, content</p>
   </header>
@@ -527,7 +529,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="image image atom stable content image with alt text and optional caption pairing. content, media default content content" id="image">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
-    <h3>Image <span class="pill-count mono">image</span></h3>
+    <h4>Image <span class="pill-count mono">image</span></h4>
     <p class="hint">Content image with alt text and optional caption pairing.</p>
     <p class="hint mono">states: default · tags: content, media</p>
   </header>
@@ -542,7 +544,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="loading loading atom stable centered spinner while a process runs. feedback default, large feedback-atoms feedback" id="loading">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
-    <h3>Loading <span class="pill-count mono">loading</span></h3>
+    <h4>Loading <span class="pill-count mono">loading</span></h4>
     <p class="hint">Centered spinner while a process runs.</p>
     <p class="hint mono">states: default, large · tags: feedback · Carbon: Loading</p>
   </header>
@@ -554,7 +556,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="inline-loading inline loading atom stable compact in-flow progress feedback. feedback active, finished feedback-atoms feedback" id="inline-loading">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
-    <h3>Inline loading <span class="pill-count mono">inline-loading</span></h3>
+    <h4>Inline loading <span class="pill-count mono">inline-loading</span></h4>
     <p class="hint">Compact in-flow progress feedback.</p>
     <p class="hint mono">states: active, finished · tags: feedback · Carbon: Inline loading</p>
   </header>
@@ -565,7 +567,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="skeleton skeleton atom stable placeholder shimmer for loading content. feedback line, block feedback-atoms feedback" id="skeleton">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
-    <h3>Skeleton <span class="pill-count mono">skeleton</span></h3>
+    <h4>Skeleton <span class="pill-count mono">skeleton</span></h4>
     <p class="hint">Placeholder shimmer for loading content.</p>
     <p class="hint mono">states: line, block · tags: feedback</p>
   </header>
@@ -581,7 +583,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="tooltip tooltip atom stable nonessential hint on hover/focus. feedback default feedback-atoms feedback" id="tooltip">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
-    <h3>Tooltip <span class="pill-count mono">tooltip</span></h3>
+    <h4>Tooltip <span class="pill-count mono">tooltip</span></h4>
     <p class="hint">Nonessential hint on hover/focus.</p>
     <p class="hint mono">states: default · tags: feedback · Carbon: Tooltip</p>
   </header>
@@ -594,7 +596,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="progress-bar progress bar atom stable linear progress for a running process. feedback determinate feedback-atoms feedback" id="progress-bar">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
-    <h3>Progress bar <span class="pill-count mono">progress-bar</span></h3>
+    <h4>Progress bar <span class="pill-count mono">progress-bar</span></h4>
     <p class="hint">Linear progress for a running process.</p>
     <p class="hint mono">states: determinate · tags: feedback · Carbon: Progress bar</p>
   </header>
@@ -608,7 +610,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="status-indicator status indicator atom stable colored status with label for system health. status, feedback ok, warn, error, info feedback-atoms feedback" id="status-indicator">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
-    <h3>Status indicator <span class="pill-count mono">status-indicator</span></h3>
+    <h4>Status indicator <span class="pill-count mono">status-indicator</span></h4>
     <p class="hint">Colored status with label for system health.</p>
     <p class="hint mono">states: ok, warn, error, info · tags: status, feedback</p>
   </header>
@@ -624,7 +626,7 @@ Dark preview</label></div>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="meter meter atom stable scalar meter for capacity or score. feedback default feedback-atoms feedback" id="meter">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
-    <h3>Meter <span class="pill-count mono">meter</span></h3>
+    <h4>Meter <span class="pill-count mono">meter</span></h4>
     <p class="hint">Scalar meter for capacity or score.</p>
     <p class="hint mono">states: default · tags: feedback</p>
   </header>

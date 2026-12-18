@@ -12,10 +12,11 @@
 
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
@@ -30,14 +31,15 @@
           </div>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Organisms</span></li></ol></nav>
       <header>
         <p class="eyebrow">Atomic design · organism</p>
-        <h2>Organisms</h2>
+        <h1>Organisms</h1>
         <p class="lede">Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.</p>
         <p class="hint mono"><span data-comp-count>15</span> components on this layer</p>
       </header>
@@ -45,7 +47,7 @@
         <label class="mono" for="comp-q">Filter</label>
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
-      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#forms">Forms</a> <span class="mono">(3)</span></li>
 <li><a href="#overlays">Overlays</a> <span class="mono">(3)</span></li>
@@ -59,7 +61,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="form form organism stable grouped fields with primary and secondary actions. form default forms forms" id="form">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h3>Form <span class="pill-count mono">form</span></h3>
+    <h4>Form <span class="pill-count mono">form</span></h4>
     <p class="hint">Grouped fields with primary and secondary actions.</p>
     <p class="hint mono">states: default · tags: form · Carbon: Form</p>
   </header>
@@ -75,7 +77,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="wizard wizard organism stable multi-step flow with progress and navigation. form, navigation step-1, step-2, step-3 forms forms" id="wizard">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h3>Wizard <span class="pill-count mono">wizard</span></h3>
+    <h4>Wizard <span class="pill-count mono">wizard</span></h4>
     <p class="hint">Multi-step flow with progress and navigation.</p>
     <p class="hint mono">states: step-1, step-2, step-3 · tags: form, navigation</p>
   </header>
@@ -99,7 +101,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="transfer-list transfer list organism stable move items between available and selected lists. form, data default forms forms" id="transfer-list">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h3>Transfer list <span class="pill-count mono">transfer-list</span></h3>
+    <h4>Transfer list <span class="pill-count mono">transfer-list</span></h4>
     <p class="hint">Move items between available and selected lists.</p>
     <p class="hint mono">states: default · tags: form, data</p>
   </header>
@@ -128,11 +130,11 @@
 <h3>Overlays <span class="pill-count">3</span></h3>
 <p class="hint">Modals and focus traps</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="modal modal organism stable focus-trapping dialog chrome for a single task. overlay, feedback open, closed overlays overlays" id="modal">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="modal modal organism stable dialog chrome for a single task (demo traps focus, escape closes, returns focus). overlay, feedback open, closed overlays overlays" id="modal">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h3>Modal <span class="pill-count mono">modal</span></h3>
-    <p class="hint">Focus-trapping dialog chrome for a single task.</p>
+    <h4>Modal <span class="pill-count mono">modal</span></h4>
+    <p class="hint">Dialog chrome for a single task (demo traps focus, Escape closes, returns focus).</p>
     <p class="hint mono">states: open, closed · tags: overlay, feedback · Carbon: Modal</p>
   </header>
   <p class="demo-label">demo</p>
@@ -151,7 +153,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="alert-dialog alert dialog organism stable confirm/destructive modal variant. overlay, feedback open overlays overlays" id="alert-dialog">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h3>Alert dialog <span class="pill-count mono">alert-dialog</span></h3>
+    <h4>Alert dialog <span class="pill-count mono">alert-dialog</span></h4>
     <p class="hint">Confirm/destructive modal variant.</p>
     <p class="hint mono">states: open · tags: overlay, feedback · Carbon: Modal</p>
   </header>
@@ -171,7 +173,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="command-palette command palette organism stable keyboard-first command search overlay. overlay, navigation closed, open overlays overlays" id="command-palette">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h3>Command palette <span class="pill-count mono">command-palette</span></h3>
+    <h4>Command palette <span class="pill-count mono">command-palette</span></h4>
     <p class="hint">Keyboard-first command search overlay.</p>
     <p class="hint mono">states: closed, open · tags: overlay, navigation</p>
   </header>
@@ -197,7 +199,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="data-table data table organism stable tabular data with selection, batch toolbar and expandable rows. data default, selected, expanded data-organisms data" id="data-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h3>Data table <span class="pill-count mono">data-table</span></h3>
+    <h4>Data table <span class="pill-count mono">data-table</span></h4>
     <p class="hint">Tabular data with selection, batch toolbar and expandable rows.</p>
     <p class="hint mono">states: default, selected, expanded · tags: data · Carbon: Data table</p>
   </header>
@@ -238,7 +240,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="page-header page header organism stable title, description and primary actions. chrome, page default chrome chrome &amp; shell" id="page-header">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>Page header <span class="pill-count mono">page-header</span></h3>
+    <h4>Page header <span class="pill-count mono">page-header</span></h4>
     <p class="hint">Title, description and primary actions.</p>
     <p class="hint mono">states: default · tags: chrome, page</p>
   </header>
@@ -257,7 +259,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-nav site nav organism stable brand + primary navigation list. chrome, navigation default chrome chrome &amp; shell" id="site-nav">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>Site nav <span class="pill-count mono">site-nav</span></h3>
+    <h4>Site nav <span class="pill-count mono">site-nav</span></h4>
     <p class="hint">Brand + primary navigation list.</p>
     <p class="hint mono">states: default · tags: chrome, navigation</p>
   </header>
@@ -276,7 +278,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-header ui shell header organism stable product header bar (carbon ui shell). chrome, shell default chrome chrome &amp; shell" id="ui-shell-header">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>UI shell header <span class="pill-count mono">ui-shell-header</span></h3>
+    <h4>UI shell header <span class="pill-count mono">ui-shell-header</span></h4>
     <p class="hint">Product header bar (Carbon UI shell).</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell header</p>
   </header>
@@ -292,7 +294,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-left-panel ui shell left panel organism stable side navigation panel for product ia. chrome, shell default chrome chrome &amp; shell" id="ui-shell-left-panel">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>UI shell left panel <span class="pill-count mono">ui-shell-left-panel</span></h3>
+    <h4>UI shell left panel <span class="pill-count mono">ui-shell-left-panel</span></h4>
     <p class="hint">Side navigation panel for product IA.</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell left panel</p>
   </header>
@@ -306,7 +308,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-right-panel ui shell right panel organism stable contextual right panel for details or filters. chrome, shell default chrome chrome &amp; shell" id="ui-shell-right-panel">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>UI shell right panel <span class="pill-count mono">ui-shell-right-panel</span></h3>
+    <h4>UI shell right panel <span class="pill-count mono">ui-shell-right-panel</span></h4>
     <p class="hint">Contextual right panel for details or filters.</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell right panel</p>
   </header>
@@ -321,7 +323,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell ui shell organism stable header + left panel + main composed shell. chrome, shell default chrome chrome &amp; shell" id="ui-shell">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>UI shell <span class="pill-count mono">ui-shell</span></h3>
+    <h4>UI shell <span class="pill-count mono">ui-shell</span></h4>
     <p class="hint">Header + left panel + main composed shell.</p>
     <p class="hint mono">states: default · tags: chrome, shell · Carbon: UI shell header</p>
   </header>
@@ -339,7 +341,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="consent consent banner organism stable tracking consent ui (kit primitive). compliance reject, accept, customize chrome chrome &amp; shell" id="consent">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>Consent banner <span class="pill-count mono">consent</span></h3>
+    <h4>Consent banner <span class="pill-count mono">consent</span></h4>
     <p class="hint">Tracking consent UI (kit primitive). <a class="k-link" href="/consent.html">Open full demo →</a></p>
     <p class="hint mono">states: reject, accept, customize · tags: compliance</p>
   </header>
@@ -350,7 +352,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-footer site footer organism stable footer with nav and legal links. chrome, page default chrome chrome &amp; shell" id="site-footer">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h3>Site footer <span class="pill-count mono">site-footer</span></h3>
+    <h4>Site footer <span class="pill-count mono">site-footer</span></h4>
     <p class="hint">Footer with nav and legal links.</p>
     <p class="hint mono">states: default · tags: chrome, page</p>
   </header>

@@ -12,10 +12,11 @@
 
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
@@ -30,14 +31,15 @@
           </div>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Templates</span></li></ol></nav>
       <header>
         <p class="eyebrow">Atomic design · template</p>
-        <h2>Templates</h2>
+        <h1>Templates</h1>
         <p class="lede">Page-level layouts that place organisms into structure — content is still placeholder.</p>
         <p class="hint mono"><span data-comp-count>10</span> components on this layer</p>
       </header>
@@ -45,7 +47,7 @@
         <label class="mono" for="comp-q">Filter</label>
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
-      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#layout-templates">Layout templates</a> <span class="mono">(5)</span></li>
 <li><a href="#flow-templates">Flow templates</a> <span class="mono">(3)</span></li>
@@ -58,7 +60,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="app-shell-template app shell template template stable signed-in chrome with side nav and main content region. layout, chrome default layout-templates layout templates" id="app-shell-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h3>App shell template <span class="pill-count mono">app-shell-template</span></h3>
+    <h4>App shell template <span class="pill-count mono">app-shell-template</span></h4>
     <p class="hint">Signed-in chrome with side nav and main content region.</p>
     <p class="hint mono">states: default · tags: layout, chrome</p>
   </header>
@@ -76,7 +78,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="dashboard-template dashboard template template stable header, sidebar, and metric/content grid for operational views. layout, data default layout-templates layout templates" id="dashboard-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h3>Dashboard template <span class="pill-count mono">dashboard-template</span></h3>
+    <h4>Dashboard template <span class="pill-count mono">dashboard-template</span></h4>
     <p class="hint">Header, sidebar, and metric/content grid for operational views.</p>
     <p class="hint mono">states: default · tags: layout, data</p>
   </header>
@@ -98,7 +100,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="settings-template settings template template stable secondary nav plus settings content column. layout, form default layout-templates layout templates" id="settings-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h3>Settings template <span class="pill-count mono">settings-template</span></h3>
+    <h4>Settings template <span class="pill-count mono">settings-template</span></h4>
     <p class="hint">Secondary nav plus settings content column.</p>
     <p class="hint mono">states: default · tags: layout, form</p>
   </header>
@@ -116,7 +118,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="listing-template listing template template stable filter bar over a results list or table region. layout, data default layout-templates layout templates" id="listing-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h3>Listing template <span class="pill-count mono">listing-template</span></h3>
+    <h4>Listing template <span class="pill-count mono">listing-template</span></h4>
     <p class="hint">Filter bar over a results list or table region.</p>
     <p class="hint mono">states: default · tags: layout, data</p>
   </header>
@@ -131,7 +133,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="detail-template detail template template stable page header, primary content, and contextual aside. layout, content default layout-templates layout templates" id="detail-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h3>Detail template <span class="pill-count mono">detail-template</span></h3>
+    <h4>Detail template <span class="pill-count mono">detail-template</span></h4>
     <p class="hint">Page header, primary content, and contextual aside.</p>
     <p class="hint mono">states: default · tags: layout, content</p>
   </header>
@@ -155,7 +157,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="flow-templates" data-filter-row="auth-template auth template template stable centered card frame for sign-in and recovery flows. layout, form default flow-templates flow templates" id="auth-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Flow templates · <span class="mono">stable</span></p>
-    <h3>Auth template <span class="pill-count mono">auth-template</span></h3>
+    <h4>Auth template <span class="pill-count mono">auth-template</span></h4>
     <p class="hint">Centered card frame for sign-in and recovery flows.</p>
     <p class="hint mono">states: default · tags: layout, form</p>
   </header>
@@ -173,7 +175,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="flow-templates" data-filter-row="wizard-template wizard template template stable multi-step frame with progress and action footer. layout, form default flow-templates flow templates" id="wizard-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Flow templates · <span class="mono">stable</span></p>
-    <h3>Wizard template <span class="pill-count mono">wizard-template</span></h3>
+    <h4>Wizard template <span class="pill-count mono">wizard-template</span></h4>
     <p class="hint">Multi-step frame with progress and action footer.</p>
     <p class="hint mono">states: default · tags: layout, form</p>
   </header>
@@ -189,7 +191,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="flow-templates" data-filter-row="checkout-template checkout template template stable purchase flow with summary aside and payment main. layout, form default flow-templates flow templates" id="checkout-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Flow templates · <span class="mono">stable</span></p>
-    <h3>Checkout template <span class="pill-count mono">checkout-template</span></h3>
+    <h4>Checkout template <span class="pill-count mono">checkout-template</span></h4>
     <p class="hint">Purchase flow with summary aside and payment main.</p>
     <p class="hint mono">states: default · tags: layout, form</p>
   </header>
@@ -212,7 +214,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="marketing-templates" data-filter-row="marketing-hero-template marketing hero template template stable full-bleed hero with supporting sections below. layout, marketing default marketing-templates marketing templates" id="marketing-hero-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Marketing templates · <span class="mono">stable</span></p>
-    <h3>Marketing hero template <span class="pill-count mono">marketing-hero-template</span></h3>
+    <h4>Marketing hero template <span class="pill-count mono">marketing-hero-template</span></h4>
     <p class="hint">Full-bleed hero with supporting sections below.</p>
     <p class="hint mono">states: default · tags: layout, marketing</p>
   </header>
@@ -230,7 +232,7 @@
 <article class="comp-card" data-comp-card data-layer="template" data-group="marketing-templates" data-filter-row="content-template content template template stable long-form reading layout with optional toc aside. layout, content default marketing-templates marketing templates" id="content-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Marketing templates · <span class="mono">stable</span></p>
-    <h3>Content template <span class="pill-count mono">content-template</span></h3>
+    <h4>Content template <span class="pill-count mono">content-template</span></h4>
     <p class="hint">Long-form reading layout with optional TOC aside.</p>
     <p class="hint mono">states: default · tags: layout, content</p>
   </header>

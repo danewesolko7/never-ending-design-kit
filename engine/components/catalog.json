@@ -850,7 +850,7 @@
       "name": "Modal",
       "layer": "organism",
       "status": "stable",
-      "summary": "Focus-trapping dialog chrome for a single task.",
+      "summary": "Dialog chrome for a single task (demo traps focus, Escape closes, returns focus).",
       "tags": [
         "overlay",
         "feedback"

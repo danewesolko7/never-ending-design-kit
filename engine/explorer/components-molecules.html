@@ -12,10 +12,11 @@
 
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
@@ -30,14 +31,15 @@
           </div>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Molecules</span></li></ol></nav>
       <header>
         <p class="eyebrow">Atomic design · molecule</p>
-        <h2>Molecules</h2>
+        <h1>Molecules</h1>
         <p class="lede">Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.</p>
         <p class="hint mono"><span data-comp-count>55</span> components on this layer</p>
       </header>
@@ -45,7 +47,7 @@
         <label class="mono" for="comp-q">Filter</label>
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
-      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#form-patterns">Form patterns</a> <span class="mono">(21)</span></li>
 <li><a href="#navigation">Navigation</a> <span class="mono">(11)</span></li>
@@ -60,7 +62,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="dropdown dropdown molecule stable custom single-select menu (vs native select). form closed, open form-patterns form patterns" id="dropdown">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Dropdown <span class="pill-count mono">dropdown</span></h3>
+    <h4>Dropdown <span class="pill-count mono">dropdown</span></h4>
     <p class="hint">Custom single-select menu (vs native Select).</p>
     <p class="hint mono">states: closed, open · tags: form · Carbon: Dropdown</p>
   </header>
@@ -78,7 +80,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="multiselect multiselect molecule stable select several values shown as tags. form empty, selected form-patterns form patterns" id="multiselect">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Multiselect <span class="pill-count mono">multiselect</span></h3>
+    <h4>Multiselect <span class="pill-count mono">multiselect</span></h4>
     <p class="hint">Select several values shown as tags.</p>
     <p class="hint mono">states: empty, selected · tags: form · Carbon: Multiselect</p>
   </header>
@@ -98,7 +100,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="file-uploader file uploader molecule stable choose files via input or drop zone chrome. form empty, selected form-patterns form patterns" id="file-uploader">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>File uploader <span class="pill-count mono">file-uploader</span></h3>
+    <h4>File uploader <span class="pill-count mono">file-uploader</span></h4>
     <p class="hint">Choose files via input or drop zone chrome.</p>
     <p class="hint mono">states: empty, selected · tags: form · Carbon: File uploader</p>
   </header>
@@ -114,7 +116,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="form-field form field molecule stable label + control + helper as one unit. form default form-patterns form patterns" id="form-field">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Form field <span class="pill-count mono">form-field</span></h3>
+    <h4>Form field <span class="pill-count mono">form-field</span></h4>
     <p class="hint">Label + control + helper as one unit.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -128,7 +130,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="search search molecule stable search field with submit (carbon search). form, navigation default form-patterns form patterns" id="search">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Search <span class="pill-count mono">search</span></h3>
+    <h4>Search <span class="pill-count mono">search</span></h4>
     <p class="hint">Search field with submit (Carbon Search).</p>
     <p class="hint mono">states: default · tags: form, navigation · Carbon: Search</p>
   </header>
@@ -142,7 +144,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="button-group button group molecule stable related actions in a row (button set). action default form-patterns form patterns" id="button-group">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Button group <span class="pill-count mono">button-group</span></h3>
+    <h4>Button group <span class="pill-count mono">button-group</span></h4>
     <p class="hint">Related actions in a row (Button set).</p>
     <p class="hint mono">states: default · tags: action · Carbon: Menu buttons</p>
   </header>
@@ -156,7 +158,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="choice-group choice group molecule stable fieldset of checkboxes or radios. form default form-patterns form patterns" id="choice-group">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Choice group <span class="pill-count mono">choice-group</span></h3>
+    <h4>Choice group <span class="pill-count mono">choice-group</span></h4>
     <p class="hint">Fieldset of checkboxes or radios.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -170,7 +172,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="combo-button combo button molecule stable primary action paired with a menu of related actions. action default, open form-patterns form patterns" id="combo-button">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Combo button <span class="pill-count mono">combo-button</span></h3>
+    <h4>Combo button <span class="pill-count mono">combo-button</span></h4>
     <p class="hint">Primary action paired with a menu of related actions.</p>
     <p class="hint mono">states: default, open · tags: action · Carbon: Menu buttons</p>
   </header>
@@ -189,7 +191,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="search-clearable search with clear molecule stable search field with an explicit clear control. form, navigation empty, filled form-patterns form patterns" id="search-clearable">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Search with clear <span class="pill-count mono">search-clearable</span></h3>
+    <h4>Search with clear <span class="pill-count mono">search-clearable</span></h4>
     <p class="hint">Search field with an explicit clear control.</p>
     <p class="hint mono">states: empty, filled · tags: form, navigation · Carbon: Search</p>
   </header>
@@ -204,7 +206,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="autocomplete autocomplete molecule stable combobox text field with filtered suggestions. form closed, open form-patterns form patterns" id="autocomplete">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Autocomplete <span class="pill-count mono">autocomplete</span></h3>
+    <h4>Autocomplete <span class="pill-count mono">autocomplete</span></h4>
     <p class="hint">Combobox text field with filtered suggestions.</p>
     <p class="hint mono">states: closed, open · tags: form · Carbon: Dropdown</p>
   </header>
@@ -223,7 +225,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="selectable-tile selectable tile molecule stable tile that toggles selected state. form, content unselected, selected form-patterns form patterns" id="selectable-tile">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Selectable tile <span class="pill-count mono">selectable-tile</span></h3>
+    <h4>Selectable tile <span class="pill-count mono">selectable-tile</span></h4>
     <p class="hint">Tile that toggles selected state.</p>
     <p class="hint mono">states: unselected, selected · tags: form, content · Carbon: Tile</p>
   </header>
@@ -239,7 +241,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="range-slider range slider molecule stable dual-thumb range selection (native pair). form default form-patterns form patterns" id="range-slider">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Range slider <span class="pill-count mono">range-slider</span></h3>
+    <h4>Range slider <span class="pill-count mono">range-slider</span></h4>
     <p class="hint">Dual-thumb range selection (native pair).</p>
     <p class="hint mono">states: default · tags: form · Carbon: Slider</p>
   </header>
@@ -254,7 +256,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="theme-toggle theme toggle molecule stable light/dark (or brand) theme switch. settings, chrome light, dark form-patterns form patterns" id="theme-toggle">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Theme toggle <span class="pill-count mono">theme-toggle</span></h3>
+    <h4>Theme toggle <span class="pill-count mono">theme-toggle</span></h4>
     <p class="hint">Light/dark (or brand) theme switch.</p>
     <p class="hint mono">states: light, dark · tags: settings, chrome</p>
   </header>
@@ -269,7 +271,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="fieldset fieldset molecule stable grouped related controls with a legend. form default form-patterns form patterns" id="fieldset">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Fieldset <span class="pill-count mono">fieldset</span></h3>
+    <h4>Fieldset <span class="pill-count mono">fieldset</span></h4>
     <p class="hint">Grouped related controls with a legend.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -283,7 +285,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="time-picker time picker molecule stable hour and minute selection for schedules. form, time default form-patterns form patterns" id="time-picker">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Time picker <span class="pill-count mono">time-picker</span></h3>
+    <h4>Time picker <span class="pill-count mono">time-picker</span></h4>
     <p class="hint">Hour and minute selection for schedules.</p>
     <p class="hint mono">states: default · tags: form, time · Carbon: Date picker</p>
   </header>
@@ -296,7 +298,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="color-picker color picker molecule stable native color input with hex readout. form default form-patterns form patterns" id="color-picker">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Color picker <span class="pill-count mono">color-picker</span></h3>
+    <h4>Color picker <span class="pill-count mono">color-picker</span></h4>
     <p class="hint">Native color input with hex readout.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -311,7 +313,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="stepper stepper molecule stable numeric increment/decrement control. form default form-patterns form patterns" id="stepper">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Stepper <span class="pill-count mono">stepper</span></h3>
+    <h4>Stepper <span class="pill-count mono">stepper</span></h4>
     <p class="hint">Numeric increment/decrement control.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -325,7 +327,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="calendar calendar molecule stable month grid for picking a single date. form, time default form-patterns form patterns" id="calendar">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Calendar <span class="pill-count mono">calendar</span></h3>
+    <h4>Calendar <span class="pill-count mono">calendar</span></h4>
     <p class="hint">Month grid for picking a single date.</p>
     <p class="hint mono">states: default · tags: form, time · Carbon: Date picker</p>
   </header>
@@ -344,7 +346,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="date-range date range molecule stable start and end date pair for filters and booking. form, time default form-patterns form patterns" id="date-range">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Date range <span class="pill-count mono">date-range</span></h3>
+    <h4>Date range <span class="pill-count mono">date-range</span></h4>
     <p class="hint">Start and end date pair for filters and booking.</p>
     <p class="hint mono">states: default · tags: form, time · Carbon: Date picker</p>
   </header>
@@ -358,7 +360,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="pin-input pin input molecule stable segmented one-time code / pin fields. form, security default form-patterns form patterns" id="pin-input">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>PIN input <span class="pill-count mono">pin-input</span></h3>
+    <h4>PIN input <span class="pill-count mono">pin-input</span></h4>
     <p class="hint">Segmented one-time code / PIN fields.</p>
     <p class="hint mono">states: default · tags: form, security</p>
   </header>
@@ -373,7 +375,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="phone-input phone input molecule stable country code plus telephone number field. form default form-patterns form patterns" id="phone-input">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
-    <h3>Phone input <span class="pill-count mono">phone-input</span></h3>
+    <h4>Phone input <span class="pill-count mono">phone-input</span></h4>
     <p class="hint">Country code plus telephone number field.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -398,7 +400,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="breadcrumb breadcrumb molecule stable hierarchy path with current page. navigation default navigation navigation" id="breadcrumb">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Breadcrumb <span class="pill-count mono">breadcrumb</span></h3>
+    <h4>Breadcrumb <span class="pill-count mono">breadcrumb</span></h4>
     <p class="hint">Hierarchy path with current page.</p>
     <p class="hint mono">states: default · tags: navigation · Carbon: Breadcrumb</p>
   </header>
@@ -411,7 +413,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="tabs tabs molecule stable organize related panels in one context. navigation selected navigation navigation" id="tabs">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Tabs <span class="pill-count mono">tabs</span></h3>
+    <h4>Tabs <span class="pill-count mono">tabs</span></h4>
     <p class="hint">Organize related panels in one context.</p>
     <p class="hint mono">states: selected · tags: navigation · Carbon: Tabs</p>
   </header>
@@ -431,7 +433,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="content-switcher content switcher molecule stable toggle between peer views in the same space. navigation selected navigation navigation" id="content-switcher">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Content switcher <span class="pill-count mono">content-switcher</span></h3>
+    <h4>Content switcher <span class="pill-count mono">content-switcher</span></h4>
     <p class="hint">Toggle between peer views in the same space.</p>
     <p class="hint mono">states: selected · tags: navigation · Carbon: Content switcher</p>
   </header>
@@ -446,7 +448,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="pagination pagination molecule stable page through large data sets with numbered pages. navigation, data default, active navigation navigation" id="pagination">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Pagination <span class="pill-count mono">pagination</span></h3>
+    <h4>Pagination <span class="pill-count mono">pagination</span></h4>
     <p class="hint">Page through large data sets with numbered pages.</p>
     <p class="hint mono">states: default, active · tags: navigation, data · Carbon: Pagination</p>
   </header>
@@ -467,7 +469,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="overflow-menu overflow menu molecule stable compact menu for secondary actions. action, navigation closed, open navigation navigation" id="overflow-menu">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Overflow menu <span class="pill-count mono">overflow-menu</span></h3>
+    <h4>Overflow menu <span class="pill-count mono">overflow-menu</span></h4>
     <p class="hint">Compact menu for secondary actions.</p>
     <p class="hint mono">states: closed, open · tags: action, navigation · Carbon: Menu buttons</p>
   </header>
@@ -484,7 +486,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="menu menu molecule stable list of interactive options (menu pattern). navigation, action default navigation navigation" id="menu">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Menu <span class="pill-count mono">menu</span></h3>
+    <h4>Menu <span class="pill-count mono">menu</span></h4>
     <p class="hint">List of interactive options (menu pattern).</p>
     <p class="hint mono">states: default · tags: navigation, action · Carbon: Menu</p>
   </header>
@@ -502,7 +504,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="toolbar toolbar molecule stable compact action strip for editing surfaces. action, chrome default navigation navigation" id="toolbar">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Toolbar <span class="pill-count mono">toolbar</span></h3>
+    <h4>Toolbar <span class="pill-count mono">toolbar</span></h4>
     <p class="hint">Compact action strip for editing surfaces.</p>
     <p class="hint mono">states: default · tags: action, chrome</p>
   </header>
@@ -519,7 +521,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="filter-bar filter bar molecule stable active filter chips with clear-all. navigation, form default navigation navigation" id="filter-bar">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Filter bar <span class="pill-count mono">filter-bar</span></h3>
+    <h4>Filter bar <span class="pill-count mono">filter-bar</span></h4>
     <p class="hint">Active filter chips with clear-all.</p>
     <p class="hint mono">states: default · tags: navigation, form</p>
   </header>
@@ -534,7 +536,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="bottom-nav bottom navigation molecule stable mobile primary navigation bar. navigation, chrome default navigation navigation" id="bottom-nav">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Bottom navigation <span class="pill-count mono">bottom-nav</span></h3>
+    <h4>Bottom navigation <span class="pill-count mono">bottom-nav</span></h4>
     <p class="hint">Mobile primary navigation bar.</p>
     <p class="hint mono">states: default · tags: navigation, chrome</p>
   </header>
@@ -549,7 +551,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="table-of-contents table of contents molecule stable in-page section links. navigation default navigation navigation" id="table-of-contents">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Table of contents <span class="pill-count mono">table-of-contents</span></h3>
+    <h4>Table of contents <span class="pill-count mono">table-of-contents</span></h4>
     <p class="hint">In-page section links.</p>
     <p class="hint mono">states: default · tags: navigation</p>
   </header>
@@ -565,7 +567,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="language-selector language selector molecule stable locale switcher control. navigation, chrome default navigation navigation" id="language-selector">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
-    <h3>Language selector <span class="pill-count mono">language-selector</span></h3>
+    <h4>Language selector <span class="pill-count mono">language-selector</span></h4>
     <p class="hint">Locale switcher control.</p>
     <p class="hint mono">states: default · tags: navigation, chrome</p>
   </header>
@@ -584,7 +586,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="toggletip toggletip molecule stable disclosure tip that can hold interactive content. feedback closed, open disclosure disclosure" id="toggletip">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
-    <h3>Toggletip <span class="pill-count mono">toggletip</span></h3>
+    <h4>Toggletip <span class="pill-count mono">toggletip</span></h4>
     <p class="hint">Disclosure tip that can hold interactive content.</p>
     <p class="hint mono">states: closed, open · tags: feedback · Carbon: Toggletip</p>
   </header>
@@ -600,7 +602,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="popover popover molecule stable floating layer for extra context or actions. feedback, overlay closed, open disclosure disclosure" id="popover">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
-    <h3>Popover <span class="pill-count mono">popover</span></h3>
+    <h4>Popover <span class="pill-count mono">popover</span></h4>
     <p class="hint">Floating layer for extra context or actions.</p>
     <p class="hint mono">states: closed, open · tags: feedback, overlay · Carbon: Popover</p>
   </header>
@@ -618,7 +620,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="accordion accordion molecule stable stacked headers that reveal sections. disclosure collapsed, expanded disclosure disclosure" id="accordion">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
-    <h3>Accordion <span class="pill-count mono">accordion</span></h3>
+    <h4>Accordion <span class="pill-count mono">accordion</span></h4>
     <p class="hint">Stacked headers that reveal sections.</p>
     <p class="hint mono">states: collapsed, expanded · tags: disclosure · Carbon: Accordion</p>
   </header>
@@ -636,7 +638,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="drawer drawer molecule stable slide-over panel for filters or details. navigation, overlay closed, open disclosure disclosure" id="drawer">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
-    <h3>Drawer <span class="pill-count mono">drawer</span></h3>
+    <h4>Drawer <span class="pill-count mono">drawer</span></h4>
     <p class="hint">Slide-over panel for filters or details.</p>
     <p class="hint mono">states: closed, open · tags: navigation, overlay</p>
   </header>
@@ -656,7 +658,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="context-menu context menu molecule stable right-click or long-press action menu. overlay, action closed, open disclosure disclosure" id="context-menu">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
-    <h3>Context menu <span class="pill-count mono">context-menu</span></h3>
+    <h4>Context menu <span class="pill-count mono">context-menu</span></h4>
     <p class="hint">Right-click or long-press action menu.</p>
     <p class="hint mono">states: closed, open · tags: overlay, action · Carbon: Menu</p>
   </header>
@@ -678,7 +680,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline status messages (info/success/warning/error). feedback info, success, warning, error feedback-molecules feedback" id="notification">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
-    <h3>Notification <span class="pill-count mono">notification</span></h3>
+    <h4>Notification <span class="pill-count mono">notification</span></h4>
     <p class="hint">Inline status messages (info/success/warning/error).</p>
     <p class="hint mono">states: info, success, warning, error · tags: feedback · Carbon: Notification</p>
   </header>
@@ -693,7 +695,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="progress-indicator progress indicator molecule stable steps in a linear multistep flow. navigation, feedback complete, current, future feedback-molecules feedback" id="progress-indicator">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
-    <h3>Progress indicator <span class="pill-count mono">progress-indicator</span></h3>
+    <h4>Progress indicator <span class="pill-count mono">progress-indicator</span></h4>
     <p class="hint">Steps in a linear multistep flow.</p>
     <p class="hint mono">states: complete, current, future · tags: navigation, feedback · Carbon: Progress indicator</p>
   </header>
@@ -708,7 +710,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="toast toast molecule stable transient toast messages with dismiss (carbon notification toast). feedback info, success, error feedback-molecules feedback" id="toast">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
-    <h3>Toast <span class="pill-count mono">toast</span></h3>
+    <h4>Toast <span class="pill-count mono">toast</span></h4>
     <p class="hint">Transient toast messages with dismiss (Carbon notification toast).</p>
     <p class="hint mono">states: info, success, error · tags: feedback · Carbon: Notification</p>
   </header>
@@ -732,7 +734,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="callout callout molecule stable inline highlighted guidance block. content, feedback default feedback-molecules feedback" id="callout">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
-    <h3>Callout <span class="pill-count mono">callout</span></h3>
+    <h4>Callout <span class="pill-count mono">callout</span></h4>
     <p class="hint">Inline highlighted guidance block.</p>
     <p class="hint mono">states: default · tags: content, feedback</p>
   </header>
@@ -746,7 +748,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="banner banner molecule stable site-wide or page banner for announcements. feedback, chrome info, warn feedback-molecules feedback" id="banner">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
-    <h3>Banner <span class="pill-count mono">banner</span></h3>
+    <h4>Banner <span class="pill-count mono">banner</span></h4>
     <p class="hint">Site-wide or page banner for announcements.</p>
     <p class="hint mono">states: info, warn · tags: feedback, chrome</p>
   </header>
@@ -768,7 +770,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="tile tile molecule stable flexible content container; optional clickable. content, layout default, clickable data-molecules data display" id="tile">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Tile <span class="pill-count mono">tile</span></h3>
+    <h4>Tile <span class="pill-count mono">tile</span></h4>
     <p class="hint">Flexible content container; optional clickable.</p>
     <p class="hint mono">states: default, clickable · tags: content, layout · Carbon: Tile</p>
   </header>
@@ -782,7 +784,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="contained-list contained list molecule stable related items in a bordered list. content, data default data-molecules data display" id="contained-list">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Contained list <span class="pill-count mono">contained-list</span></h3>
+    <h4>Contained list <span class="pill-count mono">contained-list</span></h4>
     <p class="hint">Related items in a bordered list.</p>
     <p class="hint mono">states: default · tags: content, data · Carbon: Contained list</p>
   </header>
@@ -797,7 +799,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="structured-list structured list molecule stable term/definition style rows for scanning. content, data default data-molecules data display" id="structured-list">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Structured list <span class="pill-count mono">structured-list</span></h3>
+    <h4>Structured list <span class="pill-count mono">structured-list</span></h4>
     <p class="hint">Term/definition style rows for scanning.</p>
     <p class="hint mono">states: default · tags: content, data · Carbon: Structured list</p>
   </header>
@@ -813,7 +815,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="tree-view tree view molecule stable hierarchical nested navigation. navigation, data collapsed, expanded data-molecules data display" id="tree-view">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Tree view <span class="pill-count mono">tree-view</span></h3>
+    <h4>Tree view <span class="pill-count mono">tree-view</span></h4>
     <p class="hint">Hierarchical nested navigation.</p>
     <p class="hint mono">states: collapsed, expanded · tags: navigation, data · Carbon: Tree view</p>
   </header>
@@ -832,7 +834,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="empty-state empty state molecule stable placeholder when a list or view has no items. content, feedback default data-molecules data display" id="empty-state">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Empty state <span class="pill-count mono">empty-state</span></h3>
+    <h4>Empty state <span class="pill-count mono">empty-state</span></h4>
     <p class="hint">Placeholder when a list or view has no items.</p>
     <p class="hint mono">states: default · tags: content, feedback</p>
   </header>
@@ -847,7 +849,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="timeline timeline molecule stable chronological event list. content, data default data-molecules data display" id="timeline">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Timeline <span class="pill-count mono">timeline</span></h3>
+    <h4>Timeline <span class="pill-count mono">timeline</span></h4>
     <p class="hint">Chronological event list.</p>
     <p class="hint mono">states: default · tags: content, data</p>
   </header>
@@ -862,7 +864,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="media-object media object molecule stable thumbnail beside title and supporting text. content default data-molecules data display" id="media-object">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Media object <span class="pill-count mono">media-object</span></h3>
+    <h4>Media object <span class="pill-count mono">media-object</span></h4>
     <p class="hint">Thumbnail beside title and supporting text.</p>
     <p class="hint mono">states: default · tags: content</p>
   </header>
@@ -878,7 +880,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="figure figure molecule stable image or media with caption. content default data-molecules data display" id="figure">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Figure <span class="pill-count mono">figure</span></h3>
+    <h4>Figure <span class="pill-count mono">figure</span></h4>
     <p class="hint">Image or media with caption.</p>
     <p class="hint mono">states: default · tags: content</p>
   </header>
@@ -892,7 +894,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="chat-bubble chat bubble molecule stable message bubble for conversational ui. content peer, self data-molecules data display" id="chat-bubble">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Chat bubble <span class="pill-count mono">chat-bubble</span></h3>
+    <h4>Chat bubble <span class="pill-count mono">chat-bubble</span></h4>
     <p class="hint">Message bubble for conversational UI.</p>
     <p class="hint mono">states: peer, self · tags: content</p>
   </header>
@@ -906,7 +908,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="comment comment molecule stable threaded comment with avatar and actions. content default data-molecules data display" id="comment">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Comment <span class="pill-count mono">comment</span></h3>
+    <h4>Comment <span class="pill-count mono">comment</span></h4>
     <p class="hint">Threaded comment with avatar and actions.</p>
     <p class="hint mono">states: default · tags: content</p>
   </header>
@@ -924,7 +926,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="stat stat molecule stable key metric with label. content, data default data-molecules data display" id="stat">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Stat <span class="pill-count mono">stat</span></h3>
+    <h4>Stat <span class="pill-count mono">stat</span></h4>
     <p class="hint">Key metric with label.</p>
     <p class="hint mono">states: default · tags: content, data</p>
   </header>
@@ -938,7 +940,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="carousel carousel molecule stable horizontal slides with previous/next controls. content, media slide data-molecules data display" id="carousel">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Carousel <span class="pill-count mono">carousel</span></h3>
+    <h4>Carousel <span class="pill-count mono">carousel</span></h4>
     <p class="hint">Horizontal slides with previous/next controls.</p>
     <p class="hint mono">states: slide · tags: content, media</p>
   </header>
@@ -961,7 +963,7 @@
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="splitter splitter molecule stable resizable dual-pane layout divider. layout, chrome default data-molecules data display" id="splitter">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
-    <h3>Splitter <span class="pill-count mono">splitter</span></h3>
+    <h4>Splitter <span class="pill-count mono">splitter</span></h4>
     <p class="hint">Resizable dual-pane layout divider.</p>
     <p class="hint mono">states: default · tags: layout, chrome</p>
   </header>
