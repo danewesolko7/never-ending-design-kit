@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atoms · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
+  <script src="/js/components.js" defer></script>
+  <script src="/js/components-live.js" defer></script>
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/components.html" aria-current="true">Components</a>
+          <div class="subnav" role="group" aria-label="Atomic design">
+          <a class="subnav__link" href="/components.html">Overview</a>
+          <a class="subnav__link" href="/components-atoms.html" aria-current="page">Atoms</a>
+          <a class="subnav__link" href="/components-molecules.html">Molecules</a>
+          <a class="subnav__link" href="/components-organisms.html">Organisms</a>
+          <a class="subnav__link" href="/components-templates.html">Templates</a>
+          <a class="subnav__link" href="/components-pages.html">Pages</a>
+          </div>
+          <a class="nav" href="/jurisdictions.html">Compliance</a>
+      </nav>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>.</p>
+    </aside>
+    <main class="main">
+
+      <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Atoms</span></li></ol></nav>
+      <header>
+        <p class="eyebrow">Atomic design · atom</p>
+        <h2>Atoms</h2>
+        <p class="lede">Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.</p>
+        <p class="hint mono"><span data-comp-count>41</span> components on this layer</p>
+      </header>
+      <div class="toolbar">
+        <label class="mono" for="comp-q">Filter</label>
+        <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
+      </div>
+      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
+<li><a href="#actions">Actions</a> <span class="mono">(6)</span></li>
+<li><a href="#form-controls">Form controls</a> <span class="mono">(15)</span></li>
+<li><a href="#status">Status &amp; labels</a> <span class="mono">(5)</span></li>
+<li><a href="#content">Content</a> <span class="mono">(8)</span></li>
+<li><a href="#feedback-atoms">Feedback</a> <span class="mono">(7)</span></li>
+</ul></div>
+<section class="section ia-group" id="actions">
+<h3>Actions <span class="pill-count">6</span></h3>
+<p class="hint">Triggers and navigational text</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="button button atom stable primary actions with secondary, tertiary, ghost and danger variants. action, form primary, secondary, tertiary, ghost, danger, disabled actions actions" id="button">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h3>Button <span class="pill-count mono">button</span></h3>
+    <p class="hint">Primary actions with secondary, tertiary, ghost and danger variants.</p>
+    <p class="hint mono">states: primary, secondary, tertiary, ghost, danger, disabled · tags: action, form · Carbon: Button</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo k-btn-group">
+<button type="button" class="k-btn">Primary</button>
+<button type="button" class="k-btn k-btn--secondary">Secondary</button>
+<button type="button" class="k-btn k-btn--tertiary">Tertiary</button>
+<button type="button" class="k-btn k-btn--ghost">Ghost</button>
+<button type="button" class="k-btn k-btn--danger">Danger</button>
+<button type="button" class="k-btn" disabled>Disabled</button>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="link link atom stable inline navigational text link. navigation, inline default, hover, focus actions actions" id="link">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h3>Link <span class="pill-count mono">link</span></h3>
+    <p class="hint">Inline navigational text link.</p>
+    <p class="hint mono">states: default, hover, focus · tags: navigation, inline · Carbon: Link</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p>Read the <a class="k-link" href="#demo">usage guidelines</a>.</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="icon-button icon button atom stable icon-only control with accessible name. action default, pressed actions actions" id="icon-button">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h3>Icon button <span class="pill-count mono">icon-button</span></h3>
+    <p class="hint">Icon-only control with accessible name.</p>
+    <p class="hint mono">states: default, pressed · tags: action</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;gap:0.5rem">
+<button type="button" class="k-icon-btn" aria-label="Settings">⚙</button>
+<span class="k-icon-wrap"><button type="button" class="k-icon-btn" aria-label="Notifications">🔔</button><span class="k-badge-count">3</span></span>
+<button type="button" class="k-icon-btn" aria-pressed="true" aria-label="Favorite">★</button>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="skip-link skip link atom stable skip to main content (focus to reveal). navigation, a11y hidden, focused actions actions" id="skip-link">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h3>Skip link <span class="pill-count mono">skip-link</span></h3>
+    <p class="hint">Skip to main content (focus to reveal).</p>
+    <p class="hint mono">states: hidden, focused · tags: navigation, a11y</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="position:relative;min-height:3rem">
+<a class="k-skip" href="#main-demo">Skip to main content</a>
+<p class="k-helper" id="main-demo" tabindex="-1">Tab here from the skip link target. Focus the link above to see it.</p>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="copy-button copy button atom stable copies a value to the clipboard with confirmation. action, developer idle, copied actions actions" id="copy-button">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h3>Copy button <span class="pill-count mono">copy-button</span></h3>
+    <p class="hint">Copies a value to the clipboard with confirmation.</p>
+    <p class="hint mono">states: idle, copied · tags: action, developer</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-copy" data-copy>
+<code class="k-code-inline" data-copy-value>npm install kit</code>
+<button type="button" class="k-btn k-btn--secondary k-btn--sm" data-copy-btn>Copy</button>
+<span class="k-helper" data-copy-status aria-live="polite"></span>
+</div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="fab floating action button atom stable primary circular action for a view. action default actions actions" id="fab">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h3>Floating action button <span class="pill-count mono">fab</span></h3>
+    <p class="hint">Primary circular action for a view.</p>
+    <p class="hint mono">states: default · tags: action</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-fab-demo">
+<button type="button" class="k-fab" aria-label="Create">+</button>
+</div></div></div>
+</article>
+</div></section>
+<section class="section ia-group" id="form-controls">
+<h3>Form controls <span class="pill-count">15</span></h3>
+<p class="hint">Inputs and binary choices</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="label label atom stable visible label associated via for/id. form default form-controls form controls" id="label">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Label <span class="pill-count mono">label</span></h3>
+    <p class="hint">Visible label associated via for/id.</p>
+    <p class="hint mono">states: default · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-label-input">Email</label>
+<input class="k-input" id="demo-label-input" type="email" autocomplete="email"></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="helper-text helper text atom stable hint or error text under a field. form hint, error form-controls form controls" id="helper-text">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Helper text <span class="pill-count mono">helper-text</span></h3>
+    <p class="hint">Hint or error text under a field.</p>
+    <p class="hint mono">states: hint, error · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-help">Password</label>
+<input class="k-input" id="demo-help" type="password" autocomplete="new-password">
+<span class="k-helper">At least 12 characters.</span>
+<span class="k-helper k-helper--error">Passwords do not match.</span></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="text-input text input atom stable single-line free-form text. form default, focus, invalid form-controls form controls" id="text-input">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Text input <span class="pill-count mono">text-input</span></h3>
+    <p class="hint">Single-line free-form text.</p>
+    <p class="hint mono">states: default, focus, invalid · tags: form · Carbon: Text input</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-text">Name</label>
+<input class="k-input" id="demo-text" type="text" autocomplete="name"></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="textarea text area atom stable multi-line free-form text. form default, focus form-controls form controls" id="textarea">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Text area <span class="pill-count mono">textarea</span></h3>
+    <p class="hint">Multi-line free-form text.</p>
+    <p class="hint mono">states: default, focus · tags: form · Carbon: Text input</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-ta">Message</label>
+<textarea class="k-textarea" id="demo-ta" rows="3"></textarea></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="number-input number input atom stable numeric value with increment controls. form default, step form-controls form controls" id="number-input">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Number input <span class="pill-count mono">number-input</span></h3>
+    <p class="hint">Numeric value with increment controls.</p>
+    <p class="hint mono">states: default, step · tags: form · Carbon: Number input</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-num">Quantity</label>
+<div class="k-number-wrap">
+<input class="k-number" id="demo-num" type="number" value="3" min="0">
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-num-delta="-1" aria-label="Decrease">−</button>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-num-delta="1" aria-label="Increase">+</button>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="checkbox checkbox atom stable multi-select binary choice. form unchecked, checked form-controls form controls" id="checkbox">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Checkbox <span class="pill-count mono">checkbox</span></h3>
+    <p class="hint">Multi-select binary choice.</p>
+    <p class="hint mono">states: unchecked, checked · tags: form · Carbon: Checkbox</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-check"><input type="checkbox" checked> Subscribe</label></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="radio radio button atom stable single choice in a mutually exclusive group. form unchecked, checked form-controls form controls" id="radio">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Radio button <span class="pill-count mono">radio</span></h3>
+    <p class="hint">Single choice in a mutually exclusive group.</p>
+    <p class="hint mono">states: unchecked, checked · tags: form · Carbon: Radio button</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo">
+<label class="k-radio"><input type="radio" name="demo-r" checked> Option A</label>
+<label class="k-radio"><input type="radio" name="demo-r"> Option B</label></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="toggle toggle atom stable on/off switch for a setting. form, settings off, on form-controls form controls" id="toggle">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Toggle <span class="pill-count mono">toggle</span></h3>
+    <p class="hint">On/off switch for a setting.</p>
+    <p class="hint mono">states: off, on · tags: form, settings · Carbon: Toggle</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-toggle">
+<input type="checkbox" role="switch" aria-checked="false">
+<span class="k-toggle__track"><span class="k-toggle__thumb"></span></span>
+Dark preview</label></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="select select atom stable native single-select from a list. form default, focus form-controls form controls" id="select">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Select <span class="pill-count mono">select</span></h3>
+    <p class="hint">Native single-select from a list.</p>
+    <p class="hint mono">states: default, focus · tags: form · Carbon: Select</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-sel">Region</label>
+<select class="k-select" id="demo-sel"><option>North</option><option>South</option><option>East</option></select></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="slider slider atom stable continuous value within a range. form default form-controls form controls" id="slider">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Slider <span class="pill-count mono">slider</span></h3>
+    <p class="hint">Continuous value within a range.</p>
+    <p class="hint mono">states: default · tags: form · Carbon: Slider</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-slider">
+<label class="k-label" for="demo-slider">Opacity <span data-slider-val>40</span>%</label>
+<input id="demo-slider" type="range" min="0" max="100" value="40" data-slider></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="date-picker date picker atom stable native date input (calendar ui is browser-native for now). form single form-controls form controls" id="date-picker">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Date picker <span class="pill-count mono">date-picker</span></h3>
+    <p class="hint">Native date input (calendar UI is browser-native for now).</p>
+    <p class="hint mono">states: single · tags: form · Carbon: Date picker</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:1rem">
+<div class="k-field"><label class="k-label" for="demo-date">Start date</label>
+<input class="k-input k-date" id="demo-date" type="date"></div>
+<div class="k-field"><label class="k-label" for="demo-time">Time</label>
+<input class="k-input k-time" id="demo-time" type="time"></div>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="password-input password input atom stable password field with show/hide control and helper text. form hidden, visible form-controls form controls" id="password-input">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Password input <span class="pill-count mono">password-input</span></h3>
+    <p class="hint">Password field with show/hide control and helper text.</p>
+    <p class="hint mono">states: hidden, visible · tags: form · Carbon: Text input</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field"><label class="k-label" for="demo-pw">Password</label>
+<div class="k-password-wrap">
+<input class="k-input" id="demo-pw" type="password" autocomplete="new-password" data-password>
+<button type="button" class="k-btn k-btn--ghost k-btn--sm" data-password-toggle>Show</button>
+</div>
+<span class="k-helper">At least 12 characters.</span></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="rating rating atom stable star rating input. form 0, 1, 2, 3, 4, 5 form-controls form controls" id="rating">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Rating <span class="pill-count mono">rating</span></h3>
+    <p class="hint">Star rating input.</p>
+    <p class="hint mono">states: 0, 1, 2, 3, 4, 5 · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-rating" role="radiogroup" aria-label="Rating" data-rating>
+<button type="button" role="radio" aria-checked="false" data-star="1" aria-label="1 star">★</button>
+<button type="button" role="radio" aria-checked="false" data-star="2" aria-label="2 stars">★</button>
+<button type="button" role="radio" aria-checked="true" data-star="3" aria-label="3 stars" class="is-on">★</button>
+<button type="button" role="radio" aria-checked="false" data-star="4" aria-label="4 stars">★</button>
+<button type="button" role="radio" aria-checked="false" data-star="5" aria-label="5 stars">★</button>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="color-swatch color swatch atom stable swatch picker for brand or theme colours. form selected form-controls form controls" id="color-swatch">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Color swatch <span class="pill-count mono">color-swatch</span></h3>
+    <p class="hint">Swatch picker for brand or theme colours.</p>
+    <p class="hint mono">states: selected · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-swatch-picker" role="radiogroup" aria-label="Accent" data-swatches>
+<button type="button" role="radio" aria-checked="true" style="background:#1f4d3a" aria-label="Forest"></button>
+<button type="button" role="radio" aria-checked="false" style="background:#0b4f8a" aria-label="Ocean"></button>
+<button type="button" role="radio" aria-checked="false" style="background:#8a4b12" aria-label="Clay"></button>
+<button type="button" role="radio" aria-checked="false" style="background:#16191d" aria-label="Ink"></button>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="inline-error inline error atom stable field-level validation message for errors. form, feedback error form-controls form controls" id="inline-error">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
+    <h3>Inline error <span class="pill-count mono">inline-error</span></h3>
+    <p class="hint">Field-level validation message for errors.</p>
+    <p class="hint mono">states: error · tags: form, feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field">
+<label class="k-label" for="demo-ie">Email</label>
+<input class="k-input k-input--error" id="demo-ie" type="email" value="not-an-email" aria-invalid="true" aria-describedby="demo-ie-err">
+<span class="k-helper k-helper--error" id="demo-ie-err" role="alert">Enter a valid email address.</span>
+</div></div></div>
+</article>
+</div></section>
+<section class="section ia-group" id="status">
+<h3>Status &amp; labels <span class="pill-count">5</span></h3>
+<p class="hint">Tags, badges, AI markers</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="tag tag atom stable labels for categories and filters (carbon tag). status, filter default, accent, filter status status &amp; labels" id="tag">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
+    <h3>Tag <span class="pill-count mono">tag</span></h3>
+    <p class="hint">Labels for categories and filters (Carbon Tag).</p>
+    <p class="hint mono">states: default, accent, filter · tags: status, filter · Carbon: Tag</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo k-btn-group">
+<span class="k-tag">Design</span>
+<span class="k-tag k-tag--accent">Stable</span>
+<span class="k-tag k-tag--filter">Filterable <button type="button" class="k-tag__close" aria-label="Remove filter">×</button></span>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="ai-label ai label atom stable marks ai-generated or ai-assisted content for transparency. ai, status default status status &amp; labels" id="ai-label">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
+    <h3>AI label <span class="pill-count mono">ai-label</span></h3>
+    <p class="hint">Marks AI-generated or AI-assisted content for transparency.</p>
+    <p class="hint mono">states: default · tags: ai, status · Carbon: AI label</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+<span class="k-ai-label">AI generated</span>
+<span class="k-ai-label" title="Model assisted this copy">AI assisted</span>
+<p class="k-helper" style="margin:0;width:100%">Use on content the model wrote or heavily edited.</p>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="avatar avatar atom stable user or entity avatar with initials or image. status, chrome sm, md, lg status status &amp; labels" id="avatar">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
+    <h3>Avatar <span class="pill-count mono">avatar</span></h3>
+    <p class="hint">User or entity avatar with initials or image.</p>
+    <p class="hint mono">states: sm, md, lg · tags: status, chrome</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;gap:0.75rem;align-items:center">
+<span class="k-avatar k-avatar--sm" aria-hidden="true">A</span>
+<span class="k-avatar" aria-label="Alex Rivera">AR</span>
+<span class="k-avatar k-avatar--lg" aria-label="Team">T</span>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="avatar-group avatar group atom stable stacked avatars for collaborators. status, chrome default status status &amp; labels" id="avatar-group">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
+    <h3>Avatar group <span class="pill-count mono">avatar-group</span></h3>
+    <p class="hint">Stacked avatars for collaborators.</p>
+    <p class="hint mono">states: default · tags: status, chrome</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-avatar-group" aria-label="3 collaborators">
+<span class="k-avatar" aria-hidden="true">AR</span>
+<span class="k-avatar" aria-hidden="true">BK</span>
+<span class="k-avatar" aria-hidden="true">+2</span>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="badge-count badge count atom stable numeric notification badge. status default status status &amp; labels" id="badge-count">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
+    <h3>Badge count <span class="pill-count mono">badge-count</span></h3>
+    <p class="hint">Numeric notification badge.</p>
+    <p class="hint mono">states: default · tags: status</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><span class="k-icon-wrap"><button type="button" class="k-icon-btn" aria-label="Inbox, 12 unread">✉</button><span class="k-badge-count">12</span></span></div>
+</div>
+</article>
+</div></section>
+<section class="section ia-group" id="content">
+<h3>Content <span class="pill-count">8</span></h3>
+<p class="hint">Type, lists, code, dividers</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="heading heading atom stable display / section / subsection type roles. type h1, h2, h3 content content" id="heading">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>Heading <span class="pill-count mono">heading</span></h3>
+    <p class="hint">Display / section / subsection type roles.</p>
+    <p class="hint mono">states: h1, h2, h3 · tags: type</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo">
+<p class="k-heading k-heading--h1">Display heading</p>
+<p class="k-heading k-heading--h2">Section heading</p>
+<p class="k-heading k-heading--h3">Subsection</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="divider divider atom stable horizontal rule separating content. layout default content content" id="divider">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>Divider <span class="pill-count mono">divider</span></h3>
+    <p class="hint">Horizontal rule separating content.</p>
+    <p class="hint mono">states: default · tags: layout</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p>Above</p><hr class="k-divider"><p>Below</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="list list atom stable ordered and unordered lists for related content. content unordered, ordered content content" id="list">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>List <span class="pill-count mono">list</span></h3>
+    <p class="hint">Ordered and unordered lists for related content.</p>
+    <p class="hint mono">states: unordered, ordered · tags: content · Carbon: List</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo">
+<ul class="k-list k-list--unordered"><li>Research</li><li>Direction</li><li>Systems</li></ul>
+<ol class="k-list k-list--ordered"><li>Brief</li><li>Build</li><li>Ship</li></ol></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="code-snippet code snippet atom stable copyable code string or block. content, developer single, multi content content" id="code-snippet">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>Code snippet <span class="pill-count mono">code-snippet</span></h3>
+    <p class="hint">Copyable code string or block.</p>
+    <p class="hint mono">states: single, multi · tags: content, developer · Carbon: Code snippet</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-code-wrap">
+<pre class="k-code" id="demo-code">studio explore --port 8765</pre>
+<button type="button" class="k-btn k-btn--sm" data-copy="#demo-code">Copy</button>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="kbd keyboard shortcut atom stable keyboard key affordance for shortcuts. content, developer default content content" id="kbd">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>Keyboard shortcut <span class="pill-count mono">kbd</span></h3>
+    <p class="hint">Keyboard key affordance for shortcuts.</p>
+    <p class="hint mono">states: default · tags: content, developer</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p>Save with <kbd class="k-kbd">⌘</kbd> <kbd class="k-kbd">S</kbd></p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="vertical-divider vertical divider atom stable inline vertical rule for toolbars. layout default content content" id="vertical-divider">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>Vertical divider <span class="pill-count mono">vertical-divider</span></h3>
+    <p class="hint">Inline vertical rule for toolbars.</p>
+    <p class="hint mono">states: default · tags: layout</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;align-items:center">
+<button type="button" class="k-btn k-btn--sm">Cut</button>
+<hr class="k-divider--vert">
+<button type="button" class="k-btn k-btn--sm">Copy</button>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="aspect-ratio aspect ratio atom stable media frame locked to a ratio. layout, content 16:9 content content" id="aspect-ratio">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>Aspect ratio <span class="pill-count mono">aspect-ratio</span></h3>
+    <p class="hint">Media frame locked to a ratio.</p>
+    <p class="hint mono">states: 16:9 · tags: layout, content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-aspect" style="--k-aspect:16/9">16:9 media</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="image image atom stable content image with alt text and optional caption pairing. content, media default content content" id="image">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h3>Image <span class="pill-count mono">image</span></h3>
+    <p class="hint">Content image with alt text and optional caption pairing.</p>
+    <p class="hint mono">states: default · tags: content, media</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><img class="k-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect fill='%23d6d3d1' width='320' height='180'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2357534e' font-family='sans-serif' font-size='16'%3EProduct photo%3C/text%3E%3C/svg%3E" alt="Product photo placeholder" width="320" height="180"></div></div>
+</article>
+</div></section>
+<section class="section ia-group" id="feedback-atoms">
+<h3>Feedback <span class="pill-count">7</span></h3>
+<p class="hint">Loading, skeleton, tooltip, progress</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="loading loading atom stable centered spinner while a process runs. feedback default, large feedback-atoms feedback" id="loading">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Loading <span class="pill-count mono">loading</span></h3>
+    <p class="hint">Centered spinner while a process runs.</p>
+    <p class="hint mono">states: default, large · tags: feedback · Carbon: Loading</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-loading" role="status"><span class="k-spinner" aria-hidden="true"></span> Loading…</div>
+<div class="k-loading k-loading--lg" role="status"><span class="k-spinner" aria-hidden="true"></span></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="inline-loading inline loading atom stable compact in-flow progress feedback. feedback active, finished feedback-atoms feedback" id="inline-loading">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Inline loading <span class="pill-count mono">inline-loading</span></h3>
+    <p class="hint">Compact in-flow progress feedback.</p>
+    <p class="hint mono">states: active, finished · tags: feedback · Carbon: Inline loading</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-inline-loading" role="status"><span class="k-spinner" aria-hidden="true"></span> Submitting…</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="skeleton skeleton atom stable placeholder shimmer for loading content. feedback line, block feedback-atoms feedback" id="skeleton">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Skeleton <span class="pill-count mono">skeleton</span></h3>
+    <p class="hint">Placeholder shimmer for loading content.</p>
+    <p class="hint mono">states: line, block · tags: feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:.5rem;max-width:22rem" aria-busy="true" aria-live="polite">
+<span class="k-skeleton" style="width:40%"></span>
+<span class="k-skeleton" style="width:100%"></span>
+<span class="k-skeleton" style="width:85%"></span>
+<span class="k-skeleton k-skeleton--block"></span>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="tooltip tooltip atom stable nonessential hint on hover/focus. feedback default feedback-atoms feedback" id="tooltip">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Tooltip <span class="pill-count mono">tooltip</span></h3>
+    <p class="hint">Nonessential hint on hover/focus.</p>
+    <p class="hint mono">states: default · tags: feedback · Carbon: Tooltip</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><span class="k-tooltip-wrap">
+<button type="button" class="k-btn k-btn--secondary">Hover me</button>
+<span class="k-tooltip" role="tooltip">Copies the brief WCAG target</span></span></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="progress-bar progress bar atom stable linear progress for a running process. feedback determinate feedback-atoms feedback" id="progress-bar">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Progress bar <span class="pill-count mono">progress-bar</span></h3>
+    <p class="hint">Linear progress for a running process.</p>
+    <p class="hint mono">states: determinate · tags: feedback · Carbon: Progress bar</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-progress" style="--k-progress:65%">
+<span class="k-label">Uploading assets · 65%</span>
+<div class="k-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+<div class="k-progress__bar"></div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="status-indicator status indicator atom stable colored status with label for system health. status, feedback ok, warn, error, info feedback-atoms feedback" id="status-indicator">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Status indicator <span class="pill-count mono">status-indicator</span></h3>
+    <p class="hint">Colored status with label for system health.</p>
+    <p class="hint mono">states: ok, warn, error, info · tags: status, feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;flex-wrap:wrap;gap:1rem">
+<span class="k-status k-status--ok"><span class="k-status__dot" aria-hidden="true"></span> Online</span>
+<span class="k-status k-status--warn"><span class="k-status__dot" aria-hidden="true"></span> Degraded</span>
+<span class="k-status k-status--error"><span class="k-status__dot" aria-hidden="true"></span> Offline</span>
+<span class="k-status k-status--info"><span class="k-status__dot" aria-hidden="true"></span> Syncing</span>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="meter meter atom stable scalar meter for capacity or score. feedback default feedback-atoms feedback" id="meter">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Meter <span class="pill-count mono">meter</span></h3>
+    <p class="hint">Scalar meter for capacity or score.</p>
+    <p class="hint mono">states: default · tags: feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-meter"><label class="k-label" for="m1">Storage 70%</label>
+<meter id="m1" min="0" max="100" value="70"></meter></div></div>
+</div>
+</article>
+</div></section>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>

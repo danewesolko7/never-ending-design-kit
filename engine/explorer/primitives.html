@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primitives · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+  
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/primitives.html" aria-current="page">Primitives</a>
+          <a class="nav" href="/components.html">Components</a>
+          <a class="nav" href="/jurisdictions.html">Compliance</a>
+      </nav>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>.</p>
+    </aside>
+    <main class="main">
+
+      <header>
+        <p class="eyebrow">Layout only</p>
+        <h2>Primitives</h2>
+        <p class="lede">Every Layout building blocks shipped in <code>primitives.css</code>. Colour and type belong to each project’s tokens; here they sit on the explorer’s chrome so you can see structure.</p>
+      </header>
+
+      <section class="section" id="stack">
+        <h3>stack <span class="pill-count">.k-stack</span></h3>
+        <p class="hint">Vertical flow with consistent gap. Template: <code>primitives/stack.html</code>.</p>
+        <p class="demo-label">demo</p>
+        <div class="demo">
+          <section class="k-stack" aria-label="Stack demo">
+            <div class="swatch">One</div>
+            <div class="swatch">Two</div>
+            <div class="swatch">Three</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="grid">
+        <h3>grid <span class="pill-count">.k-grid</span></h3>
+        <p class="hint">Intrinsic columns via <code>--k-grid-min</code>. Template: <code>primitives/grid.html</code>.</p>
+        <p class="demo-label">demo</p>
+        <div class="demo">
+          <section class="k-grid" aria-label="Grid demo">
+            <div class="swatch">A</div>
+            <div class="swatch">B</div>
+            <div class="swatch">C</div>
+            <div class="swatch">D</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="switcher">
+        <h3>switcher <span class="pill-count">.k-switcher</span></h3>
+        <p class="hint">Row until the measure breaks, then stack. Template: <code>primitives/switcher.html</code>.</p>
+        <p class="demo-label">demo · resize the window</p>
+        <div class="demo">
+          <section class="k-switcher" aria-label="Switcher demo">
+            <div class="swatch">Primary</div>
+            <div class="swatch">Secondary</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="cover">
+        <h3>cover <span class="pill-count">.k-cover</span></h3>
+        <p class="hint">Min-block cover with a centred band. Template: <code>primitives/cover.html</code>.</p>
+        <p class="demo-label">demo</p>
+        <div class="demo">
+          <section class="k-cover" aria-label="Cover demo" style="--k-cover-min:12rem">
+            <div class="k-cover-centre swatch">Cover centre</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="frame">
+        <h3>frame <span class="pill-count">.k-frame</span></h3>
+        <p class="hint">Aspect-ratio media frame. Template: <code>primitives/frame.html</code>.</p>
+        <p class="demo-label">demo</p>
+        <div class="demo">
+          <section class="k-frame" aria-label="Frame demo">16∶9 frame</section>
+        </div>
+      </section>
+
+      <section class="section" id="consent">
+        <h3>consent banner</h3>
+        <p class="hint">Behaviour and markup live in <code>primitives/consent.js</code>, <code>consent.css</code>, <code>consent.json</code>. Built into tracking sites by <code>build.py</code>; open those files for the full component.</p>
+      </section>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>

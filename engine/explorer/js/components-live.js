@@ -1,0 +1,719 @@
+(() => {
+  const root = document;
+
+  // Tabs
+  root.querySelectorAll("[data-tabs]").forEach((tabs) => {
+    const buttons = Array.from(tabs.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(tabs.querySelectorAll('[role="tabpanel"]'));
+    const select = (btn) => {
+      for (const b of buttons) {
+        const on = b === btn;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        const panel = tabs.querySelector("#" + b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      }
+    };
+    for (const b of buttons) b.addEventListener("click", () => select(b));
+  });
+
+  // Accordion
+  root.querySelectorAll("[data-accordion]").forEach((acc) => {
+    acc.querySelectorAll(".k-accordion__trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") === "true";
+        const panel = acc.querySelector("#" + btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        if (panel) panel.hidden = open;
+      });
+    });
+  });
+
+  // Content switcher
+  root.querySelectorAll("[data-switcher]").forEach((sw) => {
+    const btns = Array.from(sw.querySelectorAll(".k-switcher__btn"));
+    for (const b of btns) {
+      b.addEventListener("click", () => {
+        for (const x of btns) x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+    }
+  });
+
+  // Toggletip / popover / overflow / dropdown
+  const bindDisclosure = (wrapSel, triggerSel, panelSel, expandedAttr = "aria-expanded") => {
+    root.querySelectorAll(wrapSel).forEach((wrap) => {
+      const trigger = wrap.querySelector(triggerSel);
+      const panel = wrap.querySelector(panelSel);
+      if (!trigger || !panel) return;
+      const setOpen = (open) => {
+        trigger.setAttribute(expandedAttr, open ? "true" : "false");
+        panel.hidden = !open;
+      };
+      trigger.addEventListener("click", () => setOpen(panel.hidden));
+      wrap.querySelectorAll("[data-popover-close],[data-overflow-close]").forEach((c) => {
+        c.addEventListener("click", () => setOpen(false));
+      });
+      document.addEventListener("click", (e) => {
+        if (!wrap.contains(e.target)) setOpen(false);
+      });
+    });
+  };
+  bindDisclosure("[data-toggletip]", "[data-toggletip-trigger]", ".k-toggletip__panel");
+  bindDisclosure("[data-popover]", "[data-popover-trigger]", "[data-popover-panel]");
+  bindDisclosure("[data-overflow]", "[data-overflow-trigger]", "[data-overflow-menu]");
+  bindDisclosure("[data-dropdown]", "[data-dropdown-trigger]", "[data-dropdown-list]");
+
+  root.querySelectorAll("[data-dropdown]").forEach((dd) => {
+    const trigger = dd.querySelector("[data-dropdown-trigger]");
+    dd.querySelectorAll('[role="option"]').forEach((opt) => {
+      opt.addEventListener("click", () => {
+        dd.querySelectorAll('[role="option"]').forEach((o) => o.setAttribute("aria-selected", "false"));
+        opt.setAttribute("aria-selected", "true");
+        if (trigger) trigger.textContent = opt.textContent;
+        const list = dd.querySelector("[data-dropdown-list]");
+        if (list) list.hidden = true;
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
+  // Modal (demo scoped)
+  root.querySelectorAll("[data-modal-root]").forEach((box) => {
+    const modal = box.querySelector("[data-modal]");
+    const dialog = modal && modal.querySelector(".k-modal__dialog");
+    const open = () => {
+      if (!modal) return;
+      modal.hidden = false;
+      dialog && dialog.focus();
+    };
+    const close = () => {
+      if (!modal) return;
+      modal.hidden = true;
+    };
+    box.querySelectorAll("[data-modal-open]").forEach((b) => b.addEventListener("click", open));
+    box.querySelectorAll("[data-modal-close]").forEach((b) => b.addEventListener("click", close));
+    modal &&
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) close();
+      });
+  });
+
+  // Tree
+  root.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const li = btn.closest('[role="treeitem"]');
+      if (!li) return;
+      const group = li.querySelector(":scope > ul");
+      const open = li.getAttribute("aria-expanded") === "true";
+      li.setAttribute("aria-expanded", open ? "false" : "true");
+      if (group) group.hidden = open;
+    });
+  });
+
+  // Number steppers
+  root.querySelectorAll("[data-num-delta]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".k-number-wrap");
+      const input = wrap && wrap.querySelector(".k-number");
+      if (!input) return;
+      const delta = Number(btn.getAttribute("data-num-delta") || 0);
+      input.value = String((Number(input.value) || 0) + delta);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+
+  // Slider readout
+  root.querySelectorAll("[data-slider]").forEach((input) => {
+    const label = input.closest(".k-slider");
+    const out = label && label.querySelector("[data-slider-val]");
+    const paint = () => {
+      if (out) out.textContent = input.value;
+    };
+    input.addEventListener("input", paint);
+    paint();
+  });
+
+  // Copy
+  root.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const sel = btn.getAttribute("data-copy");
+      const el = sel && root.querySelector(sel);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent || "");
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1200);
+      } catch (_) {
+        btn.textContent = "Copy failed";
+      }
+    });
+  });
+
+  // Toggle aria-checked sync
+  root.querySelectorAll('.k-toggle input[role="switch"]').forEach((input) => {
+    const sync = () => input.setAttribute("aria-checked", input.checked ? "true" : "false");
+    input.addEventListener("change", sync);
+    sync();
+  });
+
+  // Password show/hide
+  root.querySelectorAll("[data-password-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".k-password-wrap");
+      const input = wrap && wrap.querySelector("[data-password]");
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    });
+  });
+
+  // Tag remove (multiselect)
+  root.querySelectorAll("[data-tag-remove]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tag = btn.closest(".k-tag");
+      if (tag) tag.remove();
+    });
+  });
+
+  // Multiselect add on Enter (DOM APIs only — no HTML string injection)
+  root.querySelectorAll("[data-multiselect-input]").forEach((input) => {
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const val = (input.value || "").trim();
+      if (!val) return;
+      const box = input.closest(".k-multiselect__box");
+      if (!box) return;
+      const tag = document.createElement("span");
+      tag.className = "k-tag k-tag--filter";
+      tag.appendChild(document.createTextNode(val + " "));
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "k-tag__close";
+      close.setAttribute("data-tag-remove", "");
+      close.setAttribute("aria-label", "Remove " + val);
+      close.textContent = "×";
+      close.addEventListener("click", () => tag.remove());
+      tag.appendChild(close);
+      box.insertBefore(tag, input);
+      input.value = "";
+    });
+  });
+
+  // File list (DOM APIs only)
+  root.querySelectorAll("[data-file]").forEach((file) => {
+    const input = file.querySelector("[data-file-input]");
+    const list = file.querySelector("[data-file-list]");
+    if (!input || !list) return;
+    input.addEventListener("change", () => {
+      while (list.firstChild) list.removeChild(list.firstChild);
+      Array.from(input.files || []).forEach((f) => {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = f.name || "file";
+        const size = document.createElement("span");
+        size.className = "k-helper";
+        size.style.margin = "0";
+        size.textContent = Math.max(1, Math.round(f.size / 1024)) + " KB";
+        li.appendChild(name);
+        li.appendChild(size);
+        list.appendChild(li);
+      });
+    });
+  });
+
+  // Data table selection + expand
+  root.querySelectorAll("[data-table]").forEach((wrap) => {
+    const rows = Array.from(wrap.querySelectorAll("[data-table-row]"));
+    const all = wrap.querySelector("[data-table-all]");
+    const count = wrap.querySelector("[data-table-count]");
+    const paint = () => {
+      const n = rows.filter((r) => r.checked).length;
+      if (n) wrap.setAttribute("data-selected", "");
+      else wrap.removeAttribute("data-selected");
+      if (count) count.textContent = n + " selected";
+      if (all) all.checked = n > 0 && n === rows.length;
+      if (all) all.indeterminate = n > 0 && n < rows.length;
+    };
+    rows.forEach((r) => r.addEventListener("change", paint));
+    if (all) {
+      all.addEventListener("change", () => {
+        rows.forEach((r) => {
+          r.checked = all.checked;
+        });
+        paint();
+      });
+    }
+    const clear = wrap.querySelector("[data-table-clear]");
+    if (clear) {
+      clear.addEventListener("click", () => {
+        rows.forEach((r) => {
+          r.checked = false;
+        });
+        paint();
+      });
+    }
+    wrap.querySelectorAll("[data-table-expand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("aria-controls");
+        const detail = id && wrap.querySelector("#" + id);
+        const open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        btn.textContent = open ? "▸" : "▾";
+        if (detail) detail.hidden = open;
+      });
+    });
+    paint();
+  });
+
+  // Toast dismiss
+  root.querySelectorAll("[data-toast-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const toast = btn.closest("[data-toast]");
+      if (toast) toast.remove();
+    });
+  });
+
+  // Pagination demo
+  root.querySelectorAll("[data-pagination]").forEach((nav) => {
+    const pages = Array.from(nav.querySelectorAll("[data-page]"));
+    const setPage = (n) => {
+      pages.forEach((b) => {
+        const on = b.getAttribute("data-page") === String(n);
+        b.setAttribute("aria-current", on ? "page" : "false");
+        b.classList.toggle("is-active", on);
+      });
+      const meta = nav.querySelector("[data-page-meta]");
+      if (meta) meta.textContent = "Page " + n + " of " + pages.length;
+    };
+    pages.forEach((b) => b.addEventListener("click", () => setPage(b.getAttribute("data-page"))));
+    const prev = nav.querySelector("[data-page-prev]");
+    const next = nav.querySelector("[data-page-next]");
+    if (prev) {
+      prev.addEventListener("click", () => {
+        const cur = pages.find((b) => b.getAttribute("aria-current") === "page");
+        const i = pages.indexOf(cur);
+        if (i > 0) setPage(pages[i - 1].getAttribute("data-page"));
+      });
+    }
+    if (next) {
+      next.addEventListener("click", () => {
+        const cur = pages.find((b) => b.getAttribute("aria-current") === "page");
+        const i = pages.indexOf(cur);
+        if (i >= 0 && i < pages.length - 1) setPage(pages[i + 1].getAttribute("data-page"));
+      });
+    }
+  });
+
+  // Search clear
+  root.querySelectorAll("[data-search-clear]").forEach((form) => {
+    const input = form.querySelector("[data-search-input]");
+    const btn = form.querySelector("[data-search-clear-btn]");
+    if (!input || !btn) return;
+    const paint = () => {
+      btn.hidden = !(input.value || "").trim();
+    };
+    input.addEventListener("input", paint);
+    btn.addEventListener("click", () => {
+      input.value = "";
+      paint();
+      input.focus();
+    });
+    paint();
+  });
+
+  // Drawer
+  root.querySelectorAll("[data-drawer]").forEach((rootEl) => {
+    const panel = rootEl.querySelector("[data-drawer-panel]");
+    const backdrop = rootEl.querySelector("[data-drawer-backdrop]");
+    const setOpen = (open) => {
+      if (panel) panel.hidden = !open;
+      if (backdrop) backdrop.hidden = !open;
+    };
+    rootEl.querySelectorAll("[data-drawer-open]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
+    rootEl.querySelectorAll("[data-drawer-close]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
+    if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel && !panel.hidden) setOpen(false);
+    });
+  });
+
+  // Autocomplete / combobox
+  root.querySelectorAll("[data-combobox]").forEach((box) => {
+    const input = box.querySelector("[data-combobox-input]");
+    const list = box.querySelector("[data-combobox-list]");
+    if (!input || !list) return;
+    const options = Array.from(list.querySelectorAll('[role="option"]'));
+    const setOpen = (open) => {
+      list.hidden = !open;
+      input.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    const filter = () => {
+      const q = (input.value || "").toLowerCase();
+      let visible = 0;
+      options.forEach((opt) => {
+        const show = !q || (opt.textContent || "").toLowerCase().includes(q);
+        opt.parentElement.hidden = !show;
+        if (show) visible += 1;
+      });
+      setOpen(visible > 0);
+    };
+    input.addEventListener("focus", filter);
+    input.addEventListener("input", filter);
+    options.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        input.value = opt.textContent || "";
+        setOpen(false);
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!box.contains(e.target)) setOpen(false);
+    });
+  });
+
+  // Rating
+  root.querySelectorAll("[data-rating]").forEach((group) => {
+    const stars = Array.from(group.querySelectorAll("[data-star]"));
+    const paint = (n) => {
+      stars.forEach((s) => {
+        const v = Number(s.getAttribute("data-star") || 0);
+        const on = v <= n;
+        s.setAttribute("aria-checked", v === n ? "true" : "false");
+        s.classList.toggle("is-on", on);
+      });
+    };
+    stars.forEach((s) => {
+      s.addEventListener("click", () => paint(Number(s.getAttribute("data-star") || 0)));
+    });
+    const initial = stars.find((s) => s.getAttribute("aria-checked") === "true");
+    paint(initial ? Number(initial.getAttribute("data-star") || 0) : 0);
+  });
+
+  // Color swatches
+  root.querySelectorAll("[data-swatches]").forEach((group) => {
+    const btns = Array.from(group.querySelectorAll('[role="radio"]'));
+    btns.forEach((b) => {
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+      });
+    });
+  });
+
+  // Selectable tiles
+  root.querySelectorAll("[data-tile-select]").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const on = tile.getAttribute("aria-pressed") === "true";
+      tile.setAttribute("aria-pressed", on ? "false" : "true");
+    });
+  });
+
+  // Range slider pair
+  root.querySelectorAll("[data-range]").forEach((wrap) => {
+    const min = wrap.querySelector("[data-range-min]");
+    const max = wrap.querySelector("[data-range-max]");
+    const out = wrap.querySelector("[data-range-val]");
+    const paint = () => {
+      if (!min || !max) return;
+      let a = Number(min.value);
+      let b = Number(max.value);
+      if (a > b) {
+        const t = a;
+        a = b;
+        b = t;
+        min.value = String(a);
+        max.value = String(b);
+      }
+      if (out) out.textContent = a + "–" + b;
+    };
+    if (min) min.addEventListener("input", paint);
+    if (max) max.addEventListener("input", paint);
+    paint();
+  });
+
+  // Theme toggle label
+  root.querySelectorAll("[data-theme-toggle]").forEach((input) => {
+    const label = input.closest("label");
+    const text = label && label.querySelector("[data-theme-label]");
+    const sync = () => {
+      input.setAttribute("aria-checked", input.checked ? "true" : "false");
+      if (text) text.textContent = input.checked ? "Dark theme" : "Light theme";
+    };
+    input.addEventListener("change", sync);
+    sync();
+  });
+
+  // Color picker sync
+  root.querySelectorAll("[data-color-picker]").forEach((wrap) => {
+    const color = wrap.querySelector("[data-color-input]");
+    const hex = wrap.querySelector("[data-color-hex]");
+    if (!color || !hex) return;
+    color.addEventListener("input", () => {
+      hex.value = color.value;
+    });
+    hex.addEventListener("change", () => {
+      const v = (hex.value || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) color.value = v;
+    });
+  });
+
+  // Copy button
+  root.querySelectorAll("[data-copy]").forEach((wrap) => {
+    const btn = wrap.querySelector("[data-copy-btn]");
+    const val = wrap.querySelector("[data-copy-value]");
+    const status = wrap.querySelector("[data-copy-status]");
+    if (!btn || !val) return;
+    btn.addEventListener("click", async () => {
+      const text = (val.textContent || "").trim();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+        if (status) status.textContent = "Copied";
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          if (status) status.textContent = "";
+        }, 1500);
+      } catch (_) {
+        if (status) status.textContent = "Copy unavailable";
+      }
+    });
+  });
+
+  // Numeric stepper
+  root.querySelectorAll("[data-stepper]").forEach((wrap) => {
+    const input = wrap.querySelector("[data-stepper-input]");
+    const dec = wrap.querySelector("[data-stepper-dec]");
+    const inc = wrap.querySelector("[data-stepper-inc]");
+    if (!input) return;
+    const step = (dir) => {
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 99);
+      let n = Number(input.value || 0) + dir;
+      n = Math.max(min, Math.min(max, n));
+      input.value = String(n);
+    };
+    if (dec) dec.addEventListener("click", () => step(-1));
+    if (inc) inc.addEventListener("click", () => step(1));
+  });
+
+  // Calendar day select
+  root.querySelectorAll("[data-calendar]").forEach((cal) => {
+    const days = Array.from(cal.querySelectorAll(".k-calendar__day"));
+    days.forEach((d) => {
+      d.addEventListener("click", () => {
+        days.forEach((x) => {
+          x.classList.remove("is-selected");
+          x.removeAttribute("aria-selected");
+        });
+        d.classList.add("is-selected");
+        d.setAttribute("aria-selected", "true");
+      });
+    });
+  });
+
+  // Context menu
+  root.querySelectorAll("[data-context]").forEach((wrap) => {
+    const open = wrap.querySelector("[data-context-open]");
+    const menu = wrap.querySelector("[data-context-menu]");
+    if (!open || !menu) return;
+    const setOpen = (on) => {
+      menu.hidden = !on;
+    };
+    open.addEventListener("click", () => setOpen(menu.hidden));
+    menu.querySelectorAll('[role="menuitem"]').forEach((item) => {
+      item.addEventListener("click", () => setOpen(false));
+    });
+    document.addEventListener("click", (e) => {
+      if (!wrap.contains(e.target)) setOpen(false);
+    });
+  });
+
+  // Carousel
+  root.querySelectorAll("[data-carousel]").forEach((wrap) => {
+    const track = wrap.querySelector("[data-carousel-track]");
+    const slides = Array.from(wrap.querySelectorAll("[data-carousel-slide]"));
+    const status = wrap.querySelector("[data-carousel-status]");
+    const prev = wrap.querySelector("[data-carousel-prev]");
+    const next = wrap.querySelector("[data-carousel-next]");
+    let i = 0;
+    const paint = () => {
+      if (track) track.style.transform = "translateX(-" + i * 100 + "%)";
+      slides.forEach((s, idx) => s.setAttribute("aria-hidden", idx === i ? "false" : "true"));
+      if (status) status.textContent = i + 1 + " / " + slides.length;
+    };
+    if (prev) prev.addEventListener("click", () => {
+      i = (i - 1 + slides.length) % slides.length;
+      paint();
+    });
+    if (next) next.addEventListener("click", () => {
+      i = (i + 1) % slides.length;
+      paint();
+    });
+    paint();
+  });
+
+  // Command palette
+  root.querySelectorAll("[data-cmd]").forEach((wrap) => {
+    const panel = wrap.querySelector("[data-cmd-panel]");
+    const backdrop = wrap.querySelector("[data-cmd-backdrop]");
+    const input = wrap.querySelector("[data-cmd-input]");
+    const options = panel ? Array.from(panel.querySelectorAll('[role="option"]')) : [];
+    const setOpen = (on) => {
+      if (panel) panel.hidden = !on;
+      if (backdrop) backdrop.hidden = !on;
+      if (on && input) {
+        input.value = "";
+        options.forEach((opt) => {
+          const li = opt.closest("li");
+          if (li) li.hidden = false;
+        });
+        input.focus();
+      }
+    };
+    const filter = () => {
+      const q = (input && input.value ? input.value : "").toLowerCase();
+      options.forEach((opt) => {
+        const show = !q || (opt.textContent || "").toLowerCase().includes(q);
+        const li = opt.closest("li");
+        if (li) li.hidden = !show;
+      });
+    };
+    wrap.querySelectorAll("[data-cmd-open]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
+    if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+    if (input) input.addEventListener("input", filter);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel && !panel.hidden) setOpen(false);
+    });
+    options.forEach((opt) => {
+      opt.addEventListener("click", () => setOpen(false));
+    });
+  });
+
+  // Wizard
+  root.querySelectorAll("[data-wizard]").forEach((wrap) => {
+    const steps = Array.from(wrap.querySelectorAll("[data-wizard-steps] li"));
+    const panel = wrap.querySelector("[data-wizard-panel]");
+    const back = wrap.querySelector("[data-wizard-back]");
+    const next = wrap.querySelector("[data-wizard-next]");
+    const panels = [
+      { label: "Email", id: "wiz-email", type: "email", value: "alex@example.com" },
+      { label: "Display name", id: "wiz-name", type: "text", value: "Alex" },
+      { label: "Review", id: "wiz-review", type: "text", value: "Ready to submit", readonly: true },
+    ];
+    let i = Math.max(
+      0,
+      steps.findIndex((s) => s.getAttribute("data-state") === "current")
+    );
+    const paint = () => {
+      steps.forEach((s, idx) => {
+        s.setAttribute("data-state", idx < i ? "complete" : idx === i ? "current" : "future");
+        const dot = s.querySelector(".k-progress-steps__dot");
+        if (dot) dot.textContent = idx < i ? "✓" : String(idx + 1);
+      });
+      if (panel) {
+        while (panel.firstChild) panel.removeChild(panel.firstChild);
+        const conf = panels[i] || panels[0];
+        const lab = document.createElement("label");
+        lab.className = "k-label";
+        lab.setAttribute("for", conf.id);
+        lab.textContent = conf.label;
+        const input = document.createElement("input");
+        input.className = "k-input";
+        input.id = conf.id;
+        input.type = conf.type;
+        input.value = conf.value;
+        if (conf.readonly) input.readOnly = true;
+        panel.appendChild(lab);
+        panel.appendChild(input);
+      }
+      if (back) back.disabled = i === 0;
+      if (next) next.textContent = i >= panels.length - 1 ? "Finish" : "Continue";
+    };
+    if (back) back.addEventListener("click", () => {
+      if (i > 0) {
+        i -= 1;
+        paint();
+      }
+    });
+    if (next) next.addEventListener("click", () => {
+      if (i < panels.length - 1) {
+        i += 1;
+        paint();
+      }
+    });
+    paint();
+  });
+
+  // PIN input advance
+  root.querySelectorAll("[data-pin]").forEach((wrap) => {
+    const cells = Array.from(wrap.querySelectorAll("[data-pin-cell]"));
+    cells.forEach((cell, idx) => {
+      cell.addEventListener("input", () => {
+        cell.value = (cell.value || "").replace(/\D/g, "").slice(0, 1);
+        if (cell.value && cells[idx + 1]) cells[idx + 1].focus();
+      });
+      cell.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !cell.value && cells[idx - 1]) cells[idx - 1].focus();
+      });
+    });
+  });
+
+  // Transfer list
+  root.querySelectorAll("[data-transfer]").forEach((wrap) => {
+    const from = wrap.querySelector("[data-transfer-from]");
+    const to = wrap.querySelector("[data-transfer-to]");
+    const add = wrap.querySelector("[data-transfer-add]");
+    const remove = wrap.querySelector("[data-transfer-remove]");
+    const move = (src, dst) => {
+      if (!src || !dst) return;
+      Array.from(src.querySelectorAll('input[type="checkbox"]:checked')).forEach((cb) => {
+        const li = cb.closest("li");
+        if (!li) return;
+        cb.checked = false;
+        dst.appendChild(li);
+      });
+    };
+    if (add) add.addEventListener("click", () => move(from, to));
+    if (remove) remove.addEventListener("click", () => move(to, from));
+  });
+
+  // Splitter (keyboard + drag)
+  root.querySelectorAll("[data-splitter]").forEach((wrap) => {
+    const handle = wrap.querySelector("[data-splitter-handle]");
+    if (!handle) return;
+    const setPct = (pct) => {
+      pct = Math.max(20, Math.min(80, pct));
+      wrap.style.gridTemplateColumns = pct + "% 6px 1fr";
+      handle.setAttribute("aria-valuenow", String(Math.round(pct)));
+    };
+    handle.addEventListener("keydown", (e) => {
+      const cur = Number(handle.getAttribute("aria-valuenow") || 40);
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setPct(cur - 5);
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setPct(cur + 5);
+      }
+    });
+    handle.addEventListener("pointerdown", (e) => {
+      handle.setPointerCapture(e.pointerId);
+      const onMove = (ev) => {
+        const rect = wrap.getBoundingClientRect();
+        const pct = ((ev.clientX - rect.left) / rect.width) * 100;
+        setPct(pct);
+      };
+      const onUp = () => {
+        handle.releasePointerCapture(e.pointerId);
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+      };
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+    });
+  });
+})();

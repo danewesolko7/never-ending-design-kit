@@ -4,6 +4,7 @@
 #   studio gate <gate.py arguments>                  --ready, --decide, --status, --checklist, --reopen, --retro ...
 #   studio tool <name> [arguments]                   any engine tool: pass.py, refs.py, uniq.py, shot.js, greek.py ...
 #   studio paths                                     where the engine, studio and current project are
+#   studio explore [--port N]                        build and serve the kit explorer (primitives, specimen, library)
 #   studio browse page <id> | <playwright-cli args>  drive the pinned Chromium (Playwright agent CLI): open a built
 #                                                    page, Tab, hover, scroll, snapshot; files land in out/browse/
 # KIT_HOME (the studio's workspace, holding studio/ and projects/) defaults to Claude Code's project folder, else the
@@ -40,5 +41,6 @@ case "$cmd" in
     if [ "$1" = page ]; then exec "$NM/.bin/playwright" cli open "file://$site/${2:-home}.html"; fi
     exec "$NM/.bin/playwright" cli "$@" ;;
   paths) echo "engine  $E"; echo "studio  $KIT_HOME/studio"; p="$(proj)"; echo "project ${p:+$KIT_HOME/projects/$p}" ;;
-  *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  explore) exec python3 "$E/tools/explorer.py" --serve "$@" ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ; exit 1 ;;
 esac

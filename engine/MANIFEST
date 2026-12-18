@@ -4,9 +4,46 @@
 [tools]
 kitlib.py start.sh gate.py pass.py build.py seed.py uniq.py fontcheck.py greek.py shot.js probe.js
 contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.sh kitcheck.sh selftest.sh
-policy.py comply.py comply.js tells.py designmd.py
+policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): atomic stack completes with Templates and Pages layers in the explorer
+  (10 templates, 10 pages) — app/marketing/flow frames plus home, dashboard, auth, 404, etc.
+2026-12-18 (CD): common interface coverage complete pass. Primary catalog ~110+ with time/color
+  pickers, calendar, date-range, wizard, command palette, transfer list, carousel, PIN, splitter,
+  plus synonym aliases (chip, card, navbar, combobox, snackbar, …).
+2026-12-18 (CD): common interface coverage. Catalog grows to ~90+ primary entries — avatar, drawer,
+  autocomplete, toolbar, banner, chat, footer, alert dialog, rating, meter, and related patterns.
+2026-12-18 (CD): components continue. XSS-safe multiselect/file demos; toast, empty state, callout,
+  status indicator, search-clearable, numbered pagination; 63 primary catalog entries.
+2026-12-18 (CD): components depth. Promoted remaining drafts to stable; richer data-table (selection /
+  expand), file/multiselect/password/combo demos; build.py folds components.css into site.css.
+2026-12-18 (CD): explorer drops References. Rail is Controls → Primitives → Components → Compliance;
+  library/catalogue/tools/tokens pages removed from the explorer (engine refs unchanged).
+2026-12-18 (CD): explorer drops Pipeline. Catalog rail is Controls → Primitives → Components →
+  Compliance → References; S0–S10 stages remain in the studio engine only.
+2026-12-18 (CD): explorer drops Specimen. Kit browsing is Controls → Primitives → Components → Compliance →
+  Pipeline → References; S7 project specimens remain a per-project build, not an explorer page.
+2026-12-18 (CD): explorer reorder. Rail is Controls → Primitives → Components → Compliance →
+  Pipeline → References. Dropped Templates/Pages hubs and top-level tokens/consent/library/catalogue/tools
+  peers; aliases hidden from layer demos; ia.md matches the end-goal path.
+2026-12-18 (CD): component IA. Atomic design navigational layer in the explorer (Overview → Atoms →
+  Molecules → Organisms) with group taxonomy in catalog.json and ia.md.
+2026-12-18 (CD): Carbon-depth components. Expanded engine/components/ to the Carbon core set (foundations →
+  forms → feedback → navigation → data → shell), catalog coverage map, interactive demos (tabs, accordion,
+  modal, menus). Explorer Components page lists ~58 entries with layer filters.
+2026-12-18 (CD): atomic components catalog. engine/components/ (atoms/molecules/organisms + catalog.json)
+  with token-styled starter UI; explorer Components page filters by layer. Layout stays in primitives/;
+  project signatures remain partials/ at S6–S8.
+2026-12-18 (CD): kit explorer specimen plate. Explorer page built from fixtures/sample tokens.json and
+  pages/specimen.json — colour, type, space, states and component specimen as a static S7 living style guide demo.
+2026-12-18 (CD): kit explorer. Static HTML catalog under engine/explorer/ (primitives demos, searchable
+  technique library from library.md, catalogue seeds, stages/agents, tools). tools/explorer.py builds
+  pages; studio explore serves them. No React/Storybook shell.
+2026-12-18 (CD): explorer expands: fixture tokens page, interactive consent banner demo, /design-studio-kit:explore
+  command; CSS/JS under /css and /js with root-absolute URLs for hosting.
+2026-12-18 (CD): explorer Controls page — WCAG 2.2 AA/AAA target toggle (preview + brief.json contract), criteria
+  table from wcag22.json filtered by level; foundation for further kit customization UI.
 2026-11-19 (CD): the kit begins. Engine (stage prompts P0 and S0-S10, rules, ref with the starter technique library,
   primitives, tools, pinned deps, adapters, fixtures), the empty studio overlay (studio.example/), and the Claude Code
   plugin (agents per role and an inspiration scout, /studio commands, gate hooks, bin/studio). Inspiration: the
