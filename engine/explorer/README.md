@@ -1,8 +1,9 @@
 # Kit explorer
 
 Static catalog of never-ending design kit pieces: layout primitives, a sample
-S7 specimen / design-system plate (from `fixtures/sample/`), the starter
-technique library, catalogue seeds, stages/agents and tools.
+S7 specimen / design-system plate (from `fixtures/sample/`), compliance
+jurisdictions (markets, consent modes, laws), the starter technique library,
+catalogue seeds, stages/agents and tools.
 
 Regenerate from sources (always before commit when `library.md`,
 `catalogue.json`, or the sample fixture tokens/specimen change):

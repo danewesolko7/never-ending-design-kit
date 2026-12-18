@@ -31,7 +31,8 @@ for f in studio.json taste.md taste-checks.md library.md registry/fingerprints.j
 [ -d fixtures/sample ] || say MISSING fixtures/sample
 for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-agents.md deps/package-lock.json \
          explorer/index.html explorer/primitives.html explorer/specimen.html explorer/library.html \
-         explorer/tokens.html explorer/consent.html explorer/css/explorer.css explorer/css/primitives.css \
+         explorer/tokens.html explorer/consent.html explorer/jurisdictions.html \
+         explorer/css/explorer.css explorer/css/primitives.css \
          explorer/js/explorer.js ../commands/explore.md; do
   [ -f "$f" ] || say MISSING "$f"; done
 python3 tools/explorer.py --build >/dev/null 2>&1 || say BROKEN "tools/explorer.py --build"
