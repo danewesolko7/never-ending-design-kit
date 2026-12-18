@@ -1,4 +1,4 @@
-# Kit components (atomic design → Carbon depth)
+# Kit components (atomic design)
 
 Layout lives in `engine/primitives/`. **UI components** live here.
 
@@ -38,7 +38,7 @@ Components use `build.py` CSS variables from each project’s `tokens.json`. WCA
 ## vs primitives vs project partials
 
 - **Primitives** — layout only  
-- **Kit components** — reusable Carbon-aligned UI through pages  
+- **Kit components** — reusable interface components through pages  
 - **Project partials** — signatures at S6–S8; S7 specimen shows kit + partials  
 
 Consent stays in `engine/primitives/consent.*` and is listed under Organisms → chrome.

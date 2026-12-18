@@ -10,7 +10,7 @@ Title II and the EU Accessibility Act). The kit is not legal advice; it makes pa
 and market rules enforceable so counsel can review drafts instead of inventing the stack.
 
 **Where we are (2026-12).** The living catalog is shippable: interactive **Controls** (civic
-presets, markets, AA/AAA contrast gates, exportable `brief.json` / tokens), a Carbon-depth
+presets, markets, AA/AAA contrast gates, exportable `brief.json` / tokens), a civic
 **atomic component** catalog (atoms → molecules → organisms → templates → pages), and
 **Compliance** markets as data. The studio pipeline (S0–S10) and craft checks remain the build
 path. Inspiration still comes from a starter technique library plus live web sweeps. Every
