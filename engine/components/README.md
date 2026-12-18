@@ -11,7 +11,7 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 ## Explorer path (end goal)
 
 ```
-Controls → Primitives → Components → Compliance → References
+Controls → Primitives → Components → Compliance
 ```
 
 Components subnav is **Overview / Atoms / Molecules / Organisms** only. See [`ia.md`](ia.md).

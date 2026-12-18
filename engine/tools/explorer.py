@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build and optionally serve the kit explorer: a static catalog of primitives,
-components (atomic design), jurisdictions, the technique library, catalogue seeds, stages and tools.
+controls, primitives, atomic components, and compliance.
 
 Usage:
   python3 tools/explorer.py --build
@@ -26,12 +26,6 @@ EXP = ROOT / "explorer"
 CSS = EXP / "css"
 JS = EXP / "js"
 PRIM = ROOT / "primitives" / "primitives.css"
-LIB = ROOT / "ref" / "library.md"
-CAT = ROOT / "ref" / "catalogue.json"
-FIX = ROOT / "fixtures" / "sample"
-FIX_TOKENS = FIX / "tokens.json"
-FIX_BRIEF = FIX / "brief.json"
-TOKENS = FIX_TOKENS
 CONSENT_JSON = ROOT / "primitives" / "consent.json"
 CONSENT_CSS = ROOT / "primitives" / "consent.css"
 CONSENT_JS = ROOT / "primitives" / "consent.js"
@@ -50,21 +44,9 @@ NAV = [
     ("/primitives.html", "Primitives"),
     ("/components.html", "Components"),
     ("/jurisdictions.html", "Compliance"),
-    ("/references.html", "References"),
 ]
 
 
-TOOLS = [
-    ("pass.py", "Craft checks (a11y, slop, copy, stress, keyboard, motion)."),
-    ("build.py", "Static pages + site.css from JSON and partials."),
-    ("refs.py", "Library gaps and reference checks for sweeps."),
-    ("uniq.py", "Uniqueness vs studio history and AI defaults."),
-    ("designmd.py", "Nine-section DESIGN.md export."),
-    ("milestone.py", "Gate canvas frames and publish list."),
-    ("policy.py / comply.py", "Jurisdiction requirements and site compliance."),
-    ("gate.py", "Ready packets, decide, status, checklist."),
-    ("setup.sh", "Pinned axe-core, playwright, fonts into KIT_CACHE."),
-]
 
 
 def esc(s: str) -> str:
@@ -117,56 +99,6 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
 """
 
 
-def parse_library(md: str) -> list[dict]:
-    sections: list[dict] = []
-    parts = re.split(r"(?m)^## ", md)
-    for part in parts[1:]:
-        lines = part.strip().splitlines()
-        if not lines:
-            continue
-        heading = lines[0].strip()
-        body = "\n".join(lines[1:]).strip()
-        m = re.match(r"^(\d+)\.\s+(.*)$", heading)
-        if not m:
-            continue
-        num, title = m.group(1), m.group(2)
-        rows = []
-        table = re.search(
-            r"\|([^\n]+)\|\n\|[-| :\t]+\|\n((?:\|.*\|\n?)+)",
-            body,
-        )
-        if table:
-            headers = [h.strip() for h in table.group(1).split("|") if h.strip()]
-            for line in table.group(2).strip().splitlines():
-                cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                if len(cells) >= 2:
-                    rows.append(cells)
-        else:
-            headers = []
-        blurb = ""
-        for line in body.splitlines():
-            t = line.strip()
-            if t and not t.startswith("|") and not t.startswith("#"):
-                blurb = t
-                break
-        bullets = []
-        if not rows:
-            for line in body.splitlines():
-                t = line.strip()
-                if t.startswith("- "):
-                    bullets.append(t[2:].strip())
-        sections.append(
-            {
-                "num": num,
-                "title": title,
-                "blurb": blurb,
-                "headers": headers,
-                "rows": rows,
-                "bullets": bullets,
-            }
-        )
-    return sections
-
 
 def page_index() -> str:
     body = """
@@ -180,7 +112,6 @@ def page_index() -> str:
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Layout-only building blocks from <code>engine/primitives/</code>.</span></a>
         <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms (Carbon-depth catalog).</span></a>
         <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes and laws for <code>policy.py</code> / <code>comply.py</code>.</span></a>
-        <a class="tile" href="/references.html"><strong>References</strong><span>Technique library, catalogue seeds, tools, tokens sheet, consent demo.</span></a>
       </div>
 """
     return shell("Overview", "/", body)
@@ -608,85 +539,6 @@ def page_controls(wcag_doc: dict) -> str:
     return shell("Controls", "/controls.html", body, extra_head=extra)
 
 
-def page_tokens(tokens: dict) -> str:
-    colors = tokens.get("color") or {}
-    swatches = []
-    for name, value in colors.items():
-        swatches.append(
-            f"""
-          <div class="swatch-card" data-filter-row="{esc(name)} {esc(str(value))}">
-            <div class="swatch-chip" style="background:{esc(str(value))}"></div>
-            <div>
-              <strong>{esc(name)}</strong>
-              <div class="mono">{esc(str(value))}</div>
-            </div>
-          </div>"""
-        )
-    scale = tokens.get("type", {}).get("scale") or []
-    scale_rows = "".join(
-        f'<tr data-filter-row="scale {n}"><td class="mono">{n}px</td>'
-        f'<td style="font-size:{n}px;line-height:1.2">The quick brown fox</td></tr>'
-        for n in scale
-    )
-    space = tokens.get("space") or []
-    space_cells = "".join(
-        f'<div class="space-bar" data-filter-row="space {n}" style="width:{int(n)*2}px" title="{n}px"><span class="mono">{n}</span></div>'
-        for n in space
-    )
-    faces = tokens.get("type", {}).get("faces") or []
-    face_rows = "".join(
-        f'<tr data-filter-row="{esc(f.get("family",""))}"><td>{esc(f.get("family",""))}</td>'
-        f'<td>{esc(f.get("role",""))}</td><td class="mono">{esc(f.get("licence",""))}</td></tr>'
-        for f in faces
-        if isinstance(f, dict)
-    )
-    motion = tokens.get("motion") or {}
-    states = tokens.get("states") or {}
-    body = f"""
-      <header>
-        <p class="eyebrow">Sample project</p>
-        <h2>Fixture tokens</h2>
-        <p class="lede">Read from <code>engine/fixtures/sample/tokens.json</code> — the kind of system S7 completes and <code>designmd.py</code> exports. Explorer chrome stays separate; these swatches show project identity.</p>
-      </header>
-      <div class="toolbar">
-        <label class="mono" for="q">Filter</label>
-        <input id="q" type="search" data-filter placeholder="Colour name, size…" autocomplete="off">
-      </div>
-      <p class="hint" data-filter-empty hidden>No rows match.</p>
-      <section class="section">
-        <h3>Colour</h3>
-        <div class="swatch-grid">{''.join(swatches)}</div>
-      </section>
-      <section class="section">
-        <h3>Type scale</h3>
-        <div class="table-wrap">
-          <table class="spec">
-            <thead><tr><th>Size</th><th>Sample</th></tr></thead>
-            <tbody>{scale_rows}</tbody>
-          </table>
-        </div>
-      </section>
-      <section class="section">
-        <h3>Faces</h3>
-        <div class="table-wrap">
-          <table class="spec">
-            <thead><tr><th>Family</th><th>Role</th><th>Licence</th></tr></thead>
-            <tbody>{face_rows}</tbody>
-          </table>
-        </div>
-      </section>
-      <section class="section">
-        <h3>Space</h3>
-        <div class="space-row">{space_cells}</div>
-      </section>
-      <section class="section">
-        <h3>Motion &amp; states</h3>
-        <p class="hint mono">easing: {esc(str(motion.get("easing","")))} · durations: {esc(", ".join(str(x) for x in (motion.get("durations") or [])))} · reduced: {esc(str(motion.get("reduced","")))}</p>
-        <p class="hint">States: {esc(", ".join(states.keys()))}</p>
-      </section>
-"""
-    return shell("Fixture tokens", "/tokens.html", body)
-
 
 def page_consent(copy: dict) -> str:
     cats = copy.get("categories") or {}
@@ -829,169 +681,16 @@ def page_jurisdictions(data: dict) -> str:
     return shell("Jurisdictions", "/jurisdictions.html", body)
 
 
-def page_library(sections: list[dict]) -> str:
-    chips = []
-    blocks = []
-    for s in sections:
-        sid = f"s{s['num']}"
-        chips.append(f'<a href="#{esc(sid)}">{esc(s["num"])}. {esc(s["title"])}</a>')
-        if s["rows"] and s["headers"]:
-            head = "".join(f"<th>{esc(h)}</th>" for h in s["headers"])
-            body_rows = []
-            for cells in s["rows"]:
-                while len(cells) < len(s["headers"]):
-                    cells.append("")
-                hay = " ".join(cells)
-                tds = "".join(f"<td>{esc(c)}</td>" for c in cells[: len(s["headers"])])
-                body_rows.append(
-                    f'<tr data-filter-row="{esc(hay)}">{tds}</tr>'
-                )
-            table = f"""
-        <div class="table-wrap">
-          <table class="spec">
-            <thead><tr>{head}</tr></thead>
-            <tbody>
-              {''.join(body_rows)}
-            </tbody>
-          </table>
-        </div>"""
-        elif s.get("bullets"):
-            items = "".join(
-                f'<tr data-filter-row="{esc(b)}"><td>{esc(b)}</td></tr>' for b in s["bullets"]
-            )
-            table = f"""
-        <div class="table-wrap">
-          <table class="spec">
-            <thead><tr><th>Note</th></tr></thead>
-            <tbody>{items}</tbody>
-          </table>
-        </div>"""
-        else:
-            table = "<p class=\"hint\">No technique table in this section (links or notes only). See <code>ref/library.md</code>.</p>"
-        blurb = f'<p class="hint">{esc(s["blurb"])}</p>' if s["blurb"] else ""
-        count = len(s["rows"]) or len(s.get("bullets") or [])
-        blocks.append(
-            f"""
-      <section class="section" id="{esc(sid)}">
-        <h3>{esc(s["num"])}. {esc(s["title"])} <span class="pill-count">{count}</span></h3>
-        {blurb}
-        {table}
-      </section>"""
-        )
-    body = f"""
-      <header>
-        <p class="eyebrow">Starter library</p>
-        <h2>Technique library</h2>
-        <p class="lede">Generated from <code>engine/ref/library.md</code>. Filter across every row. Studio-specific rows stay in <code>studio/library.md</code> and are not merged here.</p>
-      </header>
-      <div class="toolbar">
-        <label class="mono" for="q">Filter</label>
-        <input id="q" type="search" data-filter placeholder="Technique, source, or use-when…" autocomplete="off">
-      </div>
-      <p class="hint" data-filter-empty hidden>No rows match.</p>
-      <div class="chips">
-        {''.join(chips)}
-      </div>
-      {''.join(blocks)}
-"""
-    return shell("Technique library", "/library.html", body)
-
-
-def page_catalogue(data: dict) -> str:
-    skip = {"_about"}
-    blocks = []
-    for key, val in data.items():
-        if key in skip:
-            continue
-        if isinstance(val, list):
-            rows = "".join(
-                f'<tr data-filter-row="{esc(str(item))}"><td>{esc(str(item))}</td></tr>'
-                for item in val
-            )
-            blocks.append(
-                f"""
-      <section class="section" id="{esc(key)}">
-        <h3>{esc(key.replace('_', ' '))} <span class="pill-count">{len(val)}</span></h3>
-        <div class="table-wrap">
-          <table class="spec">
-            <thead><tr><th>Seed</th></tr></thead>
-            <tbody>{rows}</tbody>
-          </table>
-        </div>
-      </section>"""
-            )
-    about = data.get("_about", "")
-    about_html = f'<p class="lede">{esc(str(about))}</p>' if about else ""
-    body = f"""
-      <header>
-        <p class="eyebrow">Seeds</p>
-        <h2>Catalogue</h2>
-        {about_html or '<p class="lede">Option lists that <code>seed.py</code> draws from when a stage needs named forms.</p>'}
-      </header>
-      <div class="toolbar">
-        <label class="mono" for="q">Filter</label>
-        <input id="q" type="search" data-filter placeholder="Filter seeds…" autocomplete="off">
-      </div>
-      <p class="hint" data-filter-empty hidden>No seeds match.</p>
-      {''.join(blocks)}
-"""
-    return shell("Catalogue seeds", "/catalogue.html", body)
-
-
-
-def page_references() -> str:
-    """Demoted surfaces that support the kit but are not the living-catalog spine."""
-    body = """
-      <header>
-        <p class="eyebrow">Supporting material</p>
-        <h2>References</h2>
-        <p class="lede">Technique library, catalogue seeds, engine tools, the fixture token sheet, and the interactive consent demo. Kept off the main rail so the path stays Controls → Primitives → Components → Compliance → References.</p>
-      </header>
-      <div class="tile-grid">
-        <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code> for inspiration sweeps.</span></a>
-        <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids, type classes and motions from <code>catalogue.json</code>.</span></a>
-        <a class="tile" href="/tools.html"><strong>Tools</strong><span>Engine scripts called via <code>studio tool</code>.</span></a>
-        <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample <code>tokens.json</code>.</span></a>
-        <a class="tile" href="/consent.html"><strong>Consent demo</strong><span>Interactive kit consent banner (organism under Components → chrome).</span></a>
-      </div>
-"""
-    return shell("References", "/references.html", body)
-
-
-
-def page_tools() -> str:
-    rows = "".join(
-        f"<tr><td><code>{esc(name)}</code></td><td>{esc(desc)}</td></tr>"
-        for name, desc in TOOLS
-    )
-    body = f"""
-      <header>
-        <p class="eyebrow">Engine</p>
-        <h2>Tools</h2>
-        <p class="lede">Call via <code>studio tool &lt;name&gt;</code>. Full list is in <code>engine/MANIFEST</code> [tools].</p>
-      </header>
-      <div class="table-wrap">
-        <table class="spec">
-          <thead><tr><th>Tool</th><th>Role</th></tr></thead>
-          <tbody>{rows}</tbody>
-        </table>
-      </div>
-"""
-    return shell("Tools", "/tools.html", body)
 
 
 def build() -> None:
-    if not LIB.is_file():
-        die(f"missing {LIB}")
-    if not CAT.is_file():
-        die(f"missing {CAT}")
     if not PRIM.is_file():
         die(f"missing {PRIM}")
     if not COMPONENTS_CSS.is_file():
         die(f"missing {COMPONENTS_CSS}")
     if not COMPONENTS_CATALOG.is_file():
         die(f"missing {COMPONENTS_CATALOG}")
-    for path in (FIX_TOKENS, FIX_BRIEF, WCAG22, JURISDICTIONS):
+    for path in (WCAG22, JURISDICTIONS):
         if not path.is_file():
             die(f"missing {path}")
     CSS.mkdir(parents=True, exist_ok=True)
@@ -1007,7 +706,6 @@ def build() -> None:
     if not components_js.is_file():
         die(f"missing {components_js}")
     for path, label in (
-        (TOKENS, "fixture tokens"),
         (CONSENT_JSON, "consent.json"),
         (CONSENT_CSS, "consent.css"),
         (CONSENT_JS, "consent.js"),
@@ -1021,10 +719,6 @@ def build() -> None:
     (CSS / "consent.css").write_text(CONSENT_CSS.read_text(encoding="utf-8"), encoding="utf-8")
     (JS / "consent.js").write_text(CONSENT_JS.read_text(encoding="utf-8"), encoding="utf-8")
 
-    sections = parse_library(LIB.read_text(encoding="utf-8"))
-    catalogue = json.loads(CAT.read_text(encoding="utf-8"))
-    tokens = json.loads(FIX_TOKENS.read_text(encoding="utf-8"))
-    brief = json.loads(FIX_BRIEF.read_text(encoding="utf-8"))
     consent = json.loads(CONSENT_JSON.read_text(encoding="utf-8"))
     wcag_doc = json.loads(WCAG22.read_text(encoding="utf-8"))
     jurisdictions = json.loads(JURISDICTIONS.read_text(encoding="utf-8"))
@@ -1039,21 +733,15 @@ def build() -> None:
         "components-molecules.html": page_components_molecules(components_catalog),
         "components-organisms.html": page_components_organisms(components_catalog),
         "jurisdictions.html": page_jurisdictions(jurisdictions),
-        "references.html": page_references(),
-        # Demoted from the rail — linked from References (and in-page cross-links).
-        "tokens.html": page_tokens(tokens),
+        # Consent demo kept for Components → chrome deep link (not on the rail).
         "consent.html": page_consent(consent),
-        "library.html": page_library(sections),
-        "catalogue.html": page_catalogue(catalogue),
-        "tools.html": page_tools(),
     }
     for name, content in pages.items():
         (EXP / name).write_text(content, encoding="utf-8")
     market_n = len(jurisdictions.get("jurisdictions") or {})
     print(
-        f"explorer: wrote {len(pages)} pages · {len(sections)} library sections · "
-        f"{sum(1 for k, v in catalogue.items() if k != '_about' and isinstance(v, list))} catalogue lists · "
-        f"{market_n} jurisdictions · {len(components_catalog.get('components') or [])} components"
+        f"explorer: wrote {len(pages)} pages · {market_n} jurisdictions · "
+        f"{len(components_catalog.get('components') or [])} components"
     )
 
 

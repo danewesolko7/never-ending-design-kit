@@ -7,6 +7,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): explorer drops References. Rail is Controls → Primitives → Components → Compliance;
+  library/catalogue/tools/tokens pages removed from the explorer (engine refs unchanged).
 2026-12-18 (CD): explorer drops Pipeline. Catalog rail is Controls → Primitives → Components →
   Compliance → References; S0–S10 stages remain in the studio engine only.
 2026-12-18 (CD): explorer drops Specimen. Kit browsing is Controls → Primitives → Components → Compliance →
