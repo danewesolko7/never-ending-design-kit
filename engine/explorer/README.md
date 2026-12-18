@@ -2,7 +2,7 @@
 
 Living catalog for the never-ending design kit (static HTML, no React/Storybook).
 
-**Primary rail:** Controls → Primitives → Components → Compliance → Pipeline → References
+**Primary rail:** Controls → Primitives → Components → Compliance → References
 
 - **Components** subnav: Overview / Atoms / Molecules / Organisms (`engine/components/`)
 - **References** holds technique library, catalogue seeds, tools, fixture tokens sheet, consent demo
@@ -12,4 +12,4 @@ python3 engine/tools/explorer.py --build
 studio explore
 ```
 
-Project living style guides still build per project at S7 (`out/site/specimen.html`); the explorer does not mirror that plate.
+Studio stages (S0–S10) and project specimens stay in the engine / per-project builds — not explorer pages.

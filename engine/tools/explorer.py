@@ -50,23 +50,9 @@ NAV = [
     ("/primitives.html", "Primitives"),
     ("/components.html", "Components"),
     ("/jurisdictions.html", "Compliance"),
-    ("/pipeline.html", "Pipeline"),
     ("/references.html", "References"),
 ]
 
-STAGES = [
-    ("S0", "Brief", "Account lead gathers goals, markets and budgets.", "—"),
-    ("S1", "Research", "Inspiration scout (sweep A) then researcher.", "inspiration-scout, researcher"),
-    ("S2", "Content", "Content strategist: sitemap and IA.", "content-strategist"),
-    ("S3", "Structure", "Sweep B + layout designer concepts.", "inspiration-scout, layout-designer"),
-    ("S4", "Direction", "Sweep C + art director directions and tokens.", "inspiration-scout, art-director"),
-    ("S5", "Copy", "Copywriter on the key page.", "copywriter"),
-    ("S6", "Comps", "Comp designer.", "comp-designer"),
-    ("S7", "System", "Systems designer: specimen + DESIGN.md.", "systems-designer"),
-    ("S8", "Production", "Copy batch + production designer.", "copywriter, production-designer"),
-    ("S9", "Package", "Packaging after last G8 approval.", "—"),
-    ("S10", "Retro", "Studio director after packaging.", "studio-director"),
-]
 
 TOOLS = [
     ("pass.py", "Craft checks (a11y, slop, copy, stress, keyboard, motion)."),
@@ -187,14 +173,13 @@ def page_index() -> str:
       <header>
         <p class="eyebrow">Living catalog</p>
         <h2>Never-ending design kit</h2>
-        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls, browse layout primitives and atomic components, then run the stage pipeline. No React or Storybook shell.</p>
+        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls, browse layout primitives and atomic components. No React or Storybook shell.</p>
       </header>
       <div class="tile-grid">
         <a class="tile" href="/controls.html"><strong>Controls</strong><span>WCAG 2.2 AA vs AAA (and more studio targets next). Projects store <code>brief.json</code> <code>wcag</code>.</span></a>
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Layout-only building blocks from <code>engine/primitives/</code>.</span></a>
         <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms (Carbon-depth catalog).</span></a>
         <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes and laws for <code>policy.py</code> / <code>comply.py</code>.</span></a>
-        <a class="tile" href="/pipeline.html"><strong>Pipeline</strong><span>S0–S10 stages, role agents and CD gates.</span></a>
         <a class="tile" href="/references.html"><strong>References</strong><span>Technique library, catalogue seeds, tools, tokens sheet, consent demo.</span></a>
       </div>
 """
@@ -399,7 +384,7 @@ def page_components(catalog: dict) -> str:
       <header>
         <p class="eyebrow">Information architecture</p>
         <h2>Components</h2>
-        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms</strong>. Layout lives under Primitives; stage flow under Pipeline. UI is token-styled.</p>
+        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms</strong>. Layout lives under Primitives. UI is token-styled.</p>
         <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(primary)} components ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
       </header>
       <div class="tile-grid ia-layers">
@@ -960,7 +945,7 @@ def page_references() -> str:
       <header>
         <p class="eyebrow">Supporting material</p>
         <h2>References</h2>
-        <p class="lede">Technique library, catalogue seeds, engine tools, the fixture token sheet, and the interactive consent demo. Kept off the main rail so the path stays Controls → Primitives → Components → Compliance → Pipeline.</p>
+        <p class="lede">Technique library, catalogue seeds, engine tools, the fixture token sheet, and the interactive consent demo. Kept off the main rail so the path stays Controls → Primitives → Components → Compliance → References.</p>
       </header>
       <div class="tile-grid">
         <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code> for inspiration sweeps.</span></a>
@@ -972,31 +957,6 @@ def page_references() -> str:
 """
     return shell("References", "/references.html", body)
 
-
-def page_pipeline() -> str:
-    stages = []
-    for sid, name, blurb, agents in STAGES:
-        stages.append(
-            f"""
-        <article class="stage">
-          <div class="id">{esc(sid)}</div>
-          <div>
-            <h3>{esc(name)}</h3>
-            <p>{esc(blurb)} Agents: <span class="mono">{esc(agents)}</span></p>
-          </div>
-        </article>"""
-        )
-    body = f"""
-      <header>
-        <p class="eyebrow">Pipeline</p>
-        <h2>Stages and agents</h2>
-        <p class="lede">Ten stages, each ending at a creative-director gate. Choice stages run parallel options. Prompts live in <code>engine/prompts/</code>; Claude Code role files in <code>agents/</code>.</p>
-      </header>
-      <div class="stage-list">
-        {''.join(stages)}
-      </div>
-"""
-    return shell("Pipeline", "/pipeline.html", body)
 
 
 def page_tools() -> str:
@@ -1079,7 +1039,6 @@ def build() -> None:
         "components-molecules.html": page_components_molecules(components_catalog),
         "components-organisms.html": page_components_organisms(components_catalog),
         "jurisdictions.html": page_jurisdictions(jurisdictions),
-        "pipeline.html": page_pipeline(),
         "references.html": page_references(),
         # Demoted from the rail — linked from References (and in-page cross-links).
         "tokens.html": page_tokens(tokens),

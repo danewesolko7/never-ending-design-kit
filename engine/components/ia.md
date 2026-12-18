@@ -3,7 +3,7 @@
 Explorer path for the living catalog:
 
 ```
-Controls → Primitives → Components → Compliance → Pipeline → References
+Controls → Primitives → Components → Compliance → References
 ```
 
 Components rail (atomic design only):
@@ -17,7 +17,8 @@ Components
 ```
 
 Not explorer surfaces:
-- **S7 project specimen** — still built per project at Systems (`out/site/specimen.html`); not duplicated in the kit explorer
+- **S0–S10 pipeline** — studio stages and CD gates live in `engine/prompts/` / `bin/studio`, not the catalog UI
+- **S7 project specimen** — per-project build only
 - **Consent** — organism under chrome; full demo via References
 - Technique library / catalogue / tools / tokens — References
 
