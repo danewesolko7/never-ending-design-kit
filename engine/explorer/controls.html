@@ -6,7 +6,9 @@
   <title>Controls · Kit explorer</title>
   <link rel="stylesheet" href="/css/primitives.css">
   <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
   <script src="/js/controls.js" defer></script>
+
 </head>
 <body>
   <div class="shell">
@@ -19,29 +21,111 @@
           <a class="nav" href="/components.html">Components</a>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>.</p>
+      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
     </aside>
     <main class="main">
 
       <header>
         <p class="eyebrow">Kit settings</p>
         <h2>Controls</h2>
-        <p class="lede">Customize how the kit measures and builds. Accessibility level is the first control: projects set <code>"wcag": "AA"</code> or <code>"AAA"</code> in <code>brief.json</code> (default AAA). <code>pass.py</code> and <code>comply.py</code> read that field. More studio controls (markets, budgets, lean mode) will land here next.</p>
+        <p class="lede">Customize the kit live: set WCAG AA or AAA, tune colors against contrast gates, adjust studio budgets, then apply the theme across the explorer or export <code>brief.json</code> and <code>tokens.json</code> that stay compliant.</p>
       </header>
+
+      <section class="section" id="studio-status" aria-live="polite">
+        <div class="studio-banner" data-studio-banner data-state="ok">
+          <p class="studio-banner-title" data-studio-banner-title>Compliant for AAA</p>
+          <p class="hint" data-studio-banner-detail>All required contrast pairs meet enhanced contrast (1.4.6). Export is unlocked.</p>
+        </div>
+      </section>
 
       <section class="section" id="wcag">
         <h3>WCAG 2.2 target</h3>
-        <p class="hint">This toggle is a studio preview: it filters the criteria table and remembers your preference. A real project still needs the matching <code>wcag</code> value in its brief (S0) so craft checks enforce it.</p>
+        <p class="hint">Drives contrast thresholds here and filters the criteria table. Projects store the same value as <code>brief.json</code> <code>wcag</code> so <code>pass.py</code> / <code>comply.py</code> enforce it.</p>
         <div class="control-bar" role="group" aria-label="WCAG level">
           <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="false">AA</button>
           <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="true">AAA</button>
           <p class="control-status mono" data-wcag-status>Target: AAA (kit default)</p>
         </div>
         <div class="callout">
-          <p><strong>AA</strong> — contrast minimum (1.4.3), resize, reflow, non-text contrast, text spacing, focus visible, multiple ways…</p>
-          <p><strong>AAA</strong> — adds enhanced contrast (1.4.6), visual presentation, reading level duties, stricter keyboard and timing criteria, and every AA row. The kit’s default.</p>
-          <p class="mono">brief.json → "wcag": "AAA"</p>
+          <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11).</p>
+          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Kit default.</p>
         </div>
+      </section>
+
+      <section class="section" id="appearance">
+        <h3>Appearance</h3>
+        <p class="hint">Token colors map to <code>--c-*</code> in builds and to component chrome in this explorer. Failing pairs block export until fixed or auto-corrected.</p>
+        <div class="studio-grid">
+          <label class="studio-field" for="color-paper"><span class="studio-field-label">Paper</span><span class="studio-field-hint">Page background</span><span class="studio-color"><input id="color-paper" type="color" data-color="paper" value="#ffffff" aria-label="Paper color"><input type="text" class="mono studio-hex" data-color-hex="paper" value="#ffffff" maxlength="7" spellcheck="false" aria-label="Paper hex"></span></label><label class="studio-field" for="color-ink"><span class="studio-field-label">Ink</span><span class="studio-field-hint">Body text</span><span class="studio-color"><input id="color-ink" type="color" data-color="ink" value="#16191d" aria-label="Ink color"><input type="text" class="mono studio-hex" data-color-hex="ink" value="#16191d" maxlength="7" spellcheck="false" aria-label="Ink hex"></span></label><label class="studio-field" for="color-ink-2"><span class="studio-field-label">Ink muted</span><span class="studio-field-hint">Secondary text</span><span class="studio-color"><input id="color-ink-2" type="color" data-color="ink-2" value="#454b52" aria-label="Ink muted color"><input type="text" class="mono studio-hex" data-color-hex="ink-2" value="#454b52" maxlength="7" spellcheck="false" aria-label="Ink muted hex"></span></label><label class="studio-field" for="color-tint"><span class="studio-field-label">Tint</span><span class="studio-field-hint">Panels / surfaces</span><span class="studio-color"><input id="color-tint" type="color" data-color="tint" value="#eef1ee" aria-label="Tint color"><input type="text" class="mono studio-hex" data-color-hex="tint" value="#eef1ee" maxlength="7" spellcheck="false" aria-label="Tint hex"></span></label><label class="studio-field" for="color-accent"><span class="studio-field-label">Accent</span><span class="studio-field-hint">Primary actions / links</span><span class="studio-color"><input id="color-accent" type="color" data-color="accent" value="#1f4d3a" aria-label="Accent color"><input type="text" class="mono studio-hex" data-color-hex="accent" value="#1f4d3a" maxlength="7" spellcheck="false" aria-label="Accent hex"></span></label><label class="studio-field" for="color-focus"><span class="studio-field-label">Focus</span><span class="studio-field-hint">Focus ring</span><span class="studio-color"><input id="color-focus" type="color" data-color="focus" value="#16191d" aria-label="Focus color"><input type="text" class="mono studio-hex" data-color-hex="focus" value="#16191d" maxlength="7" spellcheck="false" aria-label="Focus hex"></span></label>
+        </div>
+        <div class="control-bar studio-actions">
+          <button type="button" class="control-btn" data-studio-fix>Fix colors for target</button>
+          <button type="button" class="control-btn" data-studio-reset>Reset defaults</button>
+        </div>
+        <div class="table-wrap">
+          <table class="spec" id="contrast-table">
+            <thead><tr><th>Pair</th><th>Role</th><th>Ratio</th><th>Need</th><th>Status</th></tr></thead>
+            <tbody data-contrast-body></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="studio-prefs">
+        <h3>Studio preferences</h3>
+        <p class="hint">Written into the exported brief. Lean mode and budgets travel with S0 craft checks.</p>
+        <div class="studio-grid studio-grid--prefs">
+          <label class="studio-field" for="site-name">
+            <span class="studio-field-label">Site name</span>
+            <input id="site-name" type="text" data-pref="site_name" value="Custom kit" autocomplete="organization">
+          </label>
+          <label class="studio-field studio-check" for="lean-mode">
+            <input id="lean-mode" type="checkbox" data-pref="lean_mode" checked>
+            <span class="studio-field-label">Lean mode</span>
+            <span class="studio-field-hint">Prefer smaller payloads and simpler chrome</span>
+          </label>
+          <label class="studio-field" for="reading-level">
+            <span class="studio-field-label">Reading level</span>
+            <span class="studio-field-hint">Target grade (AAA visual presentation duties)</span>
+            <input id="reading-level" type="number" min="1" max="16" step="1" data-pref="reading_level" value="9">
+          </label>
+          <label class="studio-field" for="page-weight">
+            <span class="studio-field-label">Page weight (MB)</span>
+            <span class="studio-field-hint">Budget ceiling for builds</span>
+            <input id="page-weight" type="number" min="0.2" max="5" step="0.1" data-pref="page_weight_mb" value="1.5">
+          </label>
+        </div>
+      </section>
+
+      <section class="section" id="preview">
+        <h3>Live preview</h3>
+        <p class="hint">Component chrome with your tokens. Apply session theme to carry these into Components.</p>
+        <div class="studio-preview k-comp-root" data-studio-preview>
+          <p class="studio-preview-lede">Body text on paper with muted support copy for secondary roles.</p>
+          <p class="studio-preview-mute">Muted ink for captions and helper text.</p>
+          <div class="studio-preview-actions">
+            <button type="button" class="k-btn">Primary</button>
+            <button type="button" class="k-btn k-btn--secondary">Secondary</button>
+            <a class="studio-preview-link" href="#preview">Text link</a>
+          </div>
+          <div class="studio-preview-panel">Panel tint surface with ink.</div>
+          <p class="studio-preview-focus"><button type="button" class="k-btn k-btn--ghost">Focus me</button></p>
+        </div>
+      </section>
+
+      <section class="section" id="export">
+        <h3>Apply &amp; export</h3>
+        <p class="hint">Session apply writes CSS variables for this browser. Downloads are project-ready files for S0 / build.</p>
+        <div class="control-bar studio-actions">
+          <button type="button" class="control-btn" data-studio-apply>Apply to explorer</button>
+          <button type="button" class="control-btn" data-export="brief" disabled>Download brief.json</button>
+          <button type="button" class="control-btn" data-export="tokens" disabled>Download tokens.json</button>
+          <button type="button" class="control-btn" data-export="css" disabled>Download tokens.css</button>
+        </div>
+        <p class="hint mono" data-export-status>Export locked until contrast pairs pass the selected WCAG level.</p>
+        <details class="studio-details">
+          <summary>Export preview</summary>
+          <pre class="mono studio-code" data-export-preview></pre>
+        </details>
       </section>
 
       <section class="section">
