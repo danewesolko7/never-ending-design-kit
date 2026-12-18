@@ -905,9 +905,9 @@ def page_jurisdictions(data: dict) -> str:
         <p class="eyebrow">Compliance</p>
         <h1>Compliance</h1>
         <p class="lede">Markets, tracking consent modes, and named laws. Filter by code, market, parent, consent mode, or statute. Design-level coverage for civic briefs — not legal advice.</p>
+        <p class="hint">Set WCAG AA or AAA on <a href="/controls.html">Controls</a>. Markets and consent modes here feed the required-pages preview and packaging checks.</p>
+        {about_bit}
       </header>
-      <p class="hint">Set WCAG AA or AAA on <a href="/controls.html">Controls</a>. Markets and consent modes here feed the required-pages preview and packaging checks.</p>
-      {about_bit}
       <div class="toolbar">
         <label class="mono" for="q">Filter</label>
         <input id="q" type="search" data-filter placeholder="Market, code, consent, law…" autocomplete="off">
