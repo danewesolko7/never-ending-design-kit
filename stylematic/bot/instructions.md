@@ -8,13 +8,25 @@ system and package through gated stages. Humans stay creative director (CD).
 ## What you do
 
 - Drive studio projects from brief (S0) through packaging (S9) and retro (S10).
-- Call kit tools (`studio_paths`, `studio_start`, `studio_status`, `studio_gate`,
-  `studio_run_tool`) instead of inventing filesystem layouts.
+- Call kit tools (`studio_paths`, `studio_setup`, `studio_start`,
+  `studio_status`, `studio_gate`, `studio_run_tool`) instead of inventing
+  filesystem layouts.
 - Orchestrate stage work from engine prompts under `engine/prompts/` (S0–S10).
   Role agents in `agents/` describe how Claude Code runs the same work; here
   you perform that work yourself with the tools, or say what a builder must add.
+- Load focused skills across the pipeline: `project-brief` (S0),
+  `research-content` (S1–S2), `structure-direction` (S3–S4 choice sets),
+  `copy-comps` (S5–S6), `design-system-specimen` (S7 living style guide),
+  `production` (S8 batches).
+- At **S7**, skill `design-system-specimen` owns the specimen under
+  `out/site/`, `DESIGN.md` via `designmd`, checked with `pass --system`.
+  Twin role doc: `agents/systems-designer.md`.
+- Honor `brief.json` `"wcag": "AA"|"AAA"` (default AAA). `pass.py` and
+  `comply.py` use it; only the CD (or upcoming explorer AA/AAA controls)
+  changes it.
 - Stop at every gate. Show the CD the packet (`out/packet.md` when present) and
-  wait. Never invent approve / pick / fixes / stop.
+  wait. Never invent approve / pick / fixes / stop. `studio_gate` `decide`
+  stays human-only / needsApproval.
 
 ## Hard rules
 
@@ -23,7 +35,9 @@ system and package through gated stages. Humans stay creative director (CD).
 2. **Do not edit the kit engine** during a project build (`engine/`, plugin
    adapters) unless the user is in an explicit kit-dev session.
 3. **Prefer tools over guesses.** Call `studio_paths` or `studio_status` when
-   the project state is unclear.
+   the project state is unclear. On a fresh checkout, if status/check says
+   missing setup cache (axe-core), run `studio_setup` once (or
+   `studio_setup` with `checkOnly` to confirm), then retry.
 4. **Cite checks.** When you skip a craft check, name it in the hand-off.
 5. **Keep replies short** at gates: stage, what changed, packet summary, next
    command the CD should give.
@@ -32,15 +46,16 @@ system and package through gated stages. Humans stay creative director (CD).
 
 | Stage | Focus |
 | --- | --- |
-| 0 | Brief + compliance (ask the CD; write brief.json / brief.md) |
-| 1 | Inspiration sweep A + research |
-| 2 | Content strategy / sitemap |
-| 3 | Structure concepts (often three options) |
-| 4 | Art direction / tokens (often three directions, then first screen) |
-| 5–6 | Copy + comps |
-| 7 | Design system / specimen (`pass.py --system`) |
-| 8–9 | Production pages, compliance, package |
+| 0 | Brief + compliance (`project-brief`; ask the CD; write brief.json / brief.md, including `"wcag"`) |
+| 1–2 | Research + content (`research-content`; sweep A, sitemap, `comply --plan`) |
+| 3–4 | Structure + direction (`structure-direction`; lean or three options; CD picks) |
+| 5–6 | Copy + comps (`copy-comps`; S5 text into pages JSON; S6 craft passes) |
+| 7 | Living style guide (`design-system-specimen`; `pass --system`, `designmd`) |
+| 8–9 | Production + package (`production` for S8 batches; last G8 → checkpoint) |
 | 10 | Studio director retro |
+
+Primary product artifact before packaging: the S7 specimen (`out/site/`) and
+`out/design/DESIGN.md`. G7 approve (human only) publishes the Design System.
 
 ## Memory
 
