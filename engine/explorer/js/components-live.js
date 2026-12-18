@@ -177,7 +177,7 @@
     });
   });
 
-  // Multiselect add on Enter
+  // Multiselect add on Enter (DOM APIs only — no HTML string injection)
   root.querySelectorAll("[data-multiselect-input]").forEach((input) => {
     input.addEventListener("keydown", (e) => {
       if (e.key !== "Enter") return;
@@ -188,32 +188,37 @@
       if (!box) return;
       const tag = document.createElement("span");
       tag.className = "k-tag k-tag--filter";
-      tag.innerHTML =
-        val.replace(/</g, "&lt;") +
-        ' <button type="button" class="k-tag__close" data-tag-remove aria-label="Remove ' +
-        val.replace(/"/g, "&quot;") +
-        '">×</button>';
+      tag.appendChild(document.createTextNode(val + " "));
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "k-tag__close";
+      close.setAttribute("data-tag-remove", "");
+      close.setAttribute("aria-label", "Remove " + val);
+      close.textContent = "×";
+      close.addEventListener("click", () => tag.remove());
+      tag.appendChild(close);
       box.insertBefore(tag, input);
-      tag.querySelector("[data-tag-remove]").addEventListener("click", () => tag.remove());
       input.value = "";
     });
   });
 
-  // File list
+  // File list (DOM APIs only)
   root.querySelectorAll("[data-file]").forEach((file) => {
     const input = file.querySelector("[data-file-input]");
     const list = file.querySelector("[data-file-list]");
     if (!input || !list) return;
     input.addEventListener("change", () => {
-      list.innerHTML = "";
+      while (list.firstChild) list.removeChild(list.firstChild);
       Array.from(input.files || []).forEach((f) => {
         const li = document.createElement("li");
-        li.innerHTML =
-          "<span>" +
-          (f.name || "file").replace(/</g, "&lt;") +
-          '</span><span class="k-helper" style="margin:0">' +
-          Math.max(1, Math.round(f.size / 1024)) +
-          " KB</span>";
+        const name = document.createElement("span");
+        name.textContent = f.name || "file";
+        const size = document.createElement("span");
+        size.className = "k-helper";
+        size.style.margin = "0";
+        size.textContent = Math.max(1, Math.round(f.size / 1024)) + " KB";
+        li.appendChild(name);
+        li.appendChild(size);
         list.appendChild(li);
       });
     });
@@ -259,6 +264,62 @@
         btn.textContent = open ? "▸" : "▾";
         if (detail) detail.hidden = open;
       });
+    });
+    paint();
+  });
+
+  // Toast dismiss
+  root.querySelectorAll("[data-toast-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const toast = btn.closest("[data-toast]");
+      if (toast) toast.remove();
+    });
+  });
+
+  // Pagination demo
+  root.querySelectorAll("[data-pagination]").forEach((nav) => {
+    const pages = Array.from(nav.querySelectorAll("[data-page]"));
+    const setPage = (n) => {
+      pages.forEach((b) => {
+        const on = b.getAttribute("data-page") === String(n);
+        b.setAttribute("aria-current", on ? "page" : "false");
+        b.classList.toggle("is-active", on);
+      });
+      const meta = nav.querySelector("[data-page-meta]");
+      if (meta) meta.textContent = "Page " + n + " of " + pages.length;
+    };
+    pages.forEach((b) => b.addEventListener("click", () => setPage(b.getAttribute("data-page"))));
+    const prev = nav.querySelector("[data-page-prev]");
+    const next = nav.querySelector("[data-page-next]");
+    if (prev) {
+      prev.addEventListener("click", () => {
+        const cur = pages.find((b) => b.getAttribute("aria-current") === "page");
+        const i = pages.indexOf(cur);
+        if (i > 0) setPage(pages[i - 1].getAttribute("data-page"));
+      });
+    }
+    if (next) {
+      next.addEventListener("click", () => {
+        const cur = pages.find((b) => b.getAttribute("aria-current") === "page");
+        const i = pages.indexOf(cur);
+        if (i >= 0 && i < pages.length - 1) setPage(pages[i + 1].getAttribute("data-page"));
+      });
+    }
+  });
+
+  // Search clear
+  root.querySelectorAll("[data-search-clear]").forEach((form) => {
+    const input = form.querySelector("[data-search-input]");
+    const btn = form.querySelector("[data-search-clear-btn]");
+    if (!input || !btn) return;
+    const paint = () => {
+      btn.hidden = !(input.value || "").trim();
+    };
+    input.addEventListener("input", paint);
+    btn.addEventListener("click", () => {
+      input.value = "";
+      paint();
+      input.focus();
     });
     paint();
   });

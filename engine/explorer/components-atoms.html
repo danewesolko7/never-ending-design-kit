@@ -38,7 +38,7 @@
         <p class="eyebrow">Atomic design · atom</p>
         <h2>Atoms</h2>
         <p class="lede">Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.</p>
-        <p class="hint mono"><span data-comp-count>25</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>26</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -50,7 +50,7 @@
 <li><a href="#form-controls">Form controls</a> <span class="mono">(12)</span></li>
 <li><a href="#status">Status &amp; labels</a> <span class="mono">(2)</span></li>
 <li><a href="#content">Content</a> <span class="mono">(4)</span></li>
-<li><a href="#feedback-atoms">Feedback</a> <span class="mono">(5)</span></li>
+<li><a href="#feedback-atoms">Feedback</a> <span class="mono">(6)</span></li>
 </ul></div>
 <section class="section ia-group" id="actions">
 <h3>Actions <span class="pill-count">2</span></h3>
@@ -345,7 +345,7 @@ Dark preview</label></div>
 </article>
 </div></section>
 <section class="section ia-group" id="feedback-atoms">
-<h3>Feedback <span class="pill-count">5</span></h3>
+<h3>Feedback <span class="pill-count">6</span></h3>
 <p class="hint">Loading, skeleton, tooltip, progress</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="loading loading atom stable centered spinner while a process runs. feedback default, large feedback-atoms feedback" id="loading">
@@ -412,6 +412,22 @@ Dark preview</label></div>
 <span class="k-label">Uploading assets · 65%</span>
 <div class="k-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
 <div class="k-progress__bar"></div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="feedback-atoms" data-filter-row="status-indicator status indicator atom stable colored status with label for system health. status, feedback ok, warn, error, info feedback-atoms feedback" id="status-indicator">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Feedback · <span class="mono">stable</span></p>
+    <h3>Status indicator <span class="pill-count mono">status-indicator</span></h3>
+    <p class="hint">Colored status with label for system health.</p>
+    <p class="hint mono">states: ok, warn, error, info · tags: status, feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;flex-wrap:wrap;gap:1rem">
+<span class="k-status k-status--ok"><span class="k-status__dot" aria-hidden="true"></span> Online</span>
+<span class="k-status k-status--warn"><span class="k-status__dot" aria-hidden="true"></span> Degraded</span>
+<span class="k-status k-status--error"><span class="k-status__dot" aria-hidden="true"></span> Offline</span>
+<span class="k-status k-status--info"><span class="k-status__dot" aria-hidden="true"></span> Syncing</span>
+</div>
 </div>
 </article>
 </div></section>

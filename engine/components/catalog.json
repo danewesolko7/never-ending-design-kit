@@ -1001,13 +1001,14 @@
       "name": "Pagination",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Page through large data sets.",
+      "summary": "Page through large data sets with numbered pages.",
       "tags": [
         "navigation",
         "data"
       ],
       "states": [
-        "default"
+        "default",
+        "active"
       ],
       "files": {
         "css": "components.css",
@@ -1374,6 +1375,118 @@
         "demo": "molecules/combo-button.html"
       },
       "order": 60
+    },
+    {
+      "id": "status-indicator",
+      "name": "Status indicator",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Colored status with label for system health.",
+      "tags": [
+        "status",
+        "feedback"
+      ],
+      "states": [
+        "ok",
+        "warn",
+        "error",
+        "info"
+      ],
+      "group": "feedback-atoms",
+      "group_label": "Feedback",
+      "order": 61,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/status-indicator.html"
+      }
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Transient toast messages with dismiss (Carbon notification toast).",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "info",
+        "success",
+        "error"
+      ],
+      "group": "feedback-molecules",
+      "group_label": "Feedback",
+      "order": 62,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/toast.html"
+      },
+      "carbon": "Notification"
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Placeholder when a list or view has no items.",
+      "tags": [
+        "content",
+        "feedback"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 63,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/empty-state.html"
+      }
+    },
+    {
+      "id": "callout",
+      "name": "Callout",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Inline highlighted guidance block.",
+      "tags": [
+        "content",
+        "feedback"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "feedback-molecules",
+      "group_label": "Feedback",
+      "order": 64,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/callout.html"
+      }
+    },
+    {
+      "id": "search-clearable",
+      "name": "Search with clear",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Search field with an explicit clear control.",
+      "tags": [
+        "form",
+        "navigation"
+      ],
+      "states": [
+        "empty",
+        "filled"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 65,
+      "carbon": "Search",
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/search-clearable.html"
+      }
     }
   ],
   "_coverage": {

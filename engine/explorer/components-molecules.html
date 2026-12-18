@@ -38,7 +38,7 @@
         <p class="eyebrow">Atomic design · molecule</p>
         <h2>Molecules</h2>
         <p class="lede">Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.</p>
-        <p class="hint mono"><span data-comp-count>23</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>27</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -46,14 +46,14 @@
       </div>
       <p class="hint" data-comp-empty hidden>No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#form-patterns">Form patterns</a> <span class="mono">(8)</span></li>
+<li><a href="#form-patterns">Form patterns</a> <span class="mono">(9)</span></li>
 <li><a href="#navigation">Navigation</a> <span class="mono">(6)</span></li>
 <li><a href="#disclosure">Disclosure</a> <span class="mono">(3)</span></li>
-<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(2)</span></li>
-<li><a href="#data-molecules">Data display</a> <span class="mono">(4)</span></li>
+<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(4)</span></li>
+<li><a href="#data-molecules">Data display</a> <span class="mono">(5)</span></li>
 </ul></div>
 <section class="section ia-group" id="form-patterns">
-<h3>Form patterns <span class="pill-count">8</span></h3>
+<h3>Form patterns <span class="pill-count">9</span></h3>
 <p class="hint">Fields, search, pickers, groups</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="dropdown dropdown molecule stable custom single-select menu (vs native select). form closed, open form-patterns form patterns" id="dropdown">
@@ -185,6 +185,21 @@
 </ul></div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="search-clearable search with clear molecule stable search field with an explicit clear control. form, navigation empty, filled form-patterns form patterns" id="search-clearable">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h3>Search with clear <span class="pill-count mono">search-clearable</span></h3>
+    <p class="hint">Search field with an explicit clear control.</p>
+    <p class="hint mono">states: empty, filled · tags: form, navigation · Carbon: Search</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><form class="k-search k-search--clearable" role="search" action="#" data-search-clear>
+<label class="k-label" for="demo-search-clear" style="width:100%">Search components</label>
+<input class="k-input" id="demo-search-clear" type="search" name="q" placeholder="Button, modal…" data-search-input>
+<button type="button" class="k-btn k-btn--ghost k-btn--sm" data-search-clear-btn hidden>Clear</button>
+</form></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="navigation">
 <h3>Navigation <span class="pill-count">6</span></h3>
@@ -238,20 +253,25 @@
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="pagination pagination molecule stable page through large data sets. navigation, data default navigation navigation" id="pagination">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="pagination pagination molecule stable page through large data sets with numbered pages. navigation, data default, active navigation navigation" id="pagination">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
     <h3>Pagination <span class="pill-count mono">pagination</span></h3>
-    <p class="hint">Page through large data sets.</p>
-    <p class="hint mono">states: default · tags: navigation, data · Carbon: Pagination</p>
+    <p class="hint">Page through large data sets with numbered pages.</p>
+    <p class="hint mono">states: default, active · tags: navigation, data · Carbon: Pagination</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-pagination">
-<span class="k-pagination__meta">1–10 of 86 items</span>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav class="k-pagination" data-pagination aria-label="Pagination">
+<span class="k-pagination__meta" data-page-meta>Page 1 of 5</span>
 <div class="k-btn-group">
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm" disabled>Previous</button>
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm">Next</button>
-</div></div></div>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page-prev>Previous</button>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm is-active" data-page="1" aria-current="page">1</button>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="2" aria-current="false">2</button>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="3" aria-current="false">3</button>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="4" aria-current="false">4</button>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="5" aria-current="false">5</button>
+<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page-next>Next</button>
+</div></nav></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="overflow-menu overflow menu molecule stable compact menu for secondary actions. action, navigation closed, open navigation navigation" id="overflow-menu">
@@ -348,7 +368,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="feedback-molecules">
-<h3>Feedback <span class="pill-count">2</span></h3>
+<h3>Feedback <span class="pill-count">4</span></h3>
 <p class="hint">Notifications and step progress</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline status messages (info/success/warning/error). feedback info, success, warning, error feedback-molecules feedback" id="notification">
@@ -381,9 +401,47 @@
 </ol></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="toast toast molecule stable transient toast messages with dismiss (carbon notification toast). feedback info, success, error feedback-molecules feedback" id="toast">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h3>Toast <span class="pill-count mono">toast</span></h3>
+    <p class="hint">Transient toast messages with dismiss (Carbon notification toast).</p>
+    <p class="hint mono">states: info, success, error · tags: feedback · Carbon: Notification</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-toast-stack" aria-live="polite">
+<div class="k-toast" data-toast role="status">
+<div><p class="k-toast__title">Saved</p><p class="k-toast__body">Tokens written to the project.</p></div>
+<button type="button" class="k-toast__close" data-toast-close aria-label="Dismiss">×</button>
+</div>
+<div class="k-toast k-toast--success" data-toast role="status">
+<div><p class="k-toast__title">Published</p><p class="k-toast__body">Specimen is live for review.</p></div>
+<button type="button" class="k-toast__close" data-toast-close aria-label="Dismiss">×</button>
+</div>
+<div class="k-toast k-toast--error" data-toast role="alert">
+<div><p class="k-toast__title">Build failed</p><p class="k-toast__body">Schema error in pages/home.json.</p></div>
+<button type="button" class="k-toast__close" data-toast-close aria-label="Dismiss">×</button>
+</div>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="callout callout molecule stable inline highlighted guidance block. content, feedback default feedback-molecules feedback" id="callout">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h3>Callout <span class="pill-count mono">callout</span></h3>
+    <p class="hint">Inline highlighted guidance block.</p>
+    <p class="hint mono">states: default · tags: content, feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><aside class="k-callout">
+<p class="k-callout__title">Accessibility default</p>
+<p class="k-callout__body">Projects target WCAG AAA unless Controls / brief.json sets AA for the market.</p>
+</aside></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="data-molecules">
-<h3>Data display <span class="pill-count">4</span></h3>
+<h3>Data display <span class="pill-count">5</span></h3>
 <p class="hint">Tiles, lists, trees</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="tile tile molecule stable flexible content container; optional clickable. content, layout default, clickable data-molecules data display" id="tile">
@@ -448,6 +506,21 @@
 <li role="treeitem"><button type="button">Tabs</button></li></ul></li>
 <li role="treeitem"><button type="button">Organisms</button></li>
 </ul></li></ul></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="empty-state empty state molecule stable placeholder when a list or view has no items. content, feedback default data-molecules data display" id="empty-state">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h3>Empty state <span class="pill-count mono">empty-state</span></h3>
+    <p class="hint">Placeholder when a list or view has no items.</p>
+    <p class="hint mono">states: default · tags: content, feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-empty" role="status">
+<p class="k-empty__title">No components yet</p>
+<p class="k-empty__body">Start from an atom or import a project partial to grow this catalog.</p>
+<button type="button" class="k-btn">Add component</button>
+</div></div>
 </div>
 </article>
 </div></section>
