@@ -1,10 +1,25 @@
 # Never-ending design kit
 
-A boilerplate agentic design studio for websites. Ten stages take a project from brief to package, each ending at a
-creative-director (CD) gate. Agents do each stage's work; scripts check, build and measure; hooks enforce the gates.
-Inspiration comes from a starter technique library plus live web sweeps for whatever the library lacks. Every build
-starts from the same clean kit and never changes it. The kit is never versioned: `main` is the kit, and git keeps its
-history.
+An automated front-end style guide studio: agents and scripts take a site from brief to package
+under creative-director (CD) gates, and a kit-native explorer lets you shape AA/AAA-compliant
+output before (and beside) that pipeline.
+
+**Who it is for.** Local government and civic agencies that need WCAG-compliant public front-ends
+faster—on the path to public-sector accessibility duties through **2028** (and nearer mandates
+such as ADA Title II and the EU Accessibility Act). The kit is not legal advice; it makes the
+pages, contrast, and market rules enforceable so counsel can review drafts instead of inventing
+the stack.
+
+**Where we are (2026-12).** The living catalog is shippable: interactive **Controls** (civic
+presets, markets, AA/AAA contrast gates, exportable `brief.json` / tokens), a Carbon-depth
+**atomic component** catalog (atoms → molecules → organisms → templates → pages), and
+**Compliance** markets as data. The studio pipeline (S0–S10) and craft checks remain the build
+path. **Stylematic** (`stylematic/`) is the Agent SDK host wrapping the same engine. Inspiration
+still comes from a starter technique library plus live web sweeps. Every project starts from the
+same clean kit and never changes it. The kit is never versioned: `main` is the kit, and git keeps
+its history.
+
+Origin: Dane Wesolko’s [automated front-end style guide](https://danewesolko.medium.com/automated-front-end-style-guide-design-328e888557da) idea, turned into a runnable studio.
 
 ## Install (Claude Code)
 ```
@@ -38,17 +53,7 @@ Open Claude Code in a studio workspace: a folder that holds `studio/` (your stud
 | `/design-studio-kit:sweep <A\|B\|C> [project]` | one inspiration sweep: the libraries first, then the web |
 | `/design-studio-kit:status [project]` | where a project stands |
 | `/design-studio-kit:retro [project]` | the studio director's retro after packaging, ending at G10 |
-| `/design-studio-kit:explore [--port N]` | kit explorer: primitives, tokens, consent, jurisdictions, library, stages |
-
-### Kit explorer
-Browse primitives, fixture tokens, consent, jurisdictions, the technique library, catalogue seeds, stages and tools as a static
-catalog (Storybook-shaped IA, kit-native HTML/CSS — not React):
-
-```bash
-studio explore          # builds engine/explorer/ and serves http://127.0.0.1:8765/
-studio explore --port 9000
-python3 engine/tools/explorer.py --build   # regenerate pages only
-```
+| `/design-studio-kit:explore [--port N]` | kit explorer: Controls → Components → Compliance |
 
 Agents, one per role: inspiration scout, researcher, content strategist, layout designer, art director, copywriter,
 comp designer, systems designer, production designer, studio director. Choice stages (concepts at S3, directions at
@@ -57,12 +62,40 @@ tokens before S4, anything while a gate waits, the engine during a build), rebui
 so usage is measured, and hold a stage until its gate has run.
 
 Without Claude Code, `bin/studio` runs the same engine from any shell; `engine/adapters/` says how saving and
-publishing work on each host (Claude Code, a claude.ai Project, any other agent).
+publishing work on each host (Claude Code, a claude.ai Project, Agent SDK / Stylematic, any other agent).
+
+### Kit explorer
+Static HTML/CSS catalog (Storybook-shaped browsing, no React shell). Rail:
+
+1. **Controls** — civic presets (US local, California, EU public, UK public), WCAG 2.2 AA/AAA, token colors with
+   live contrast gates, required-pages preview from `policy.py` rules, apply theme in-session, export
+   `brief.json` / `tokens.json` / `tokens.css` / pages checklist (export stays locked until contrast and markets pass).
+2. **Components** — atomic design: atoms → molecules → organisms → templates → pages (~140 catalog entries,
+   token-driven `engine/components/`).
+3. **Compliance** — 34 jurisdictions, consent modes, and laws as data for `policy.py` / `comply.py`.
+
+Layout primitives stay in `engine/primitives/` (not on the rail). S0–S10 stages and S7 specimens stay in the studio
+engine / per-project builds.
+
+```bash
+studio explore          # builds engine/explorer/ and serves http://127.0.0.1:8765/
+studio explore --port 9000
+python3 engine/tools/explorer.py --build   # regenerate pages only
+```
+
+Hosted preview (when published): [kit-explorer](https://kit-explorer.apps.grok.bot) — private Grok Build sign-in.
+
+### Stylematic (Agent SDK)
+`stylematic/` hosts the same kit under the Agent SDK: `studio_paths`, `studio_setup`, `studio_start`,
+`studio_status`, `studio_gate`, `studio_run_tool`, plus stage skills through S8. See `stylematic/README.md` and
+`engine/adapters/agent-sdk.md`. First run still needs `bash engine/tools/setup.sh` (or `studio_setup`) so axe-core
+and Chromium are cached.
 
 ## Layers
 | Folder | Holds | Changes |
 |---|---|---|
-| `engine/` | stage prompts (P0, S0-S10, templates), rules, ref (with the starter library), primitives, tools, settings, pinned deps, adapters, fixtures | only at an approved G10, with the self-test passing |
+| `engine/` | stage prompts (P0, S0-S10, templates), rules, ref (with the starter library), primitives, components, explorer, tools, settings, pinned deps, adapters, fixtures | only at an approved G10, with the self-test passing |
+| `stylematic/` | Agent SDK host (tools, skills, evals) over `bin/studio` | with the engine |
 | `agents/`, `commands/`, `skills/`, `hooks/`, `bin/`, `.claude-plugin/` | the Claude Code plugin: thin adapters over the engine | with the engine |
 | `studio/` | one studio's taste, studio library, registry of past projects, history, `studio.json`: its own private repository, ignored here | at packaging (library, registry) and by the CD (taste) |
 | `projects/` | one folder per project (ignored here) | at every gate |
@@ -76,6 +109,7 @@ Every project names its markets in `brief.json` `compliance{}` (S0): codes such 
 `CA-QC`, `BR`, `ZA`, `AU`, `JP`, or `"all"` for all 34 in `engine/ref/compliance/jurisdictions.json`, plus the
 sector, every outside service with its purpose and category, and what the site does with data (forms, sales,
 accounts, a newsletter, children, selling or sharing). The rules are data, so a new market is a new row.
+Explorer Controls can write a complete civic brief (markets + sector + flags) so `policy.py` sees the same shape.
 - `policy.py` prints what the markets require: pages, topics each page must cover, features and manual items.
 - `comply.py --plan` (S2) fails a sitemap that leaves out a required page (privacy notice, accessibility statement,
   cookie policy, privacy choices, legal notice or Impressum, terms, returns, PAIA manual, 404).
@@ -86,8 +120,9 @@ accounts, a newsletter, children, selling or sharing). The rules are data, so a 
   Security Policy allows; `security.txt`; canonical links, favicon, `robots.txt` and `sitemap.xml`.
 - `build.py` adds the legal footer, the kit's consent banner when the site tracks, and writes `_headers` (CSP, HSTS
   and the rest), `security.txt`, `robots.txt` and `sitemap.xml`. Right-to-left languages get `dir="rtl"`.
-- Accessibility: axe-core at WCAG 2.2 AAA by default (`"wcag": "AA"` for the AA floor), plus 44px targets, focus,
-  reduced motion, reflow at 320px, reading level, layout shift and largest paint.
+- Accessibility: axe-core at WCAG 2.2 AAA by default (`"wcag": "AA"` for the AA floor—common for public-sector
+  statutes; Controls defaults civic presets to AA). Also 44px targets, focus, reduced motion, reflow at 320px,
+  reading level, layout shift and largest paint.
 - Packaging blocks while `comply.py` fails. `out/package/compliance/` holds the checklist (laws, every requirement,
   manual items), a data inventory, a WCAG 2.2 conformance report template and the same headers for Netlify,
   Cloudflare Pages, nginx, Apache and Vercel.
