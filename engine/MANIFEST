@@ -7,6 +7,11 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): common interface coverage complete pass. Primary catalog ~110+ with time/color
+  pickers, calendar, date-range, wizard, command palette, transfer list, carousel, PIN, splitter,
+  plus synonym aliases (chip, card, navbar, combobox, snackbar, …).
+2026-12-18 (CD): common interface coverage. Catalog grows to ~90+ primary entries — avatar, drawer,
+  autocomplete, toolbar, banner, chat, footer, alert dialog, rating, meter, and related patterns.
 2026-12-18 (CD): components continue. XSS-safe multiselect/file demos; toast, empty state, callout,
   status indicator, search-clearable, numbered pagination; 63 primary catalog entries.
 2026-12-18 (CD): components depth. Promoted remaining drafts to stable; richer data-table (selection /

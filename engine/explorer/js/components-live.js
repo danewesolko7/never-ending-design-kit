@@ -323,4 +323,319 @@
     });
     paint();
   });
+
+  // Drawer
+  root.querySelectorAll("[data-drawer]").forEach((rootEl) => {
+    const panel = rootEl.querySelector("[data-drawer-panel]");
+    const backdrop = rootEl.querySelector("[data-drawer-backdrop]");
+    const setOpen = (open) => {
+      if (panel) panel.hidden = !open;
+      if (backdrop) backdrop.hidden = !open;
+    };
+    rootEl.querySelectorAll("[data-drawer-open]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
+    rootEl.querySelectorAll("[data-drawer-close]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
+    if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+  });
+
+  // Autocomplete / combobox
+  root.querySelectorAll("[data-combobox]").forEach((box) => {
+    const input = box.querySelector("[data-combobox-input]");
+    const list = box.querySelector("[data-combobox-list]");
+    if (!input || !list) return;
+    const options = Array.from(list.querySelectorAll('[role="option"]'));
+    const setOpen = (open) => {
+      list.hidden = !open;
+      input.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    const filter = () => {
+      const q = (input.value || "").toLowerCase();
+      let visible = 0;
+      options.forEach((opt) => {
+        const show = !q || (opt.textContent || "").toLowerCase().includes(q);
+        opt.parentElement.hidden = !show;
+        if (show) visible += 1;
+      });
+      setOpen(visible > 0);
+    };
+    input.addEventListener("focus", filter);
+    input.addEventListener("input", filter);
+    options.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        input.value = opt.textContent || "";
+        setOpen(false);
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!box.contains(e.target)) setOpen(false);
+    });
+  });
+
+  // Rating
+  root.querySelectorAll("[data-rating]").forEach((group) => {
+    const stars = Array.from(group.querySelectorAll("[data-star]"));
+    const paint = (n) => {
+      stars.forEach((s) => {
+        const v = Number(s.getAttribute("data-star") || 0);
+        const on = v <= n;
+        s.setAttribute("aria-checked", v === n ? "true" : "false");
+        s.classList.toggle("is-on", on);
+      });
+    };
+    stars.forEach((s) => {
+      s.addEventListener("click", () => paint(Number(s.getAttribute("data-star") || 0)));
+    });
+  });
+
+  // Color swatches
+  root.querySelectorAll("[data-swatches]").forEach((group) => {
+    const btns = Array.from(group.querySelectorAll('[role="radio"]'));
+    btns.forEach((b) => {
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+      });
+    });
+  });
+
+  // Selectable tiles
+  root.querySelectorAll("[data-tile-select]").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const on = tile.getAttribute("aria-pressed") === "true";
+      tile.setAttribute("aria-pressed", on ? "false" : "true");
+    });
+  });
+
+  // Range slider pair
+  root.querySelectorAll("[data-range]").forEach((wrap) => {
+    const min = wrap.querySelector("[data-range-min]");
+    const max = wrap.querySelector("[data-range-max]");
+    const out = wrap.querySelector("[data-range-val]");
+    const paint = () => {
+      if (!min || !max) return;
+      let a = Number(min.value);
+      let b = Number(max.value);
+      if (a > b) {
+        const t = a;
+        a = b;
+        b = t;
+        min.value = String(a);
+        max.value = String(b);
+      }
+      if (out) out.textContent = a + "–" + b;
+    };
+    if (min) min.addEventListener("input", paint);
+    if (max) max.addEventListener("input", paint);
+    paint();
+  });
+
+  // Theme toggle label
+  root.querySelectorAll("[data-theme-toggle]").forEach((input) => {
+    const label = input.closest("label");
+    const text = label && label.querySelector("[data-theme-label]");
+    const sync = () => {
+      input.setAttribute("aria-checked", input.checked ? "true" : "false");
+      if (text) text.textContent = input.checked ? "Dark theme" : "Light theme";
+    };
+    input.addEventListener("change", sync);
+    sync();
+  });
+
+  // Color picker sync
+  root.querySelectorAll("[data-color-picker]").forEach((wrap) => {
+    const color = wrap.querySelector("[data-color-input]");
+    const hex = wrap.querySelector("[data-color-hex]");
+    if (!color || !hex) return;
+    color.addEventListener("input", () => {
+      hex.value = color.value;
+    });
+    hex.addEventListener("change", () => {
+      const v = (hex.value || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) color.value = v;
+    });
+  });
+
+  // Copy button
+  root.querySelectorAll("[data-copy]").forEach((wrap) => {
+    const btn = wrap.querySelector("[data-copy-btn]");
+    const val = wrap.querySelector("[data-copy-value]");
+    const status = wrap.querySelector("[data-copy-status]");
+    if (!btn || !val) return;
+    btn.addEventListener("click", async () => {
+      const text = (val.textContent || "").trim();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+        if (status) status.textContent = "Copied";
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          if (status) status.textContent = "";
+        }, 1500);
+      } catch (_) {
+        if (status) status.textContent = "Copy unavailable";
+      }
+    });
+  });
+
+  // Numeric stepper
+  root.querySelectorAll("[data-stepper]").forEach((wrap) => {
+    const input = wrap.querySelector("[data-stepper-input]");
+    const dec = wrap.querySelector("[data-stepper-dec]");
+    const inc = wrap.querySelector("[data-stepper-inc]");
+    if (!input) return;
+    const step = (dir) => {
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 99);
+      let n = Number(input.value || 0) + dir;
+      n = Math.max(min, Math.min(max, n));
+      input.value = String(n);
+    };
+    if (dec) dec.addEventListener("click", () => step(-1));
+    if (inc) inc.addEventListener("click", () => step(1));
+  });
+
+  // Calendar day select
+  root.querySelectorAll("[data-calendar]").forEach((cal) => {
+    const days = Array.from(cal.querySelectorAll(".k-calendar__day"));
+    days.forEach((d) => {
+      d.addEventListener("click", () => {
+        days.forEach((x) => {
+          x.classList.remove("is-selected");
+          x.removeAttribute("aria-selected");
+        });
+        d.classList.add("is-selected");
+        d.setAttribute("aria-selected", "true");
+      });
+    });
+  });
+
+  // Context menu
+  root.querySelectorAll("[data-context]").forEach((wrap) => {
+    const open = wrap.querySelector("[data-context-open]");
+    const menu = wrap.querySelector("[data-context-menu]");
+    if (!open || !menu) return;
+    const setOpen = (on) => {
+      menu.hidden = !on;
+    };
+    open.addEventListener("click", () => setOpen(menu.hidden));
+    menu.querySelectorAll('[role="menuitem"]').forEach((item) => {
+      item.addEventListener("click", () => setOpen(false));
+    });
+    document.addEventListener("click", (e) => {
+      if (!wrap.contains(e.target)) setOpen(false);
+    });
+  });
+
+  // Carousel
+  root.querySelectorAll("[data-carousel]").forEach((wrap) => {
+    const track = wrap.querySelector("[data-carousel-track]");
+    const slides = Array.from(wrap.querySelectorAll("[data-carousel-slide]"));
+    const status = wrap.querySelector("[data-carousel-status]");
+    const prev = wrap.querySelector("[data-carousel-prev]");
+    const next = wrap.querySelector("[data-carousel-next]");
+    let i = 0;
+    const paint = () => {
+      if (track) track.style.transform = "translateX(-" + i * 100 + "%)";
+      slides.forEach((s, idx) => s.setAttribute("aria-hidden", idx === i ? "false" : "true"));
+      if (status) status.textContent = i + 1 + " / " + slides.length;
+    };
+    if (prev) prev.addEventListener("click", () => {
+      i = (i - 1 + slides.length) % slides.length;
+      paint();
+    });
+    if (next) next.addEventListener("click", () => {
+      i = (i + 1) % slides.length;
+      paint();
+    });
+    paint();
+  });
+
+  // Command palette
+  root.querySelectorAll("[data-cmd]").forEach((wrap) => {
+    const panel = wrap.querySelector("[data-cmd-panel]");
+    const backdrop = wrap.querySelector("[data-cmd-backdrop]");
+    const input = wrap.querySelector("[data-cmd-input]");
+    const setOpen = (on) => {
+      if (panel) panel.hidden = !on;
+      if (backdrop) backdrop.hidden = !on;
+      if (on && input) input.focus();
+    };
+    wrap.querySelectorAll("[data-cmd-open]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
+    if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+    if (panel) {
+      panel.querySelectorAll('[role="option"]').forEach((opt) => {
+        opt.addEventListener("click", () => setOpen(false));
+      });
+    }
+  });
+
+  // PIN input advance
+  root.querySelectorAll("[data-pin]").forEach((wrap) => {
+    const cells = Array.from(wrap.querySelectorAll("[data-pin-cell]"));
+    cells.forEach((cell, idx) => {
+      cell.addEventListener("input", () => {
+        cell.value = (cell.value || "").replace(/\D/g, "").slice(0, 1);
+        if (cell.value && cells[idx + 1]) cells[idx + 1].focus();
+      });
+      cell.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !cell.value && cells[idx - 1]) cells[idx - 1].focus();
+      });
+    });
+  });
+
+  // Transfer list
+  root.querySelectorAll("[data-transfer]").forEach((wrap) => {
+    const from = wrap.querySelector("[data-transfer-from]");
+    const to = wrap.querySelector("[data-transfer-to]");
+    const add = wrap.querySelector("[data-transfer-add]");
+    const remove = wrap.querySelector("[data-transfer-remove]");
+    const move = (src, dst) => {
+      if (!src || !dst) return;
+      Array.from(src.querySelectorAll('input[type="checkbox"]:checked')).forEach((cb) => {
+        const li = cb.closest("li");
+        if (!li) return;
+        cb.checked = false;
+        dst.appendChild(li);
+      });
+    };
+    if (add) add.addEventListener("click", () => move(from, to));
+    if (remove) remove.addEventListener("click", () => move(to, from));
+  });
+
+  // Splitter (keyboard + drag)
+  root.querySelectorAll("[data-splitter]").forEach((wrap) => {
+    const handle = wrap.querySelector("[data-splitter-handle]");
+    if (!handle) return;
+    const setPct = (pct) => {
+      pct = Math.max(20, Math.min(80, pct));
+      wrap.style.gridTemplateColumns = pct + "% 6px 1fr";
+      handle.setAttribute("aria-valuenow", String(Math.round(pct)));
+    };
+    handle.addEventListener("keydown", (e) => {
+      const cur = Number(handle.getAttribute("aria-valuenow") || 40);
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setPct(cur - 5);
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setPct(cur + 5);
+      }
+    });
+    handle.addEventListener("pointerdown", (e) => {
+      handle.setPointerCapture(e.pointerId);
+      const onMove = (ev) => {
+        const rect = wrap.getBoundingClientRect();
+        const pct = ((ev.clientX - rect.left) / rect.width) * 100;
+        setPct(pct);
+      };
+      const onUp = () => {
+        handle.releasePointerCapture(e.pointerId);
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+      };
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+    });
+  });
 })();

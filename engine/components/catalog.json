@@ -1,5 +1,5 @@
 {
-  "_about": "Carbon-depth atomic catalog. Explorer IA is atoms \u2192 molecules \u2192 organisms. components.css ships with build.py site.css. Alias entries are hidden from layer pages.",
+  "_about": "Carbon-depth + common interface catalog. Explorer IA: atoms \u2192 molecules \u2192 organisms. components.css ships via build.py. Alias entries hidden from layer pages.",
   "layers": [
     "atom",
     "molecule",
@@ -1487,12 +1487,1274 @@
         "css": "components.css",
         "demo": "molecules/search-clearable.html"
       }
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "User or entity avatar with initials or image.",
+      "tags": [
+        "status",
+        "chrome"
+      ],
+      "states": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "group": "status",
+      "group_label": "Status & labels",
+      "order": 66,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/avatar.html"
+      }
+    },
+    {
+      "id": "avatar-group",
+      "name": "Avatar group",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Stacked avatars for collaborators.",
+      "tags": [
+        "status",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "status",
+      "group_label": "Status & labels",
+      "order": 67,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/avatar-group.html"
+      }
+    },
+    {
+      "id": "icon-button",
+      "name": "Icon button",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Icon-only control with accessible name.",
+      "tags": [
+        "action"
+      ],
+      "states": [
+        "default",
+        "pressed"
+      ],
+      "group": "actions",
+      "group_label": "Actions",
+      "order": 68,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/icon-button.html"
+      }
+    },
+    {
+      "id": "kbd",
+      "name": "Keyboard shortcut",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Keyboard key affordance for shortcuts.",
+      "tags": [
+        "content",
+        "developer"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "content",
+      "group_label": "Content",
+      "order": 69,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/kbd.html"
+      }
+    },
+    {
+      "id": "vertical-divider",
+      "name": "Vertical divider",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Inline vertical rule for toolbars.",
+      "tags": [
+        "layout"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "content",
+      "group_label": "Content",
+      "order": 70,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/vertical-divider.html"
+      }
+    },
+    {
+      "id": "badge-count",
+      "name": "Badge count",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Numeric notification badge.",
+      "tags": [
+        "status"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "status",
+      "group_label": "Status & labels",
+      "order": 71,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/badge-count.html"
+      }
+    },
+    {
+      "id": "meter",
+      "name": "Meter",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Scalar meter for capacity or score.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "feedback-atoms",
+      "group_label": "Feedback",
+      "order": 72,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/meter.html"
+      }
+    },
+    {
+      "id": "rating",
+      "name": "Rating",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Star rating input.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "group": "form-controls",
+      "group_label": "Form controls",
+      "order": 73,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/rating.html"
+      }
+    },
+    {
+      "id": "color-swatch",
+      "name": "Color swatch",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Swatch picker for brand or theme colours.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "selected"
+      ],
+      "group": "form-controls",
+      "group_label": "Form controls",
+      "order": 74,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/color-swatch.html"
+      }
+    },
+    {
+      "id": "skip-link",
+      "name": "Skip link",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Skip to main content (focus to reveal).",
+      "tags": [
+        "navigation",
+        "a11y"
+      ],
+      "states": [
+        "hidden",
+        "focused"
+      ],
+      "group": "actions",
+      "group_label": "Actions",
+      "order": 75,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/skip-link.html"
+      }
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "Aspect ratio",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Media frame locked to a ratio.",
+      "tags": [
+        "layout",
+        "content"
+      ],
+      "states": [
+        "16:9"
+      ],
+      "group": "content",
+      "group_label": "Content",
+      "order": 76,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/aspect-ratio.html"
+      }
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Site-wide or page banner for announcements.",
+      "tags": [
+        "feedback",
+        "chrome"
+      ],
+      "states": [
+        "info",
+        "warn"
+      ],
+      "group": "feedback-molecules",
+      "group_label": "Feedback",
+      "order": 77,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/banner.html"
+      }
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Slide-over panel for filters or details.",
+      "tags": [
+        "navigation",
+        "overlay"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "group": "disclosure",
+      "group_label": "Disclosure",
+      "order": 78,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/drawer.html"
+      }
+    },
+    {
+      "id": "autocomplete",
+      "name": "Autocomplete",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Combobox text field with filtered suggestions.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 79,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/autocomplete.html"
+      },
+      "carbon": "Dropdown"
+    },
+    {
+      "id": "selectable-tile",
+      "name": "Selectable tile",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Tile that toggles selected state.",
+      "tags": [
+        "form",
+        "content"
+      ],
+      "states": [
+        "unselected",
+        "selected"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 80,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/selectable-tile.html"
+      },
+      "carbon": "Tile"
+    },
+    {
+      "id": "toolbar",
+      "name": "Toolbar",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Compact action strip for editing surfaces.",
+      "tags": [
+        "action",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "navigation",
+      "group_label": "Navigation",
+      "order": 81,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/toolbar.html"
+      }
+    },
+    {
+      "id": "filter-bar",
+      "name": "Filter bar",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Active filter chips with clear-all.",
+      "tags": [
+        "navigation",
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "navigation",
+      "group_label": "Navigation",
+      "order": 82,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/filter-bar.html"
+      }
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Chronological event list.",
+      "tags": [
+        "content",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 83,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/timeline.html"
+      }
+    },
+    {
+      "id": "media-object",
+      "name": "Media object",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Thumbnail beside title and supporting text.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 84,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/media-object.html"
+      }
+    },
+    {
+      "id": "figure",
+      "name": "Figure",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Image or media with caption.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 85,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/figure.html"
+      }
+    },
+    {
+      "id": "bottom-nav",
+      "name": "Bottom navigation",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Mobile primary navigation bar.",
+      "tags": [
+        "navigation",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "navigation",
+      "group_label": "Navigation",
+      "order": 86,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/bottom-nav.html"
+      }
+    },
+    {
+      "id": "chat-bubble",
+      "name": "Chat bubble",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Message bubble for conversational UI.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "peer",
+        "self"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 87,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/chat-bubble.html"
+      }
+    },
+    {
+      "id": "comment",
+      "name": "Comment",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Threaded comment with avatar and actions.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 88,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/comment.html"
+      }
+    },
+    {
+      "id": "range-slider",
+      "name": "Range slider",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Dual-thumb range selection (native pair).",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 89,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/range-slider.html"
+      },
+      "carbon": "Slider"
+    },
+    {
+      "id": "table-of-contents",
+      "name": "Table of contents",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "In-page section links.",
+      "tags": [
+        "navigation"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "navigation",
+      "group_label": "Navigation",
+      "order": 90,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/table-of-contents.html"
+      }
+    },
+    {
+      "id": "stat",
+      "name": "Stat",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Key metric with label.",
+      "tags": [
+        "content",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 91,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/stat.html"
+      }
+    },
+    {
+      "id": "language-selector",
+      "name": "Language selector",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Locale switcher control.",
+      "tags": [
+        "navigation",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "navigation",
+      "group_label": "Navigation",
+      "order": 92,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/language-selector.html"
+      }
+    },
+    {
+      "id": "theme-toggle",
+      "name": "Theme toggle",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Light/dark (or brand) theme switch.",
+      "tags": [
+        "settings",
+        "chrome"
+      ],
+      "states": [
+        "light",
+        "dark"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 93,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/theme-toggle.html"
+      }
+    },
+    {
+      "id": "site-footer",
+      "name": "Site footer",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Footer with nav and legal links.",
+      "tags": [
+        "chrome",
+        "page"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "chrome",
+      "group_label": "Chrome & shell",
+      "order": 94,
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/site-footer.html"
+      }
+    },
+    {
+      "id": "alert-dialog",
+      "name": "Alert dialog",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Confirm/destructive modal variant.",
+      "tags": [
+        "overlay",
+        "feedback"
+      ],
+      "states": [
+        "open"
+      ],
+      "group": "overlays",
+      "group_label": "Overlays",
+      "order": 95,
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/alert-dialog.html"
+      },
+      "carbon": "Modal"
+    },
+    {
+      "id": "inline-error",
+      "name": "Inline error",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Field-level validation message for errors.",
+      "tags": [
+        "form",
+        "feedback"
+      ],
+      "states": [
+        "error"
+      ],
+      "group": "form-controls",
+      "group_label": "Form controls",
+      "order": 96,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/inline-error.html"
+      }
+    },
+    {
+      "id": "fieldset",
+      "name": "Fieldset",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Grouped related controls with a legend.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 97,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/fieldset.html"
+      }
+    },
+    {
+      "id": "time-picker",
+      "name": "Time picker",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Hour and minute selection for schedules.",
+      "tags": [
+        "form",
+        "time"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "carbon": "Date picker",
+      "order": 98,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/time-picker.html"
+      }
+    },
+    {
+      "id": "color-picker",
+      "name": "Color picker",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Native color input with hex readout.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 99,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/color-picker.html"
+      }
+    },
+    {
+      "id": "image",
+      "name": "Image",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Content image with alt text and optional caption pairing.",
+      "tags": [
+        "content",
+        "media"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "content",
+      "group_label": "Content",
+      "order": 100,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/image.html"
+      }
+    },
+    {
+      "id": "copy-button",
+      "name": "Copy button",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Copies a value to the clipboard with confirmation.",
+      "tags": [
+        "action",
+        "developer"
+      ],
+      "states": [
+        "idle",
+        "copied"
+      ],
+      "group": "actions",
+      "group_label": "Actions",
+      "order": 101,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/copy-button.html"
+      }
+    },
+    {
+      "id": "fab",
+      "name": "Floating action button",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Primary circular action for a view.",
+      "tags": [
+        "action"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "actions",
+      "group_label": "Actions",
+      "order": 102,
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/fab.html"
+      }
+    },
+    {
+      "id": "stepper",
+      "name": "Stepper",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Numeric increment/decrement control.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 103,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/stepper.html"
+      }
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Multi-step flow with progress and navigation.",
+      "tags": [
+        "form",
+        "navigation"
+      ],
+      "states": [
+        "step-1",
+        "step-2"
+      ],
+      "group": "forms",
+      "group_label": "Forms",
+      "order": 104,
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/wizard.html"
+      }
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Month grid for picking a single date.",
+      "tags": [
+        "form",
+        "time"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "carbon": "Date picker",
+      "order": 105,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/calendar.html"
+      }
+    },
+    {
+      "id": "date-range",
+      "name": "Date range",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Start and end date pair for filters and booking.",
+      "tags": [
+        "form",
+        "time"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "carbon": "Date picker",
+      "order": 106,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/date-range.html"
+      }
+    },
+    {
+      "id": "context-menu",
+      "name": "Context menu",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Right-click or long-press action menu.",
+      "tags": [
+        "overlay",
+        "action"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "group": "disclosure",
+      "group_label": "Disclosure",
+      "carbon": "Menu",
+      "order": 107,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/context-menu.html"
+      }
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Horizontal slides with previous/next controls.",
+      "tags": [
+        "content",
+        "media"
+      ],
+      "states": [
+        "slide"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 108,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/carousel.html"
+      }
+    },
+    {
+      "id": "command-palette",
+      "name": "Command palette",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Keyboard-first command search overlay.",
+      "tags": [
+        "overlay",
+        "navigation"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "group": "overlays",
+      "group_label": "Overlays",
+      "order": 109,
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/command-palette.html"
+      }
+    },
+    {
+      "id": "pin-input",
+      "name": "PIN input",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Segmented one-time code / PIN fields.",
+      "tags": [
+        "form",
+        "security"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 110,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/pin-input.html"
+      }
+    },
+    {
+      "id": "transfer-list",
+      "name": "Transfer list",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Move items between available and selected lists.",
+      "tags": [
+        "form",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "forms",
+      "group_label": "Forms",
+      "order": 111,
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/transfer-list.html"
+      }
+    },
+    {
+      "id": "splitter",
+      "name": "Splitter",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Resizable dual-pane layout divider.",
+      "tags": [
+        "layout",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "order": 112,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/splitter.html"
+      }
+    },
+    {
+      "id": "phone-input",
+      "name": "Phone input",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Country code plus telephone number field.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "order": 113,
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/phone-input.html"
+      }
+    },
+    {
+      "id": "chip",
+      "name": "Chip",
+      "layer": "atom",
+      "status": "alias",
+      "summary": "Compact removable label (alias of Tag).",
+      "tags": [
+        "status"
+      ],
+      "states": [
+        "default",
+        "accent",
+        "filter"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/tag.html"
+      },
+      "order": 3,
+      "group": "status",
+      "group_label": "Status & labels",
+      "alias_of": "tag"
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "layer": "atom",
+      "status": "alias",
+      "summary": "Indeterminate spinner (alias of Loading).",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "default",
+        "large"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/loading.html"
+      },
+      "order": 10,
+      "group": "feedback-atoms",
+      "group_label": "Feedback",
+      "alias_of": "loading"
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "layer": "molecule",
+      "status": "alias",
+      "summary": "Content card surface (alias of Tile).",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default",
+        "clickable"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/tile.html"
+      },
+      "order": 47,
+      "group": "data-molecules",
+      "group_label": "Data display",
+      "alias_of": "tile"
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "layer": "organism",
+      "status": "alias",
+      "summary": "Top navigation bar (alias of Site nav).",
+      "tags": [
+        "navigation",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/site-nav.html"
+      },
+      "order": 53,
+      "group": "chrome",
+      "group_label": "Chrome & shell",
+      "alias_of": "site-nav"
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "layer": "organism",
+      "status": "alias",
+      "summary": "Side navigation panel (alias of UI shell left panel).",
+      "tags": [
+        "navigation",
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/ui-shell-left-panel.html"
+      },
+      "order": 55,
+      "group": "chrome",
+      "group_label": "Chrome & shell",
+      "alias_of": "ui-shell-left-panel"
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "layer": "molecule",
+      "status": "alias",
+      "summary": "Editable select with suggestions (alias of Autocomplete).",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/autocomplete.html"
+      },
+      "order": 79,
+      "group": "form-patterns",
+      "group_label": "Form patterns",
+      "alias_of": "autocomplete"
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "layer": "atom",
+      "status": "alias",
+      "summary": "Visual separator (alias of Divider).",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/divider.html"
+      },
+      "order": 7,
+      "group": "content",
+      "group_label": "Content",
+      "alias_of": "divider"
+    },
+    {
+      "id": "disclosure",
+      "name": "Disclosure",
+      "layer": "molecule",
+      "status": "alias",
+      "summary": "Expand/collapse section (alias of Accordion).",
+      "tags": [
+        "disclosure"
+      ],
+      "states": [
+        "collapsed",
+        "expanded"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/accordion.html"
+      },
+      "order": 43,
+      "group": "disclosure",
+      "group_label": "Disclosure",
+      "alias_of": "accordion"
+    },
+    {
+      "id": "side-panel",
+      "name": "Side panel",
+      "layer": "molecule",
+      "status": "alias",
+      "summary": "Slide-over panel (alias of Drawer).",
+      "tags": [
+        "overlay",
+        "navigation"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/drawer.html"
+      },
+      "order": 78,
+      "group": "disclosure",
+      "group_label": "Disclosure",
+      "alias_of": "drawer"
+    },
+    {
+      "id": "snackbar",
+      "name": "Snackbar",
+      "layer": "molecule",
+      "status": "alias",
+      "summary": "Transient snackbar (alias of Toast).",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "info",
+        "success",
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/toast.html"
+      },
+      "order": 62,
+      "group": "feedback-molecules",
+      "group_label": "Feedback",
+      "alias_of": "toast"
+    },
+    {
+      "id": "segmented-control",
+      "name": "Segmented control",
+      "layer": "molecule",
+      "status": "alias",
+      "summary": "Segmented toggle group (alias of Content switcher).",
+      "tags": [
+        "navigation"
+      ],
+      "states": [
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/content-switcher.html"
+      },
+      "order": 42,
+      "group": "navigation",
+      "group_label": "Navigation",
+      "alias_of": "content-switcher"
     }
   ],
   "_coverage": {
-    "mapped": 43,
+    "mapped": 58,
     "targets": 42,
-    "unmapped": []
+    "unmapped": [],
+    "primary": 111,
+    "aliases": 13
   },
   "groups": {
     "actions": {

@@ -38,7 +38,7 @@
         <p class="eyebrow">Atomic design · organism</p>
         <h2>Organisms</h2>
         <p class="lede">Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.</p>
-        <p class="hint mono"><span data-comp-count>10</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>15</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -46,13 +46,13 @@
       </div>
       <p class="hint" data-comp-empty hidden>No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#forms">Forms</a> <span class="mono">(1)</span></li>
-<li><a href="#overlays">Overlays</a> <span class="mono">(1)</span></li>
+<li><a href="#forms">Forms</a> <span class="mono">(3)</span></li>
+<li><a href="#overlays">Overlays</a> <span class="mono">(3)</span></li>
 <li><a href="#data-organisms">Data</a> <span class="mono">(1)</span></li>
-<li><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(7)</span></li>
+<li><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(8)</span></li>
 </ul></div>
 <section class="section ia-group" id="forms">
-<h3>Forms <span class="pill-count">1</span></h3>
+<h3>Forms <span class="pill-count">3</span></h3>
 <p class="hint">Complete form compositions</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="form form organism stable grouped fields with primary and secondary actions. form default forms forms" id="form">
@@ -71,9 +71,60 @@
 <button type="button" class="k-btn k-btn--ghost">Cancel</button></div></form></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="wizard wizard organism stable multi-step flow with progress and navigation. form, navigation step-1, step-2 forms forms" id="wizard">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h3>Wizard <span class="pill-count mono">wizard</span></h3>
+    <p class="hint">Multi-step flow with progress and navigation.</p>
+    <p class="hint mono">states: step-1, step-2 · tags: form, navigation</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-wizard" data-wizard>
+<ol class="k-progress-steps" data-wizard-steps>
+<li data-state="complete"><span class="k-progress-steps__dot" aria-hidden="true">✓</span> Account</li>
+<li data-state="current"><span class="k-progress-steps__dot" aria-hidden="true">2</span> Profile</li>
+<li data-state="future"><span class="k-progress-steps__dot" aria-hidden="true">3</span> Review</li>
+</ol>
+<div class="k-wizard__panel" data-wizard-panel>
+<label class="k-label" for="wiz-name">Display name</label>
+<input class="k-input" id="wiz-name" type="text" value="Alex">
+</div>
+<div class="k-wizard__actions">
+<button type="button" class="k-btn k-btn--ghost" data-wizard-back>Back</button>
+<button type="button" class="k-btn" data-wizard-next>Continue</button>
+</div>
+</div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="transfer-list transfer list organism stable move items between available and selected lists. form, data default forms forms" id="transfer-list">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h3>Transfer list <span class="pill-count mono">transfer-list</span></h3>
+    <p class="hint">Move items between available and selected lists.</p>
+    <p class="hint mono">states: default · tags: form, data</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-transfer" data-transfer>
+<div class="k-transfer__col">
+<p class="k-label">Available</p>
+<ul class="k-transfer__list" data-transfer-from>
+<li><label><input type="checkbox" value="Alpha"> Alpha</label></li>
+<li><label><input type="checkbox" value="Beta"> Beta</label></li>
+<li><label><input type="checkbox" value="Gamma"> Gamma</label></li>
+</ul>
+</div>
+<div class="k-transfer__actions">
+<button type="button" class="k-btn k-btn--secondary k-btn--sm" data-transfer-add aria-label="Add selected">→</button>
+<button type="button" class="k-btn k-btn--secondary k-btn--sm" data-transfer-remove aria-label="Remove selected">←</button>
+</div>
+<div class="k-transfer__col">
+<p class="k-label">Selected</p>
+<ul class="k-transfer__list" data-transfer-to></ul>
+</div>
+</div></div></div>
+</article>
 </div></section>
 <section class="section ia-group" id="overlays">
-<h3>Overlays <span class="pill-count">1</span></h3>
+<h3>Overlays <span class="pill-count">3</span></h3>
 <p class="hint">Modals and focus traps</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="modal modal organism stable focus-trapping dialog chrome for a single task. overlay, feedback open, closed overlays overlays" id="modal">
@@ -95,6 +146,47 @@
 <button type="button" class="k-btn" data-modal-close>Publish</button>
 </div></div></div></div></div>
 </div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="alert-dialog alert dialog organism stable confirm/destructive modal variant. overlay, feedback open overlays overlays" id="alert-dialog">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
+    <h3>Alert dialog <span class="pill-count mono">alert-dialog</span></h3>
+    <p class="hint">Confirm/destructive modal variant.</p>
+    <p class="hint mono">states: open · tags: overlay, feedback · Carbon: Modal</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-modal-demo" data-modal-root>
+<button type="button" class="k-btn k-btn--danger" data-modal-open>Delete project</button>
+<div class="k-modal" hidden data-modal>
+<div class="k-modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="ad-t" aria-describedby="ad-d" tabindex="-1">
+<p class="k-heading k-heading--h3" id="ad-t">Delete this project?</p>
+<p class="k-helper" id="ad-d">This cannot be undone. Partials and tokens will be removed.</p>
+<div class="k-modal__actions">
+<button type="button" class="k-btn k-btn--ghost" data-modal-close>Cancel</button>
+<button type="button" class="k-btn k-btn--danger" data-modal-close>Delete</button>
+</div></div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="command-palette command palette organism stable keyboard-first command search overlay. overlay, navigation closed, open overlays overlays" id="command-palette">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
+    <h3>Command palette <span class="pill-count mono">command-palette</span></h3>
+    <p class="hint">Keyboard-first command search overlay.</p>
+    <p class="hint mono">states: closed, open · tags: overlay, navigation</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-cmd" data-cmd>
+<button type="button" class="k-btn" data-cmd-open>Open command palette</button>
+<div class="k-cmd__backdrop" hidden data-cmd-backdrop></div>
+<div class="k-cmd__panel" role="dialog" aria-label="Command palette" hidden data-cmd-panel>
+<input class="k-input" type="search" placeholder="Type a command…" data-cmd-input aria-label="Command search">
+<ul class="k-cmd__list" role="listbox">
+<li><button type="button" role="option">Go to Components</button></li>
+<li><button type="button" role="option">Toggle theme</button></li>
+<li><button type="button" role="option">Copy token CSS</button></li>
+</ul>
+</div>
+</div></div></div>
 </article>
 </div></section>
 <section class="section ia-group" id="data-organisms">
@@ -139,7 +231,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="chrome">
-<h3>Chrome &amp; shell <span class="pill-count">7</span></h3>
+<h3>Chrome &amp; shell <span class="pill-count">8</span></h3>
 <p class="hint">Headers, nav, UI shell, consent</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="page-header page header organism stable title, description and primary actions. chrome, page default chrome chrome &amp; shell" id="page-header">
@@ -252,6 +344,20 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-helper">Organism shipped as kit primitive — open the <a class="k-link" href="/consent.html">Consent banner</a> page for the live interactive demo (<code>engine/primitives/consent.*</code>).</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-footer site footer organism stable footer with nav and legal links. chrome, page default chrome chrome &amp; shell" id="site-footer">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h3>Site footer <span class="pill-count mono">site-footer</span></h3>
+    <p class="hint">Footer with nav and legal links.</p>
+    <p class="hint mono">states: default · tags: chrome, page</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><footer class="k-footer">
+<p class="k-helper" style="margin:0">© Never-ending design kit</p>
+<nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a><a class="k-link" href="#">Imprint</a></nav>
+</footer></div>
 </div>
 </article>
 </div></section>
