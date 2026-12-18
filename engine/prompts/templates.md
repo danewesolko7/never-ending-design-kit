@@ -39,7 +39,7 @@ GATE CHECKLIST  built by gate.py --checklist (no model prose)
 DATA SCHEMAS
 brief.json      project, site_name, site_url (https), key_page, lang, dir? (rtl|ltr; else from lang), goals[], audience, pages_hint[],
                 brand_assets[], benchmarks[], constraints[], deadline, budget{credits, unit, page_weight_mb, reading_level},
-                wcag (AAA default, or AA), lean_mode, client{name, role}, open[],
+                "wcag": "AA"|"AAA" (default AAA; see ref/compliance/wcag-levels.md), lean_mode, client{name, role}, open[],
                 compliance{jurisdictions[] (codes in ref/compliance/jurisdictions.json, or "all"), sector (commercial|public|nonprofit),
                   third_parties[{host, purpose, category (necessary|analytics|marketing|media), types[script|style|img|font|connect|frame|form|media],
                   processor, country, privacy_url}], sells_or_shares, ecommerce, accounts, forms_personal_data, newsletter, children,
