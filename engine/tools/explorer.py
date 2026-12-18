@@ -41,7 +41,6 @@ SRC_JS = EXP / "js" / "explorer.js"
 NAV = [
     ("/", "Overview"),
     ("/controls.html", "Controls"),
-    ("/primitives.html", "Primitives"),
     ("/components.html", "Components"),
     ("/jurisdictions.html", "Compliance"),
 ]
@@ -105,12 +104,11 @@ def page_index() -> str:
       <header>
         <p class="eyebrow">Living catalog</p>
         <h2>Never-ending design kit</h2>
-        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls, browse layout primitives and the full atomic stack through pages. No React or Storybook shell.</p>
+        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls and browse the full atomic stack through pages. No React or Storybook shell.</p>
       </header>
       <div class="tile-grid">
         <a class="tile" href="/controls.html"><strong>Controls</strong><span>WCAG 2.2 AA vs AAA (and more studio targets next). Projects store <code>brief.json</code> <code>wcag</code>.</span></a>
-        <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Layout-only building blocks from <code>engine/primitives/</code>.</span></a>
-        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms (Carbon-depth catalog).</span></a>
+        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms → templates → pages.</span></a>
         <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes and laws for <code>policy.py</code> / <code>comply.py</code>.</span></a>
       </div>
 """
@@ -321,7 +319,7 @@ def page_components(catalog: dict) -> str:
       <header>
         <p class="eyebrow">Information architecture</p>
         <h2>Components</h2>
-        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout lives under Primitives. UI is token-styled.</p>
+        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout primitives stay in <code>engine/primitives/</code> (not on the rail). UI is token-styled.</p>
         <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(primary)} entries ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
       </header>
       <div class="tile-grid ia-layers">
@@ -427,81 +425,6 @@ def page_components_pages(catalog: dict) -> str:
         "/components-pages.html",
         "Specific instances of templates with representative content — what users actually open.",
     )
-
-
-def page_primitives() -> str:
-    body = """
-      <header>
-        <p class="eyebrow">Layout only</p>
-        <h2>Primitives</h2>
-        <p class="lede">Every Layout building blocks shipped in <code>primitives.css</code>. Colour and type belong to each project’s tokens; here they sit on the explorer’s chrome so you can see structure.</p>
-      </header>
-
-      <section class="section" id="stack">
-        <h3>stack <span class="pill-count">.k-stack</span></h3>
-        <p class="hint">Vertical flow with consistent gap. Template: <code>primitives/stack.html</code>.</p>
-        <p class="demo-label">demo</p>
-        <div class="demo">
-          <section class="k-stack" aria-label="Stack demo">
-            <div class="swatch">One</div>
-            <div class="swatch">Two</div>
-            <div class="swatch">Three</div>
-          </section>
-        </div>
-      </section>
-
-      <section class="section" id="grid">
-        <h3>grid <span class="pill-count">.k-grid</span></h3>
-        <p class="hint">Intrinsic columns via <code>--k-grid-min</code>. Template: <code>primitives/grid.html</code>.</p>
-        <p class="demo-label">demo</p>
-        <div class="demo">
-          <section class="k-grid" aria-label="Grid demo">
-            <div class="swatch">A</div>
-            <div class="swatch">B</div>
-            <div class="swatch">C</div>
-            <div class="swatch">D</div>
-          </section>
-        </div>
-      </section>
-
-      <section class="section" id="switcher">
-        <h3>switcher <span class="pill-count">.k-switcher</span></h3>
-        <p class="hint">Row until the measure breaks, then stack. Template: <code>primitives/switcher.html</code>.</p>
-        <p class="demo-label">demo · resize the window</p>
-        <div class="demo">
-          <section class="k-switcher" aria-label="Switcher demo">
-            <div class="swatch">Primary</div>
-            <div class="swatch">Secondary</div>
-          </section>
-        </div>
-      </section>
-
-      <section class="section" id="cover">
-        <h3>cover <span class="pill-count">.k-cover</span></h3>
-        <p class="hint">Min-block cover with a centred band. Template: <code>primitives/cover.html</code>.</p>
-        <p class="demo-label">demo</p>
-        <div class="demo">
-          <section class="k-cover" aria-label="Cover demo" style="--k-cover-min:12rem">
-            <div class="k-cover-centre swatch">Cover centre</div>
-          </section>
-        </div>
-      </section>
-
-      <section class="section" id="frame">
-        <h3>frame <span class="pill-count">.k-frame</span></h3>
-        <p class="hint">Aspect-ratio media frame. Template: <code>primitives/frame.html</code>.</p>
-        <p class="demo-label">demo</p>
-        <div class="demo">
-          <section class="k-frame" aria-label="Frame demo">16∶9 frame</section>
-        </div>
-      </section>
-
-      <section class="section" id="consent">
-        <h3>consent banner</h3>
-        <p class="hint">Behaviour and markup live in <code>primitives/consent.js</code>, <code>consent.css</code>, <code>consent.json</code>. Built into tracking sites by <code>build.py</code>; open those files for the full component.</p>
-      </section>
-"""
-    return shell("Primitives", "/primitives.html", body)
 
 
 def page_controls(wcag_doc: dict) -> str:
@@ -751,7 +674,6 @@ def build() -> None:
     pages = {
         "index.html": page_index(),
         "controls.html": page_controls(wcag_doc),
-        "primitives.html": page_primitives(),
         "components.html": page_components(components_catalog),
         "components-atoms.html": page_components_atoms(components_catalog),
         "components-molecules.html": page_components_molecules(components_catalog),

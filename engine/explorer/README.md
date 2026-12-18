@@ -2,7 +2,9 @@
 
 Living catalog for the never-ending design kit (static HTML, no React/Storybook).
 
-**Primary rail:** Controls → Primitives → Components → Compliance
+**Primary rail:** Controls → Components → Compliance
+
+Layout primitives stay in `engine/primitives/` (not on the rail).
 
 - **Components** subnav: Overview / Atoms / Molecules / Organisms (`engine/components/`)
 
