@@ -39,6 +39,16 @@ Open Claude Code in a studio workspace: a folder that holds `studio/` (your stud
 | `/design-studio-kit:status [project]` | where a project stands |
 | `/design-studio-kit:retro [project]` | the studio director's retro after packaging, ending at G10 |
 
+### Kit explorer
+Browse primitives, the technique library, catalogue seeds, stages and tools as a static catalog (Storybook-shaped
+IA, kit-native HTML/CSS — not React):
+
+```bash
+studio explore          # builds engine/explorer/ and serves http://127.0.0.1:8765/
+studio explore --port 9000
+python3 engine/tools/explorer.py --build   # regenerate pages only
+```
+
 Agents, one per role: inspiration scout, researcher, content strategist, layout designer, art director, copywriter,
 comp designer, systems designer, production designer, studio director. Choice stages (concepts at S3, directions at
 S4) run three agents in parallel. Hooks refuse a write the project's state does not allow (structure before S3,

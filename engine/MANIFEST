@@ -4,9 +4,12 @@
 [tools]
 kitlib.py start.sh gate.py pass.py build.py seed.py uniq.py fontcheck.py greek.py shot.js probe.js
 contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.sh kitcheck.sh selftest.sh
-policy.py comply.py comply.js tells.py designmd.py
+policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): kit explorer. Static HTML catalog under engine/explorer/ (primitives demos, searchable
+  technique library from library.md, catalogue seeds, stages/agents, tools). tools/explorer.py builds
+  pages; studio explore serves them. No React/Storybook shell.
 2026-11-19 (CD): the kit begins. Engine (stage prompts P0 and S0-S10, rules, ref with the starter technique library,
   primitives, tools, pinned deps, adapters, fixtures), the empty studio overlay (studio.example/), and the Claude Code
   plugin (agents per role and an inspiration scout, /studio commands, gate hooks, bin/studio). Inspiration: the
