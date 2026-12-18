@@ -223,28 +223,6 @@ def controls_policy_payload(jurisdictions: dict) -> dict:
     }
 
 
-def _lum(hex_color: str) -> float:
-    h = hex_color.lstrip("#")
-    if len(h) == 3:
-        h = "".join(c * 2 for c in h)
-    h = h[:6]
-    try:
-        c = [int(h[i : i + 2], 16) / 255 for i in (0, 2, 4)]
-    except ValueError:
-        return 0.0
-    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-
-
-def _contrast_ink(bg: str, ink: str, paper: str) -> str:
-    """Pick ink or paper for readable text on a swatch."""
-    try:
-        return ink if abs(_lum(bg) - _lum(ink)) >= abs(_lum(bg) - _lum(paper)) else paper
-    except Exception:
-        return ink
-
-
-
 def components_extra_head() -> str:
     return (
         '  <link rel="stylesheet" href="/css/components.css">\n'
