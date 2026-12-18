@@ -10,6 +10,8 @@ policy.py comply.py comply.js tells.py designmd.py explorer.py
 2026-12-18 (CD): Agent SDK host Stylematic (`stylematic/`): wraps bin/studio as studio_paths,
   studio_start, studio_status, studio_gate, studio_run_tool; stage and CD-gate skills; smoke eval;
   adapter engine/adapters/agent-sdk.md. Hosts list in README includes Agent SDK.
+2026-12-18 (CD): explorer drops Primitives from the rail. Path is Controls → Components →
+  Compliance; layout primitives remain in engine/primitives/ only.
 2026-12-18 (CD): atomic stack completes with Templates and Pages layers in the explorer
   (10 templates, 10 pages) — app/marketing/flow frames plus home, dashboard, auth, 404, etc.
 2026-12-18 (CD): common interface coverage complete pass. Primary catalog ~110+ with time/color

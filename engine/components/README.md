@@ -13,10 +13,10 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 ## Explorer path (end goal)
 
 ```
-Controls → Primitives → Components → Compliance
+Controls → Components → Compliance
 ```
 
-Components subnav: **Overview / Atoms / Molecules / Organisms / Templates / Pages**. See [`ia.md`](ia.md).
+Layout primitives stay in `engine/primitives/` (not on the rail). Components subnav: **Overview / Atoms / Molecules / Organisms / Templates / Pages**. See [`ia.md`](ia.md).
 
 ## Build order
 
