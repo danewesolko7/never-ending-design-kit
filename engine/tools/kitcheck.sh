@@ -33,7 +33,7 @@ for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-ag
          explorer/index.html explorer/controls.html explorer/primitives.html explorer/components.html \
          explorer/specimen.html explorer/library.html explorer/tokens.html explorer/consent.html \
          explorer/jurisdictions.html explorer/css/explorer.css explorer/css/primitives.css \
-         explorer/css/components.css explorer/js/explorer.js explorer/js/controls.js explorer/js/components.js \
+         explorer/css/components.css explorer/js/explorer.js explorer/js/controls.js explorer/js/components.js explorer/js/components-live.js \
          components/catalog.json components/components.css components/README.md ../commands/explore.md; do
   [ -f "$f" ] || say MISSING "$f"; done
 python3 tools/explorer.py --build >/dev/null 2>&1 || say BROKEN "tools/explorer.py --build"

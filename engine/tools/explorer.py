@@ -480,6 +480,7 @@ def page_specimen(tokens: dict, brief: dict, specimen: dict) -> str:
 def page_components(catalog: dict) -> str:
     """Atomic design catalog: atoms, molecules, organisms with live demos."""
     comps = catalog.get("components") or []
+    comps = sorted(comps, key=lambda c: (c.get("order") or 999, c.get("name") or ""))
     cards = []
     for c in comps:
         cid = c.get("id") or ""
@@ -489,6 +490,7 @@ def page_components(catalog: dict) -> str:
         summary = c.get("summary") or ""
         tags = ", ".join(c.get("tags") or [])
         states = ", ".join(c.get("states") or [])
+        carbon = c.get("carbon") or ""
         files = c.get("files") or {}
         demo_rel = files.get("demo") or ""
         demo_html = ""
@@ -514,7 +516,7 @@ def page_components(catalog: dict) -> str:
                     f'    <p class="eyebrow">{esc(layer)} · <span class="mono">{esc(status)}</span></p>',
                     f'    <h3>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h3>',
                     f'    <p class="hint">{esc(summary)}{more}</p>',
-                    f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}</p>',
+                    f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}{(" · Carbon: " + esc(carbon)) if carbon else ""}</p>',
                     "  </header>",
                     '  <p class="demo-label">demo</p>',
                     f'  <div class="demo k-comp-root">{demo_html}</div>',
@@ -528,7 +530,8 @@ def page_components(catalog: dict) -> str:
       <header>
         <p class="eyebrow">Atomic design</p>
         <h2>Components</h2>
-        <p class="lede">Carbon-like catalog for the kit: atoms → molecules → organisms. Layout stays in Primitives; signature project pieces still land in <code>partials/</code> at S6–S8. These components paint with project token CSS variables.</p>
+        <p class="lede">Full Carbon-core depth for the kit: atoms → molecules → organisms (foundations → forms → feedback → navigation → data → shell). Layout stays in Primitives; signature project pieces still land in <code>partials/</code> at S6–S8. Components paint with project token CSS variables.</p>
+        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(comps)} kit entries{(" · unmapped: " + ", ".join(catalog.get("_coverage", {}).get("unmapped") or [])) if (catalog.get("_coverage") or {}).get("unmapped") else ""}.</p>
       </header>
       <div class="control-bar" role="group" aria-label="Component layer">
         <button type="button" class="control-btn is-active" data-comp-layer="all" aria-pressed="true">All</button>
@@ -553,6 +556,7 @@ def page_components(catalog: dict) -> str:
         extra_head=(
             '  <link rel="stylesheet" href="/css/components.css">\n'
             '  <script src="/js/components.js" defer></script>\n'
+            '  <script src="/js/components-live.js" defer></script>\n'
         ),
     )
 

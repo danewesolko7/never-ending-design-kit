@@ -1,9 +1,53 @@
 {
-  "_about": "Atomic design catalog for the never-ending design kit. Components use project token CSS variables. Primitives remain layout-only.",
+  "_about": "Carbon-depth atomic catalog for the never-ending design kit. Components use project token CSS variables. Order follows foundations \u2192 forms \u2192 feedback \u2192 navigation \u2192 data \u2192 shell.",
   "layers": [
     "atom",
     "molecule",
     "organism"
+  ],
+  "carbon_core_targets": [
+    "AI label",
+    "Accordion",
+    "Breadcrumb",
+    "Button",
+    "Checkbox",
+    "Code snippet",
+    "Contained list",
+    "Content switcher",
+    "Data table",
+    "Date picker",
+    "Dropdown",
+    "File uploader",
+    "Form",
+    "Inline loading",
+    "Link",
+    "List",
+    "Loading",
+    "Menu",
+    "Menu buttons",
+    "Modal",
+    "Notification",
+    "Number input",
+    "Pagination",
+    "Popover",
+    "Progress bar",
+    "Progress indicator",
+    "Radio button",
+    "Search",
+    "Select",
+    "Slider",
+    "Structured list",
+    "Tabs",
+    "Tag",
+    "Text input",
+    "Tile",
+    "Toggle",
+    "Toggletip",
+    "Tooltip",
+    "Tree view",
+    "UI shell header",
+    "UI shell left panel",
+    "UI shell right panel"
   ],
   "components": [
     {
@@ -11,30 +55,32 @@
       "name": "Button",
       "layer": "atom",
       "status": "stable",
-      "summary": "Primary, secondary, ghost actions with disabled and focus states.",
+      "summary": "Primary actions with secondary, tertiary, ghost and danger variants.",
       "tags": [
         "action",
         "form"
       ],
       "states": [
-        "default",
-        "hover",
-        "focus",
-        "disabled",
+        "primary",
         "secondary",
-        "ghost"
+        "tertiary",
+        "ghost",
+        "danger",
+        "disabled"
       ],
       "files": {
         "css": "components.css",
         "demo": "atoms/button.html"
-      }
+      },
+      "order": 1,
+      "carbon": "Button"
     },
     {
       "id": "link",
       "name": "Link",
       "layer": "atom",
       "status": "stable",
-      "summary": "Inline text link using accent colour and underline thickness on hover.",
+      "summary": "Inline navigational text link.",
       "tags": [
         "navigation",
         "inline"
@@ -47,122 +93,38 @@
       "files": {
         "css": "components.css",
         "demo": "atoms/link.html"
-      }
+      },
+      "order": 2,
+      "carbon": "Link"
     },
     {
-      "id": "label",
-      "name": "Label",
+      "id": "tag",
+      "name": "Tag",
       "layer": "atom",
       "status": "stable",
-      "summary": "Visible label for a control (always associated via for/id).",
+      "summary": "Labels for categories and filters (Carbon Tag).",
       "tags": [
-        "form"
-      ],
-      "states": [
-        "default"
-      ],
-      "files": {
-        "css": "components.css",
-        "demo": "atoms/label.html"
-      }
-    },
-    {
-      "id": "text-input",
-      "name": "Text input",
-      "layer": "atom",
-      "status": "stable",
-      "summary": "Single-line text field with 44px minimum target height.",
-      "tags": [
-        "form"
+        "status",
+        "filter"
       ],
       "states": [
         "default",
-        "focus",
-        "invalid"
+        "accent",
+        "filter"
       ],
       "files": {
         "css": "components.css",
-        "demo": "atoms/text-input.html"
-      }
-    },
-    {
-      "id": "textarea",
-      "name": "Textarea",
-      "layer": "atom",
-      "status": "stable",
-      "summary": "Multi-line text field.",
-      "tags": [
-        "form"
-      ],
-      "states": [
-        "default",
-        "focus"
-      ],
-      "files": {
-        "css": "components.css",
-        "demo": "atoms/textarea.html"
-      }
-    },
-    {
-      "id": "checkbox",
-      "name": "Checkbox",
-      "layer": "atom",
-      "status": "stable",
-      "summary": "Binary choice with visible label.",
-      "tags": [
-        "form"
-      ],
-      "states": [
-        "unchecked",
-        "checked"
-      ],
-      "files": {
-        "css": "components.css",
-        "demo": "atoms/checkbox.html"
-      }
-    },
-    {
-      "id": "radio",
-      "name": "Radio",
-      "layer": "atom",
-      "status": "stable",
-      "summary": "Single choice within a named group.",
-      "tags": [
-        "form"
-      ],
-      "states": [
-        "unchecked",
-        "checked"
-      ],
-      "files": {
-        "css": "components.css",
-        "demo": "atoms/radio.html"
-      }
-    },
-    {
-      "id": "select",
-      "name": "Select",
-      "layer": "atom",
-      "status": "draft",
-      "summary": "Native select styled to tokens.",
-      "tags": [
-        "form"
-      ],
-      "states": [
-        "default",
-        "focus"
-      ],
-      "files": {
-        "css": "components.css",
-        "demo": "atoms/select.html"
-      }
+        "demo": "atoms/tag.html"
+      },
+      "order": 3,
+      "carbon": "Tag"
     },
     {
       "id": "badge",
       "name": "Badge",
       "layer": "atom",
       "status": "stable",
-      "summary": "Compact status or category chip.",
+      "summary": "Compact status chip (kit alias alongside Tag).",
       "tags": [
         "status"
       ],
@@ -173,14 +135,35 @@
       "files": {
         "css": "components.css",
         "demo": "atoms/badge.html"
-      }
+      },
+      "order": 4
+    },
+    {
+      "id": "ai-label",
+      "name": "AI label",
+      "layer": "atom",
+      "status": "draft",
+      "summary": "Marks AI-generated or AI-assisted content for transparency.",
+      "tags": [
+        "ai",
+        "status"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/ai-label.html"
+      },
+      "order": 5,
+      "carbon": "AI label"
     },
     {
       "id": "heading",
       "name": "Heading",
       "layer": "atom",
       "status": "stable",
-      "summary": "Display / section / subsection roles.",
+      "summary": "Display / section / subsection type roles.",
       "tags": [
         "type"
       ],
@@ -192,7 +175,144 @@
       "files": {
         "css": "components.css",
         "demo": "atoms/heading.html"
-      }
+      },
+      "order": 6
+    },
+    {
+      "id": "divider",
+      "name": "Divider",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Horizontal rule separating content.",
+      "tags": [
+        "layout"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/divider.html"
+      },
+      "order": 7
+    },
+    {
+      "id": "list",
+      "name": "List",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Ordered and unordered lists for related content.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "unordered",
+        "ordered"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/list.html"
+      },
+      "order": 8,
+      "carbon": "List"
+    },
+    {
+      "id": "code-snippet",
+      "name": "Code snippet",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Copyable code string or block.",
+      "tags": [
+        "content",
+        "developer"
+      ],
+      "states": [
+        "single",
+        "multi"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/code-snippet.html"
+      },
+      "order": 9,
+      "carbon": "Code snippet"
+    },
+    {
+      "id": "loading",
+      "name": "Loading",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Centered spinner while a process runs.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "default",
+        "large"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/loading.html"
+      },
+      "order": 10,
+      "carbon": "Loading"
+    },
+    {
+      "id": "inline-loading",
+      "name": "Inline loading",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Compact in-flow progress feedback.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "active",
+        "finished"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/inline-loading.html"
+      },
+      "order": 11,
+      "carbon": "Inline loading"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "layer": "atom",
+      "status": "draft",
+      "summary": "Placeholder shimmer for loading content.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "line",
+        "block"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/skeleton.html"
+      },
+      "order": 12
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Visible label associated via for/id.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/label.html"
+      },
+      "order": 13
     },
     {
       "id": "helper-text",
@@ -210,31 +330,255 @@
       "files": {
         "css": "components.css",
         "demo": "atoms/helper-text.html"
-      }
+      },
+      "order": 14
     },
     {
-      "id": "divider",
-      "name": "Divider",
+      "id": "text-input",
+      "name": "Text input",
       "layer": "atom",
       "status": "stable",
-      "summary": "Horizontal rule separating content.",
+      "summary": "Single-line free-form text.",
       "tags": [
-        "layout"
+        "form"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "invalid"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/text-input.html"
+      },
+      "order": 15,
+      "carbon": "Text input"
+    },
+    {
+      "id": "textarea",
+      "name": "Text area",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Multi-line free-form text.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/textarea.html"
+      },
+      "order": 16,
+      "carbon": "Text input"
+    },
+    {
+      "id": "number-input",
+      "name": "Number input",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Numeric value with increment controls.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "step"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/number-input.html"
+      },
+      "order": 17,
+      "carbon": "Number input"
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Multi-select binary choice.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "unchecked",
+        "checked"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/checkbox.html"
+      },
+      "order": 18,
+      "carbon": "Checkbox"
+    },
+    {
+      "id": "radio",
+      "name": "Radio button",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Single choice in a mutually exclusive group.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "unchecked",
+        "checked"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/radio.html"
+      },
+      "order": 19,
+      "carbon": "Radio button"
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "On/off switch for a setting.",
+      "tags": [
+        "form",
+        "settings"
+      ],
+      "states": [
+        "off",
+        "on"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/toggle.html"
+      },
+      "order": 20,
+      "carbon": "Toggle"
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Native single-select from a list.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/select.html"
+      },
+      "order": 21,
+      "carbon": "Select"
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Continuous value within a range.",
+      "tags": [
+        "form"
       ],
       "states": [
         "default"
       ],
       "files": {
         "css": "components.css",
-        "demo": "atoms/divider.html"
-      }
+        "demo": "atoms/slider.html"
+      },
+      "order": 22,
+      "carbon": "Slider"
+    },
+    {
+      "id": "date-picker",
+      "name": "Date picker",
+      "layer": "atom",
+      "status": "draft",
+      "summary": "Native date input (calendar UI is browser-native for now).",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "single"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/date-picker.html"
+      },
+      "order": 23,
+      "carbon": "Date picker"
+    },
+    {
+      "id": "dropdown",
+      "name": "Dropdown",
+      "layer": "molecule",
+      "status": "draft",
+      "summary": "Custom single-select menu (vs native Select).",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/dropdown.html"
+      },
+      "order": 24,
+      "carbon": "Dropdown"
+    },
+    {
+      "id": "multiselect",
+      "name": "Multiselect",
+      "layer": "molecule",
+      "status": "draft",
+      "summary": "Select several values shown as tags.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "empty",
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/multiselect.html"
+      },
+      "order": 25,
+      "carbon": "Multiselect"
+    },
+    {
+      "id": "file-uploader",
+      "name": "File uploader",
+      "layer": "molecule",
+      "status": "draft",
+      "summary": "Choose files via input or drop zone chrome.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "empty",
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/file-uploader.html"
+      },
+      "order": 26,
+      "carbon": "File uploader"
     },
     {
       "id": "form-field",
       "name": "Form field",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Label + input + helper as one unit.",
+      "summary": "Label + control + helper as one unit.",
       "tags": [
         "form"
       ],
@@ -244,14 +588,35 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/form-field.html"
-      }
+      },
+      "order": 27
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Search field with submit (Carbon Search).",
+      "tags": [
+        "form",
+        "navigation"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/search.html"
+      },
+      "order": 28,
+      "carbon": "Search"
     },
     {
       "id": "search-field",
       "name": "Search field",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Search input paired with a submit button.",
+      "summary": "Alias of Search (kit naming).",
       "tags": [
         "form",
         "navigation"
@@ -262,14 +627,16 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/search-field.html"
-      }
+      },
+      "order": 29,
+      "carbon": "Search"
     },
     {
       "id": "button-group",
       "name": "Button group",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Related actions in a row.",
+      "summary": "Related actions in a row (Button set).",
       "tags": [
         "action"
       ],
@@ -279,7 +646,9 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/button-group.html"
-      }
+      },
+      "order": 30,
+      "carbon": "Menu buttons"
     },
     {
       "id": "choice-group",
@@ -296,7 +665,410 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/choice-group.html"
-      }
+      },
+      "order": 31
+    },
+    {
+      "id": "form",
+      "name": "Form",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Grouped fields with primary and secondary actions.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/form.html"
+      },
+      "order": 32,
+      "carbon": "Form"
+    },
+    {
+      "id": "notification",
+      "name": "Notification",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Inline status messages (info/success/warning/error).",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/notification.html"
+      },
+      "order": 33,
+      "carbon": "Notification"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Nonessential hint on hover/focus.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/tooltip.html"
+      },
+      "order": 34,
+      "carbon": "Tooltip"
+    },
+    {
+      "id": "toggletip",
+      "name": "Toggletip",
+      "layer": "molecule",
+      "status": "draft",
+      "summary": "Disclosure tip that can hold interactive content.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/toggletip.html"
+      },
+      "order": 35,
+      "carbon": "Toggletip"
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "layer": "molecule",
+      "status": "draft",
+      "summary": "Floating layer for extra context or actions.",
+      "tags": [
+        "feedback",
+        "overlay"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/popover.html"
+      },
+      "order": 36,
+      "carbon": "Popover"
+    },
+    {
+      "id": "modal",
+      "name": "Modal",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Focus-trapping dialog chrome for a single task.",
+      "tags": [
+        "overlay",
+        "feedback"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/modal.html"
+      },
+      "order": 37,
+      "carbon": "Modal"
+    },
+    {
+      "id": "progress-bar",
+      "name": "Progress bar",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Linear progress for a running process.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "determinate"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/progress-bar.html"
+      },
+      "order": 38,
+      "carbon": "Progress bar"
+    },
+    {
+      "id": "progress-indicator",
+      "name": "Progress indicator",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Steps in a linear multistep flow.",
+      "tags": [
+        "navigation",
+        "feedback"
+      ],
+      "states": [
+        "complete",
+        "current",
+        "future"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/progress-indicator.html"
+      },
+      "order": 39,
+      "carbon": "Progress indicator"
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Hierarchy path with current page.",
+      "tags": [
+        "navigation"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/breadcrumb.html"
+      },
+      "order": 40,
+      "carbon": "Breadcrumb"
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Organize related panels in one context.",
+      "tags": [
+        "navigation"
+      ],
+      "states": [
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/tabs.html"
+      },
+      "order": 41,
+      "carbon": "Tabs"
+    },
+    {
+      "id": "content-switcher",
+      "name": "Content switcher",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Toggle between peer views in the same space.",
+      "tags": [
+        "navigation"
+      ],
+      "states": [
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/content-switcher.html"
+      },
+      "order": 42,
+      "carbon": "Content switcher"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Stacked headers that reveal sections.",
+      "tags": [
+        "disclosure"
+      ],
+      "states": [
+        "collapsed",
+        "expanded"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/accordion.html"
+      },
+      "order": 43,
+      "carbon": "Accordion"
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Page through large data sets.",
+      "tags": [
+        "navigation",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/pagination.html"
+      },
+      "order": 44,
+      "carbon": "Pagination"
+    },
+    {
+      "id": "overflow-menu",
+      "name": "Overflow menu",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Compact menu for secondary actions.",
+      "tags": [
+        "action",
+        "navigation"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/overflow-menu.html"
+      },
+      "order": 45,
+      "carbon": "Menu buttons"
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "layer": "molecule",
+      "status": "draft",
+      "summary": "List of interactive options (menu pattern).",
+      "tags": [
+        "navigation",
+        "action"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/menu.html"
+      },
+      "order": 46,
+      "carbon": "Menu"
+    },
+    {
+      "id": "tile",
+      "name": "Tile",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Flexible content container; optional clickable.",
+      "tags": [
+        "content",
+        "layout"
+      ],
+      "states": [
+        "default",
+        "clickable"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/tile.html"
+      },
+      "order": 47,
+      "carbon": "Tile"
+    },
+    {
+      "id": "contained-list",
+      "name": "Contained list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Related items in a bordered list.",
+      "tags": [
+        "content",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/contained-list.html"
+      },
+      "order": 48,
+      "carbon": "Contained list"
+    },
+    {
+      "id": "structured-list",
+      "name": "Structured list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Term/definition style rows for scanning.",
+      "tags": [
+        "content",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/structured-list.html"
+      },
+      "order": 49,
+      "carbon": "Structured list"
+    },
+    {
+      "id": "data-table",
+      "name": "Data table",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Tabular data with header row and hover states.",
+      "tags": [
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/data-table.html"
+      },
+      "order": 50,
+      "carbon": "Data table"
+    },
+    {
+      "id": "tree-view",
+      "name": "Tree view",
+      "layer": "molecule",
+      "status": "draft",
+      "summary": "Hierarchical nested navigation.",
+      "tags": [
+        "navigation",
+        "data"
+      ],
+      "states": [
+        "collapsed",
+        "expanded"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/tree-view.html"
+      },
+      "order": 51,
+      "carbon": "Tree view"
     },
     {
       "id": "page-header",
@@ -314,7 +1086,8 @@
       "files": {
         "css": "components.css",
         "demo": "organisms/page-header.html"
-      }
+      },
+      "order": 52
     },
     {
       "id": "site-nav",
@@ -332,7 +1105,88 @@
       "files": {
         "css": "components.css",
         "demo": "organisms/site-nav.html"
-      }
+      },
+      "order": 53
+    },
+    {
+      "id": "ui-shell-header",
+      "name": "UI shell header",
+      "layer": "organism",
+      "status": "draft",
+      "summary": "Product header bar (Carbon UI shell).",
+      "tags": [
+        "chrome",
+        "shell"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/ui-shell-header.html"
+      },
+      "order": 54,
+      "carbon": "UI shell header"
+    },
+    {
+      "id": "ui-shell-left-panel",
+      "name": "UI shell left panel",
+      "layer": "organism",
+      "status": "draft",
+      "summary": "Side navigation panel for product IA.",
+      "tags": [
+        "chrome",
+        "shell"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/ui-shell-left-panel.html"
+      },
+      "order": 55,
+      "carbon": "UI shell left panel"
+    },
+    {
+      "id": "ui-shell-right-panel",
+      "name": "UI shell right panel",
+      "layer": "organism",
+      "status": "draft",
+      "summary": "Contextual right panel for details or filters.",
+      "tags": [
+        "chrome",
+        "shell"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/ui-shell-right-panel.html"
+      },
+      "order": 56,
+      "carbon": "UI shell right panel"
+    },
+    {
+      "id": "ui-shell",
+      "name": "UI shell",
+      "layer": "organism",
+      "status": "draft",
+      "summary": "Header + left panel + main composed shell.",
+      "tags": [
+        "chrome",
+        "shell"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/ui-shell.html"
+      },
+      "order": 57,
+      "carbon": "UI shell header"
     },
     {
       "id": "consent",
@@ -354,7 +1208,13 @@
         "json": "../primitives/consent.json",
         "demo": "organisms/consent.html"
       },
+      "order": 58,
       "explorer": "/consent.html"
     }
-  ]
+  ],
+  "_coverage": {
+    "mapped": 43,
+    "targets": 42,
+    "unmapped": []
+  }
 }
