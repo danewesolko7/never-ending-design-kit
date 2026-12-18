@@ -104,16 +104,34 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
 
 def page_index() -> str:
     body = """
-      <header>
-        <p class="eyebrow">Civic-ready style guide</p>
-        <h1>Never-ending design kit</h1>
-        <p class="lede">Help local government and civic agencies ship accessible front-ends faster—toward public-sector duties through 2028. Set AA or AAA, pick markets, export a project brief, and browse the component catalog.</p>
-      </header>
-      <div class="tile-grid">
-        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Civic presets, AA/AAA contrast gates, and a downloadable project brief your build can enforce.</span></a>
-        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms → templates → pages.</span></a>
-        <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes, and laws that drive required pages and checks.</span></a>
-      </div>
+      <section class="overview-hero" aria-labelledby="kit-brand">
+        <div class="overview-hero__copy">
+          <h1 id="kit-brand" class="overview-hero__brand">Never-ending design kit</h1>
+          <p class="overview-hero__headline">Accessible front-ends for local government</p>
+          <p class="overview-hero__support">Set AA or AAA, pick markets, and export a contrast-safe project brief—toward public-sector duties through 2028.</p>
+          <div class="overview-hero__cta">
+            <a class="cta-primary" href="/controls.html">Open Controls</a>
+            <a class="cta-secondary" href="/components.html">Browse components</a>
+            <a class="cta-secondary" href="/jurisdictions.html">View compliance</a>
+          </div>
+        </div>
+        <div class="overview-hero__visual" aria-hidden="true">
+          <div class="overview-hero__plane">
+            <span class="overview-hero__glyph">Aa</span>
+            <span class="overview-hero__rule"></span>
+            <span class="overview-hero__caption">Draft · gate · ship</span>
+          </div>
+        </div>
+      </section>
+      <section class="overview-paths" aria-labelledby="paths-title">
+        <h2 id="paths-title" class="section-title">Start here</h2>
+        <p class="hint">Three paths into the kit. Controls first if you are preparing a civic brief.</p>
+        <div class="tile-grid">
+          <a class="tile" href="/controls.html"><strong>Controls</strong><span>Civic presets, AA/AAA contrast gates, and a downloadable project brief your build can enforce.</span></a>
+          <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms → templates → pages.</span></a>
+          <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes, and laws that drive required pages and checks.</span></a>
+        </div>
+      </section>
 """
     return shell("Overview", "/", body)
 
