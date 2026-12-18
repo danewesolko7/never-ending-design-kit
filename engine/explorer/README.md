@@ -1,7 +1,8 @@
 # Kit explorer
 
-Static catalog of never-ending design kit pieces: layout primitives, a sample
-S7 specimen / design-system plate (from `fixtures/sample/`), compliance
+Static catalog of never-ending design kit pieces: layout primitives, an atomic
+components catalog (`engine/components/` — atoms → molecules → organisms), a
+sample S7 specimen / design-system plate (from `fixtures/sample/`), compliance
 jurisdictions (markets, consent modes, laws), the starter technique library,
 catalogue seeds, stages/agents and tools.
 
