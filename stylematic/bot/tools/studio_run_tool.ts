@@ -22,6 +22,8 @@ const ALLOWED = new Set([
   "fontcheck.py",
   "greek",
   "greek.py",
+  "seed",
+  "seed.py",
   "tells",
   "tells.py",
   "designmd",
@@ -40,7 +42,7 @@ export default defineTool({
   description: prompt`
     Run one never-ending design kit engine tool via studio tool <name>.
     Allowed: pass, refs, uniq, build, milestone, policy, comply,
-    fontcheck, greek, tells, designmd, pack, shot, setup, kitcheck
+    fontcheck, greek, seed, tells, designmd, pack, shot, setup, kitcheck
     (with or without extension). Use for craft checks and stage helpers
     after reading the stage prompt.
   `,
