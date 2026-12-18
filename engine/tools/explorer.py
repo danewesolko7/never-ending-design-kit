@@ -28,6 +28,10 @@ JS = EXP / "js"
 PRIM = ROOT / "primitives" / "primitives.css"
 LIB = ROOT / "ref" / "library.md"
 CAT = ROOT / "ref" / "catalogue.json"
+TOKENS = ROOT / "fixtures" / "sample" / "tokens.json"
+CONSENT_JSON = ROOT / "primitives" / "consent.json"
+CONSENT_CSS = ROOT / "primitives" / "consent.css"
+CONSENT_JS = ROOT / "primitives" / "consent.js"
 # Source chrome lives beside generated HTML; copied on each build.
 SRC_CSS = EXP / "css" / "explorer.css"
 SRC_JS = EXP / "js" / "explorer.js"
@@ -35,6 +39,8 @@ SRC_JS = EXP / "js" / "explorer.js"
 NAV = [
     ("/", "Overview"),
     ("/primitives.html", "Primitives"),
+    ("/tokens.html", "Fixture tokens"),
+    ("/consent.html", "Consent banner"),
     ("/library.html", "Technique library"),
     ("/catalogue.html", "Catalogue seeds"),
     ("/pipeline.html", "Stages & agents"),
@@ -168,6 +174,8 @@ def page_index() -> str:
       </header>
       <div class="tile-grid">
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
+        <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>
+        <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Interactive kit consent primitive: equal reject/accept, category choices.</span></a>
         <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code>, rebuilt when you run the explorer.</span></a>
         <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids, type classes and motions from <code>catalogue.json</code>.</span></a>
         <a class="tile" href="/pipeline.html"><strong>Stages &amp; agents</strong><span>S0–S10 map and which role agent runs each stage.</span></a>
@@ -250,6 +258,136 @@ def page_primitives() -> str:
       </section>
 """
     return shell("Primitives", "/primitives.html", body)
+
+
+def page_tokens(tokens: dict) -> str:
+    colors = tokens.get("color") or {}
+    swatches = []
+    for name, value in colors.items():
+        swatches.append(
+            f"""
+          <div class="swatch-card" data-filter-row="{esc(name)} {esc(str(value))}">
+            <div class="swatch-chip" style="background:{esc(str(value))}"></div>
+            <div>
+              <strong>{esc(name)}</strong>
+              <div class="mono">{esc(str(value))}</div>
+            </div>
+          </div>"""
+        )
+    scale = tokens.get("type", {}).get("scale") or []
+    scale_rows = "".join(
+        f'<tr data-filter-row="scale {n}"><td class="mono">{n}px</td>'
+        f'<td style="font-size:{n}px;line-height:1.2">The quick brown fox</td></tr>'
+        for n in scale
+    )
+    space = tokens.get("space") or []
+    space_cells = "".join(
+        f'<div class="space-bar" data-filter-row="space {n}" style="width:{int(n)*2}px" title="{n}px"><span class="mono">{n}</span></div>'
+        for n in space
+    )
+    faces = tokens.get("type", {}).get("faces") or []
+    face_rows = "".join(
+        f'<tr data-filter-row="{esc(f.get("family",""))}"><td>{esc(f.get("family",""))}</td>'
+        f'<td>{esc(f.get("role",""))}</td><td class="mono">{esc(f.get("licence",""))}</td></tr>'
+        for f in faces
+        if isinstance(f, dict)
+    )
+    motion = tokens.get("motion") or {}
+    states = tokens.get("states") or {}
+    body = f"""
+      <header>
+        <p class="eyebrow">Sample project</p>
+        <h2>Fixture tokens</h2>
+        <p class="lede">Read from <code>engine/fixtures/sample/tokens.json</code> — the kind of system S7 completes and <code>designmd.py</code> exports. Explorer chrome stays separate; these swatches show project identity.</p>
+      </header>
+      <div class="toolbar">
+        <label class="mono" for="q">Filter</label>
+        <input id="q" type="search" data-filter placeholder="Colour name, size…" autocomplete="off">
+      </div>
+      <p class="hint" data-filter-empty hidden>No rows match.</p>
+      <section class="section">
+        <h3>Colour</h3>
+        <div class="swatch-grid">{''.join(swatches)}</div>
+      </section>
+      <section class="section">
+        <h3>Type scale</h3>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th>Size</th><th>Sample</th></tr></thead>
+            <tbody>{scale_rows}</tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section">
+        <h3>Faces</h3>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th>Family</th><th>Role</th><th>Licence</th></tr></thead>
+            <tbody>{face_rows}</tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section">
+        <h3>Space</h3>
+        <div class="space-row">{space_cells}</div>
+      </section>
+      <section class="section">
+        <h3>Motion &amp; states</h3>
+        <p class="hint mono">easing: {esc(str(motion.get("easing","")))} · durations: {esc(", ".join(str(x) for x in (motion.get("durations") or [])))} · reduced: {esc(str(motion.get("reduced","")))}</p>
+        <p class="hint">States: {esc(", ".join(states.keys()))}</p>
+      </section>
+"""
+    return shell("Fixture tokens", "/tokens.html", body)
+
+
+def page_consent(copy: dict) -> str:
+    cats = copy.get("categories") or {}
+    cat_html = []
+    for key, meta in cats.items():
+        if not isinstance(meta, dict):
+            continue
+        cat_html.append(
+            f"""
+          <div class="k-consent-cat">
+            <input class="k-consent-box" type="checkbox" id="cat-{esc(key)}" data-cat="{esc(key)}">
+            <label class="k-consent-label" for="cat-{esc(key)}">{esc(meta.get("label", key))}</label>
+            <p class="k-consent-desc">{esc(meta.get("desc", ""))}</p>
+          </div>"""
+        )
+    body = f"""
+      <header>
+        <p class="eyebrow">Primitive</p>
+        <h2>Consent banner</h2>
+        <p class="lede">Live demo of <code>primitives/consent.*</code>. Reject and accept stay equal. Open choices, save, or clear via the footer control. Built into tracking sites by <code>build.py</code>.</p>
+      </header>
+      <section class="section">
+        <h3>Demo page</h3>
+        <p class="hint">The banner docks at the bottom. Use <button type="button" class="k-consent-open" data-consent-open>Cookie settings</button> to reopen after a choice.</p>
+        <p>Sample content stays usable while the region waits — not a modal trap.</p>
+      </section>
+      <div id="k-consent" class="k-consent" role="region" aria-labelledby="k-consent-title">
+        <div class="k-consent-inner">
+          <h2 class="k-consent-title" id="k-consent-title" tabindex="-1">{esc(copy.get("title", "Cookie choices"))}</h2>
+          <p>{esc(copy.get("body", ""))}</p>
+          <p><a href="#policy">{esc(copy.get("policy", "Cookie policy"))}</a></p>
+          <fieldset class="k-consent-cats" data-consent-cats hidden>
+            <legend class="k-consent-legend">{esc(copy.get("legend", "Choose"))}</legend>
+            {''.join(cat_html)}
+          </fieldset>
+          <div class="k-consent-actions">
+            <button type="button" class="k-consent-btn" data-consent-act="reject">{esc(copy.get("reject", "Reject all"))}</button>
+            <button type="button" class="k-consent-btn" data-consent-act="accept">{esc(copy.get("accept", "Accept all"))}</button>
+            <button type="button" class="k-consent-btn" data-consent-act="choose" aria-expanded="false">{esc(copy.get("choose", "Choose"))}</button>
+            <button type="button" class="k-consent-btn" data-consent-act="save" hidden>{esc(copy.get("save", "Save choices"))}</button>
+          </div>
+        </div>
+      </div>
+"""
+    extra = """
+  <link rel="stylesheet" href="/css/consent.css">
+  <script src="/js/consent.js" defer></script>
+"""
+    return shell("Consent banner", "/consent.html", body, extra_head=extra)
 
 
 def page_library(sections: list[dict]) -> str:
@@ -421,15 +559,29 @@ def build() -> None:
         die(f"missing {SRC_CSS}")
     if not SRC_JS.is_file():
         die(f"missing {SRC_JS}")
-    # Copy layout primitives into explorer css/ so /css/primitives.css is self-contained.
+    for path, label in (
+        (TOKENS, "fixture tokens"),
+        (CONSENT_JSON, "consent.json"),
+        (CONSENT_CSS, "consent.css"),
+        (CONSENT_JS, "consent.js"),
+    ):
+        if not path.is_file():
+            die(f"missing {path} ({label})")
+    # Copy layout + consent primitives into explorer css/js so hosted paths stay self-contained.
     (CSS / "primitives.css").write_text(PRIM.read_text(encoding="utf-8"), encoding="utf-8")
+    (CSS / "consent.css").write_text(CONSENT_CSS.read_text(encoding="utf-8"), encoding="utf-8")
+    (JS / "consent.js").write_text(CONSENT_JS.read_text(encoding="utf-8"), encoding="utf-8")
 
     sections = parse_library(LIB.read_text(encoding="utf-8"))
     catalogue = json.loads(CAT.read_text(encoding="utf-8"))
+    tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
+    consent = json.loads(CONSENT_JSON.read_text(encoding="utf-8"))
 
     pages = {
         "index.html": page_index(),
         "primitives.html": page_primitives(),
+        "tokens.html": page_tokens(tokens),
+        "consent.html": page_consent(consent),
         "library.html": page_library(sections),
         "catalogue.html": page_catalogue(catalogue),
         "pipeline.html": page_pipeline(),

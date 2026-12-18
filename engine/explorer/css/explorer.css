@@ -400,6 +400,65 @@ table.spec tr.is-hidden {
   }
 }
 
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--s-2);
+}
+
+.swatch-card {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--s-2);
+  align-items: center;
+  padding: var(--s-2);
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--panel);
+}
+
+.swatch-card.is-hidden {
+  display: none;
+}
+
+.swatch-chip {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+}
+
+.space-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: flex-end;
+}
+
+.space-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 2rem;
+  height: 3rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 18%, var(--panel-2));
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+}
+
+.space-bar.is-hidden {
+  display: none;
+}
+
+/* Consent demo: map explorer tokens onto the kit consent variables */
+.k-consent {
+  --c-paper: var(--panel-2);
+  --c-ink: var(--ink);
+  --c-focus: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consent banner · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+  
+  <link rel="stylesheet" href="/css/consent.css">
+  <script src="/js/consent.js" defer></script>
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/tokens.html">Fixture tokens</a>
+          <a class="nav" href="/consent.html" aria-current="page">Consent banner</a>
+          <a class="nav" href="/library.html">Technique library</a>
+          <a class="nav" href="/catalogue.html">Catalogue seeds</a>
+          <a class="nav" href="/pipeline.html">Stages &amp; agents</a>
+          <a class="nav" href="/tools.html">Tools</a>
+      </nav>
+      <p class="meta">Static catalog of kit pieces. Project specimens still build at S7 under <code>out/site/specimen.html</code>.</p>
+    </aside>
+    <main class="main">
+
+      <header>
+        <p class="eyebrow">Primitive</p>
+        <h2>Consent banner</h2>
+        <p class="lede">Live demo of <code>primitives/consent.*</code>. Reject and accept stay equal. Open choices, save, or clear via the footer control. Built into tracking sites by <code>build.py</code>.</p>
+      </header>
+      <section class="section">
+        <h3>Demo page</h3>
+        <p class="hint">The banner docks at the bottom. Use <button type="button" class="k-consent-open" data-consent-open>Cookie settings</button> to reopen after a choice.</p>
+        <p>Sample content stays usable while the region waits — not a modal trap.</p>
+      </section>
+      <div id="k-consent" class="k-consent" role="region" aria-labelledby="k-consent-title">
+        <div class="k-consent-inner">
+          <h2 class="k-consent-title" id="k-consent-title" tabindex="-1">Cookie choices</h2>
+          <p>We would like to use the tools below. Nothing beyond what the site needs to work runs until you choose, and you can change your mind at any time from the link at the foot of every page.</p>
+          <p><a href="#policy">Read the cookie policy</a></p>
+          <fieldset class="k-consent-cats" data-consent-cats hidden>
+            <legend class="k-consent-legend">Choose what to allow</legend>
+            
+          <div class="k-consent-cat">
+            <input class="k-consent-box" type="checkbox" id="cat-analytics" data-cat="analytics">
+            <label class="k-consent-label" for="cat-analytics">Measurement</label>
+            <p class="k-consent-desc">Counts visits so we can see which pages help.</p>
+          </div>
+          <div class="k-consent-cat">
+            <input class="k-consent-box" type="checkbox" id="cat-marketing" data-cat="marketing">
+            <label class="k-consent-label" for="cat-marketing">Advertising and sharing</label>
+            <p class="k-consent-desc">Lets advertising partners show and measure ads. In some places this counts as selling or sharing data.</p>
+          </div>
+          <div class="k-consent-cat">
+            <input class="k-consent-box" type="checkbox" id="cat-media" data-cat="media">
+            <label class="k-consent-label" for="cat-media">Embedded media</label>
+            <p class="k-consent-desc">Loads videos and maps from other sites, which can set their own cookies.</p>
+          </div>
+          </fieldset>
+          <div class="k-consent-actions">
+            <button type="button" class="k-consent-btn" data-consent-act="reject">Reject all</button>
+            <button type="button" class="k-consent-btn" data-consent-act="accept">Accept all</button>
+            <button type="button" class="k-consent-btn" data-consent-act="choose" aria-expanded="false">Choose</button>
+            <button type="button" class="k-consent-btn" data-consent-act="save" hidden>Save choices</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>
