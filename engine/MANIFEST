@@ -7,6 +7,9 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): Explorer UX/a11y pass (UX director): skip link, page h1, AAA chrome contrast,
+  focus-visible, civic AA default, no “Compliant” overclaim, tracking/marketing policy flags,
+  gated session theme apply, modal focus trap, Compliance naming, consent policy stub.
 2026-12-18 (CD): Remove Claude Code packaging from the tree (.claude-plugin/, commands/, skills/,
   hooks/); kitcheck and pack.py no longer require them. Product path stays explorer + bin/studio;
   optional host adapters remain under engine/adapters/. Drop dead Specimen plate CSS from explorer.

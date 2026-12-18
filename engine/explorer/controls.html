@@ -12,35 +12,38 @@
 
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html" aria-current="page">Controls</a>
           <a class="nav" href="/components.html">Components</a>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <header>
         <p class="eyebrow">Civic kit studio</p>
-        <h2>Controls</h2>
-        <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then export a complete <code>brief.json</code> that <code>policy.py</code> and <code>comply.py</code> can enforce.</p>
+        <h1>Controls</h1>
+        <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then download a project brief your build tools can enforce.</p>
       </header>
 
-      <section class="section" id="studio-status" aria-live="polite">
-        <div class="studio-banner" data-studio-banner data-state="ok">
-          <p class="studio-banner-title" data-studio-banner-title>Compliant for AAA</p>
-          <p class="hint" data-studio-banner-detail>All required contrast pairs meet enhanced contrast (1.4.6). Export is unlocked.</p>
+      <section class="section studio-status-wrap" id="studio-status">
+        <div class="studio-banner" data-studio-banner data-state="warn">
+          <p class="studio-banner-title" data-studio-banner-title role="status" aria-live="polite">Contrast gates · AA</p>
+          <p class="hint" data-studio-banner-detail>Not a full WCAG audit. Contrast pairs and markets unlock export; craft checks still run in the studio build.</p>
+          <p class="studio-banner-jump"><a href="#export">Jump to apply &amp; export</a></p>
         </div>
       </section>
 
       <section class="section" id="civic">
-        <h3>Civic starting point</h3>
+        <h2 class="section-title">Civic starting point</h2>
         <p class="hint">Presets set sector, markets, and a WCAG floor common to public bodies. Not legal advice—confirm timelines with counsel.</p>
         <div class="control-bar studio-actions" role="group" aria-label="Civic presets">
           <button type="button" class="control-btn preset-btn" data-preset="us-local">US local government</button><button type="button" class="control-btn preset-btn" data-preset="us-ca">California city / county</button><button type="button" class="control-btn preset-btn" data-preset="eu-public">EU public body</button><button type="button" class="control-btn preset-btn" data-preset="uk-public">UK public sector</button>
@@ -71,46 +74,60 @@
             <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
             <span class="studio-field-label">E-commerce / payments</span>
           </label>
+          <label class="studio-field studio-check" for="flag-tracking">
+            <input id="flag-tracking" type="checkbox" data-flag="tracking">
+            <span class="studio-field-label">Analytics / non-essential cookies</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-marketing">
+            <input id="flag-marketing" type="checkbox" data-flag="sells_or_shares">
+            <span class="studio-field-label">Sale, sharing, or targeted ads</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-children">
+            <input id="flag-children" type="checkbox" data-flag="children">
+            <span class="studio-field-label">Services directed to children</span>
+          </label>
         </div>
-        <h4 class="studio-subhead">Markets</h4>
-        <p class="hint">Selected codes expand to parents in <code>policy.py</code> (for example <code>US-CA</code> also brings <code>US</code>).</p>
-        <div class="market-grid" data-market-priority>
-          <label class="studio-check market-chip" for="market-US"><input id="market-US" type="checkbox" data-market="US"><span class="studio-field-label"><code class="mono">US</code> United States (federal)</span></label><label class="studio-check market-chip" for="market-US-CA"><input id="market-US-CA" type="checkbox" data-market="US-CA"><span class="studio-field-label"><code class="mono">US-CA</code> California</span></label><label class="studio-check market-chip" for="market-US-states"><input id="market-US-states" type="checkbox" data-market="US-states"><span class="studio-field-label"><code class="mono">US-states</code> US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others)</span></label><label class="studio-check market-chip" for="market-EU"><input id="market-EU" type="checkbox" data-market="EU"><span class="studio-field-label"><code class="mono">EU</code> European Union and EEA</span></label><label class="studio-check market-chip" for="market-DE"><input id="market-DE" type="checkbox" data-market="DE"><span class="studio-field-label"><code class="mono">DE</code> Germany</span></label><label class="studio-check market-chip" for="market-UK"><input id="market-UK" type="checkbox" data-market="UK"><span class="studio-field-label"><code class="mono">UK</code> United Kingdom</span></label><label class="studio-check market-chip" for="market-CA"><input id="market-CA" type="checkbox" data-market="CA"><span class="studio-field-label"><code class="mono">CA</code> Canada (federal)</span></label><label class="studio-check market-chip" for="market-CA-ON"><input id="market-CA-ON" type="checkbox" data-market="CA-ON"><span class="studio-field-label"><code class="mono">CA-ON</code> Ontario</span></label><label class="studio-check market-chip" for="market-AU"><input id="market-AU" type="checkbox" data-market="AU"><span class="studio-field-label"><code class="mono">AU</code> Australia</span></label><label class="studio-check market-chip" for="market-NZ"><input id="market-NZ" type="checkbox" data-market="NZ"><span class="studio-field-label"><code class="mono">NZ</code> New Zealand</span></label>
-        </div>
-        <details class="studio-details">
-          <summary>More markets</summary>
-          <div class="market-grid" data-market-more>
-            <label class="studio-check market-chip" for="market-AE"><input id="market-AE" type="checkbox" data-market="AE"><span class="studio-field-label"><code class="mono">AE</code> United Arab Emirates</span></label><label class="studio-check market-chip" for="market-AR"><input id="market-AR" type="checkbox" data-market="AR"><span class="studio-field-label"><code class="mono">AR</code> Argentina</span></label><label class="studio-check market-chip" for="market-AT"><input id="market-AT" type="checkbox" data-market="AT"><span class="studio-field-label"><code class="mono">AT</code> Austria</span></label><label class="studio-check market-chip" for="market-BR"><input id="market-BR" type="checkbox" data-market="BR"><span class="studio-field-label"><code class="mono">BR</code> Brazil</span></label><label class="studio-check market-chip" for="market-CA-QC"><input id="market-CA-QC" type="checkbox" data-market="CA-QC"><span class="studio-field-label"><code class="mono">CA-QC</code> Quebec</span></label><label class="studio-check market-chip" for="market-CH"><input id="market-CH" type="checkbox" data-market="CH"><span class="studio-field-label"><code class="mono">CH</code> Switzerland</span></label><label class="studio-check market-chip" for="market-CN"><input id="market-CN" type="checkbox" data-market="CN"><span class="studio-field-label"><code class="mono">CN</code> China (mainland)</span></label><label class="studio-check market-chip" for="market-CO"><input id="market-CO" type="checkbox" data-market="CO"><span class="studio-field-label"><code class="mono">CO</code> Colombia</span></label><label class="studio-check market-chip" for="market-ES"><input id="market-ES" type="checkbox" data-market="ES"><span class="studio-field-label"><code class="mono">ES</code> Spain</span></label><label class="studio-check market-chip" for="market-FR"><input id="market-FR" type="checkbox" data-market="FR"><span class="studio-field-label"><code class="mono">FR</code> France</span></label><label class="studio-check market-chip" for="market-ID"><input id="market-ID" type="checkbox" data-market="ID"><span class="studio-field-label"><code class="mono">ID</code> Indonesia</span></label><label class="studio-check market-chip" for="market-IL"><input id="market-IL" type="checkbox" data-market="IL"><span class="studio-field-label"><code class="mono">IL</code> Israel</span></label><label class="studio-check market-chip" for="market-IN"><input id="market-IN" type="checkbox" data-market="IN"><span class="studio-field-label"><code class="mono">IN</code> India</span></label><label class="studio-check market-chip" for="market-IT"><input id="market-IT" type="checkbox" data-market="IT"><span class="studio-field-label"><code class="mono">IT</code> Italy</span></label><label class="studio-check market-chip" for="market-JP"><input id="market-JP" type="checkbox" data-market="JP"><span class="studio-field-label"><code class="mono">JP</code> Japan</span></label><label class="studio-check market-chip" for="market-KR"><input id="market-KR" type="checkbox" data-market="KR"><span class="studio-field-label"><code class="mono">KR</code> South Korea</span></label><label class="studio-check market-chip" for="market-MX"><input id="market-MX" type="checkbox" data-market="MX"><span class="studio-field-label"><code class="mono">MX</code> Mexico</span></label><label class="studio-check market-chip" for="market-PH"><input id="market-PH" type="checkbox" data-market="PH"><span class="studio-field-label"><code class="mono">PH</code> Philippines</span></label><label class="studio-check market-chip" for="market-SA"><input id="market-SA" type="checkbox" data-market="SA"><span class="studio-field-label"><code class="mono">SA</code> Saudi Arabia</span></label><label class="studio-check market-chip" for="market-SG"><input id="market-SG" type="checkbox" data-market="SG"><span class="studio-field-label"><code class="mono">SG</code> Singapore</span></label><label class="studio-check market-chip" for="market-TH"><input id="market-TH" type="checkbox" data-market="TH"><span class="studio-field-label"><code class="mono">TH</code> Thailand</span></label><label class="studio-check market-chip" for="market-TR"><input id="market-TR" type="checkbox" data-market="TR"><span class="studio-field-label"><code class="mono">TR</code> Türkiye</span></label><label class="studio-check market-chip" for="market-VN"><input id="market-VN" type="checkbox" data-market="VN"><span class="studio-field-label"><code class="mono">VN</code> Vietnam</span></label><label class="studio-check market-chip" for="market-ZA"><input id="market-ZA" type="checkbox" data-market="ZA"><span class="studio-field-label"><code class="mono">ZA</code> South Africa</span></label>
+        <fieldset class="studio-fieldset markets-fieldset">
+          <legend class="studio-subhead">Markets</legend>
+          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States).</p>
+          <div class="market-grid" data-market-priority>
+            <label class="studio-check market-chip" for="market-US"><input id="market-US" type="checkbox" data-market="US"><span class="studio-field-label"><code class="mono">US</code> United States (federal)</span></label><label class="studio-check market-chip" for="market-US-CA"><input id="market-US-CA" type="checkbox" data-market="US-CA"><span class="studio-field-label"><code class="mono">US-CA</code> California</span></label><label class="studio-check market-chip" for="market-US-states"><input id="market-US-states" type="checkbox" data-market="US-states"><span class="studio-field-label"><code class="mono">US-states</code> US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others)</span></label><label class="studio-check market-chip" for="market-EU"><input id="market-EU" type="checkbox" data-market="EU"><span class="studio-field-label"><code class="mono">EU</code> European Union and EEA</span></label><label class="studio-check market-chip" for="market-DE"><input id="market-DE" type="checkbox" data-market="DE"><span class="studio-field-label"><code class="mono">DE</code> Germany</span></label><label class="studio-check market-chip" for="market-UK"><input id="market-UK" type="checkbox" data-market="UK"><span class="studio-field-label"><code class="mono">UK</code> United Kingdom</span></label><label class="studio-check market-chip" for="market-CA"><input id="market-CA" type="checkbox" data-market="CA"><span class="studio-field-label"><code class="mono">CA</code> Canada (federal)</span></label><label class="studio-check market-chip" for="market-CA-ON"><input id="market-CA-ON" type="checkbox" data-market="CA-ON"><span class="studio-field-label"><code class="mono">CA-ON</code> Ontario</span></label><label class="studio-check market-chip" for="market-AU"><input id="market-AU" type="checkbox" data-market="AU"><span class="studio-field-label"><code class="mono">AU</code> Australia</span></label><label class="studio-check market-chip" for="market-NZ"><input id="market-NZ" type="checkbox" data-market="NZ"><span class="studio-field-label"><code class="mono">NZ</code> New Zealand</span></label>
           </div>
-        </details>
-        <h4 class="studio-subhead">Required pages for this brief</h4>
-        <p class="hint">Live preview of what <code>policy.py</code> will require. Fail items block packaging; warn items are recommended.</p>
+          <details class="studio-details">
+            <summary>More markets</summary>
+            <div class="market-grid" data-market-more>
+              <label class="studio-check market-chip" for="market-AE"><input id="market-AE" type="checkbox" data-market="AE"><span class="studio-field-label"><code class="mono">AE</code> United Arab Emirates</span></label><label class="studio-check market-chip" for="market-AR"><input id="market-AR" type="checkbox" data-market="AR"><span class="studio-field-label"><code class="mono">AR</code> Argentina</span></label><label class="studio-check market-chip" for="market-AT"><input id="market-AT" type="checkbox" data-market="AT"><span class="studio-field-label"><code class="mono">AT</code> Austria</span></label><label class="studio-check market-chip" for="market-BR"><input id="market-BR" type="checkbox" data-market="BR"><span class="studio-field-label"><code class="mono">BR</code> Brazil</span></label><label class="studio-check market-chip" for="market-CA-QC"><input id="market-CA-QC" type="checkbox" data-market="CA-QC"><span class="studio-field-label"><code class="mono">CA-QC</code> Quebec</span></label><label class="studio-check market-chip" for="market-CH"><input id="market-CH" type="checkbox" data-market="CH"><span class="studio-field-label"><code class="mono">CH</code> Switzerland</span></label><label class="studio-check market-chip" for="market-CN"><input id="market-CN" type="checkbox" data-market="CN"><span class="studio-field-label"><code class="mono">CN</code> China (mainland)</span></label><label class="studio-check market-chip" for="market-CO"><input id="market-CO" type="checkbox" data-market="CO"><span class="studio-field-label"><code class="mono">CO</code> Colombia</span></label><label class="studio-check market-chip" for="market-ES"><input id="market-ES" type="checkbox" data-market="ES"><span class="studio-field-label"><code class="mono">ES</code> Spain</span></label><label class="studio-check market-chip" for="market-FR"><input id="market-FR" type="checkbox" data-market="FR"><span class="studio-field-label"><code class="mono">FR</code> France</span></label><label class="studio-check market-chip" for="market-ID"><input id="market-ID" type="checkbox" data-market="ID"><span class="studio-field-label"><code class="mono">ID</code> Indonesia</span></label><label class="studio-check market-chip" for="market-IL"><input id="market-IL" type="checkbox" data-market="IL"><span class="studio-field-label"><code class="mono">IL</code> Israel</span></label><label class="studio-check market-chip" for="market-IN"><input id="market-IN" type="checkbox" data-market="IN"><span class="studio-field-label"><code class="mono">IN</code> India</span></label><label class="studio-check market-chip" for="market-IT"><input id="market-IT" type="checkbox" data-market="IT"><span class="studio-field-label"><code class="mono">IT</code> Italy</span></label><label class="studio-check market-chip" for="market-JP"><input id="market-JP" type="checkbox" data-market="JP"><span class="studio-field-label"><code class="mono">JP</code> Japan</span></label><label class="studio-check market-chip" for="market-KR"><input id="market-KR" type="checkbox" data-market="KR"><span class="studio-field-label"><code class="mono">KR</code> South Korea</span></label><label class="studio-check market-chip" for="market-MX"><input id="market-MX" type="checkbox" data-market="MX"><span class="studio-field-label"><code class="mono">MX</code> Mexico</span></label><label class="studio-check market-chip" for="market-PH"><input id="market-PH" type="checkbox" data-market="PH"><span class="studio-field-label"><code class="mono">PH</code> Philippines</span></label><label class="studio-check market-chip" for="market-SA"><input id="market-SA" type="checkbox" data-market="SA"><span class="studio-field-label"><code class="mono">SA</code> Saudi Arabia</span></label><label class="studio-check market-chip" for="market-SG"><input id="market-SG" type="checkbox" data-market="SG"><span class="studio-field-label"><code class="mono">SG</code> Singapore</span></label><label class="studio-check market-chip" for="market-TH"><input id="market-TH" type="checkbox" data-market="TH"><span class="studio-field-label"><code class="mono">TH</code> Thailand</span></label><label class="studio-check market-chip" for="market-TR"><input id="market-TR" type="checkbox" data-market="TR"><span class="studio-field-label"><code class="mono">TR</code> Türkiye</span></label><label class="studio-check market-chip" for="market-VN"><input id="market-VN" type="checkbox" data-market="VN"><span class="studio-field-label"><code class="mono">VN</code> Vietnam</span></label><label class="studio-check market-chip" for="market-ZA"><input id="market-ZA" type="checkbox" data-market="ZA"><span class="studio-field-label"><code class="mono">ZA</code> South Africa</span></label>
+            </div>
+          </details>
+        </fieldset>
+        <h3 class="studio-subhead">Required pages for this brief</h3>
+        <p class="hint">Live preview of pages your markets will require. Fail items block packaging; warn items are recommended.</p>
         <div class="table-wrap">
           <table class="spec" id="policy-pages">
             <thead><tr><th>Page</th><th>Need</th><th>Why</th></tr></thead>
             <tbody data-policy-pages></tbody>
           </table>
         </div>
-        <p class="hint mono" data-policy-status>Select markets to preview required pages.</p>
+        <p class="hint mono" data-policy-status role="status">Select markets to preview required pages.</p>
       </section>
 
       <section class="section" id="wcag">
-        <h3>WCAG 2.2 target</h3>
-        <p class="hint">Drives contrast thresholds here and filters the criteria table. Projects store the same value as <code>brief.json</code> <code>wcag</code> so <code>pass.py</code> / <code>comply.py</code> enforce it. Civic presets default to AA (common statutory floor); raise to AAA when you can.</p>
+        <h2 class="section-title">WCAG 2.2 target</h2>
+        <p class="hint">Sets contrast thresholds here and filters the criteria table. The same value is stored on the project brief so build checks enforce it. Civic default is AA; raise to AAA when you can.</p>
         <div class="control-bar" role="group" aria-label="WCAG level">
-          <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="false">AA</button>
-          <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="true">AAA</button>
-          <p class="control-status mono" data-wcag-status>Target: AAA (kit default)</p>
+          <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="true">AA</button>
+          <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="false">AAA</button>
+          <p class="control-status mono" data-wcag-status>Target: AA (civic default)</p>
         </div>
         <div class="callout">
           <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11). Typical public-sector floor.</p>
-          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Kit default when no civic preset is chosen.</p>
+          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Opt in when your agency can meet the higher bar.</p>
         </div>
       </section>
 
       <section class="section" id="appearance">
-        <h3>Appearance</h3>
-        <p class="hint">Token colors map to <code>--c-*</code> in builds and to component chrome in this explorer. Failing pairs block export until fixed or auto-corrected.</p>
+        <h2 class="section-title">Appearance</h2>
+        <p class="hint">These colors become your project tokens. Failing contrast pairs block export until fixed or auto-corrected.</p>
         <div class="studio-grid">
           <label class="studio-field" for="color-paper"><span class="studio-field-label">Paper</span><span class="studio-field-hint">Page background</span><span class="studio-color"><input id="color-paper" type="color" data-color="paper" value="#ffffff" aria-label="Paper color"><input type="text" class="mono studio-hex" data-color-hex="paper" value="#ffffff" maxlength="7" spellcheck="false" aria-label="Paper hex"></span></label><label class="studio-field" for="color-ink"><span class="studio-field-label">Ink</span><span class="studio-field-hint">Body text</span><span class="studio-color"><input id="color-ink" type="color" data-color="ink" value="#16191d" aria-label="Ink color"><input type="text" class="mono studio-hex" data-color-hex="ink" value="#16191d" maxlength="7" spellcheck="false" aria-label="Ink hex"></span></label><label class="studio-field" for="color-ink-2"><span class="studio-field-label">Ink muted</span><span class="studio-field-hint">Secondary text</span><span class="studio-color"><input id="color-ink-2" type="color" data-color="ink-2" value="#454b52" aria-label="Ink muted color"><input type="text" class="mono studio-hex" data-color-hex="ink-2" value="#454b52" maxlength="7" spellcheck="false" aria-label="Ink muted hex"></span></label><label class="studio-field" for="color-tint"><span class="studio-field-label">Tint</span><span class="studio-field-hint">Panels / surfaces</span><span class="studio-color"><input id="color-tint" type="color" data-color="tint" value="#eef1ee" aria-label="Tint color"><input type="text" class="mono studio-hex" data-color-hex="tint" value="#eef1ee" maxlength="7" spellcheck="false" aria-label="Tint hex"></span></label><label class="studio-field" for="color-accent"><span class="studio-field-label">Accent</span><span class="studio-field-hint">Primary actions / links</span><span class="studio-color"><input id="color-accent" type="color" data-color="accent" value="#1f4d3a" aria-label="Accent color"><input type="text" class="mono studio-hex" data-color-hex="accent" value="#1f4d3a" maxlength="7" spellcheck="false" aria-label="Accent hex"></span></label><label class="studio-field" for="color-focus"><span class="studio-field-label">Focus</span><span class="studio-field-hint">Focus ring</span><span class="studio-color"><input id="color-focus" type="color" data-color="focus" value="#16191d" aria-label="Focus color"><input type="text" class="mono studio-hex" data-color-hex="focus" value="#16191d" maxlength="7" spellcheck="false" aria-label="Focus hex"></span></label>
         </div>
@@ -127,12 +144,12 @@
       </section>
 
       <section class="section" id="studio-prefs">
-        <h3>Studio preferences</h3>
-        <p class="hint">Written into the exported brief. Lean mode and budgets travel with S0 craft checks.</p>
+        <h2 class="section-title">Studio preferences</h2>
+        <p class="hint">Written into the exported brief for craft checks in the studio build.</p>
         <div class="studio-grid studio-grid--prefs">
           <label class="studio-field" for="site-name">
             <span class="studio-field-label">Site name</span>
-            <input id="site-name" type="text" data-pref="site_name" value="Custom kit" autocomplete="organization">
+            <input id="site-name" type="text" data-pref="site_name" value="City services" autocomplete="organization">
           </label>
           <label class="studio-field studio-check" for="lean-mode">
             <input id="lean-mode" type="checkbox" data-pref="lean_mode" checked>
@@ -142,7 +159,7 @@
           <label class="studio-field" for="reading-level">
             <span class="studio-field-label">Reading level</span>
             <span class="studio-field-hint">Target grade (AAA visual presentation duties)</span>
-            <input id="reading-level" type="number" min="1" max="16" step="1" data-pref="reading_level" value="9">
+            <input id="reading-level" type="number" min="1" max="16" step="1" data-pref="reading_level" value="8">
           </label>
           <label class="studio-field" for="page-weight">
             <span class="studio-field-label">Page weight (MB)</span>
@@ -153,8 +170,8 @@
       </section>
 
       <section class="section" id="preview">
-        <h3>Live preview</h3>
-        <p class="hint">Component chrome with your tokens. Apply session theme to carry these into Components.</p>
+        <h2 class="section-title">Live preview</h2>
+        <p class="hint">Component chrome with your tokens. Apply session theme only after contrast gates pass.</p>
         <div class="studio-preview k-comp-root" data-studio-preview>
           <p class="studio-preview-lede">Body text on paper with muted support copy for secondary roles.</p>
           <p class="studio-preview-mute">Muted ink for captions and helper text.</p>
@@ -168,31 +185,31 @@
         </div>
       </section>
 
-      <section class="section" id="export">
-        <h3>Apply &amp; export</h3>
-        <p class="hint">Session apply writes CSS variables for this browser. Downloads are project-ready files for S0 / build.</p>
-        <div class="control-bar studio-actions">
+      <section class="section export-panel" id="export">
+        <h2 class="section-title">Apply &amp; export</h2>
+        <p class="hint">Downloads are project-ready files. Session apply carries tokens into Components only when contrast gates pass.</p>
+        <div class="control-bar studio-actions" role="group" aria-label="Apply and export" aria-describedby="export-status">
           <button type="button" class="control-btn" data-studio-apply>Apply to explorer</button>
           <button type="button" class="control-btn" data-export="brief" disabled>Download brief.json</button>
           <button type="button" class="control-btn" data-export="tokens" disabled>Download tokens.json</button>
           <button type="button" class="control-btn" data-export="css" disabled>Download tokens.css</button>
           <button type="button" class="control-btn" data-export="checklist" disabled>Download pages checklist</button>
         </div>
-        <p class="hint mono" data-export-status>Export locked until contrast pairs pass the selected WCAG level.</p>
+        <p class="hint mono" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
         <details class="studio-details">
           <summary>Export preview</summary>
           <pre class="mono studio-code" data-export-preview></pre>
         </details>
       </section>
 
-      <section class="section">
-        <h3>Success criteria <span class="pill-count" data-wcag-count>86</span></h3>
+      <details class="section studio-details criteria-details">
+        <summary>Success criteria <span class="pill-count" data-wcag-count>86</span></summary>
         <p class="hint">WCAG 2.2 success criteria (4.1.1 Parsing is obsolete and left out), for the accessibility conformance report template that comply.py --report writes. &#x27;kit&#x27; names the kit check that gives automated evidence; a human still confirms every row.</p>
         <div class="toolbar">
           <label class="mono" for="q">Filter</label>
           <input id="q" type="search" data-filter placeholder="1.4.6, contrast, axe…" autocomplete="off">
         </div>
-        <p class="hint" data-filter-empty hidden>No criteria match.</p>
+        <p class="hint" data-filter-empty hidden role="status">No criteria match.</p>
         <div class="table-wrap">
           <table class="spec" id="wcag-table">
             <thead><tr><th>Id</th><th>Name</th><th>Level</th><th>Kit evidence</th></tr></thead>
@@ -201,7 +218,7 @@
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
 
     </main>
   </div>

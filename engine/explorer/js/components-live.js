@@ -76,25 +76,64 @@
     });
   });
 
-  // Modal (demo scoped)
+  // Modal (demo scoped): focus trap, Escape, restore focus
   root.querySelectorAll("[data-modal-root]").forEach((box) => {
     const modal = box.querySelector("[data-modal]");
     const dialog = modal && modal.querySelector(".k-modal__dialog");
-    const open = () => {
+    let lastFocus = null;
+    const focusables = () => {
+      if (!dialog) return [];
+      return Array.from(
+        dialog.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => !el.hasAttribute("disabled") && el.getAttribute("aria-hidden") !== "true");
+    };
+    const open = (from) => {
       if (!modal) return;
+      lastFocus = from || document.activeElement;
       modal.hidden = false;
-      dialog && dialog.focus();
+      const list = focusables();
+      (list[0] || dialog)?.focus();
     };
     const close = () => {
       if (!modal) return;
       modal.hidden = true;
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      lastFocus = null;
     };
-    box.querySelectorAll("[data-modal-open]").forEach((b) => b.addEventListener("click", open));
+    box.querySelectorAll("[data-modal-open]").forEach((b) =>
+      b.addEventListener("click", () => open(b))
+    );
     box.querySelectorAll("[data-modal-close]").forEach((b) => b.addEventListener("click", close));
     modal &&
       modal.addEventListener("click", (e) => {
         if (e.target === modal) close();
       });
+    document.addEventListener("keydown", (e) => {
+      if (!modal || modal.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.key !== "Tab" || !dialog) return;
+      const list = focusables();
+      if (!list.length) {
+        e.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
   });
 
   // Tree

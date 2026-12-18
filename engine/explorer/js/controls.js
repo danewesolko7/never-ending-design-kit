@@ -24,8 +24,10 @@
     accounts: false,
     ecommerce: false,
     children: false,
+    tracking: false,
     sells_or_shares: false,
     preset: "us-local",
+    themeApplied: false,
   };
 
   function readPolicyData() {
@@ -121,11 +123,13 @@
         "accounts",
         "ecommerce",
         "children",
+        "tracking",
         "sells_or_shares",
       ]) {
         if (typeof stored[flag] === "boolean") next[flag] = stored[flag];
       }
       if (typeof stored.preset === "string") next.preset = stored.preset;
+      if (typeof stored.themeApplied === "boolean") next.themeApplied = stored.themeApplied;
     } else {
       try {
         const legacy = (localStorage.getItem(WCAG_KEY) || "").toUpperCase();
@@ -151,7 +155,7 @@
 
   function policyFlags() {
     return {
-      tracking: false,
+      tracking: !!state.tracking,
       marketing: !!state.sells_or_shares,
       ecommerce: !!state.ecommerce,
       accounts: !!state.accounts,
@@ -507,8 +511,8 @@
     if (status) {
       status.textContent =
         level === "AAA"
-          ? 'Target: AAA (kit default) · brief.json → "wcag": "AAA"'
-          : 'Target: AA · brief.json → "wcag": "AA"';
+          ? 'Target: AAA · brief stores "wcag": "AAA"'
+          : 'Target: AA (civic default) · brief stores "wcag": "AA"';
     }
     if (countEl) countEl.textContent = String(shown);
     for (const btn of buttons) {
@@ -549,7 +553,7 @@
       lang: "en",
       wcag: state.wcag,
       goals: [
-        "Ship a WCAG-compliant public front-end",
+        "Ship a public front-end that meets the selected WCAG level",
         "Meet public-sector accessibility duties on the path to 2028",
       ],
       audience: "Residents and civic staff",
@@ -568,6 +572,7 @@
         forms_personal_data: !!state.forms_personal_data,
         newsletter: !!state.newsletter,
         children: !!state.children,
+        tracking: !!state.tracking,
         sells_or_shares: !!state.sells_or_shares,
         third_parties: [],
         pages: Object.fromEntries(pages.map((p) => [p.page, p.page])),
@@ -675,22 +680,22 @@
       );
     }
     if (banner) {
-      banner.setAttribute("data-state", ready ? "ok" : "fail");
+      banner.setAttribute("data-state", ready ? "ok" : "warn");
       if (bannerTitle) {
-        if (!marketsOk) bannerTitle.textContent = "Pick markets for a civic brief";
-        else if (!ok) bannerTitle.textContent = `Not yet ${state.wcag}-safe`;
-        else bannerTitle.textContent = `Ready · ${state.wcag} · ${state.sector}`;
+        if (!marketsOk) bannerTitle.textContent = `Contrast gates · pick markets · ${state.wcag}`;
+        else if (!ok) bannerTitle.textContent = `Contrast gates · fix for ${state.wcag}`;
+        else bannerTitle.textContent = `Contrast gates pass · ${state.wcag} · brief ready to export`;
       }
       if (bannerDetail) {
         if (!marketsOk) {
           bannerDetail.textContent =
-            "Choose a civic preset or select markets so the exported brief drives policy.py and comply.py.";
+            "Not a full WCAG audit. Choose a civic preset or select markets so the exported brief can require the right legal pages.";
         } else if (!ok) {
-          bannerDetail.textContent = `Fix or auto-correct failing pairs (${fails.join(", ")}) before exporting.`;
+          bannerDetail.textContent = `Not a full WCAG audit. Fix or auto-correct failing pairs (${fails.join(", ")}) before exporting.`;
         } else {
           const n = requiredPages().filter((p) => p.severity === "fail").length;
           bannerDetail.textContent =
-            `Contrast gates passed. Export includes ${n} required legal/a11y pages for your markets — a head start on public-sector duties through 2028.`;
+            `Not a full WCAG audit. Contrast gates passed; export includes ${n} required legal/accessibility pages for your markets — a head start on public-sector duties through 2028.`;
         }
       }
     }
@@ -853,26 +858,73 @@
     });
   }
 
-  const resetBtn = document.querySelector("[data-studio-reset]");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      state = clone(DEFAULTS);
-      syncInputs();
-      commit();
-      applyToDocument();
-    });
+  function clearAppliedThemeVars() {
+    const root = document.documentElement;
+    [
+      "--c-paper",
+      "--paper",
+      "--kc-paper",
+      "--c-ink",
+      "--ink",
+      "--kc-ink",
+      "--c-ink-2",
+      "--mute",
+      "--kc-ink-2",
+      "--c-tint",
+      "--panel",
+      "--kc-tint",
+      "--c-accent",
+      "--accent",
+      "--kc-accent",
+      "--c-focus",
+      "--kc-focus",
+    ].forEach((v) => root.style.removeProperty(v));
+    root.removeAttribute("data-kit-theme-applied");
   }
 
   const applyBtn = document.querySelector("[data-studio-apply]");
+  const resetBtn = document.querySelector("[data-studio-reset]");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      const ok = window.confirm(
+        "Reset colors, markets, and WCAG to US local government defaults?"
+      );
+      if (!ok) return;
+      state = clone(DEFAULTS);
+      state.themeApplied = false;
+      syncInputs();
+      commit();
+      clearAppliedThemeVars();
+      document.documentElement.setAttribute("data-kit-wcag", state.wcag);
+      if (applyBtn) {
+        applyBtn.classList.remove("is-active");
+        applyBtn.setAttribute("aria-pressed", "false");
+      }
+    });
+  }
+
   if (applyBtn) {
     applyBtn.addEventListener("click", () => {
+      const results = evaluate();
+      const ok = allPass(results);
+      if (!ok) {
+        if (exportStatus) {
+          exportStatus.textContent =
+            "Apply blocked · fix contrast pairs for the selected WCAG level first (or use Fix colors for target).";
+        }
+        applyBtn.classList.remove("is-active");
+        applyBtn.setAttribute("aria-pressed", "false");
+        return;
+      }
+      state.themeApplied = true;
       saveState();
       applyToDocument();
+      document.documentElement.setAttribute("data-kit-theme-applied", "1");
       applyBtn.classList.add("is-active");
       applyBtn.setAttribute("aria-pressed", "true");
       if (exportStatus) {
         exportStatus.textContent =
-          "Theme applied to this browser session. Open Components to browse with your tokens.";
+          "Theme applied to this browser session. Open Components to browse with your tokens. Use Clear session theme in the rail to undo.";
       }
     });
   }

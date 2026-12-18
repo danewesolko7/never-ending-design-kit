@@ -3,7 +3,8 @@
 :root {
   --ink: #0e1116;
   --ink-soft: #2a3038;
-  --mute: #5c6570;
+  /* AAA ≥7:1 on --paper / --panel-2 (was #5c6570 ~5:1) */
+  --mute: #3a424c;
   --line: #c5ccd4;
   --paper: #e6eaef;
   --panel: #f3f5f7;
@@ -11,12 +12,13 @@
   --accent: #0f6b5c;
   --accent-ink: #094a40;
   --warn: #8a4b12;
+  --focus-ring: #0e1116;
   --rail: 15.5rem;
   --s-1: 0.5rem;
   --s-2: 1rem;
   --s-3: 1.5rem;
   --s-4: 2.5rem;
-  --font: "Public Sans", "Source Sans 3", "Segoe UI", sans-serif;
+  --font: "Source Sans 3", "Segoe UI", "Helvetica Neue", sans-serif;
   --mono: "IBM Plex Mono", "ui-monospace", "SFMono-Regular", Menlo, Consolas, monospace;
   --k-grid-min: 14rem;
   --k-switch-at: 36rem;
@@ -80,6 +82,38 @@ code,
   backdrop-filter: blur(8px);
 }
 
+.explorer-skip {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  z-index: 1000;
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0.25rem;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.explorer-skip:focus,
+.explorer-skip:focus-visible {
+  /* Sit in the main column so the focused control does not cover the brand. */
+  left: calc(var(--rail) + 0.75rem);
+  top: 0.75rem;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .explorer-skip:focus,
+  .explorer-skip:focus-visible {
+    left: 0.75rem;
+  }
+}
+
 .brand {
   display: block;
   margin: 0 0 var(--s-1);
@@ -87,19 +121,21 @@ code,
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: none;
 }
 
 .brand:hover {
-  color: var(--accent-ink);
+  color: var(--ink);
 }
 
-.rail h1 {
+.rail-label {
   margin: 0 0 var(--s-3);
   font-size: 1.35rem;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .rail nav {
@@ -109,7 +145,9 @@ code,
 }
 
 .rail a.nav {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.45rem 0.6rem;
   border-radius: 0.25rem;
   color: var(--ink-soft);
@@ -122,7 +160,8 @@ code,
   color: var(--ink);
 }
 
-.rail a.nav[aria-current="page"] {
+.rail a.nav[aria-current="page"],
+.rail a.nav[aria-current="true"] {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent-ink);
   font-weight: 600;
@@ -136,6 +175,52 @@ code,
   color: var(--mute);
 }
 
+.rail .rail-theme {
+  margin-top: var(--s-2);
+  padding-top: 0;
+  border-top: 0;
+}
+
+.linkish {
+  font: inherit;
+  font-size: inherit;
+  color: var(--accent-ink);
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  text-align: left;
+}
+
+.linkish:hover {
+  color: var(--ink);
+}
+
+.main > header h1,
+.section-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.section-title {
+  font-size: 1.25rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.main:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
 .main {
   min-width: 0;
   padding: var(--s-4) clamp(1.25rem, 4vw, 3rem) 4rem;
@@ -147,9 +232,10 @@ code,
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
+.main > header h1,
 .main > header h2 {
   margin: 0 0 var(--s-2);
   max-width: 22ch;
@@ -184,9 +270,10 @@ code,
   font: inherit;
 }
 
-.toolbar input[type="search"]:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+.toolbar input[type="search"]:focus,
+.toolbar input[type="search"]:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .section {
@@ -292,8 +379,11 @@ table.spec tr.is-hidden {
 
 .chips a,
 .chips .filter-chip {
-  display: inline-block;
-  padding: 0.25rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: 0.25rem;
   background: var(--panel);
@@ -414,7 +504,8 @@ table.spec tr.is-hidden {
   overflow: auto;
 }
 
-.comp-card__head h3 {
+.comp-card__head h3,
+.comp-card__head h4 {
   margin: 0.2rem 0 0.4rem;
   font-size: 1.25rem;
 }
@@ -430,7 +521,9 @@ table.spec tr.is-hidden {
 }
 
 .subnav__link {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
   padding: 0.35rem 0.45rem;
   border-radius: 0.25rem;
   color: var(--mute);
@@ -662,9 +755,62 @@ table.spec tr.is-hidden {
 
 .control-btn.is-active,
 .control-btn[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #f3f5f7;
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #ffffff;
+}
+
+/* Chrome focus rings (2.4.7 / 2.4.13) */
+.brand:focus-visible,
+.rail a.nav:focus-visible,
+.subnav__link:focus-visible,
+.tile:focus-visible,
+.control-btn:focus-visible,
+.filter-chip:focus-visible,
+.linkish:focus-visible,
+.studio-check:focus-within,
+.studio-details > summary:focus-visible,
+.market-chip:focus-within,
+.crumb a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.markets-fieldset {
+  margin: var(--s-3) 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.markets-fieldset > .studio-subhead {
+  padding: 0;
+}
+
+.criteria-details > summary {
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Export stays in document flow (no sticky bottom bar — avoids 2.4.11 focus obscured). */
+.export-panel {
+  border-color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel));
+}
+
+.studio-banner[data-state="warn"] {
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, var(--panel));
+}
+
+.comp-card__head h4 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.25rem;
 }
 
 .control-status {
@@ -977,10 +1123,7 @@ table.spec tr.is-hidden {
     scroll-behavior: auto;
   }
 
-  .studio-banner {
-    transition: none;
-  }
-
+  .studio-banner,
   .tile {
     transition: none;
   }
@@ -988,5 +1131,4 @@ table.spec tr.is-hidden {
   .tile:hover {
     transform: none;
   }
-
 }

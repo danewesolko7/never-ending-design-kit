@@ -61,7 +61,8 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
     for href, label in NAV:
         # Components parent is current when any components-* page is open
         if href == "/components.html" and components_section(current):
-            cur = ' aria-current="page"' if current == "/components.html" else ' aria-current="true"'
+            # Leaf (Overview or layer) owns aria-current="page"; parent stays "true".
+            cur = ' aria-current="true"'
         else:
             cur = ' aria-current="page"' if href == current else ""
         links.append(f'<a class="nav" href="{esc(href)}"{cur}>{esc(label)}</a>')
@@ -79,16 +80,18 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
   {extra_head}
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           {nav}
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 {body}
     </main>
   </div>
@@ -103,13 +106,13 @@ def page_index() -> str:
     body = """
       <header>
         <p class="eyebrow">Civic-ready style guide</p>
-        <h2>Never-ending design kit</h2>
-        <p class="lede">Help local government and civic agencies ship WCAG-compliant front-ends faster—toward public-sector accessibility deadlines through 2028. Set AA/AAA, pick markets, export a brief, browse the atomic stack. No React or Storybook shell.</p>
+        <h1>Never-ending design kit</h1>
+        <p class="lede">Help local government and civic agencies ship accessible front-ends faster—toward public-sector duties through 2028. Set AA or AAA, pick markets, export a project brief, and browse the component catalog.</p>
       </header>
       <div class="tile-grid">
-        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Civic presets, AA/AAA, contrast-safe tokens, and a complete brief export for <code>policy.py</code>.</span></a>
+        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Civic presets, AA/AAA contrast gates, and a downloadable project brief your build can enforce.</span></a>
         <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms → templates → pages.</span></a>
-        <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes and laws that drive required pages and checks.</span></a>
+        <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes, and laws that drive required pages and checks.</span></a>
       </div>
 """
     return shell("Overview", "/", body)
@@ -297,7 +300,7 @@ def component_card(c: dict) -> str:
             f'<article class="comp-card" data-comp-card data-layer="{esc(layer)}" data-group="{esc(group)}" data-filter-row="{hay}" id="{esc(cid)}">',
             '  <header class="comp-card__head">',
             f'    <p class="eyebrow">{esc(layer)} · {esc(group_label or "—")} · <span class="mono">{esc(status)}</span></p>',
-            f'    <h3>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h3>',
+            f'    <h4>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h4>',
             f'    <p class="hint">{esc(summary)}{more}</p>',
             f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}{(" · Carbon: " + esc(carbon)) if carbon else ""}</p>',
             "  </header>",
@@ -405,20 +408,21 @@ def page_components(catalog: dict) -> str:
       {components_breadcrumb([("/", "Explorer"), ("", "Components")])}
       <header>
         <p class="eyebrow">Information architecture</p>
-        <h2>Components</h2>
-        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout primitives stay in <code>engine/primitives/</code> (not on the rail). UI is token-styled.</p>
+        <h1>Components</h1>
+        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout primitives stay in the kit engine (not on this rail). UI follows your Controls tokens when a session theme is applied.</p>
         <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(primary)} entries ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
       </header>
       <div class="tile-grid ia-layers">
         {"".join(cards)}
       </div>
       <section class="section">
-        <h3>Groups index</h3>
+        <h2 class="section-title">Groups index</h2>
         <p class="hint">Groups nest under each atomic layer. Use the rail subnav to move between layers without losing place.</p>
         <div class="toolbar">
           <label class="mono" for="ia-q">Filter groups</label>
           <input id="ia-q" type="search" data-filter placeholder="form, navigation, shell…" autocomplete="off">
         </div>
+        <p class="hint" data-filter-empty hidden role="status">No groups match.</p>
         <div class="table-wrap">
           <table class="spec">
             <thead><tr><th>Group</th><th>Layer</th><th>Count</th><th>Role</th></tr></thead>
@@ -444,7 +448,7 @@ def page_components_layer(catalog: dict, layer: str, title: str, path: str, lede
       {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", title)])}
       <header>
         <p class="eyebrow">Atomic design · {esc(layer)}</p>
-        <h2>{esc(title)}</h2>
+        <h1>{esc(title)}</h1>
         <p class="lede">{lede}</p>
         <p class="hint mono"><span data-comp-count>{len(comps)}</span> components on this layer</p>
       </header>
@@ -452,7 +456,7 @@ def page_components_layer(catalog: dict, layer: str, title: str, path: str, lede
         <label class="mono" for="comp-q">Filter</label>
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
-      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       {render_grouped_components(catalog, layer)}
 """
     return shell(
@@ -588,19 +592,20 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
     body = f"""
       <header>
         <p class="eyebrow">Civic kit studio</p>
-        <h2>Controls</h2>
-        <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then export a complete <code>brief.json</code> that <code>policy.py</code> and <code>comply.py</code> can enforce.</p>
+        <h1>Controls</h1>
+        <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then download a project brief your build tools can enforce.</p>
       </header>
 
-      <section class="section" id="studio-status" aria-live="polite">
-        <div class="studio-banner" data-studio-banner data-state="ok">
-          <p class="studio-banner-title" data-studio-banner-title>Compliant for AAA</p>
-          <p class="hint" data-studio-banner-detail>All required contrast pairs meet enhanced contrast (1.4.6). Export is unlocked.</p>
+      <section class="section studio-status-wrap" id="studio-status">
+        <div class="studio-banner" data-studio-banner data-state="warn">
+          <p class="studio-banner-title" data-studio-banner-title role="status" aria-live="polite">Contrast gates · AA</p>
+          <p class="hint" data-studio-banner-detail>Not a full WCAG audit. Contrast pairs and markets unlock export; craft checks still run in the studio build.</p>
+          <p class="studio-banner-jump"><a href="#export">Jump to apply &amp; export</a></p>
         </div>
       </section>
 
       <section class="section" id="civic">
-        <h3>Civic starting point</h3>
+        <h2 class="section-title">Civic starting point</h2>
         <p class="hint">Presets set sector, markets, and a WCAG floor common to public bodies. Not legal advice—confirm timelines with counsel.</p>
         <div class="control-bar studio-actions" role="group" aria-label="Civic presets">
           {''.join(presets_html)}
@@ -631,46 +636,60 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
             <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
             <span class="studio-field-label">E-commerce / payments</span>
           </label>
+          <label class="studio-field studio-check" for="flag-tracking">
+            <input id="flag-tracking" type="checkbox" data-flag="tracking">
+            <span class="studio-field-label">Analytics / non-essential cookies</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-marketing">
+            <input id="flag-marketing" type="checkbox" data-flag="sells_or_shares">
+            <span class="studio-field-label">Sale, sharing, or targeted ads</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-children">
+            <input id="flag-children" type="checkbox" data-flag="children">
+            <span class="studio-field-label">Services directed to children</span>
+          </label>
         </div>
-        <h4 class="studio-subhead">Markets</h4>
-        <p class="hint">Selected codes expand to parents in <code>policy.py</code> (for example <code>US-CA</code> also brings <code>US</code>).</p>
-        <div class="market-grid" data-market-priority>
-          {''.join(market_priority)}
-        </div>
-        <details class="studio-details">
-          <summary>More markets</summary>
-          <div class="market-grid" data-market-more>
-            {''.join(market_more)}
+        <fieldset class="studio-fieldset markets-fieldset">
+          <legend class="studio-subhead">Markets</legend>
+          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States).</p>
+          <div class="market-grid" data-market-priority>
+            {''.join(market_priority)}
           </div>
-        </details>
-        <h4 class="studio-subhead">Required pages for this brief</h4>
-        <p class="hint">Live preview of what <code>policy.py</code> will require. Fail items block packaging; warn items are recommended.</p>
+          <details class="studio-details">
+            <summary>More markets</summary>
+            <div class="market-grid" data-market-more>
+              {''.join(market_more)}
+            </div>
+          </details>
+        </fieldset>
+        <h3 class="studio-subhead">Required pages for this brief</h3>
+        <p class="hint">Live preview of pages your markets will require. Fail items block packaging; warn items are recommended.</p>
         <div class="table-wrap">
           <table class="spec" id="policy-pages">
             <thead><tr><th>Page</th><th>Need</th><th>Why</th></tr></thead>
             <tbody data-policy-pages></tbody>
           </table>
         </div>
-        <p class="hint mono" data-policy-status>Select markets to preview required pages.</p>
+        <p class="hint mono" data-policy-status role="status">Select markets to preview required pages.</p>
       </section>
 
       <section class="section" id="wcag">
-        <h3>WCAG 2.2 target</h3>
-        <p class="hint">Drives contrast thresholds here and filters the criteria table. Projects store the same value as <code>brief.json</code> <code>wcag</code> so <code>pass.py</code> / <code>comply.py</code> enforce it. Civic presets default to AA (common statutory floor); raise to AAA when you can.</p>
+        <h2 class="section-title">WCAG 2.2 target</h2>
+        <p class="hint">Sets contrast thresholds here and filters the criteria table. The same value is stored on the project brief so build checks enforce it. Civic default is AA; raise to AAA when you can.</p>
         <div class="control-bar" role="group" aria-label="WCAG level">
-          <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="false">AA</button>
-          <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="true">AAA</button>
-          <p class="control-status mono" data-wcag-status>Target: AAA (kit default)</p>
+          <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="true">AA</button>
+          <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="false">AAA</button>
+          <p class="control-status mono" data-wcag-status>Target: AA (civic default)</p>
         </div>
         <div class="callout">
           <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11). Typical public-sector floor.</p>
-          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Kit default when no civic preset is chosen.</p>
+          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Opt in when your agency can meet the higher bar.</p>
         </div>
       </section>
 
       <section class="section" id="appearance">
-        <h3>Appearance</h3>
-        <p class="hint">Token colors map to <code>--c-*</code> in builds and to component chrome in this explorer. Failing pairs block export until fixed or auto-corrected.</p>
+        <h2 class="section-title">Appearance</h2>
+        <p class="hint">These colors become your project tokens. Failing contrast pairs block export until fixed or auto-corrected.</p>
         <div class="studio-grid">
           {''.join(color_inputs)}
         </div>
@@ -687,12 +706,12 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
       </section>
 
       <section class="section" id="studio-prefs">
-        <h3>Studio preferences</h3>
-        <p class="hint">Written into the exported brief. Lean mode and budgets travel with S0 craft checks.</p>
+        <h2 class="section-title">Studio preferences</h2>
+        <p class="hint">Written into the exported brief for craft checks in the studio build.</p>
         <div class="studio-grid studio-grid--prefs">
           <label class="studio-field" for="site-name">
             <span class="studio-field-label">Site name</span>
-            <input id="site-name" type="text" data-pref="site_name" value="Custom kit" autocomplete="organization">
+            <input id="site-name" type="text" data-pref="site_name" value="City services" autocomplete="organization">
           </label>
           <label class="studio-field studio-check" for="lean-mode">
             <input id="lean-mode" type="checkbox" data-pref="lean_mode" checked>
@@ -702,7 +721,7 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
           <label class="studio-field" for="reading-level">
             <span class="studio-field-label">Reading level</span>
             <span class="studio-field-hint">Target grade (AAA visual presentation duties)</span>
-            <input id="reading-level" type="number" min="1" max="16" step="1" data-pref="reading_level" value="9">
+            <input id="reading-level" type="number" min="1" max="16" step="1" data-pref="reading_level" value="8">
           </label>
           <label class="studio-field" for="page-weight">
             <span class="studio-field-label">Page weight (MB)</span>
@@ -713,8 +732,8 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
       </section>
 
       <section class="section" id="preview">
-        <h3>Live preview</h3>
-        <p class="hint">Component chrome with your tokens. Apply session theme to carry these into Components.</p>
+        <h2 class="section-title">Live preview</h2>
+        <p class="hint">Component chrome with your tokens. Apply session theme only after contrast gates pass.</p>
         <div class="studio-preview k-comp-root" data-studio-preview>
           <p class="studio-preview-lede">Body text on paper with muted support copy for secondary roles.</p>
           <p class="studio-preview-mute">Muted ink for captions and helper text.</p>
@@ -728,31 +747,31 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
         </div>
       </section>
 
-      <section class="section" id="export">
-        <h3>Apply &amp; export</h3>
-        <p class="hint">Session apply writes CSS variables for this browser. Downloads are project-ready files for S0 / build.</p>
-        <div class="control-bar studio-actions">
+      <section class="section export-panel" id="export">
+        <h2 class="section-title">Apply &amp; export</h2>
+        <p class="hint">Downloads are project-ready files. Session apply carries tokens into Components only when contrast gates pass.</p>
+        <div class="control-bar studio-actions" role="group" aria-label="Apply and export" aria-describedby="export-status">
           <button type="button" class="control-btn" data-studio-apply>Apply to explorer</button>
           <button type="button" class="control-btn" data-export="brief" disabled>Download brief.json</button>
           <button type="button" class="control-btn" data-export="tokens" disabled>Download tokens.json</button>
           <button type="button" class="control-btn" data-export="css" disabled>Download tokens.css</button>
           <button type="button" class="control-btn" data-export="checklist" disabled>Download pages checklist</button>
         </div>
-        <p class="hint mono" data-export-status>Export locked until contrast pairs pass the selected WCAG level.</p>
+        <p class="hint mono" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
         <details class="studio-details">
           <summary>Export preview</summary>
           <pre class="mono studio-code" data-export-preview></pre>
         </details>
       </section>
 
-      <section class="section">
-        <h3>Success criteria <span class="pill-count" data-wcag-count>{len(criteria)}</span></h3>
+      <details class="section studio-details criteria-details">
+        <summary>Success criteria <span class="pill-count" data-wcag-count>{len(criteria)}</span></summary>
         <p class="hint">{esc(about)}</p>
         <div class="toolbar">
           <label class="mono" for="q">Filter</label>
           <input id="q" type="search" data-filter placeholder="1.4.6, contrast, axe…" autocomplete="off">
         </div>
-        <p class="hint" data-filter-empty hidden>No criteria match.</p>
+        <p class="hint" data-filter-empty hidden role="status">No criteria match.</p>
         <div class="table-wrap">
           <table class="spec" id="wcag-table">
             <thead><tr><th>Id</th><th>Name</th><th>Level</th><th>Kit evidence</th></tr></thead>
@@ -761,7 +780,7 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
 """
     extra = (
         '  <link rel="stylesheet" href="/css/components.css">\n'
@@ -789,13 +808,17 @@ def page_consent(copy: dict) -> str:
     body = f"""
       <header>
         <p class="eyebrow">Primitive</p>
-        <h2>Consent banner</h2>
-        <p class="lede">Live demo of <code>primitives/consent.*</code>. Reject and accept stay equal. Open choices, save, or clear via the footer control. Built into tracking sites by <code>build.py</code>.</p>
+        <h1>Consent banner</h1>
+        <p class="lede">Live consent banner demo. Reject and accept stay equal. Open choices, save, or clear via the footer control. Sites with tracking bake this into the build.</p>
       </header>
       <section class="section">
-        <h3>Demo page</h3>
+        <h2 class="section-title">Demo page</h2>
         <p class="hint">The banner docks at the bottom. Use <button type="button" class="k-consent-open" data-consent-open>Cookie settings</button> to reopen after a choice.</p>
         <p>Sample content stays usable while the region waits — not a modal trap.</p>
+      </section>
+      <section class="section" id="policy">
+        <h2 class="section-title">Cookie policy (demo stub)</h2>
+        <p class="hint">Placeholder page for the banner’s policy link. Real projects ship a market-required cookie / privacy choices page from the exported brief.</p>
       </section>
       <div id="k-consent" class="k-consent" role="region" aria-labelledby="k-consent-title">
         <div class="k-consent-inner">
@@ -870,19 +893,25 @@ def page_jurisdictions(data: dict) -> str:
             f'{esc(mode)} <span class="pill-count">{mode_counts[mode]}</span></button>'
         )
 
-    about = data.get("_about", "")
-    about_bit = (
-        f'<p class="hint">{esc(str(about)[:220])}{"…" if len(str(about)) > 220 else ""}</p>'
-        if about
-        else ""
+    about = str(data.get("_about") or "").strip()
+    about_civic = (
+        "Each market names a consent mode and the laws that drive required pages "
+        "(privacy, cookies, accessibility statement, and more). Use Controls to pick "
+        "markets for a brief; this page is the full catalog."
     )
+    about_bit = f'<p class="hint">{esc(about_civic)}</p>'
+    if about:
+        about_bit += (
+            f'<details class="studio-details"><summary>Data file notes</summary>'
+            f'<p class="hint">{esc(about)}</p></details>'
+        )
     body = f"""
       <header>
         <p class="eyebrow">Compliance</p>
-        <h2>Markets &amp; jurisdictions</h2>
-        <p class="lede">Markets, tracking consent modes and named laws from <code>engine/ref/compliance/jurisdictions.json</code>. Filter by code, market, parent, consent mode or statute. Read by <code>policy.py</code> and <code>comply.py</code> — design-level coverage, not legal advice.</p>
+        <h1>Compliance</h1>
+        <p class="lede">Markets, tracking consent modes, and named laws. Filter by code, market, parent, consent mode, or statute. Design-level coverage for civic briefs — not legal advice.</p>
       </header>
-      <p class="hint">Accessibility level is set on <a href="/controls.html">Controls</a> (<code>brief.json</code> <code>wcag</code>). Markets and consent modes here feed <code>policy.py</code> / <code>comply.py</code>.</p>
+      <p class="hint">Set WCAG AA or AAA on <a href="/controls.html">Controls</a>. Markets and consent modes here feed the required-pages preview and packaging checks.</p>
       {about_bit}
       <div class="toolbar">
         <label class="mono" for="q">Filter</label>
@@ -892,7 +921,7 @@ def page_jurisdictions(data: dict) -> str:
         <button type="button" class="filter-chip" data-filter-chip="">All <span class="pill-count">{len(rows)}</span></button>
         {''.join(mode_chips)}
       </div>
-      <p class="hint" data-filter-empty hidden>No markets match.</p>
+      <p class="hint" data-filter-empty hidden role="status">No markets match.</p>
       <div class="table-wrap">
         <table class="spec">
           <thead>
@@ -910,7 +939,7 @@ def page_jurisdictions(data: dict) -> str:
         </table>
       </div>
 """
-    return shell("Jurisdictions", "/jurisdictions.html", body)
+    return shell("Compliance", "/jurisdictions.html", body)
 
 
 

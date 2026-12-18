@@ -12,10 +12,11 @@
 
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
@@ -30,14 +31,15 @@
           </div>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Pages</span></li></ol></nav>
       <header>
         <p class="eyebrow">Atomic design · page</p>
-        <h2>Pages</h2>
+        <h1>Pages</h1>
         <p class="lede">Specific instances of templates with representative content — what users actually open.</p>
         <p class="hint mono"><span data-comp-count>10</span> components on this layer</p>
       </header>
@@ -45,7 +47,7 @@
         <label class="mono" for="comp-q">Filter</label>
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
-      <p class="hint" data-comp-empty hidden>No components match.</p>
+      <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#marketing-pages">Marketing pages</a> <span class="mono">(3)</span></li>
 <li><a href="#app-pages">App pages</a> <span class="mono">(4)</span></li>
@@ -58,7 +60,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="marketing-pages" data-filter-row="home-page home page page stable marketing landing instance of the hero template. marketing default marketing-pages marketing pages" id="home-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Marketing pages · <span class="mono">stable</span></p>
-    <h3>Home page <span class="pill-count mono">home-page</span></h3>
+    <h4>Home page <span class="pill-count mono">home-page</span></h4>
     <p class="hint">Marketing landing instance of the hero template.</p>
     <p class="hint mono">states: default · tags: marketing</p>
   </header>
@@ -81,7 +83,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="marketing-pages" data-filter-row="pricing-page pricing page page stable plan comparison built on the marketing frame. marketing default marketing-pages marketing pages" id="pricing-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Marketing pages · <span class="mono">stable</span></p>
-    <h3>Pricing page <span class="pill-count mono">pricing-page</span></h3>
+    <h4>Pricing page <span class="pill-count mono">pricing-page</span></h4>
     <p class="hint">Plan comparison built on the marketing frame.</p>
     <p class="hint mono">states: default · tags: marketing</p>
   </header>
@@ -100,7 +102,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="marketing-pages" data-filter-row="article-page article page page stable documentation article with toc. content default marketing-pages marketing pages" id="article-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Marketing pages · <span class="mono">stable</span></p>
-    <h3>Article page <span class="pill-count mono">article-page</span></h3>
+    <h4>Article page <span class="pill-count mono">article-page</span></h4>
     <p class="hint">Documentation article with TOC.</p>
     <p class="hint mono">states: default · tags: content</p>
   </header>
@@ -124,7 +126,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="dashboard-page dashboard page page stable operational home with live-looking metrics and activity. app, data default app-pages app pages" id="dashboard-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
-    <h3>Dashboard page <span class="pill-count mono">dashboard-page</span></h3>
+    <h4>Dashboard page <span class="pill-count mono">dashboard-page</span></h4>
     <p class="hint">Operational home with live-looking metrics and activity.</p>
     <p class="hint mono">states: default · tags: app, data</p>
   </header>
@@ -146,7 +148,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="settings-page settings page page stable account profile settings instance. app, form default app-pages app pages" id="settings-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
-    <h3>Settings page <span class="pill-count mono">settings-page</span></h3>
+    <h4>Settings page <span class="pill-count mono">settings-page</span></h4>
     <p class="hint">Account profile settings instance.</p>
     <p class="hint mono">states: default · tags: app, form</p>
   </header>
@@ -165,7 +167,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="project-detail-page project detail page page stable single project view with meta aside. app, content default app-pages app pages" id="project-detail-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
-    <h3>Project detail page <span class="pill-count mono">project-detail-page</span></h3>
+    <h4>Project detail page <span class="pill-count mono">project-detail-page</span></h4>
     <p class="hint">Single project view with meta aside.</p>
     <p class="hint mono">states: default · tags: app, content</p>
   </header>
@@ -184,7 +186,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="app-pages" data-filter-row="search-results-page search results page page stable filtered library listing with sample hits. app, data default app-pages app pages" id="search-results-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · App pages · <span class="mono">stable</span></p>
-    <h3>Search results page <span class="pill-count mono">search-results-page</span></h3>
+    <h4>Search results page <span class="pill-count mono">search-results-page</span></h4>
     <p class="hint">Filtered library listing with sample hits.</p>
     <p class="hint mono">states: default · tags: app, data</p>
   </header>
@@ -209,7 +211,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="sign-in-page sign-in page page stable email/password sign-in instance of the auth template. auth default utility-pages utility pages" id="sign-in-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h3>Sign-in page <span class="pill-count mono">sign-in-page</span></h3>
+    <h4>Sign-in page <span class="pill-count mono">sign-in-page</span></h4>
     <p class="hint">Email/password sign-in instance of the auth template.</p>
     <p class="hint mono">states: default · tags: auth</p>
   </header>
@@ -228,7 +230,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-404-page 404 page page stable not-found utility screen with recovery actions. utility default utility-pages utility pages" id="error-404-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h3>404 page <span class="pill-count mono">error-404-page</span></h3>
+    <h4>404 page <span class="pill-count mono">error-404-page</span></h4>
     <p class="hint">Not-found utility screen with recovery actions.</p>
     <p class="hint mono">states: default · tags: utility</p>
   </header>
@@ -246,7 +248,7 @@
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="empty-collection-page empty collection page page stable first-run empty state inside the app shell. app, utility empty utility-pages utility pages" id="empty-collection-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h3>Empty collection page <span class="pill-count mono">empty-collection-page</span></h3>
+    <h4>Empty collection page <span class="pill-count mono">empty-collection-page</span></h4>
     <p class="hint">First-run empty state inside the app shell.</p>
     <p class="hint mono">states: empty · tags: app, utility</p>
   </header>

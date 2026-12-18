@@ -12,29 +12,35 @@
 
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
           <a class="nav" href="/components.html">Components</a>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <header>
         <p class="eyebrow">Primitive</p>
-        <h2>Consent banner</h2>
-        <p class="lede">Live demo of <code>primitives/consent.*</code>. Reject and accept stay equal. Open choices, save, or clear via the footer control. Built into tracking sites by <code>build.py</code>.</p>
+        <h1>Consent banner</h1>
+        <p class="lede">Live consent banner demo. Reject and accept stay equal. Open choices, save, or clear via the footer control. Sites with tracking bake this into the build.</p>
       </header>
       <section class="section">
-        <h3>Demo page</h3>
+        <h2 class="section-title">Demo page</h2>
         <p class="hint">The banner docks at the bottom. Use <button type="button" class="k-consent-open" data-consent-open>Cookie settings</button> to reopen after a choice.</p>
         <p>Sample content stays usable while the region waits — not a modal trap.</p>
+      </section>
+      <section class="section" id="policy">
+        <h2 class="section-title">Cookie policy (demo stub)</h2>
+        <p class="hint">Placeholder page for the banner’s policy link. Real projects ship a market-required cookie / privacy choices page from the exported brief.</p>
       </section>
       <div id="k-consent" class="k-consent" role="region" aria-labelledby="k-consent-title">
         <div class="k-consent-inner">

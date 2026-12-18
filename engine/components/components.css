@@ -145,6 +145,11 @@
 @keyframes k-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .k-spinner { animation: none; border-top-color: var(--kc-accent); opacity: 0.7; }
+  .k-btn:active { transform: none; }
+  .k-carousel__track,
+  .k-tooltip,
+  .k-toggle,
+  .k-switch { transition: none !important; }
 }
 
 .k-progress {

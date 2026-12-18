@@ -3,33 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jurisdictions · Kit explorer</title>
+  <title>Compliance · Kit explorer</title>
   <link rel="stylesheet" href="/css/primitives.css">
   <link rel="stylesheet" href="/css/explorer.css">
   
 </head>
 <body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
     <aside class="rail">
       <a class="brand" href="/">Never-ending design kit</a>
-      <h1>Explorer</h1>
+      <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
           <a class="nav" href="/components.html">Components</a>
           <a class="nav" href="/jurisdictions.html" aria-current="page">Compliance</a>
       </nav>
-      <p class="meta">Interactive Controls tune AA/AAA + tokens; export stays contrast-safe. Projects store <code>wcag</code> in brief.json.</p>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
 
       <header>
         <p class="eyebrow">Compliance</p>
-        <h2>Markets &amp; jurisdictions</h2>
-        <p class="lede">Markets, tracking consent modes and named laws from <code>engine/ref/compliance/jurisdictions.json</code>. Filter by code, market, parent, consent mode or statute. Read by <code>policy.py</code> and <code>comply.py</code> — design-level coverage, not legal advice.</p>
+        <h1>Compliance</h1>
+        <p class="lede">Markets, tracking consent modes, and named laws. Filter by code, market, parent, consent mode, or statute. Design-level coverage for civic briefs — not legal advice.</p>
       </header>
-      <p class="hint">Accessibility level is set on <a href="/controls.html">Controls</a> (<code>brief.json</code> <code>wcag</code>). Markets and consent modes here feed <code>policy.py</code> / <code>comply.py</code>.</p>
-      <p class="hint">Compliance rules as data, read by tools/policy.py (build.py and comply.py). brief.json compliance.jurisdictions names codes from &#x27;jurisdictions&#x27; (or &#x27;all&#x27;); a code also brings in its parent. A requirement applies when &#x27;w…</p>
+      <p class="hint">Set WCAG AA or AAA on <a href="/controls.html">Controls</a>. Markets and consent modes here feed the required-pages preview and packaging checks.</p>
+      <p class="hint">Each market names a consent mode and the laws that drive required pages (privacy, cookies, accessibility statement, and more). Use Controls to pick markets for a brief; this page is the full catalog.</p><details class="studio-details"><summary>Data file notes</summary><p class="hint">Compliance rules as data, read by tools/policy.py (build.py and comply.py). brief.json compliance.jurisdictions names codes from &#x27;jurisdictions&#x27; (or &#x27;all&#x27;); a code also brings in its parent. A requirement applies when &#x27;when&#x27; matches: &#x27;in&#x27; (any selected code), &#x27;flags&#x27; (all true) and &#x27;not&#x27; (all false). Flags come from brief.json compliance{} (policy.py flags()). Cover patterns are English regular expressions, checked on the built page text when brief.lang is English. This is the kit&#x27;s design-level reading of each law: it makes sure the pages, links and patterns exist and work. It is not legal advice; a lawyer approves the words (compliance.legal_review). Add a jurisdiction or a rule here, with the self-test passing (G10).</p></details>
       <div class="toolbar">
         <label class="mono" for="q">Filter</label>
         <input id="q" type="search" data-filter placeholder="Market, code, consent, law…" autocomplete="off">
@@ -38,7 +40,7 @@
         <button type="button" class="filter-chip" data-filter-chip="">All <span class="pill-count">34</span></button>
         <button type="button" class="filter-chip" data-filter-chip="opt-in">opt-in <span class="pill-count">21</span></button><button type="button" class="filter-chip" data-filter-chip="opt-out">opt-out <span class="pill-count">3</span></button><button type="button" class="filter-chip" data-filter-chip="notice">notice <span class="pill-count">10</span></button>
       </div>
-      <p class="hint" data-filter-empty hidden>No markets match.</p>
+      <p class="hint" data-filter-empty hidden role="status">No markets match.</p>
       <div class="table-wrap">
         <table class="spec">
           <thead>
