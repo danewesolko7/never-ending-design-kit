@@ -125,7 +125,7 @@ vulnerability; `CODE_OF_CONDUCT.md` applies to everyone taking part. CI also aud
 ## Supported platforms
 | | Supported |
 |---|---|
-| Hosts | Claude Code (plugin), a claude.ai Project, any agent or shell via `bin/studio` |
+| Hosts | Claude Code (plugin), a claude.ai Project, Agent SDK (`stylematic/`), any agent or shell via `bin/studio` |
 | Operating systems | macOS and Linux (CI runs both); Windows through WSL |
 | Runtimes | Node 20 or later; Python 3.9 or later (standard library only) |
 | Automated browser | Chromium (Playwright, pinned). Safari, Firefox and Edge are manual checks in the handover |

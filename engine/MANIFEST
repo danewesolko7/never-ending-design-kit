@@ -7,6 +7,9 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py
 
 [changes]
+2026-12-18 (CD): Agent SDK host Stylematic (`stylematic/`): wraps bin/studio as studio_paths,
+  studio_start, studio_status, studio_gate, studio_run_tool; stage and CD-gate skills; smoke eval;
+  adapter engine/adapters/agent-sdk.md. Hosts list in README includes Agent SDK.
 2026-11-19 (CD): the kit begins. Engine (stage prompts P0 and S0-S10, rules, ref with the starter technique library,
   primitives, tools, pinned deps, adapters, fixtures), the empty studio overlay (studio.example/), and the Claude Code
   plugin (agents per role and an inspiration scout, /studio commands, gate hooks, bin/studio). Inspiration: the
