@@ -6,7 +6,7 @@ Living catalog for the never-ending design kit (static HTML, no React/Storybook)
 
 Layout primitives stay in `engine/primitives/` (not on the rail).
 
-- **Components** subnav: Overview / Atoms / Molecules / Organisms (`engine/components/`)
+- **Components** subnav: Overview / Atoms / Molecules / Organisms / Templates / Pages (`engine/components/`)
 
 ```bash
 python3 engine/tools/explorer.py --build

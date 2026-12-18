@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build and optionally serve the kit explorer: a static catalog of primitives,
-controls, primitives, atomic components, and compliance.
+"""Build and optionally serve the kit explorer: Controls → Components → Compliance
+(static catalog; layout primitives stay in engine/primitives/, not on the rail).
 
 Usage:
   python3 tools/explorer.py --build

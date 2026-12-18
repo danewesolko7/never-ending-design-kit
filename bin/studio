@@ -7,8 +7,8 @@
 #   studio explore [--port N]                        build and serve the kit explorer (Controls → Components → Compliance)
 #   studio browse page <id> | <playwright-cli args>  drive the pinned Chromium (Playwright agent CLI): open a built
 #                                                    page, Tab, hover, scroll, snapshot; files land in out/browse/
-# KIT_HOME (the studio's workspace, holding studio/ and projects/) defaults to the working directory (or CLAUDE_PROJECT_DIR
-# when set by an optional host). KIT_PROJECT picks a project for this call; else .current.
+# KIT_HOME (the studio's workspace, holding studio/ and projects/) defaults to the working directory (or an optional
+# host workspace env such as CLAUDE_PROJECT_DIR). KIT_PROJECT picks a project for this call; else .current.
 # Tools run from the project folder, so the project-relative paths in the stage prompts work as written.
 ROOT="$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/.." && pwd)"
 E="$ROOT/engine"

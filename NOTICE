@@ -3,14 +3,13 @@ Copyright 2026 Dane Wesolko
 
 Licensing
 - Code: Apache License 2.0 (LICENSE). Covers engine/tools/, engine/primitives/, engine/explorer/ (static kit catalog),
-  engine/fixtures/, engine/deps/, engine/settings.json, engine/MANIFEST, bin/, hooks/, .github/ and
+  engine/fixtures/, engine/deps/, engine/settings.json, engine/MANIFEST, bin/, .github/ and
   stylematic/ (optional Agent SDK host; its node_modules stay untracked and are not redistributed).
   engine/primitives/ includes consent.js and consent.css, which projects ship in their sites.
-  Optional host adapter folders (for example `.claude-plugin/`) remain Apache-2.0 when present.
 - Content: Creative Commons Attribution 4.0 International (LICENSE-CONTENT). Covers engine/prompts/, engine/rules/,
   engine/ref/ (including library.md, catalogue.json and defaults.json), engine/adapters/, agents/,
   studio.example/, README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md and SECURITY.md. Reuse must credit "Never-ending design kit,
-  Dane Wesolko". Optional host content under `commands/` or `skills/` (if present) is also CC BY 4.0.
+  Dane Wesolko".
 
 Third-party material
 - No third-party code or text is reproduced. The reference sections describe methods and conventions in the kit's own

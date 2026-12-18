@@ -36,13 +36,10 @@ for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-ag
          explorer/jurisdictions.html explorer/consent.html \
          explorer/css/explorer.css explorer/css/primitives.css explorer/css/components.css \
          explorer/js/explorer.js explorer/js/controls.js explorer/js/components.js explorer/js/components-live.js \
-         components/catalog.json components/components.css components/README.md components/ia.md ../commands/explore.md; do
+         components/catalog.json components/components.css components/README.md components/ia.md; do
   [ -f "$f" ] || say MISSING "$f"; done
 python3 tools/explorer.py --build >/dev/null 2>&1 || say BROKEN "tools/explorer.py --build"
-for c in new next decide status sweep retro explore; do [ -f "../commands/$c.md" ] || say MISSING "commands/$c.md"; done
-# the plugin: manifest and hooks parse, every stage agent and command exists and is named for its file, the launcher runs
-for f in ../.claude-plugin/plugin.json ../.claude-plugin/marketplace.json ../hooks/hooks.json; do
-  python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" 2>/dev/null || say BROKEN "$f (missing or not JSON)"; done
+# roles + launcher: every stage agent exists and is named for its file; bin/studio is executable
 for a in inspiration-scout researcher content-strategist layout-designer art-director copywriter comp-designer \
          systems-designer production-designer studio-director; do
   grep -q "^name: $a$" "../agents/$a.md" 2>/dev/null || say MISSING "agents/$a.md (or its name line)"; done
@@ -58,7 +55,7 @@ try:
 except (OSError, ValueError):
     ids = []
 pat = re.compile(r'(?<![\w-])(' + '|'.join(re.escape(x) for x in ids) + r')(?![\w-])', re.I) if ids else None
-for d, dirs, fs in [w for top in ('.', '../studio.example', '../agents', '../commands', '../skills', '../hooks', '../bin') for w in os.walk(top)]:
+for d, dirs, fs in [w for top in ('.', '../studio.example', '../agents', '../bin') for w in os.walk(top)]:
     dirs[:] = [x for x in dirs if x not in ('node_modules', 'out', '__pycache__')]
     for f in fs:
         p = os.path.normpath(os.path.join(d, f))

@@ -82,8 +82,8 @@ save/publish for optional agent hosts; the product path is explorer + CLI on you
 
 Roles in `agents/` document stage work (research, direction, systems, production, …). Choice
 stages (concepts at S3, directions at S4) produce options for the CD to pick. Stage prompts live
-under `engine/prompts/` (S0–S10). Hooks and gates keep structure, tokens, and packaging in order
-when an agent host is attached; the CLI and explorer do not require an IDE plugin.
+under `engine/prompts/` (S0–S10). Gates (`gate.py`) and optional `hook.py` keep structure, tokens,
+and packaging in order when an agent host is attached; the CLI and explorer stand alone.
 
 Optional: **Stylematic** (`stylematic/`) is an Agent SDK host wrapping `bin/studio` for automated
 stage runs. See `stylematic/README.md` and `engine/adapters/agent-sdk.md`. First run still needs
@@ -94,7 +94,7 @@ stage runs. See `stylematic/README.md` and `engine/adapters/agent-sdk.md`. First
 |---|---|---|
 | `engine/` | stage prompts (P0, S0–S10, templates), rules, ref (starter library), primitives, components, explorer, tools, settings, pinned deps, adapters, fixtures | only at an approved G10, with the self-test passing |
 | `stylematic/` | optional Agent SDK host over `bin/studio` | with the engine |
-| `bin/`, `hooks/` | CLI launcher and optional gate hooks | with the engine |
+| `bin/` | CLI launcher (`studio`) | with the engine |
 | `agents/` | role write-ups for each studio stage (human/agent-readable) | with the engine |
 | `studio/` | one studio's taste, library, registry, history, `studio.json` (private repo; ignored here) | at packaging (library, registry) and by the CD (taste) |
 | `projects/` | one folder per project (ignored here) | at every gate |

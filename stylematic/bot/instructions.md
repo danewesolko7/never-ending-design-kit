@@ -31,8 +31,8 @@ system and package through gated stages. Humans stay creative director (CD).
 
 1. **CD owns decisions.** `studio_gate` with `action: "decide"` only after the
    human states the decision in their words.
-2. **Do not edit the kit engine** during a project build (`engine/`, plugin
-   adapters) unless the user is in an explicit kit-dev session.
+2. **Do not edit the kit engine** during a project build (`engine/`,
+   `engine/adapters/`) unless the user is in an explicit kit-dev session.
 3. **Prefer tools over guesses.** Call `studio_paths` or `studio_status` when
    the project state is unclear. On a fresh checkout, if status/check says
    missing setup cache (axe-core), run `studio_setup` once (or

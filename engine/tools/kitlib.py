@@ -6,7 +6,7 @@ import datetime, json, os, re, sys, tempfile
 
 # Three layers: engine/ (this kit: tools, prompts, rules, ref), studio/ (one studio's taste, library and registry)
 # and projects/ (one folder per project). studio/ and projects/ live in $KIT_HOME, by default beside the engine, so the
-# engine can be installed anywhere (a plugin). The engine never holds a studio or project value.
+# engine can be installed anywhere (checkout or packed kit). The engine never holds a studio or project value.
 KIT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 ROOT = os.path.realpath(os.environ.get('KIT_HOME') or os.path.dirname(KIT))   # the studio's workspace (studio/, projects/)
 J = lambda *p: os.path.join(KIT, *p)

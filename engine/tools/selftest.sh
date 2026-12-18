@@ -178,7 +178,7 @@ step "kitcheck.sh: prompts within caps, no images"   bash tools/kitcheck.sh
 step "kitcheck.sh fails a studio name in the engine or example" bash -c 'python3 -c "import json;f=\"../studio/studio.json\";d=json.load(open(f));d[\"identifiers\"]=[\"Plantname\"];json.dump(d,open(f,\"w\"))" && echo "Plantname" > ../studio.example/leak.md && bash tools/kitcheck.sh | grep -q "LEAK.*studio.example/leak.md.*Plantname" && rm ../studio.example/leak.md && echo "Plantname" > ref/leak.md && bash tools/kitcheck.sh | grep -q "LEAK.*Plantname"; r=$?; rm -f ref/leak.md ../studio.example/leak.md; exit $r'
 for s in 1 2; do handoff $s G$s; sleep 1; python3 tools/gate.py --ready >/dev/null; python3 tools/gate.py --decide G$s --approve >/dev/null; bash tools/start.sh fx --no-setup >/dev/null; done
 step "dry run G0 to G2 stays within caps"             bash -c '! grep -q "caps_hit\": \[\"" ../projects/fx/usage.jsonl'
-echo "-- phase 5: plugin, launcher and hooks"
+echo "-- phase 5: launcher and hooks"
 export W
 hk() { python3 tools/hook.py "$1"; }; export -f hk
 setst() { python3 -c "import json,sys;f='../projects/fx/state.json';d=json.load(open(f));d.update(json.loads(sys.argv[1]));json.dump(d,open(f,'w'))" "$1"; }; export -f setst
