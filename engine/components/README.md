@@ -30,3 +30,7 @@ Components paint with the same CSS variables `build.py` emits from each project�
 - **Project partials** — signature pieces at S6–S8; S7 specimen shows kit components **plus** those partials.
 
 Consent stays in `engine/primitives/consent.*` and is listed as an organism so the catalog stays complete.
+
+## Information architecture
+
+See [`ia.md`](ia.md). Explorer rail nests **Overview / Atoms / Molecules / Organisms / Templates / Pages** under Components; each layer page groups components by role.

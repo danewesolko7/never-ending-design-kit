@@ -413,6 +413,101 @@ table.spec tr.is-hidden {
   font-size: 1.25rem;
 }
 
+/* Atomic design subnav under Components */
+.subnav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0.15rem 0 0.55rem 0.65rem;
+  padding: 0.35rem 0 0.35rem 0.65rem;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.subnav__link {
+  display: block;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.25rem;
+  color: var(--mute);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.subnav__link:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 70%, white);
+}
+
+.subnav__link[aria-current="page"] {
+  color: var(--accent-ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.crumb {
+  margin: 0 0 var(--s-2);
+}
+
+.crumb .k-breadcrumb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--mute);
+}
+
+.crumb .k-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.crumb .k-breadcrumb li:not(:last-child)::after {
+  content: "/";
+  color: var(--mute);
+}
+
+.crumb .k-breadcrumb a {
+  color: var(--accent-ink);
+  text-decoration: none;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.crumb .k-breadcrumb [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ia-toc {
+  margin: 0 0 var(--s-3);
+  padding: var(--s-2);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+}
+
+.ia-toc ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.ia-toc li {
+  margin: 0.2rem 0;
+}
+
+.ia-group {
+  scroll-margin-top: 1rem;
+}
+
+.ia-layers .tile strong .pill-count {
+  margin-left: 0.4rem;
+}
+
 .tile {
   display: block;
   padding: var(--s-3);

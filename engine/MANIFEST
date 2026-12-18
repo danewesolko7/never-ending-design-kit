@@ -7,6 +7,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): component IA. Atomic design navigational layer in the explorer (Overview → Atoms →
+  Molecules → Organisms → Templates → Pages) with group taxonomy in catalog.json and ia.md.
 2026-12-18 (CD): Carbon-depth components. Expanded engine/components/ to the Carbon core set (foundations →
   forms → feedback → navigation → data → shell), catalog coverage map, interactive demos (tabs, accordion,
   modal, menus). Explorer Components page lists ~58 entries with layer filters.

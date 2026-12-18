@@ -91,11 +91,21 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def shell(title: str, current: str, body: str, extra_head: str = "") -> str:
+def components_section(current: str) -> bool:
+    return current == "/components.html" or current.startswith("/components-")
+
+
+def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str = "") -> str:
     links = []
     for href, label in NAV:
-        cur = ' aria-current="page"' if href == current else ""
+        # Components parent is current when any components-* page is open
+        if href == "/components.html" and components_section(current):
+            cur = ' aria-current="page"' if current == "/components.html" else ' aria-current="true"'
+        else:
+            cur = ' aria-current="page"' if href == current else ""
         links.append(f'<a class="nav" href="{esc(href)}"{cur}>{esc(label)}</a>')
+        if href == "/components.html" and components_section(current) and subnav:
+            links.append(subnav)
     nav = "\n          ".join(links)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -188,7 +198,7 @@ def page_index() -> str:
       <div class="tile-grid">
         <a class="tile" href="/controls.html"><strong>Controls</strong><span>Customize kit output targets — start with WCAG 2.2 AA vs AAA. Projects write <code>brief.json</code> <code>wcag</code>.</span></a>
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
-        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design catalog — atoms, molecules and organisms in <code>engine/components/</code>.</span></a>
+        <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic IA — atoms → molecules → organisms → templates → pages, with grouped navigation.</span></a>
         <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Fixture tokens and component states — the shape of S7’s living style guide, from <code>fixtures/sample/</code>.</span></a>
         <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>
         <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Interactive kit consent primitive: equal reject/accept, category choices.</span></a>
@@ -477,88 +487,313 @@ def page_specimen(tokens: dict, brief: dict, specimen: dict) -> str:
 
 
 
-def page_components(catalog: dict) -> str:
-    """Atomic design catalog: atoms, molecules, organisms with live demos."""
-    comps = catalog.get("components") or []
-    comps = sorted(comps, key=lambda c: (c.get("order") or 999, c.get("name") or ""))
-    cards = []
-    for c in comps:
-        cid = c.get("id") or ""
-        name = c.get("name") or cid
-        layer = c.get("layer") or ""
-        status = c.get("status") or "draft"
-        summary = c.get("summary") or ""
-        tags = ", ".join(c.get("tags") or [])
-        states = ", ".join(c.get("states") or [])
-        carbon = c.get("carbon") or ""
-        files = c.get("files") or {}
-        demo_rel = files.get("demo") or ""
-        demo_html = ""
-        if demo_rel:
-            demo_path = COMPONENTS / demo_rel
-            if demo_path.is_file():
-                demo_html = demo_path.read_text(encoding="utf-8")
-        more = ""
-        if c.get("explorer"):
-            more = (
-                ' <a class="k-link" href="'
-                + esc(c["explorer"])
-                + '">Open full demo →</a>'
-            )
-        hay = esc(
-            f"{cid} {name} {layer} {status} {summary} {tags} {states}".lower()
-        )
-        cards.append(
-            "\n".join(
-                [
-                    f'<article class="comp-card" data-comp-card data-layer="{esc(layer)}" data-filter-row="{hay}" id="{esc(cid)}">',
-                    '  <header class="comp-card__head">',
-                    f'    <p class="eyebrow">{esc(layer)} · <span class="mono">{esc(status)}</span></p>',
-                    f'    <h3>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h3>',
-                    f'    <p class="hint">{esc(summary)}{more}</p>',
-                    f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}{(" · Carbon: " + esc(carbon)) if carbon else ""}</p>',
-                    "  </header>",
-                    '  <p class="demo-label">demo</p>',
-                    f'  <div class="demo k-comp-root">{demo_html}</div>',
-                    "</article>",
-                ]
-            )
-        )
 
-    n = len(comps)
+def components_extra_head() -> str:
+    return (
+        '  <link rel="stylesheet" href="/css/components.css">\n'
+        '  <script src="/js/components.js" defer></script>\n'
+        '  <script src="/js/components-live.js" defer></script>\n'
+    )
+
+
+def components_subnav(current: str, catalog: dict) -> str:
+    items = (catalog.get("ia") or {}).get("nav") or [
+        {"href": "/components.html", "label": "Overview"},
+        {"href": "/components-atoms.html", "label": "Atoms"},
+        {"href": "/components-molecules.html", "label": "Molecules"},
+        {"href": "/components-organisms.html", "label": "Organisms"},
+        {"href": "/components-templates.html", "label": "Templates"},
+        {"href": "/components-pages.html", "label": "Pages"},
+    ]
+    bits = ['<div class="subnav" role="group" aria-label="Atomic design">']
+    for it in items:
+        href = it.get("href") or "#"
+        label = it.get("label") or href
+        cur = ' aria-current="page"' if href == current else ""
+        bits.append(f'<a class="subnav__link" href="{esc(href)}"{cur}>{esc(label)}</a>')
+    bits.append("</div>")
+    return "\n          ".join(bits)
+
+
+def components_breadcrumb(parts: list[tuple[str, str]]) -> str:
+    """parts: list of (href|'', label). Last is current."""
+    lis = []
+    for i, (href, label) in enumerate(parts):
+        if i == len(parts) - 1 or not href:
+            lis.append(f'<li><span aria-current="page">{esc(label)}</span></li>')
+        else:
+            lis.append(f'<li><a href="{esc(href)}">{esc(label)}</a></li>')
+    return (
+        '<nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb">'
+        + "".join(lis)
+        + "</ol></nav>"
+    )
+
+
+def component_card(c: dict) -> str:
+    cid = c.get("id") or ""
+    name = c.get("name") or cid
+    layer = c.get("layer") or ""
+    status = c.get("status") or "draft"
+    summary = c.get("summary") or ""
+    tags = ", ".join(c.get("tags") or [])
+    states = ", ".join(c.get("states") or [])
+    carbon = c.get("carbon") or ""
+    group = c.get("group") or ""
+    group_label = c.get("group_label") or group
+    files = c.get("files") or {}
+    demo_rel = files.get("demo") or ""
+    demo_html = ""
+    if demo_rel:
+        demo_path = COMPONENTS / demo_rel
+        if demo_path.is_file():
+            demo_html = demo_path.read_text(encoding="utf-8")
+    more = ""
+    if c.get("explorer"):
+        more = (
+            ' <a class="k-link" href="'
+            + esc(c["explorer"])
+            + '">Open full demo →</a>'
+        )
+    hay = esc(
+        f"{cid} {name} {layer} {status} {summary} {tags} {states} {group} {group_label}".lower()
+    )
+    return "\n".join(
+        [
+            f'<article class="comp-card" data-comp-card data-layer="{esc(layer)}" data-group="{esc(group)}" data-filter-row="{hay}" id="{esc(cid)}">',
+            '  <header class="comp-card__head">',
+            f'    <p class="eyebrow">{esc(layer)} · {esc(group_label or "—")} · <span class="mono">{esc(status)}</span></p>',
+            f'    <h3>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h3>',
+            f'    <p class="hint">{esc(summary)}{more}</p>',
+            f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}{(" · Carbon: " + esc(carbon)) if carbon else ""}</p>',
+            "  </header>",
+            '  <p class="demo-label">demo</p>',
+            f'  <div class="demo k-comp-root">{demo_html}</div>',
+            "</article>",
+        ]
+    )
+
+
+def components_by_layer(catalog: dict, layer: str) -> list[dict]:
+    comps = [c for c in (catalog.get("components") or []) if c.get("layer") == layer]
+    return sorted(comps, key=lambda c: (c.get("order") or 999, c.get("name") or ""))
+
+
+def render_grouped_components(catalog: dict, layer: str) -> str:
+    groups_meta = catalog.get("groups") or {}
+    order = (catalog.get("layer_groups") or {}).get(layer) or []
+    comps = components_by_layer(catalog, layer)
+    by_group: dict[str, list] = {}
+    for c in comps:
+        by_group.setdefault(c.get("group") or "_", []).append(c)
+    parts = ['<div class="ia-toc"><p class="eyebrow">On this layer</p><ul>']
+    for gid in order:
+        meta = groups_meta.get(gid) or {}
+        n = len(by_group.get(gid) or [])
+        if not n:
+            continue
+        parts.append(
+            f'<li><a href="#{esc(gid)}">{esc(meta.get("label") or gid)}</a> <span class="mono">({n})</span></li>'
+        )
+    parts.append("</ul></div>")
+    for gid in order:
+        items = by_group.get(gid) or []
+        if not items:
+            continue
+        meta = groups_meta.get(gid) or {}
+        parts.append(f'<section class="section ia-group" id="{esc(gid)}">')
+        parts.append(f'<h3>{esc(meta.get("label") or gid)} <span class="pill-count">{len(items)}</span></h3>')
+        if meta.get("summary"):
+            parts.append(f'<p class="hint">{esc(meta["summary"])}</p>')
+        parts.append('<div class="comp-grid">')
+        parts.extend(component_card(c) for c in items)
+        parts.append("</div></section>")
+    # orphans
+    for gid, items in by_group.items():
+        if gid in order:
+            continue
+        parts.append(f'<section class="section ia-group" id="{esc(gid)}">')
+        parts.append(f'<h3>{esc(gid)} <span class="pill-count">{len(items)}</span></h3>')
+        parts.append('<div class="comp-grid">')
+        parts.extend(component_card(c) for c in items)
+        parts.append("</div></section>")
+    return "\n".join(parts)
+
+
+def page_components(catalog: dict) -> str:
+    """Atomic design hub: layers, groups, and counts."""
+    comps = catalog.get("components") or []
+    layers = (catalog.get("ia") or {}).get("layers") or []
+    counts = {"atom": 0, "molecule": 0, "organism": 0}
+    for c in comps:
+        counts[c.get("layer") or ""] = counts.get(c.get("layer") or "", 0) + 1
+    cards = []
+    for layer in layers:
+        lid = layer.get("id") or ""
+        n = counts.get(lid)
+        n_html = f'<span class="pill-count">{n}</span>' if n is not None else ""
+        cards.append(
+            f'<a class="tile" href="{esc(layer.get("href") or "#")}"><strong>{esc(layer.get("label") or lid)}{n_html}</strong>'
+            f'<span>{esc(layer.get("summary") or "")}</span></a>'
+        )
+    # group index
+    groups = catalog.get("groups") or {}
+    layer_groups = catalog.get("layer_groups") or {}
+    group_rows = []
+    for layer_id, gids in layer_groups.items():
+        for gid in gids:
+            g = groups.get(gid) or {}
+            n = sum(1 for c in comps if c.get("group") == gid)
+            href = {
+                "atom": "/components-atoms.html",
+                "molecule": "/components-molecules.html",
+                "organism": "/components-organisms.html",
+            }.get(layer_id, "/components.html")
+            group_rows.append(
+                f'<tr data-filter-row="{esc((g.get("label") or gid) + " " + layer_id)}">'
+                f'<td><a href="{esc(href)}#{esc(gid)}">{esc(g.get("label") or gid)}</a></td>'
+                f'<td class="mono">{esc(layer_id)}</td>'
+                f'<td class="mono">{n}</td>'
+                f'<td class="hint">{esc(g.get("summary") or "")}</td></tr>'
+            )
     body = f"""
+      {components_breadcrumb([("/", "Explorer"), ("", "Components")])}
       <header>
-        <p class="eyebrow">Atomic design</p>
+        <p class="eyebrow">Information architecture</p>
         <h2>Components</h2>
-        <p class="lede">Full Carbon-core depth for the kit: atoms → molecules → organisms (foundations → forms → feedback → navigation → data → shell). Layout stays in Primitives; signature project pieces still land in <code>partials/</code> at S6–S8. Components paint with project token CSS variables.</p>
-        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(comps)} kit entries{(" · unmapped: " + ", ".join(catalog.get("_coverage", {}).get("unmapped") or [])) if (catalog.get("_coverage") or {}).get("unmapped") else ""}.</p>
+        <p class="lede">Atomic design navigation for the kit: <strong>atoms → molecules → organisms → templates → pages</strong>. Pick a layer in the rail, or jump a group below. UI is token-styled; layout primitives stay separate.</p>
+        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(comps)} kit entries · {len(groups)} groups.</p>
       </header>
-      <div class="control-bar" role="group" aria-label="Component layer">
-        <button type="button" class="control-btn is-active" data-comp-layer="all" aria-pressed="true">All</button>
-        <button type="button" class="control-btn" data-comp-layer="atom" aria-pressed="false">Atoms</button>
-        <button type="button" class="control-btn" data-comp-layer="molecule" aria-pressed="false">Molecules</button>
-        <button type="button" class="control-btn" data-comp-layer="organism" aria-pressed="false">Organisms</button>
-        <p class="control-status mono"><span data-comp-count>{n}</span> components</p>
+      <div class="tile-grid ia-layers">
+        {"".join(cards)}
       </div>
-      <div class="toolbar">
-        <label class="mono" for="comp-q">Filter</label>
-        <input id="comp-q" type="search" data-comp-filter placeholder="button, form-field, nav…" autocomplete="off">
-      </div>
-      <p class="hint" data-comp-empty hidden>No components match.</p>
-      <div class="comp-grid">
-        {"".join(cards) or '<p class="hint">Catalog is empty.</p>'}
-      </div>
+      <section class="section">
+        <h3>Groups index</h3>
+        <p class="hint">Groups nest under each atomic layer. Use the rail subnav to move between layers without losing place.</p>
+        <div class="toolbar">
+          <label class="mono" for="ia-q">Filter groups</label>
+          <input id="ia-q" type="search" data-filter placeholder="form, navigation, shell…" autocomplete="off">
+        </div>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th>Group</th><th>Layer</th><th>Count</th><th>Role</th></tr></thead>
+            <tbody>
+              {"".join(group_rows)}
+            </tbody>
+          </table>
+        </div>
+      </section>
 """
     return shell(
         "Components",
         "/components.html",
         body,
-        extra_head=(
-            '  <link rel="stylesheet" href="/css/components.css">\n'
-            '  <script src="/js/components.js" defer></script>\n'
-            '  <script src="/js/components-live.js" defer></script>\n'
-        ),
+        extra_head=components_extra_head(),
+        subnav=components_subnav("/components.html", catalog),
     )
+
+
+def page_components_layer(catalog: dict, layer: str, title: str, path: str, lede: str) -> str:
+    comps = components_by_layer(catalog, layer)
+    body = f"""
+      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", title)])}
+      <header>
+        <p class="eyebrow">Atomic design · {esc(layer)}</p>
+        <h2>{esc(title)}</h2>
+        <p class="lede">{lede}</p>
+        <p class="hint mono"><span data-comp-count>{len(comps)}</span> components on this layer</p>
+      </header>
+      <div class="toolbar">
+        <label class="mono" for="comp-q">Filter</label>
+        <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
+      </div>
+      <p class="hint" data-comp-empty hidden>No components match.</p>
+      {render_grouped_components(catalog, layer)}
+"""
+    return shell(
+        title,
+        path,
+        body,
+        extra_head=components_extra_head(),
+        subnav=components_subnav(path, catalog),
+    )
+
+
+def page_components_atoms(catalog: dict) -> str:
+    return page_components_layer(
+        catalog,
+        "atom",
+        "Atoms",
+        "/components-atoms.html",
+        "Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.",
+    )
+
+
+def page_components_molecules(catalog: dict) -> str:
+    return page_components_layer(
+        catalog,
+        "molecule",
+        "Molecules",
+        "/components-molecules.html",
+        "Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.",
+    )
+
+
+def page_components_organisms(catalog: dict) -> str:
+    return page_components_layer(
+        catalog,
+        "organism",
+        "Organisms",
+        "/components-organisms.html",
+        "Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.",
+    )
+
+
+def page_components_templates(catalog: dict) -> str:
+    body = f"""
+      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", "Templates")])}
+      <header>
+        <p class="eyebrow">Atomic design · templates</p>
+        <h2>Templates</h2>
+        <p class="lede">Page scaffolds before content is bound. In this kit, templates are <strong>layout primitives</strong> plus the <strong>S7 specimen plate</strong> structure — not separate React templates.</p>
+      </header>
+      <div class="tile-grid">
+        <a class="tile" href="/primitives.html"><strong>Layout primitives</strong><span>stack, grid, cover, frame, switcher — structure without colour.</span></a>
+        <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Living style-guide scaffold from fixtures/sample (S7 shape).</span></a>
+        <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>The token sheet templates paint with.</span></a>
+      </div>
+"""
+    return shell(
+        "Templates",
+        "/components-templates.html",
+        body,
+        extra_head=components_extra_head(),
+        subnav=components_subnav("/components-templates.html", catalog),
+    )
+
+
+def page_components_pages(catalog: dict) -> str:
+    body = f"""
+      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", "Pages")])}
+      <header>
+        <p class="eyebrow">Atomic design · pages</p>
+        <h2>Pages</h2>
+        <p class="lede">Built outcomes: catalogue page forms and the stage pipeline that produces real project pages from components + partials.</p>
+      </header>
+      <div class="tile-grid">
+        <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids and motions projects pick from.</span></a>
+        <a class="tile" href="/pipeline.html"><strong>Stages &amp; agents</strong><span>S0–S10 path from brief to packaged site.</span></a>
+        <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Compliance organism injected on tracking pages.</span></a>
+      </div>
+"""
+    return shell(
+        "Pages",
+        "/components-pages.html",
+        body,
+        extra_head=components_extra_head(),
+        subnav=components_subnav("/components-pages.html", catalog),
+    )
+
 
 
 def page_primitives() -> str:
@@ -1128,6 +1363,11 @@ def build() -> None:
         "controls.html": page_controls(wcag_doc),
         "primitives.html": page_primitives(),
         "components.html": page_components(components_catalog),
+        "components-atoms.html": page_components_atoms(components_catalog),
+        "components-molecules.html": page_components_molecules(components_catalog),
+        "components-organisms.html": page_components_organisms(components_catalog),
+        "components-templates.html": page_components_templates(components_catalog),
+        "components-pages.html": page_components_pages(components_catalog),
         "specimen.html": page_specimen(tokens, brief, specimen),
         "tokens.html": page_tokens(tokens),
         "consent.html": page_consent(consent),

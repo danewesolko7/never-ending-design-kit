@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Templates · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
+  <script src="/js/components.js" defer></script>
+  <script src="/js/components-live.js" defer></script>
+
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/components.html" aria-current="true">Components</a>
+          <div class="subnav" role="group" aria-label="Atomic design">
+          <a class="subnav__link" href="/components.html">Overview</a>
+          <a class="subnav__link" href="/components-atoms.html">Atoms</a>
+          <a class="subnav__link" href="/components-molecules.html">Molecules</a>
+          <a class="subnav__link" href="/components-organisms.html">Organisms</a>
+          <a class="subnav__link" href="/components-templates.html" aria-current="page">Templates</a>
+          <a class="subnav__link" href="/components-pages.html">Pages</a>
+          </div>
+          <a class="nav" href="/specimen.html">Specimen plate</a>
+          <a class="nav" href="/tokens.html">Fixture tokens</a>
+          <a class="nav" href="/consent.html">Consent banner</a>
+          <a class="nav" href="/jurisdictions.html">Jurisdictions</a>
+          <a class="nav" href="/library.html">Technique library</a>
+          <a class="nav" href="/catalogue.html">Catalogue seeds</a>
+          <a class="nav" href="/pipeline.html">Stages &amp; agents</a>
+          <a class="nav" href="/tools.html">Tools</a>
+      </nav>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>. Specimens still build per project at S7.</p>
+    </aside>
+    <main class="main">
+
+      <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Templates</span></li></ol></nav>
+      <header>
+        <p class="eyebrow">Atomic design · templates</p>
+        <h2>Templates</h2>
+        <p class="lede">Page scaffolds before content is bound. In this kit, templates are <strong>layout primitives</strong> plus the <strong>S7 specimen plate</strong> structure — not separate React templates.</p>
+      </header>
+      <div class="tile-grid">
+        <a class="tile" href="/primitives.html"><strong>Layout primitives</strong><span>stack, grid, cover, frame, switcher — structure without colour.</span></a>
+        <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Living style-guide scaffold from fixtures/sample (S7 shape).</span></a>
+        <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>The token sheet templates paint with.</span></a>
+      </div>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>
