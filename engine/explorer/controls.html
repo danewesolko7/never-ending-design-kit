@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/css/primitives.css">
   <link rel="stylesheet" href="/css/explorer.css">
     <link rel="stylesheet" href="/css/components.css">
+  <script type="application/json" id="kit-policy-data">{"jurisdictions": {"EU": {"name": "European Union and EEA", "parent": null}, "DE": {"name": "Germany", "parent": "EU"}, "AT": {"name": "Austria", "parent": "EU"}, "FR": {"name": "France", "parent": "EU"}, "ES": {"name": "Spain", "parent": "EU"}, "IT": {"name": "Italy", "parent": "EU"}, "UK": {"name": "United Kingdom", "parent": null}, "CH": {"name": "Switzerland", "parent": null}, "US": {"name": "United States (federal)", "parent": null}, "US-CA": {"name": "California", "parent": "US"}, "US-states": {"name": "US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others)", "parent": "US"}, "CA": {"name": "Canada (federal)", "parent": null}, "CA-QC": {"name": "Quebec", "parent": "CA"}, "CA-ON": {"name": "Ontario", "parent": "CA"}, "BR": {"name": "Brazil", "parent": null}, "MX": {"name": "Mexico", "parent": null}, "AR": {"name": "Argentina", "parent": null}, "CO": {"name": "Colombia", "parent": null}, "AU": {"name": "Australia", "parent": null}, "NZ": {"name": "New Zealand", "parent": null}, "JP": {"name": "Japan", "parent": null}, "KR": {"name": "South Korea", "parent": null}, "CN": {"name": "China (mainland)", "parent": null}, "IN": {"name": "India", "parent": null}, "SG": {"name": "Singapore", "parent": null}, "TH": {"name": "Thailand", "parent": null}, "PH": {"name": "Philippines", "parent": null}, "ID": {"name": "Indonesia", "parent": null}, "VN": {"name": "Vietnam", "parent": null}, "ZA": {"name": "South Africa", "parent": null}, "IL": {"name": "Israel", "parent": null}, "TR": {"name": "Türkiye", "parent": null}, "AE": {"name": "United Arab Emirates", "parent": null}, "SA": {"name": "Saudi Arabia", "parent": null}}, "pages": {"privacy": {"title": "Privacy notice"}, "cookies": {"title": "Cookie policy"}, "privacy-choices": {"title": "Do Not Sell or Share My Personal Information"}, "terms": {"title": "Terms of use"}, "accessibility": {"title": "Accessibility statement"}, "imprint": {"title": "Legal notice (Impressum)"}, "returns": {"title": "Returns and cancellation"}, "shipping": {"title": "Delivery"}, "paia-manual": {"title": "PAIA manual"}, "404": {"title": "Page not found"}}, "requirements": [{"id": "page:privacy", "page": "privacy", "severity": "fail", "when": {}, "why": "Every listed privacy law requires a notice; the kit treats it as a baseline."}, {"id": "page:accessibility", "page": "accessibility", "severity": "fail", "when": {}, "why": "EU WAD and EAA, UK PSBAR, Israel reg. 35 and France RGAA require a statement; the kit treats it as a baseline."}, {"id": "page:404", "page": "404", "severity": "fail", "when": {}, "why": "Every production site needs a not-found page that keeps the header, footer and a way on."}, {"id": "page:cookies", "page": "cookies", "severity": "fail", "when": {"flags": ["tracking"]}, "why": "Anything beyond what the site needs to work (analytics, advertising, embedded media) must be listed and explained."}, {"id": "page:privacy-choices", "page": "privacy-choices", "severity": "fail", "when": {"in": ["US-CA", "US-states"], "flags": ["marketing"]}, "why": "CCPA/CPRA and state laws: an opt-out of sale, sharing and targeted advertising."}, {"id": "page:imprint", "page": "imprint", "severity": "fail", "when": {"in": ["DE", "AT", "FR", "ES"]}, "why": "Impressum, Offenlegung, mentions légales, aviso legal."}, {"id": "page:imprint-commercial", "page": "imprint", "severity": "fail", "when": {"in": ["EU", "UK", "CH"], "flags": ["commercial"]}, "why": "E-Commerce Directive Art. 5, UK reg. 6, Swiss UWG: who runs the site, where, and how to reach them."}, {"id": "page:terms-ecommerce", "page": "terms", "severity": "fail", "when": {"flags": ["ecommerce"]}, "why": "Selling online needs terms of sale."}, {"id": "page:terms-accounts", "page": "terms", "severity": "fail", "when": {"flags": ["accounts"]}, "why": "Accounts need terms of use."}, {"id": "page:terms", "page": "terms", "severity": "warn", "when": {}, "why": "Recommended for every site."}, {"id": "page:returns", "page": "returns", "severity": "fail", "when": {"in": ["EU", "UK"], "flags": ["ecommerce"]}, "why": "Consumer Rights Directive and UK Consumer Contracts Regulations: the 14-day right to cancel."}, {"id": "page:returns-any", "page": "returns", "severity": "warn", "when": {"flags": ["ecommerce"]}, "why": "Recommended wherever goods are sold."}, {"id": "page:shipping", "page": "shipping", "severity": "warn", "when": {"flags": ["ecommerce"]}, "why": "Delivery costs and times before checkout."}, {"id": "page:paia-manual", "page": "paia-manual", "severity": "fail", "when": {"in": ["ZA"]}, "why": "PAIA: the access-to-information manual must be available on the website."}], "presets": [{"id": "us-local", "label": "US local government", "wcag": "AA", "sector": "public", "jurisdictions": ["US"], "forms_personal_data": true, "newsletter": false, "accounts": false, "ecommerce": false, "site_name": "City services", "deadline": "ADA Title II (DOJ): many state/local government websites need WCAG 2.1 AA by 2026–2027. This kit targets WCAG 2.2 AA so you stay ahead of 2028 readiness."}, {"id": "us-ca", "label": "California city / county", "wcag": "AA", "sector": "public", "jurisdictions": ["US-CA"], "forms_personal_data": true, "newsletter": false, "accounts": false, "ecommerce": false, "site_name": "County services", "deadline": "California public sites inherit ADA Title II timelines plus Unruh and CCPA/CPRA privacy duties when personal data is collected."}, {"id": "eu-public", "label": "EU public body", "wcag": "AA", "sector": "public", "jurisdictions": ["EU"], "forms_personal_data": true, "newsletter": false, "accounts": false, "ecommerce": false, "site_name": "Public services", "deadline": "EU Web Accessibility Directive already applies to public-sector sites; the European Accessibility Act brought wider obligations from June 2025."}, {"id": "uk-public", "label": "UK public sector", "wcag": "AA", "sector": "public", "jurisdictions": ["UK"], "forms_personal_data": true, "newsletter": false, "accounts": false, "ecommerce": false, "site_name": "Council services", "deadline": "UK Public Sector Bodies Accessibility Regulations require an accessibility statement and WCAG conformance for public-sector websites."}], "priority_markets": ["US", "US-CA", "US-states", "EU", "DE", "UK", "CA", "CA-ON", "AU", "NZ"]}</script>
   <script src="/js/controls.js" defer></script>
 
 </head>
@@ -26,9 +27,9 @@
     <main class="main">
 
       <header>
-        <p class="eyebrow">Kit settings</p>
+        <p class="eyebrow">Civic kit studio</p>
         <h2>Controls</h2>
-        <p class="lede">Customize the kit live: set WCAG AA or AAA, tune colors against contrast gates, adjust studio budgets, then apply the theme across the explorer or export <code>brief.json</code> and <code>tokens.json</code> that stay compliant.</p>
+        <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then export a complete <code>brief.json</code> that <code>policy.py</code> and <code>comply.py</code> can enforce.</p>
       </header>
 
       <section class="section" id="studio-status" aria-live="polite">
@@ -38,17 +39,72 @@
         </div>
       </section>
 
+      <section class="section" id="civic">
+        <h3>Civic starting point</h3>
+        <p class="hint">Presets set sector, markets, and a WCAG floor common to public bodies. Not legal advice—confirm timelines with counsel.</p>
+        <div class="control-bar studio-actions" role="group" aria-label="Civic presets">
+          <button type="button" class="control-btn preset-btn" data-preset="us-local">US local government</button><button type="button" class="control-btn preset-btn" data-preset="us-ca">California city / county</button><button type="button" class="control-btn preset-btn" data-preset="eu-public">EU public body</button><button type="button" class="control-btn preset-btn" data-preset="uk-public">UK public sector</button>
+        </div>
+        <p class="callout mandate-note" data-mandate-note>Choose a preset to see mandate context for your markets.</p>
+        <div class="studio-grid studio-grid--prefs">
+          <fieldset class="studio-fieldset">
+            <legend class="studio-field-label">Sector</legend>
+            <div class="control-bar" role="group" aria-label="Sector">
+              <button type="button" class="control-btn" data-sector-set="public" aria-pressed="true">Public</button>
+              <button type="button" class="control-btn" data-sector-set="nonprofit" aria-pressed="false">Nonprofit</button>
+              <button type="button" class="control-btn" data-sector-set="commercial" aria-pressed="false">Commercial</button>
+            </div>
+          </fieldset>
+          <label class="studio-field studio-check" for="flag-forms">
+            <input id="flag-forms" type="checkbox" data-flag="forms_personal_data" checked>
+            <span class="studio-field-label">Contact / personal-data forms</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-newsletter">
+            <input id="flag-newsletter" type="checkbox" data-flag="newsletter">
+            <span class="studio-field-label">Newsletter signup</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-accounts">
+            <input id="flag-accounts" type="checkbox" data-flag="accounts">
+            <span class="studio-field-label">User accounts</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-ecommerce">
+            <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
+            <span class="studio-field-label">E-commerce / payments</span>
+          </label>
+        </div>
+        <h4 class="studio-subhead">Markets</h4>
+        <p class="hint">Selected codes expand to parents in <code>policy.py</code> (for example <code>US-CA</code> also brings <code>US</code>).</p>
+        <div class="market-grid" data-market-priority>
+          <label class="studio-check market-chip" for="market-US"><input id="market-US" type="checkbox" data-market="US"><span class="studio-field-label"><code class="mono">US</code> United States (federal)</span></label><label class="studio-check market-chip" for="market-US-CA"><input id="market-US-CA" type="checkbox" data-market="US-CA"><span class="studio-field-label"><code class="mono">US-CA</code> California</span></label><label class="studio-check market-chip" for="market-US-states"><input id="market-US-states" type="checkbox" data-market="US-states"><span class="studio-field-label"><code class="mono">US-states</code> US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others)</span></label><label class="studio-check market-chip" for="market-EU"><input id="market-EU" type="checkbox" data-market="EU"><span class="studio-field-label"><code class="mono">EU</code> European Union and EEA</span></label><label class="studio-check market-chip" for="market-DE"><input id="market-DE" type="checkbox" data-market="DE"><span class="studio-field-label"><code class="mono">DE</code> Germany</span></label><label class="studio-check market-chip" for="market-UK"><input id="market-UK" type="checkbox" data-market="UK"><span class="studio-field-label"><code class="mono">UK</code> United Kingdom</span></label><label class="studio-check market-chip" for="market-CA"><input id="market-CA" type="checkbox" data-market="CA"><span class="studio-field-label"><code class="mono">CA</code> Canada (federal)</span></label><label class="studio-check market-chip" for="market-CA-ON"><input id="market-CA-ON" type="checkbox" data-market="CA-ON"><span class="studio-field-label"><code class="mono">CA-ON</code> Ontario</span></label><label class="studio-check market-chip" for="market-AU"><input id="market-AU" type="checkbox" data-market="AU"><span class="studio-field-label"><code class="mono">AU</code> Australia</span></label><label class="studio-check market-chip" for="market-NZ"><input id="market-NZ" type="checkbox" data-market="NZ"><span class="studio-field-label"><code class="mono">NZ</code> New Zealand</span></label>
+        </div>
+        <details class="studio-details">
+          <summary>More markets</summary>
+          <div class="market-grid" data-market-more>
+            <label class="studio-check market-chip" for="market-AE"><input id="market-AE" type="checkbox" data-market="AE"><span class="studio-field-label"><code class="mono">AE</code> United Arab Emirates</span></label><label class="studio-check market-chip" for="market-AR"><input id="market-AR" type="checkbox" data-market="AR"><span class="studio-field-label"><code class="mono">AR</code> Argentina</span></label><label class="studio-check market-chip" for="market-AT"><input id="market-AT" type="checkbox" data-market="AT"><span class="studio-field-label"><code class="mono">AT</code> Austria</span></label><label class="studio-check market-chip" for="market-BR"><input id="market-BR" type="checkbox" data-market="BR"><span class="studio-field-label"><code class="mono">BR</code> Brazil</span></label><label class="studio-check market-chip" for="market-CA-QC"><input id="market-CA-QC" type="checkbox" data-market="CA-QC"><span class="studio-field-label"><code class="mono">CA-QC</code> Quebec</span></label><label class="studio-check market-chip" for="market-CH"><input id="market-CH" type="checkbox" data-market="CH"><span class="studio-field-label"><code class="mono">CH</code> Switzerland</span></label><label class="studio-check market-chip" for="market-CN"><input id="market-CN" type="checkbox" data-market="CN"><span class="studio-field-label"><code class="mono">CN</code> China (mainland)</span></label><label class="studio-check market-chip" for="market-CO"><input id="market-CO" type="checkbox" data-market="CO"><span class="studio-field-label"><code class="mono">CO</code> Colombia</span></label><label class="studio-check market-chip" for="market-ES"><input id="market-ES" type="checkbox" data-market="ES"><span class="studio-field-label"><code class="mono">ES</code> Spain</span></label><label class="studio-check market-chip" for="market-FR"><input id="market-FR" type="checkbox" data-market="FR"><span class="studio-field-label"><code class="mono">FR</code> France</span></label><label class="studio-check market-chip" for="market-ID"><input id="market-ID" type="checkbox" data-market="ID"><span class="studio-field-label"><code class="mono">ID</code> Indonesia</span></label><label class="studio-check market-chip" for="market-IL"><input id="market-IL" type="checkbox" data-market="IL"><span class="studio-field-label"><code class="mono">IL</code> Israel</span></label><label class="studio-check market-chip" for="market-IN"><input id="market-IN" type="checkbox" data-market="IN"><span class="studio-field-label"><code class="mono">IN</code> India</span></label><label class="studio-check market-chip" for="market-IT"><input id="market-IT" type="checkbox" data-market="IT"><span class="studio-field-label"><code class="mono">IT</code> Italy</span></label><label class="studio-check market-chip" for="market-JP"><input id="market-JP" type="checkbox" data-market="JP"><span class="studio-field-label"><code class="mono">JP</code> Japan</span></label><label class="studio-check market-chip" for="market-KR"><input id="market-KR" type="checkbox" data-market="KR"><span class="studio-field-label"><code class="mono">KR</code> South Korea</span></label><label class="studio-check market-chip" for="market-MX"><input id="market-MX" type="checkbox" data-market="MX"><span class="studio-field-label"><code class="mono">MX</code> Mexico</span></label><label class="studio-check market-chip" for="market-PH"><input id="market-PH" type="checkbox" data-market="PH"><span class="studio-field-label"><code class="mono">PH</code> Philippines</span></label><label class="studio-check market-chip" for="market-SA"><input id="market-SA" type="checkbox" data-market="SA"><span class="studio-field-label"><code class="mono">SA</code> Saudi Arabia</span></label><label class="studio-check market-chip" for="market-SG"><input id="market-SG" type="checkbox" data-market="SG"><span class="studio-field-label"><code class="mono">SG</code> Singapore</span></label><label class="studio-check market-chip" for="market-TH"><input id="market-TH" type="checkbox" data-market="TH"><span class="studio-field-label"><code class="mono">TH</code> Thailand</span></label><label class="studio-check market-chip" for="market-TR"><input id="market-TR" type="checkbox" data-market="TR"><span class="studio-field-label"><code class="mono">TR</code> Türkiye</span></label><label class="studio-check market-chip" for="market-VN"><input id="market-VN" type="checkbox" data-market="VN"><span class="studio-field-label"><code class="mono">VN</code> Vietnam</span></label><label class="studio-check market-chip" for="market-ZA"><input id="market-ZA" type="checkbox" data-market="ZA"><span class="studio-field-label"><code class="mono">ZA</code> South Africa</span></label>
+          </div>
+        </details>
+        <h4 class="studio-subhead">Required pages for this brief</h4>
+        <p class="hint">Live preview of what <code>policy.py</code> will require. Fail items block packaging; warn items are recommended.</p>
+        <div class="table-wrap">
+          <table class="spec" id="policy-pages">
+            <thead><tr><th>Page</th><th>Need</th><th>Why</th></tr></thead>
+            <tbody data-policy-pages></tbody>
+          </table>
+        </div>
+        <p class="hint mono" data-policy-status>Select markets to preview required pages.</p>
+      </section>
+
       <section class="section" id="wcag">
         <h3>WCAG 2.2 target</h3>
-        <p class="hint">Drives contrast thresholds here and filters the criteria table. Projects store the same value as <code>brief.json</code> <code>wcag</code> so <code>pass.py</code> / <code>comply.py</code> enforce it.</p>
+        <p class="hint">Drives contrast thresholds here and filters the criteria table. Projects store the same value as <code>brief.json</code> <code>wcag</code> so <code>pass.py</code> / <code>comply.py</code> enforce it. Civic presets default to AA (common statutory floor); raise to AAA when you can.</p>
         <div class="control-bar" role="group" aria-label="WCAG level">
           <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="false">AA</button>
           <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="true">AAA</button>
           <p class="control-status mono" data-wcag-status>Target: AAA (kit default)</p>
         </div>
         <div class="callout">
-          <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11).</p>
-          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Kit default.</p>
+          <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11). Typical public-sector floor.</p>
+          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Kit default when no civic preset is chosen.</p>
         </div>
       </section>
 
@@ -120,6 +176,7 @@
           <button type="button" class="control-btn" data-export="brief" disabled>Download brief.json</button>
           <button type="button" class="control-btn" data-export="tokens" disabled>Download tokens.json</button>
           <button type="button" class="control-btn" data-export="css" disabled>Download tokens.css</button>
+          <button type="button" class="control-btn" data-export="checklist" disabled>Download pages checklist</button>
         </div>
         <p class="hint mono" data-export-status>Export locked until contrast pairs pass the selected WCAG level.</p>
         <details class="studio-details">

@@ -4,7 +4,7 @@
   const order = { A: 1, AA: 2, AAA: 3 };
 
   const DEFAULTS = {
-    wcag: "AAA",
+    wcag: "AA",
     color: {
       paper: "#ffffff",
       ink: "#16191d",
@@ -13,11 +13,32 @@
       accent: "#1f4d3a",
       focus: "#16191d",
     },
-    site_name: "Custom kit",
+    site_name: "City services",
     lean_mode: true,
-    reading_level: 9,
+    reading_level: 8,
     page_weight_mb: 1.5,
+    sector: "public",
+    jurisdictions: ["US"],
+    forms_personal_data: true,
+    newsletter: false,
+    accounts: false,
+    ecommerce: false,
+    children: false,
+    sells_or_shares: false,
+    preset: "us-local",
   };
+
+  function readPolicyData() {
+    const el = document.getElementById("kit-policy-data");
+    if (!el) return { jurisdictions: {}, pages: {}, requirements: [], presets: [] };
+    try {
+      return JSON.parse(el.textContent || "{}");
+    } catch (_) {
+      return { jurisdictions: {}, pages: {}, requirements: [], presets: [] };
+    }
+  }
+
+  const POLICY = readPolicyData();
 
   const PAIRS = [
     { id: "ink-paper", fg: "ink", bg: "paper", role: "Body text", kind: "text" },
@@ -41,6 +62,9 @@
   const exportStatus = document.querySelector("[data-export-status]");
   const exportPreview = document.querySelector("[data-export-preview]");
   const exportBtns = Array.from(document.querySelectorAll("[data-export]"));
+  const policyPagesBody = document.querySelector("[data-policy-pages]");
+  const policyStatus = document.querySelector("[data-policy-status]");
+  const mandateNote = document.querySelector("[data-mandate-note]");
 
   let state = loadState();
 
@@ -81,6 +105,27 @@
       if (Number.isFinite(rl)) next.reading_level = Math.min(16, Math.max(1, Math.round(rl)));
       const pw = Number(stored.page_weight_mb);
       if (Number.isFinite(pw)) next.page_weight_mb = Math.min(5, Math.max(0.2, Math.round(pw * 10) / 10));
+      const sector = String(stored.sector || "").toLowerCase();
+      if (sector === "public" || sector === "nonprofit" || sector === "commercial") {
+        next.sector = sector;
+      }
+      if (Array.isArray(stored.jurisdictions)) {
+        const known = POLICY.jurisdictions || {};
+        next.jurisdictions = stored.jurisdictions
+          .map((c) => String(c))
+          .filter((c) => known[c]);
+      }
+      for (const flag of [
+        "forms_personal_data",
+        "newsletter",
+        "accounts",
+        "ecommerce",
+        "children",
+        "sells_or_shares",
+      ]) {
+        if (typeof stored[flag] === "boolean") next[flag] = stored[flag];
+      }
+      if (typeof stored.preset === "string") next.preset = stored.preset;
     } else {
       try {
         const legacy = (localStorage.getItem(WCAG_KEY) || "").toUpperCase();
@@ -90,6 +135,66 @@
       }
     }
     return next;
+  }
+
+  function selectedCodes() {
+    const known = POLICY.jurisdictions || {};
+    const out = new Set();
+    for (let code of state.jurisdictions || []) {
+      while (code && known[code]) {
+        out.add(code);
+        code = known[code].parent;
+      }
+    }
+    return out;
+  }
+
+  function policyFlags() {
+    return {
+      tracking: false,
+      marketing: !!state.sells_or_shares,
+      ecommerce: !!state.ecommerce,
+      accounts: !!state.accounts,
+      forms: !!state.forms_personal_data,
+      newsletter: !!state.newsletter,
+      children: !!state.children,
+      public: state.sector === "public",
+      commercial: state.sector === "commercial",
+    };
+  }
+
+  function requirementApplies(when, sel, fl) {
+    const w = when || {};
+    if (w.in && w.in.length && !w.in.some((c) => sel.has(c))) return false;
+    if ((w.flags || []).some((f) => !fl[f])) return false;
+    if ((w.not || []).some((f) => fl[f])) return false;
+    return true;
+  }
+
+  function requiredPages() {
+    const sel = selectedCodes();
+    const fl = policyFlags();
+    const pagesMeta = POLICY.pages || {};
+    const order = Object.keys(pagesMeta);
+    const out = {};
+    for (const r of POLICY.requirements || []) {
+      if (!requirementApplies(r.when, sel, fl)) continue;
+      const page = r.page;
+      if (!page) continue;
+      if (!out[page] || r.severity === "fail") {
+        out[page] = {
+          page,
+          title: (pagesMeta[page] && pagesMeta[page].title) || page,
+          severity: r.severity || "fail",
+          why: r.why || "",
+        };
+      }
+    }
+    return Object.values(out).sort((a, b) => {
+      const ia = order.indexOf(a.page);
+      const ib = order.indexOf(b.page);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
   }
 
   function saveState() {
@@ -328,6 +433,61 @@
     if (lean) lean.checked = !!state.lean_mode;
     if (reading) reading.value = String(state.reading_level);
     if (weight) weight.value = String(state.page_weight_mb);
+
+    const selected = new Set(state.jurisdictions || []);
+    for (const el of document.querySelectorAll("[data-market]")) {
+      const code = el.getAttribute("data-market");
+      el.checked = selected.has(code);
+    }
+    for (const el of document.querySelectorAll("[data-flag]")) {
+      const key = el.getAttribute("data-flag");
+      if (key in state) el.checked = !!state[key];
+    }
+    for (const btn of document.querySelectorAll("[data-sector-set]")) {
+      const on = btn.getAttribute("data-sector-set") === state.sector;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("is-active", on);
+    }
+    for (const btn of document.querySelectorAll("[data-preset]")) {
+      const on = btn.getAttribute("data-preset") === state.preset;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("is-active", on);
+    }
+  }
+
+  function paintPolicy() {
+    const pages = requiredPages();
+    const markets = (state.jurisdictions || []).join(", ") || "(none)";
+    if (policyPagesBody) {
+      if (!pages.length) {
+        policyPagesBody.innerHTML =
+          '<tr><td colspan="3" class="hint">No page requirements yet — select a market.</td></tr>';
+      } else {
+        policyPagesBody.innerHTML = pages
+          .map((p) => {
+            const pill =
+              p.severity === "fail"
+                ? '<span class="contrast-pill contrast-fail">Required</span>'
+                : '<span class="contrast-pill contrast-pass">Recommended</span>';
+            return (
+              `<tr><td><strong>${p.title}</strong> <code class="mono">${p.page}</code></td>` +
+              `<td>${pill}</td><td class="hint">${p.why || "—"}</td></tr>`
+            );
+          })
+          .join("");
+      }
+    }
+    if (policyStatus) {
+      const fails = pages.filter((p) => p.severity === "fail").length;
+      const warns = pages.filter((p) => p.severity !== "fail").length;
+      policyStatus.textContent = `Markets: ${markets} · sector: ${state.sector} · ${fails} required, ${warns} recommended`;
+    }
+    if (mandateNote) {
+      const preset = (POLICY.presets || []).find((p) => p.id === state.preset);
+      mandateNote.textContent = preset && preset.deadline
+        ? preset.deadline
+        : "Choose a civic preset for mandate context. Timelines are guidance only—not legal advice.";
+    }
   }
 
   function paintWcagTable() {
@@ -382,12 +542,18 @@
 
   function buildBrief() {
     const wcagLabel = state.wcag === "AA" ? "WCAG 2.2 AA" : "WCAG 2.2 AAA";
+    const pages = requiredPages();
     return {
-      project: "custom",
+      project: "civic",
       site_name: state.site_name,
       lang: "en",
       wcag: state.wcag,
-      constraints: [wcagLabel],
+      goals: [
+        "Ship a WCAG-compliant public front-end",
+        "Meet public-sector accessibility duties on the path to 2028",
+      ],
+      audience: "Residents and civic staff",
+      constraints: [wcagLabel, "Public-sector accessibility readiness"],
       lean_mode: state.lean_mode,
       budget: {
         page_weight_mb: state.page_weight_mb,
@@ -395,17 +561,39 @@
       },
       open: [],
       compliance: {
-        jurisdictions: [],
-        sector: "public",
-        ecommerce: false,
-        accounts: false,
-        forms_personal_data: false,
-        newsletter: false,
-        children: false,
-        sells_or_shares: false,
+        jurisdictions: [...(state.jurisdictions || [])],
+        sector: state.sector,
+        ecommerce: !!state.ecommerce,
+        accounts: !!state.accounts,
+        forms_personal_data: !!state.forms_personal_data,
+        newsletter: !!state.newsletter,
+        children: !!state.children,
+        sells_or_shares: !!state.sells_or_shares,
         third_parties: [],
+        pages: Object.fromEntries(pages.map((p) => [p.page, p.page])),
       },
     };
+  }
+
+  function buildChecklist() {
+    const pages = requiredPages();
+    const lines = [
+      `# Required pages checklist — ${state.site_name}`,
+      "",
+      `WCAG: ${state.wcag}`,
+      `Sector: ${state.sector}`,
+      `Markets: ${(state.jurisdictions || []).join(", ") || "(none)"}`,
+      "",
+      "This list mirrors policy.py for the exported brief. Not legal advice.",
+      "",
+    ];
+    for (const p of pages) {
+      const tag = p.severity === "fail" ? "[required]" : "[recommended]";
+      lines.push(`- ${tag} ${p.title} (\`${p.page}.html\`) — ${p.why || ""}`);
+    }
+    if (!pages.length) lines.push("- (no pages yet — select markets in Controls)");
+    lines.push("");
+    return lines.join("\n");
   }
 
   function buildTokens() {
@@ -461,34 +649,49 @@
 
   function paintExport(ok, results) {
     const fails = results.filter((r) => !r.pass).map((r) => r.role);
+    const marketsOk = (state.jurisdictions || []).length > 0;
+    const ready = ok && marketsOk;
     for (const btn of exportBtns) {
-      btn.disabled = !ok;
+      btn.disabled = !ready;
     }
     if (exportStatus) {
-      exportStatus.textContent = ok
-        ? `Export unlocked · ${state.wcag} contrast gates passed · ${results.length} pairs checked`
-        : `Export locked · failing: ${fails.join(", ") || "contrast"}`;
+      if (!marketsOk) {
+        exportStatus.textContent = "Export locked · select a civic preset or at least one market";
+      } else if (!ok) {
+        exportStatus.textContent = `Export locked · failing: ${fails.join(", ") || "contrast"}`;
+      } else {
+        exportStatus.textContent = `Export unlocked · ${state.wcag} · ${state.sector} · ${(state.jurisdictions || []).join(", ")} · ${results.length} contrast pairs`;
+      }
     }
     if (exportPreview) {
       exportPreview.textContent = JSON.stringify(
-        { brief: buildBrief(), tokens: { color: state.color } },
+        {
+          brief: buildBrief(),
+          tokens: { color: state.color },
+          required_pages: requiredPages(),
+        },
         null,
         2
       );
     }
     if (banner) {
-      banner.setAttribute("data-state", ok ? "ok" : "fail");
+      banner.setAttribute("data-state", ready ? "ok" : "fail");
       if (bannerTitle) {
-        bannerTitle.textContent = ok
-          ? `Compliant for ${state.wcag}`
-          : `Not yet ${state.wcag}-safe`;
+        if (!marketsOk) bannerTitle.textContent = "Pick markets for a civic brief";
+        else if (!ok) bannerTitle.textContent = `Not yet ${state.wcag}-safe`;
+        else bannerTitle.textContent = `Ready · ${state.wcag} · ${state.sector}`;
       }
       if (bannerDetail) {
-        bannerDetail.textContent = ok
-          ? state.wcag === "AAA"
-            ? "All required contrast pairs meet enhanced contrast (1.4.6). Export is unlocked."
-            : "All required contrast pairs meet minimum contrast (1.4.3 / 1.4.11). Export is unlocked."
-          : `Fix or auto-correct failing pairs (${fails.join(", ")}) before exporting.`;
+        if (!marketsOk) {
+          bannerDetail.textContent =
+            "Choose a civic preset or select markets so the exported brief drives policy.py and comply.py.";
+        } else if (!ok) {
+          bannerDetail.textContent = `Fix or auto-correct failing pairs (${fails.join(", ")}) before exporting.`;
+        } else {
+          const n = requiredPages().filter((p) => p.severity === "fail").length;
+          bannerDetail.textContent =
+            `Contrast gates passed. Export includes ${n} required legal/a11y pages for your markets — a head start on public-sector duties through 2028.`;
+        }
       }
     }
   }
@@ -498,8 +701,23 @@
     const ok = allPass(results);
     paintWcagTable();
     paintContrast(results);
+    paintPolicy();
     applyVars(preview, state.color);
     paintExport(ok, results);
+  }
+
+  function applyPreset(id) {
+    const preset = (POLICY.presets || []).find((p) => p.id === id);
+    if (!preset) return;
+    state.preset = preset.id;
+    state.wcag = preset.wcag === "AAA" ? "AAA" : "AA";
+    state.sector = preset.sector || "public";
+    state.jurisdictions = [...(preset.jurisdictions || [])];
+    state.forms_personal_data = !!preset.forms_personal_data;
+    state.newsletter = !!preset.newsletter;
+    state.accounts = !!preset.accounts;
+    state.ecommerce = !!preset.ecommerce;
+    if (preset.site_name) state.site_name = preset.site_name;
   }
 
   function commit() {
@@ -512,6 +730,48 @@
     btn.addEventListener("click", () => {
       const next = (btn.getAttribute("data-wcag-set") || "AAA").toUpperCase();
       state.wcag = next === "AA" ? "AA" : "AAA";
+      state.preset = "";
+      commit();
+    });
+  }
+
+  for (const btn of document.querySelectorAll("[data-preset]")) {
+    btn.addEventListener("click", () => {
+      applyPreset(btn.getAttribute("data-preset"));
+      syncInputs();
+      commit();
+    });
+  }
+
+  for (const btn of document.querySelectorAll("[data-sector-set]")) {
+    btn.addEventListener("click", () => {
+      const next = (btn.getAttribute("data-sector-set") || "public").toLowerCase();
+      if (next === "public" || next === "nonprofit" || next === "commercial") {
+        state.sector = next;
+        state.preset = "";
+        commit();
+      }
+    });
+  }
+
+  for (const el of document.querySelectorAll("[data-market]")) {
+    el.addEventListener("change", () => {
+      const selected = [];
+      for (const box of document.querySelectorAll("[data-market]")) {
+        if (box.checked) selected.push(box.getAttribute("data-market"));
+      }
+      state.jurisdictions = selected;
+      state.preset = "";
+      commit();
+    });
+  }
+
+  for (const el of document.querySelectorAll("[data-flag]")) {
+    el.addEventListener("change", () => {
+      const key = el.getAttribute("data-flag");
+      if (!key) return;
+      state[key] = !!el.checked;
+      state.preset = "";
       commit();
     });
   }
@@ -627,6 +887,8 @@
         download("tokens.json", JSON.stringify(buildTokens(), null, 2) + "\n");
       } else if (kind === "css") {
         download("tokens.css", buildCss(), "text/css");
+      } else if (kind === "checklist") {
+        download("pages-checklist.md", buildChecklist(), "text/markdown");
       }
     });
   }

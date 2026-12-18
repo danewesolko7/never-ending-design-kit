@@ -102,17 +102,104 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
 def page_index() -> str:
     body = """
       <header>
-        <p class="eyebrow">Living catalog</p>
+        <p class="eyebrow">Civic-ready style guide</p>
         <h2>Never-ending design kit</h2>
-        <p class="lede">Kit-native explorer for an automated front-end style guide: set AA/AAA controls and browse the full atomic stack through pages. No React or Storybook shell.</p>
+        <p class="lede">Help local government and civic agencies ship WCAG-compliant front-ends faster—toward public-sector accessibility deadlines through 2028. Set AA/AAA, pick markets, export a brief, browse the atomic stack. No React or Storybook shell.</p>
       </header>
       <div class="tile-grid">
-        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Interactive AA/AAA, token colors, live contrast gates, and exportable brief/tokens.</span></a>
+        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Civic presets, AA/AAA, contrast-safe tokens, and a complete brief export for <code>policy.py</code>.</span></a>
         <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms → templates → pages.</span></a>
-        <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes and laws for <code>policy.py</code> / <code>comply.py</code>.</span></a>
+        <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes and laws that drive required pages and checks.</span></a>
       </div>
 """
     return shell("Overview", "/", body)
+
+
+def controls_policy_payload(jurisdictions: dict) -> dict:
+    """Compact rules + civic presets embedded in Controls for client-side policy preview."""
+    js = jurisdictions.get("jurisdictions") or {}
+    pages = jurisdictions.get("pages") or {}
+    reqs = []
+    for r in jurisdictions.get("requirements") or []:
+        if not isinstance(r, dict) or r.get("kind") != "page":
+            continue
+        reqs.append(
+            {
+                "id": r.get("id"),
+                "page": r.get("page"),
+                "severity": r.get("severity", "fail"),
+                "when": r.get("when") or {},
+                "why": r.get("why") or "",
+            }
+        )
+    return {
+        "jurisdictions": {
+            code: {"name": (meta or {}).get("name") or code, "parent": (meta or {}).get("parent")}
+            for code, meta in js.items()
+            if isinstance(meta, dict)
+        },
+        "pages": {
+            k: {"title": (v or {}).get("title") or k}
+            for k, v in pages.items()
+            if isinstance(v, dict)
+        },
+        "requirements": reqs,
+        "presets": [
+            {
+                "id": "us-local",
+                "label": "US local government",
+                "wcag": "AA",
+                "sector": "public",
+                "jurisdictions": ["US"],
+                "forms_personal_data": True,
+                "newsletter": False,
+                "accounts": False,
+                "ecommerce": False,
+                "site_name": "City services",
+                "deadline": "ADA Title II (DOJ): many state/local government websites need WCAG 2.1 AA by 2026–2027. This kit targets WCAG 2.2 AA so you stay ahead of 2028 readiness.",
+            },
+            {
+                "id": "us-ca",
+                "label": "California city / county",
+                "wcag": "AA",
+                "sector": "public",
+                "jurisdictions": ["US-CA"],
+                "forms_personal_data": True,
+                "newsletter": False,
+                "accounts": False,
+                "ecommerce": False,
+                "site_name": "County services",
+                "deadline": "California public sites inherit ADA Title II timelines plus Unruh and CCPA/CPRA privacy duties when personal data is collected.",
+            },
+            {
+                "id": "eu-public",
+                "label": "EU public body",
+                "wcag": "AA",
+                "sector": "public",
+                "jurisdictions": ["EU"],
+                "forms_personal_data": True,
+                "newsletter": False,
+                "accounts": False,
+                "ecommerce": False,
+                "site_name": "Public services",
+                "deadline": "EU Web Accessibility Directive already applies to public-sector sites; the European Accessibility Act brought wider obligations from June 2025.",
+            },
+            {
+                "id": "uk-public",
+                "label": "UK public sector",
+                "wcag": "AA",
+                "sector": "public",
+                "jurisdictions": ["UK"],
+                "forms_personal_data": True,
+                "newsletter": False,
+                "accounts": False,
+                "ecommerce": False,
+                "site_name": "Council services",
+                "deadline": "UK Public Sector Bodies Accessibility Regulations require an accessibility statement and WCAG conformance for public-sector websites.",
+            },
+        ],
+        "priority_markets": ["US", "US-CA", "US-states", "EU", "DE", "UK", "CA", "CA-ON", "AU", "NZ"],
+    }
 
 
 def _lum(hex_color: str) -> float:
@@ -427,7 +514,7 @@ def page_components_pages(catalog: dict) -> str:
     )
 
 
-def page_controls(wcag_doc: dict) -> str:
+def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
     criteria = wcag_doc.get("criteria") or []
     rows = []
     for row in criteria:
@@ -442,6 +529,43 @@ def page_controls(wcag_doc: dict) -> str:
             f'<td class="hint">{esc(kit) if kit else "—"}</td></tr>'
         )
     about = wcag_doc.get("_about") or ""
+    payload = controls_policy_payload(jurisdictions)
+    policy_json = html.escape(json.dumps(payload, ensure_ascii=False), quote=False)
+    # Use a JSON script so controls.js can parse without eval.
+    policy_script = (
+        '<script type="application/json" id="kit-policy-data">'
+        + json.dumps(payload, ensure_ascii=False)
+        + "</script>"
+    )
+    del policy_json  # payload is embedded via policy_script only
+    presets_html = []
+    for p in payload["presets"]:
+        presets_html.append(
+            f'<button type="button" class="control-btn preset-btn" data-preset="{esc(p["id"])}">'
+            f'{esc(p["label"])}</button>'
+        )
+    priority = set(payload.get("priority_markets") or [])
+    js_meta = payload.get("jurisdictions") or {}
+    market_priority = []
+    market_more = []
+    for code in payload.get("priority_markets") or []:
+        if code not in js_meta:
+            continue
+        market_priority.append(
+            f'<label class="studio-check market-chip" for="market-{esc(code)}">'
+            f'<input id="market-{esc(code)}" type="checkbox" data-market="{esc(code)}">'
+            f'<span class="studio-field-label"><code class="mono">{esc(code)}</code> {esc(js_meta[code]["name"])}</span>'
+            f"</label>"
+        )
+    for code, meta in sorted(js_meta.items(), key=lambda kv: kv[0]):
+        if code in priority:
+            continue
+        market_more.append(
+            f'<label class="studio-check market-chip" for="market-{esc(code)}">'
+            f'<input id="market-{esc(code)}" type="checkbox" data-market="{esc(code)}">'
+            f'<span class="studio-field-label"><code class="mono">{esc(code)}</code> {esc(meta["name"])}</span>'
+            f"</label>"
+        )
     color_fields = [
         ("paper", "Paper", "#ffffff", "Page background"),
         ("ink", "Ink", "#16191d", "Body text"),
@@ -463,9 +587,9 @@ def page_controls(wcag_doc: dict) -> str:
         )
     body = f"""
       <header>
-        <p class="eyebrow">Kit settings</p>
+        <p class="eyebrow">Civic kit studio</p>
         <h2>Controls</h2>
-        <p class="lede">Customize the kit live: set WCAG AA or AAA, tune colors against contrast gates, adjust studio budgets, then apply the theme across the explorer or export <code>brief.json</code> and <code>tokens.json</code> that stay compliant.</p>
+        <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then export a complete <code>brief.json</code> that <code>policy.py</code> and <code>comply.py</code> can enforce.</p>
       </header>
 
       <section class="section" id="studio-status" aria-live="polite">
@@ -475,17 +599,72 @@ def page_controls(wcag_doc: dict) -> str:
         </div>
       </section>
 
+      <section class="section" id="civic">
+        <h3>Civic starting point</h3>
+        <p class="hint">Presets set sector, markets, and a WCAG floor common to public bodies. Not legal advice—confirm timelines with counsel.</p>
+        <div class="control-bar studio-actions" role="group" aria-label="Civic presets">
+          {''.join(presets_html)}
+        </div>
+        <p class="callout mandate-note" data-mandate-note>Choose a preset to see mandate context for your markets.</p>
+        <div class="studio-grid studio-grid--prefs">
+          <fieldset class="studio-fieldset">
+            <legend class="studio-field-label">Sector</legend>
+            <div class="control-bar" role="group" aria-label="Sector">
+              <button type="button" class="control-btn" data-sector-set="public" aria-pressed="true">Public</button>
+              <button type="button" class="control-btn" data-sector-set="nonprofit" aria-pressed="false">Nonprofit</button>
+              <button type="button" class="control-btn" data-sector-set="commercial" aria-pressed="false">Commercial</button>
+            </div>
+          </fieldset>
+          <label class="studio-field studio-check" for="flag-forms">
+            <input id="flag-forms" type="checkbox" data-flag="forms_personal_data" checked>
+            <span class="studio-field-label">Contact / personal-data forms</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-newsletter">
+            <input id="flag-newsletter" type="checkbox" data-flag="newsletter">
+            <span class="studio-field-label">Newsletter signup</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-accounts">
+            <input id="flag-accounts" type="checkbox" data-flag="accounts">
+            <span class="studio-field-label">User accounts</span>
+          </label>
+          <label class="studio-field studio-check" for="flag-ecommerce">
+            <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
+            <span class="studio-field-label">E-commerce / payments</span>
+          </label>
+        </div>
+        <h4 class="studio-subhead">Markets</h4>
+        <p class="hint">Selected codes expand to parents in <code>policy.py</code> (for example <code>US-CA</code> also brings <code>US</code>).</p>
+        <div class="market-grid" data-market-priority>
+          {''.join(market_priority)}
+        </div>
+        <details class="studio-details">
+          <summary>More markets</summary>
+          <div class="market-grid" data-market-more>
+            {''.join(market_more)}
+          </div>
+        </details>
+        <h4 class="studio-subhead">Required pages for this brief</h4>
+        <p class="hint">Live preview of what <code>policy.py</code> will require. Fail items block packaging; warn items are recommended.</p>
+        <div class="table-wrap">
+          <table class="spec" id="policy-pages">
+            <thead><tr><th>Page</th><th>Need</th><th>Why</th></tr></thead>
+            <tbody data-policy-pages></tbody>
+          </table>
+        </div>
+        <p class="hint mono" data-policy-status>Select markets to preview required pages.</p>
+      </section>
+
       <section class="section" id="wcag">
         <h3>WCAG 2.2 target</h3>
-        <p class="hint">Drives contrast thresholds here and filters the criteria table. Projects store the same value as <code>brief.json</code> <code>wcag</code> so <code>pass.py</code> / <code>comply.py</code> enforce it.</p>
+        <p class="hint">Drives contrast thresholds here and filters the criteria table. Projects store the same value as <code>brief.json</code> <code>wcag</code> so <code>pass.py</code> / <code>comply.py</code> enforce it. Civic presets default to AA (common statutory floor); raise to AAA when you can.</p>
         <div class="control-bar" role="group" aria-label="WCAG level">
           <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="false">AA</button>
           <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="true">AAA</button>
           <p class="control-status mono" data-wcag-status>Target: AAA (kit default)</p>
         </div>
         <div class="callout">
-          <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11).</p>
-          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Kit default.</p>
+          <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11). Typical public-sector floor.</p>
+          <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Kit default when no civic preset is chosen.</p>
         </div>
       </section>
 
@@ -557,6 +736,7 @@ def page_controls(wcag_doc: dict) -> str:
           <button type="button" class="control-btn" data-export="brief" disabled>Download brief.json</button>
           <button type="button" class="control-btn" data-export="tokens" disabled>Download tokens.json</button>
           <button type="button" class="control-btn" data-export="css" disabled>Download tokens.css</button>
+          <button type="button" class="control-btn" data-export="checklist" disabled>Download pages checklist</button>
         </div>
         <p class="hint mono" data-export-status>Export locked until contrast pairs pass the selected WCAG level.</p>
         <details class="studio-details">
@@ -585,6 +765,7 @@ def page_controls(wcag_doc: dict) -> str:
 """
     extra = (
         '  <link rel="stylesheet" href="/css/components.css">\n'
+        f"  {policy_script}\n"
         '  <script src="/js/controls.js" defer></script>\n'
     )
     return shell("Controls", "/controls.html", body, extra_head=extra)
@@ -777,7 +958,7 @@ def build() -> None:
 
     pages = {
         "index.html": page_index(),
-        "controls.html": page_controls(wcag_doc),
+        "controls.html": page_controls(wcag_doc, jurisdictions),
         "components.html": page_components(components_catalog),
         "components-atoms.html": page_components_atoms(components_catalog),
         "components-molecules.html": page_components_molecules(components_catalog),
