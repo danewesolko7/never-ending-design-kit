@@ -28,7 +28,11 @@ JS = EXP / "js"
 PRIM = ROOT / "primitives" / "primitives.css"
 LIB = ROOT / "ref" / "library.md"
 CAT = ROOT / "ref" / "catalogue.json"
-TOKENS = ROOT / "fixtures" / "sample" / "tokens.json"
+FIX = ROOT / "fixtures" / "sample"
+FIX_TOKENS = FIX / "tokens.json"
+FIX_BRIEF = FIX / "brief.json"
+FIX_SPECIMEN = FIX / "pages" / "specimen.json"
+TOKENS = FIX_TOKENS
 CONSENT_JSON = ROOT / "primitives" / "consent.json"
 CONSENT_CSS = ROOT / "primitives" / "consent.css"
 CONSENT_JS = ROOT / "primitives" / "consent.js"
@@ -39,6 +43,7 @@ SRC_JS = EXP / "js" / "explorer.js"
 NAV = [
     ("/", "Overview"),
     ("/primitives.html", "Primitives"),
+    ("/specimen.html", "Specimen plate"),
     ("/tokens.html", "Fixture tokens"),
     ("/consent.html", "Consent banner"),
     ("/library.html", "Technique library"),
@@ -102,7 +107,7 @@ def shell(title: str, current: str, body: str, extra_head: str = "") -> str:
       <nav aria-label="Explorer">
           {nav}
       </nav>
-      <p class="meta">Static catalog of kit pieces. Project specimens still build at S7 under <code>out/site/specimen.html</code>.</p>
+      <p class="meta">Static catalog of kit pieces. The specimen plate shows the sample fixture’s S7 living style guide shape; live projects still build their own under <code>out/site/specimen.html</code>.</p>
     </aside>
     <main class="main">
 {body}
@@ -170,10 +175,11 @@ def page_index() -> str:
       <header>
         <p class="eyebrow">Kit surface</p>
         <h2>Browse the kit like a living catalog</h2>
-        <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: layout primitives, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
+        <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: layout primitives, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
       </header>
       <div class="tile-grid">
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
+        <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Fixture tokens and component states — the shape of S7’s living style guide, from <code>fixtures/sample/</code>.</span></a>
         <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>
         <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Interactive kit consent primitive: equal reject/accept, category choices.</span></a>
         <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code>, rebuilt when you run the explorer.</span></a>
@@ -183,6 +189,280 @@ def page_index() -> str:
       </div>
 """
     return shell("Overview", "/", body)
+
+
+def _lum(hex_color: str) -> float:
+    h = hex_color.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    h = h[:6]
+    try:
+        c = [int(h[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+    except ValueError:
+        return 0.0
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def _contrast_ink(bg: str, ink: str, paper: str) -> str:
+    """Pick ink or paper for readable text on a swatch."""
+    try:
+        return ink if abs(_lum(bg) - _lum(ink)) >= abs(_lum(bg) - _lum(paper)) else paper
+    except Exception:
+        return ink
+
+
+def page_specimen(tokens: dict, brief: dict, specimen: dict) -> str:
+    """Design-system plate from fixtures/sample — what S7 specimen output looks like."""
+    site = brief.get("site_name") or "Sample fixture"
+    col = tokens.get("color") or {}
+    ty = tokens.get("type") or {}
+    paper = col.get("paper") or "#ffffff"
+    ink = col.get("ink") or "#000000"
+
+    # Scoped project tokens on the plate (mirrors build.py --c-* / state naming).
+    var_parts = [f"--c-{esc(k)}:{esc(str(v))}" for k, v in col.items()]
+    faces = ty.get("faces") or []
+    if faces:
+        fam = faces[0].get("family") or "Public Sans"
+        alt = faces[0].get("alternate") or "sans-serif"
+        var_parts.append(f"--f-body:'{esc(fam)}','{esc(alt)}',sans-serif")
+    for i, px in enumerate(ty.get("scale") or [], start=1):
+        var_parts.append(f"--t-{i}:{int(px)}px")
+    for i, px in enumerate(tokens.get("space") or [], start=1):
+        var_parts.append(f"--s-{i}:{int(px)}px")
+    for i, px in enumerate(tokens.get("radius") or [], start=1):
+        var_parts.append(f"--r-{i}:{int(px)}px")
+    for state_name, props in (tokens.get("states") or {}).items():
+        if isinstance(props, dict):
+            for prop, val in props.items():
+                var_parts.append(f"--state-{esc(state_name)}-{esc(prop)}:{esc(str(val))}")
+    motion = tokens.get("motion") or {}
+    for i, ms in enumerate(motion.get("durations") or [], start=1):
+        var_parts.append(f"--dur-{i}:{int(ms)}ms")
+    if motion.get("easing"):
+        var_parts.append(f"--ease:{esc(str(motion['easing']))}")
+    plate_vars = ";".join(var_parts)
+
+    swatches = []
+    for role, hexv in col.items():
+        fg = _contrast_ink(str(hexv), ink, paper)
+        swatches.append(
+            f"""
+          <div class="plate-swatch" style="background:{esc(str(hexv))};color:{esc(fg)}">
+            <span class="plate-swatch-role">{esc(role)}</span>
+            <span class="plate-swatch-hex mono">{esc(str(hexv))}</span>
+          </div>"""
+        )
+
+    type_rows = []
+    for role, meta in (ty.get("roles") or {}).items():
+        size = meta.get("size", "")
+        weight = meta.get("weight", "")
+        line = meta.get("line", "")
+        style_bits = []
+        if size != "":
+            if isinstance(size, (int, float)) or str(size).isdigit():
+                style_bits.append(f"font-size:{int(size)}px")
+            else:
+                style_bits.append(f"font-size:{esc(str(size))}")
+        if weight != "":
+            style_bits.append(f"font-weight:{esc(str(weight))}")
+        if line != "":
+            style_bits.append(f"line-height:{esc(str(line))}")
+        sample = {
+            "h1": "Branch title",
+            "h2": "Section head",
+            "body": "Body copy sits on the reading measure.",
+            "lede": "A short lede under the title.",
+        }.get(role, role)
+        meta_bits = [esc(role)]
+        if size != "":
+            meta_bits.append(f"size {esc(str(size))}")
+        if weight != "":
+            meta_bits.append(f"weight {esc(str(weight))}")
+        if line != "":
+            meta_bits.append(f"line {esc(str(line))}")
+        type_rows.append(
+            f"""
+          <div class="plate-type-row">
+            <p class="plate-type-meta mono">{" · ".join(meta_bits)}</p>
+            <p class="plate-type-sample" style="{';'.join(style_bits)}">{esc(sample)}</p>
+          </div>"""
+        )
+
+    scale = ty.get("scale") or []
+    scale_html = "".join(
+        f'<span class="plate-chip mono">--t-{i}: {int(px)}px</span>'
+        for i, px in enumerate(scale, start=1)
+    )
+
+    space = tokens.get("space") or []
+    space_bars = "".join(
+        f"""
+          <div class="plate-space-row">
+            <span class="mono">--s-{i}</span>
+            <span class="plate-space-bar" style="width:{int(px)}px"></span>
+            <span class="mono">{int(px)}px</span>
+          </div>"""
+        for i, px in enumerate(space, start=1)
+    )
+
+    radii = tokens.get("radius") or []
+    radius_html = "".join(
+        f"""
+          <div class="plate-radius-chip" style="border-radius:{int(px)}px">
+            <span class="mono">--r-{i}</span>
+            <span>{int(px)}px</span>
+          </div>"""
+        for i, px in enumerate(radii, start=1)
+    )
+
+    states = tokens.get("states") or {}
+    state_rows = []
+    for name, props in states.items():
+        if isinstance(props, dict):
+            detail = ", ".join(f"{k} {v}" for k, v in props.items())
+        else:
+            detail = str(props)
+        state_rows.append(
+            f"<tr><td><code>{esc(name)}</code></td><td class=\"mono\">{esc(detail)}</td></tr>"
+        )
+
+    durs = motion.get("durations") or []
+    dur_txt = ", ".join(f"{int(d)}ms" for d in durs) if durs else "—"
+    easing = motion.get("easing") or "—"
+    reduced = motion.get("reduced") or "—"
+    bps = tokens.get("breakpoints") or []
+    bp_txt = ", ".join(str(int(b)) for b in bps) if bps else "—"
+
+    face_bits = []
+    for f in faces:
+        face_bits.append(
+            f'<li><strong>{esc(f.get("family") or "?")}</strong> · {esc(f.get("role") or "")} · '
+            f'{esc(f.get("licence") or "")} · fallback {esc(f.get("alternate") or "sans-serif")}</li>'
+        )
+
+    # Specimen concept from pages/specimen.json (components + band), not a full site build.
+    sections = specimen.get("sections") or []
+    specimen_blocks = []
+    for sec in sections:
+        text = sec.get("text") or {}
+        variant = sec.get("variant") or ""
+        band_cls = " plate-band" if variant == "band" else ""
+        bits = []
+        if text.get("h1"):
+            bits.append(f'<h3 class="plate-spec-h1">{esc(text["h1"])}</h3>')
+        if text.get("h2"):
+            bits.append(f'<h4 class="plate-spec-h2">{esc(text["h2"])}</h4>')
+        if text.get("body"):
+            bits.append(f'<p>{esc(text["body"])}</p>')
+        for link in text.get("link") or []:
+            label, _, href = str(link).partition(" | ")
+            href = href.strip() or "#"
+            bits.append(
+                f'<p class="plate-links"><a class="plate-link" href="{esc(href)}">{esc(label.strip())}</a>'
+                f'<span class="plate-link-state" data-state="hover">hover</span>'
+                f'<span class="plate-link-state" data-state="focus">focus</span></p>'
+            )
+        items = text.get("list") or []
+        if items:
+            lis = "".join(f"<li>{esc(item)}</li>" for item in items)
+            bits.append(f'<ul class="plate-list">{lis}</ul>')
+        if sec.get("images"):
+            bits.append(
+                '<figure class="plate-figure" aria-label="Image slot">'
+                '<div class="plate-figure-frame">figure · hero slot</div>'
+                "<figcaption class=\"mono\">images[] from specimen.json</figcaption>"
+                "</figure>"
+            )
+        specimen_blocks.append(
+            f'<div class="plate-spec-block{band_cls}" id="plate-{esc(sec.get("id") or "")}">'
+            f'{"".join(bits)}</div>'
+        )
+
+    meta_title = (specimen.get("meta") or {}).get("title") or f"Specimen: {site}"
+    meta_desc = (specimen.get("meta") or {}).get("description") or ""
+
+    body = f"""
+      <header>
+        <p class="eyebrow">S7 living style guide</p>
+        <h2>Specimen plate</h2>
+        <p class="lede">What the systems stage publishes: tokens as a readable plate, then every component state on one page. Built from <code>fixtures/sample/tokens.json</code> and <code>pages/specimen.json</code> — the same shape as a project’s <code>out/site/specimen.html</code>, kept static inside the explorer.</p>
+      </header>
+
+      <p class="hint">Fixture project: <strong>{esc(site)}</strong>. Plate title: {esc(meta_title)}. {esc(meta_desc)}</p>
+
+      <div class="plate" style="{plate_vars}">
+        <header class="plate-mast">
+          <p class="plate-kicker mono">fixtures/sample</p>
+          <h3 class="plate-title">{esc(site)}</h3>
+          <p class="plate-sub">Design-system plate · colour, type, space, states, then specimen components</p>
+        </header>
+
+        <section class="plate-section" id="colour" aria-labelledby="colour-h">
+          <h4 id="colour-h">Colour roles</h4>
+          <p class="hint">CSS custom properties as <code>var(--c-ROLE)</code> after <code>build.py</code> (ROLE is the token key).</p>
+          <div class="plate-swatches">
+            {"".join(swatches)}
+          </div>
+        </section>
+
+        <section class="plate-section" id="type" aria-labelledby="type-h">
+          <h4 id="type-h">Typography</h4>
+          <ul class="plate-faces">
+            {"".join(face_bits) or "<li>No faces in tokens.</li>"}
+          </ul>
+          <div class="plate-chips">{scale_html}</div>
+          <div class="plate-type">
+            {"".join(type_rows)}
+          </div>
+        </section>
+
+        <section class="plate-section" id="space" aria-labelledby="space-h">
+          <h4 id="space-h">Space and radius</h4>
+          <div class="plate-space">
+            {space_bars}
+          </div>
+          <div class="plate-radii">
+            {radius_html}
+          </div>
+        </section>
+
+        <section class="plate-section" id="states" aria-labelledby="states-h">
+          <h4 id="states-h">States, motion, breakpoints</h4>
+          <div class="table-wrap">
+            <table class="spec">
+              <thead><tr><th>State</th><th>Token</th></tr></thead>
+              <tbody>
+                {"".join(state_rows) or '<tr><td colspan="2">No states in tokens.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+          <dl class="plate-dl">
+            <div><dt>Durations</dt><dd class="mono">{esc(dur_txt)}</dd></div>
+            <div><dt>Easing</dt><dd class="mono">{esc(str(easing))}</dd></div>
+            <div><dt>Reduced motion</dt><dd>{esc(str(reduced))}</dd></div>
+            <div><dt>Breakpoints</dt><dd class="mono">{esc(bp_txt)}px</dd></div>
+          </dl>
+          <p class="demo-label">link states (token-driven)</p>
+          <div class="plate-state-demo">
+            <a class="plate-link" href="#components">Default link</a>
+            <a class="plate-link is-hover" href="#components" tabindex="-1">Hover · underline {esc(str((states.get("hover") or {}).get("underline", "—")))}</a>
+            <a class="plate-link is-focus" href="#components">Focus · ring {esc(str((states.get("focus") or {}).get("ring", "—")))}</a>
+          </div>
+        </section>
+
+        <section class="plate-section" id="components" aria-labelledby="components-h">
+          <h4 id="components-h">Specimen components</h4>
+          <p class="hint">From <code>pages/specimen.json</code>: each component once, in its states — the page <code>pass.py --system</code> checks.</p>
+          <div class="plate-specimen">
+            {"".join(specimen_blocks)}
+          </div>
+        </section>
+      </div>
+"""
+    return shell("Specimen plate", "/specimen.html", body)
 
 
 def page_primitives() -> str:
@@ -553,6 +833,9 @@ def build() -> None:
         die(f"missing {CAT}")
     if not PRIM.is_file():
         die(f"missing {PRIM}")
+    for path in (FIX_TOKENS, FIX_BRIEF, FIX_SPECIMEN):
+        if not path.is_file():
+            die(f"missing {path}")
     CSS.mkdir(parents=True, exist_ok=True)
     JS.mkdir(parents=True, exist_ok=True)
     if not SRC_CSS.is_file():
@@ -574,12 +857,15 @@ def build() -> None:
 
     sections = parse_library(LIB.read_text(encoding="utf-8"))
     catalogue = json.loads(CAT.read_text(encoding="utf-8"))
-    tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
+    tokens = json.loads(FIX_TOKENS.read_text(encoding="utf-8"))
+    brief = json.loads(FIX_BRIEF.read_text(encoding="utf-8"))
+    specimen = json.loads(FIX_SPECIMEN.read_text(encoding="utf-8"))
     consent = json.loads(CONSENT_JSON.read_text(encoding="utf-8"))
 
     pages = {
         "index.html": page_index(),
         "primitives.html": page_primitives(),
+        "specimen.html": page_specimen(tokens, brief, specimen),
         "tokens.html": page_tokens(tokens),
         "consent.html": page_consent(consent),
         "library.html": page_library(sections),
@@ -591,7 +877,8 @@ def build() -> None:
         (EXP / name).write_text(content, encoding="utf-8")
     print(
         f"explorer: wrote {len(pages)} pages · {len(sections)} library sections · "
-        f"{sum(1 for k, v in catalogue.items() if k != '_about' and isinstance(v, list))} catalogue lists"
+        f"{sum(1 for k, v in catalogue.items() if k != '_about' and isinstance(v, list))} catalogue lists · "
+        f"specimen plate from fixtures/sample"
     )
 
 

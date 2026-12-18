@@ -1,10 +1,11 @@
 # Kit explorer
 
-Static catalog of never-ending design kit pieces: layout primitives, the starter
+Static catalog of never-ending design kit pieces: layout primitives, a sample
+S7 specimen / design-system plate (from `fixtures/sample/`), the starter
 technique library, catalogue seeds, stages/agents and tools.
 
-Regenerate from sources (always before commit when `library.md` or
-`catalogue.json` change):
+Regenerate from sources (always before commit when `library.md`,
+`catalogue.json`, or the sample fixture tokens/specimen change):
 
 ```bash
 python3 engine/tools/explorer.py --build
@@ -12,4 +13,5 @@ studio explore
 ```
 
 Project living style guides still build per project at S7
-(`out/site/specimen.html`). This explorer is for the kit itself.
+(`out/site/specimen.html`). The explorer’s specimen plate is a static demo of
+that shape, using the sample fixture — not a substitute for a project build.
