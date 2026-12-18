@@ -120,8 +120,8 @@ html{-webkit-text-size-adjust:100%}
 .k-body :where(p,li,dd,figcaption,blockquote){text-wrap:pretty;text-align:left}
 .k-body :where(h1,h2,h3,h4){text-wrap:balance}
 .k-body :where(h1,h2,h3,h4,p,li,dd,dt,a,figcaption,blockquote,label,button){overflow-wrap:anywhere}
-.k-skip{position:absolute;left:-9999px;top:auto}
-.k-skip:focus{left:16px;top:16px;z-index:10;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--c-paper,Canvas);color:var(--c-ink,CanvasText)}
+.k-skip{position:absolute;left:-9999px;top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--c-paper,Canvas);color:var(--c-ink,CanvasText)}
+.k-skip:focus{left:16px;top:16px;z-index:10}
 :focus-visible{outline:3px solid var(--c-focus,currentColor);outline-offset:3px}
 .k-header,.k-footer{padding:var(--s-3,24px) var(--s-4,32px)}
 .k-navlist,.k-footlinks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--s-4,32px)}

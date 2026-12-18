@@ -784,11 +784,11 @@
 .k-stat__label { margin: 0; font-size: 0.85rem; color: var(--kc-ink-2); }
 
 .k-skip {
-  position: absolute; left: -9999px; top: auto;
+  position: absolute; left: -9999px; top: auto; display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 16px; background: var(--kc-paper); color: var(--kc-ink);
 }
 .k-skip:focus {
-  left: 16px; top: 16px; z-index: 10; display: inline-flex; align-items: center;
-  min-height: 44px; padding: 0 16px; background: var(--kc-paper); color: var(--kc-ink);
+  left: 16px; top: 16px; z-index: 10;
   outline: 3px solid var(--kc-focus);
 }
 
