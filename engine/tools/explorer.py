@@ -36,12 +36,14 @@ TOKENS = FIX_TOKENS
 CONSENT_JSON = ROOT / "primitives" / "consent.json"
 CONSENT_CSS = ROOT / "primitives" / "consent.css"
 CONSENT_JS = ROOT / "primitives" / "consent.js"
+WCAG22 = ROOT / "ref" / "compliance" / "wcag22.json"
 # Source chrome lives beside generated HTML; copied on each build.
 SRC_CSS = EXP / "css" / "explorer.css"
 SRC_JS = EXP / "js" / "explorer.js"
 
 NAV = [
     ("/", "Overview"),
+    ("/controls.html", "Controls"),
     ("/primitives.html", "Primitives"),
     ("/specimen.html", "Specimen plate"),
     ("/tokens.html", "Fixture tokens"),
@@ -107,7 +109,7 @@ def shell(title: str, current: str, body: str, extra_head: str = "") -> str:
       <nav aria-label="Explorer">
           {nav}
       </nav>
-      <p class="meta">Static catalog of kit pieces. The specimen plate shows the sample fixture’s S7 living style guide shape; live projects still build their own under <code>out/site/specimen.html</code>.</p>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>. Specimens still build per project at S7.</p>
     </aside>
     <main class="main">
 {body}
@@ -175,9 +177,10 @@ def page_index() -> str:
       <header>
         <p class="eyebrow">Kit surface</p>
         <h2>Browse the kit like a living catalog</h2>
-        <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: layout primitives, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
+        <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: kit controls (including WCAG AA/AAA), layout primitives, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
       </header>
       <div class="tile-grid">
+        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Customize kit output targets — start with WCAG 2.2 AA vs AAA. Projects write <code>brief.json</code> <code>wcag</code>.</span></a>
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
         <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Fixture tokens and component states — the shape of S7’s living style guide, from <code>fixtures/sample/</code>.</span></a>
         <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>
@@ -540,6 +543,65 @@ def page_primitives() -> str:
     return shell("Primitives", "/primitives.html", body)
 
 
+def page_controls(wcag_doc: dict) -> str:
+    criteria = wcag_doc.get("criteria") or []
+    rows = []
+    for row in criteria:
+        if not isinstance(row, (list, tuple)) or len(row) < 3:
+            continue
+        cid, name, level, kit = row[0], row[1], row[2], row[3] if len(row) > 3 else ""
+        level_u = str(level).upper()
+        rows.append(
+            f'<tr data-filter-row="{esc(cid)} {esc(name)} {esc(level_u)} {esc(kit)}" data-wcag-level="{esc(level_u)}">'
+            f'<td class="mono">{esc(cid)}</td><td>{esc(name)}</td>'
+            f'<td><span class="level-pill level-{esc(level_u)}">{esc(level_u)}</span></td>'
+            f'<td class="hint">{esc(kit) if kit else "—"}</td></tr>'
+        )
+    about = wcag_doc.get("_about") or ""
+    body = f"""
+      <header>
+        <p class="eyebrow">Kit settings</p>
+        <h2>Controls</h2>
+        <p class="lede">Customize how the kit measures and builds. Accessibility level is the first control: projects set <code>"wcag": "AA"</code> or <code>"AAA"</code> in <code>brief.json</code> (default AAA). <code>pass.py</code> and <code>comply.py</code> read that field. More studio controls (markets, budgets, lean mode) will land here next.</p>
+      </header>
+
+      <section class="section" id="wcag">
+        <h3>WCAG 2.2 target</h3>
+        <p class="hint">This toggle is a studio preview: it filters the criteria table and remembers your preference. A real project still needs the matching <code>wcag</code> value in its brief (S0) so craft checks enforce it.</p>
+        <div class="control-bar" role="group" aria-label="WCAG level">
+          <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="false">AA</button>
+          <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="true">AAA</button>
+          <p class="control-status mono" data-wcag-status>Target: AAA (kit default)</p>
+        </div>
+        <div class="callout">
+          <p><strong>AA</strong> — contrast minimum (1.4.3), resize, reflow, non-text contrast, text spacing, focus visible, multiple ways…</p>
+          <p><strong>AAA</strong> — adds enhanced contrast (1.4.6), visual presentation, reading level duties, stricter keyboard and timing criteria, and every AA row. The kit’s default.</p>
+          <p class="mono">brief.json → "wcag": "AAA"</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>Success criteria <span class="pill-count" data-wcag-count>{len(criteria)}</span></h3>
+        <p class="hint">{esc(about)}</p>
+        <div class="toolbar">
+          <label class="mono" for="q">Filter</label>
+          <input id="q" type="search" data-filter placeholder="1.4.6, contrast, axe…" autocomplete="off">
+        </div>
+        <p class="hint" data-filter-empty hidden>No criteria match.</p>
+        <div class="table-wrap">
+          <table class="spec" id="wcag-table">
+            <thead><tr><th>Id</th><th>Name</th><th>Level</th><th>Kit evidence</th></tr></thead>
+            <tbody>
+              {''.join(rows)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+"""
+    extra = '<script src="/js/controls.js" defer></script>'
+    return shell("Controls", "/controls.html", body, extra_head=extra)
+
+
 def page_tokens(tokens: dict) -> str:
     colors = tokens.get("color") or {}
     swatches = []
@@ -833,7 +895,7 @@ def build() -> None:
         die(f"missing {CAT}")
     if not PRIM.is_file():
         die(f"missing {PRIM}")
-    for path in (FIX_TOKENS, FIX_BRIEF, FIX_SPECIMEN):
+    for path in (FIX_TOKENS, FIX_BRIEF, FIX_SPECIMEN, WCAG22):
         if not path.is_file():
             die(f"missing {path}")
     CSS.mkdir(parents=True, exist_ok=True)
@@ -842,6 +904,9 @@ def build() -> None:
         die(f"missing {SRC_CSS}")
     if not SRC_JS.is_file():
         die(f"missing {SRC_JS}")
+    controls_js = JS / "controls.js"
+    if not controls_js.is_file():
+        die(f"missing {controls_js}")
     for path, label in (
         (TOKENS, "fixture tokens"),
         (CONSENT_JSON, "consent.json"),
@@ -861,9 +926,11 @@ def build() -> None:
     brief = json.loads(FIX_BRIEF.read_text(encoding="utf-8"))
     specimen = json.loads(FIX_SPECIMEN.read_text(encoding="utf-8"))
     consent = json.loads(CONSENT_JSON.read_text(encoding="utf-8"))
+    wcag_doc = json.loads(WCAG22.read_text(encoding="utf-8"))
 
     pages = {
         "index.html": page_index(),
+        "controls.html": page_controls(wcag_doc),
         "primitives.html": page_primitives(),
         "specimen.html": page_specimen(tokens, brief, specimen),
         "tokens.html": page_tokens(tokens),

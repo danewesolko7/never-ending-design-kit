@@ -780,6 +780,79 @@ table.spec tr.is-hidden {
   --c-focus: var(--accent);
 }
 
+.control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+  margin: 0 0 var(--s-3);
+}
+
+.control-btn {
+  font: inherit;
+  min-block-size: 44px;
+  min-inline-size: 4.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.25rem;
+  background: var(--panel-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.control-btn.is-active,
+.control-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f3f5f7;
+}
+
+.control-status {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.callout {
+  padding: var(--s-3);
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+
+.callout p {
+  margin: 0 0 0.65rem;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.level-pill {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.level-pill.level-A {
+  color: var(--ink-soft);
+}
+
+.level-pill.level-AA {
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel-2));
+}
+
+.level-pill.level-AAA {
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 22%, var(--panel-2));
+  border-color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

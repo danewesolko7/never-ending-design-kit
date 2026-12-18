@@ -15,6 +15,7 @@
       <h1>Explorer</h1>
       <nav aria-label="Explorer">
           <a class="nav" href="/" aria-current="page">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
           <a class="nav" href="/primitives.html">Primitives</a>
           <a class="nav" href="/specimen.html">Specimen plate</a>
           <a class="nav" href="/tokens.html">Fixture tokens</a>
@@ -24,16 +25,17 @@
           <a class="nav" href="/pipeline.html">Stages &amp; agents</a>
           <a class="nav" href="/tools.html">Tools</a>
       </nav>
-      <p class="meta">Static catalog of kit pieces. The specimen plate shows the sample fixture’s S7 living style guide shape; live projects still build their own under <code>out/site/specimen.html</code>.</p>
+      <p class="meta">Kit catalog + controls. Set WCAG AA/AAA on Controls; projects store it as brief.json <code>wcag</code>. Specimens still build per project at S7.</p>
     </aside>
     <main class="main">
 
       <header>
         <p class="eyebrow">Kit surface</p>
         <h2>Browse the kit like a living catalog</h2>
-        <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: layout primitives, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
+        <p class="lede">A Carbon- or Storybook-shaped explorer, built as static HTML inside the engine: kit controls (including WCAG AA/AAA), layout primitives, a sample S7 specimen plate, the starter technique library, catalogue seeds, stage agents and tools. No React shell.</p>
       </header>
       <div class="tile-grid">
+        <a class="tile" href="/controls.html"><strong>Controls</strong><span>Customize kit output targets — start with WCAG 2.2 AA vs AAA. Projects write <code>brief.json</code> <code>wcag</code>.</span></a>
         <a class="tile" href="/primitives.html"><strong>Primitives</strong><span>Live stack, grid, cover, frame and switcher demos from <code>engine/primitives/</code>.</span></a>
         <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Fixture tokens and component states — the shape of S7’s living style guide, from <code>fixtures/sample/</code>.</span></a>
         <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>

@@ -30,9 +30,9 @@ for f in studio.json taste.md taste-checks.md library.md registry/fingerprints.j
 [ -f "$H/studio/taste-checks.md" ] && { n=$(wc -w < "$H/studio/taste-checks.md"); [ "$n" -le 150 ] || say LONG "studio/taste-checks.md is $n words (cap 150)"; }
 [ -d fixtures/sample ] || say MISSING fixtures/sample
 for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-agents.md deps/package-lock.json \
-         explorer/index.html explorer/primitives.html explorer/specimen.html explorer/library.html \
-         explorer/tokens.html explorer/consent.html explorer/css/explorer.css explorer/css/primitives.css \
-         explorer/js/explorer.js ../commands/explore.md; do
+         explorer/index.html explorer/controls.html explorer/primitives.html explorer/specimen.html \
+         explorer/library.html explorer/tokens.html explorer/consent.html explorer/css/explorer.css \
+         explorer/css/primitives.css explorer/js/explorer.js explorer/js/controls.js ../commands/explore.md; do
   [ -f "$f" ] || say MISSING "$f"; done
 python3 tools/explorer.py --build >/dev/null 2>&1 || say BROKEN "tools/explorer.py --build"
 for c in new next decide status sweep retro explore; do [ -f "../commands/$c.md" ] || say MISSING "commands/$c.md"; done

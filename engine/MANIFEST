@@ -14,6 +14,8 @@ policy.py comply.py comply.js tells.py designmd.py explorer.py
   pages; studio explore serves them. No React/Storybook shell.
 2026-12-18 (CD): explorer expands: fixture tokens page, interactive consent banner demo, /design-studio-kit:explore
   command; CSS/JS under /css and /js with root-absolute URLs for hosting.
+2026-12-18 (CD): explorer Controls page — WCAG 2.2 AA/AAA target toggle (preview + brief.json contract), criteria
+  table from wcag22.json filtered by level; foundation for further kit customization UI.
 2026-11-19 (CD): the kit begins. Engine (stage prompts P0 and S0-S10, rules, ref with the starter technique library,
   primitives, tools, pinned deps, adapters, fixtures), the empty studio overlay (studio.example/), and the Claude Code
   plugin (agents per role and an inspiration scout, /studio commands, gate hooks, bin/studio). Inspiration: the
