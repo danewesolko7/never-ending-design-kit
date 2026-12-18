@@ -1,5 +1,5 @@
 {
-  "_about": "Carbon-depth + common interface catalog. Explorer IA: atoms \u2192 molecules \u2192 organisms. components.css ships via build.py. Alias entries hidden from layer pages.",
+  "_about": "Atomic design catalog for the civic kit, plus common interface patterns. Explorer IA: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. components.css ships via build.py. Alias entries hidden from layer pages.",
   "layers": [
     "atom",
     "molecule",
@@ -7,7 +7,7 @@
     "template",
     "page"
   ],
-  "carbon_core_targets": [
+  "coverage_targets": [
     "AI label",
     "Accordion",
     "Breadcrumb",
@@ -75,7 +75,6 @@
         "demo": "atoms/button.html"
       },
       "order": 1,
-      "carbon": "Button",
       "group": "actions",
       "group_label": "Actions"
     },
@@ -99,7 +98,6 @@
         "demo": "atoms/link.html"
       },
       "order": 2,
-      "carbon": "Link",
       "group": "actions",
       "group_label": "Actions"
     },
@@ -108,7 +106,7 @@
       "name": "Tag",
       "layer": "atom",
       "status": "stable",
-      "summary": "Labels for categories and filters (Carbon Tag).",
+      "summary": "Labels for categories and filters.",
       "tags": [
         "status",
         "filter"
@@ -123,7 +121,6 @@
         "demo": "atoms/tag.html"
       },
       "order": 3,
-      "carbon": "Tag",
       "group": "status",
       "group_label": "Status & labels"
     },
@@ -167,7 +164,6 @@
         "demo": "atoms/ai-label.html"
       },
       "order": 5,
-      "carbon": "AI label",
       "group": "status",
       "group_label": "Status & labels"
     },
@@ -231,7 +227,6 @@
         "demo": "atoms/list.html"
       },
       "order": 8,
-      "carbon": "List",
       "group": "content",
       "group_label": "Content"
     },
@@ -254,7 +249,6 @@
         "demo": "atoms/code-snippet.html"
       },
       "order": 9,
-      "carbon": "Code snippet",
       "group": "content",
       "group_label": "Content"
     },
@@ -276,7 +270,6 @@
         "demo": "atoms/loading.html"
       },
       "order": 10,
-      "carbon": "Loading",
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -298,7 +291,6 @@
         "demo": "atoms/inline-loading.html"
       },
       "order": 11,
-      "carbon": "Inline loading",
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -383,7 +375,6 @@
         "demo": "atoms/text-input.html"
       },
       "order": 15,
-      "carbon": "Text input",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -405,7 +396,6 @@
         "demo": "atoms/textarea.html"
       },
       "order": 16,
-      "carbon": "Text input",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -427,7 +417,6 @@
         "demo": "atoms/number-input.html"
       },
       "order": 17,
-      "carbon": "Number input",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -449,7 +438,6 @@
         "demo": "atoms/checkbox.html"
       },
       "order": 18,
-      "carbon": "Checkbox",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -471,7 +459,6 @@
         "demo": "atoms/radio.html"
       },
       "order": 19,
-      "carbon": "Radio button",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -494,7 +481,6 @@
         "demo": "atoms/toggle.html"
       },
       "order": 20,
-      "carbon": "Toggle",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -516,7 +502,6 @@
         "demo": "atoms/select.html"
       },
       "order": 21,
-      "carbon": "Select",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -537,7 +522,6 @@
         "demo": "atoms/slider.html"
       },
       "order": 22,
-      "carbon": "Slider",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -558,7 +542,6 @@
         "demo": "atoms/date-picker.html"
       },
       "order": 23,
-      "carbon": "Date picker",
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -580,7 +563,6 @@
         "demo": "molecules/dropdown.html"
       },
       "order": 24,
-      "carbon": "Dropdown",
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -602,7 +584,6 @@
         "demo": "molecules/multiselect.html"
       },
       "order": 25,
-      "carbon": "Multiselect",
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -624,7 +605,6 @@
         "demo": "molecules/file-uploader.html"
       },
       "order": 26,
-      "carbon": "File uploader",
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -653,7 +633,7 @@
       "name": "Search",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Search field with submit (Carbon Search).",
+      "summary": "Search field with submit.",
       "tags": [
         "form",
         "navigation"
@@ -666,7 +646,6 @@
         "demo": "molecules/search.html"
       },
       "order": 28,
-      "carbon": "Search",
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -688,7 +667,6 @@
         "demo": "molecules/search-field.html"
       },
       "order": 29,
-      "carbon": "Search",
       "group": "form-patterns",
       "group_label": "Form patterns",
       "alias_of": "search"
@@ -710,7 +688,6 @@
         "demo": "molecules/button-group.html"
       },
       "order": 30,
-      "carbon": "Menu buttons",
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -751,7 +728,6 @@
         "demo": "organisms/form.html"
       },
       "order": 32,
-      "carbon": "Form",
       "group": "forms",
       "group_label": "Forms"
     },
@@ -775,7 +751,6 @@
         "demo": "molecules/notification.html"
       },
       "order": 33,
-      "carbon": "Notification",
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -796,7 +771,6 @@
         "demo": "atoms/tooltip.html"
       },
       "order": 34,
-      "carbon": "Tooltip",
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -818,7 +792,6 @@
         "demo": "molecules/toggletip.html"
       },
       "order": 35,
-      "carbon": "Toggletip",
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -841,7 +814,6 @@
         "demo": "molecules/popover.html"
       },
       "order": 36,
-      "carbon": "Popover",
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -864,7 +836,6 @@
         "demo": "organisms/modal.html"
       },
       "order": 37,
-      "carbon": "Modal",
       "group": "overlays",
       "group_label": "Overlays"
     },
@@ -885,7 +856,6 @@
         "demo": "atoms/progress-bar.html"
       },
       "order": 38,
-      "carbon": "Progress bar",
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -909,7 +879,6 @@
         "demo": "molecules/progress-indicator.html"
       },
       "order": 39,
-      "carbon": "Progress indicator",
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -930,7 +899,6 @@
         "demo": "molecules/breadcrumb.html"
       },
       "order": 40,
-      "carbon": "Breadcrumb",
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -951,7 +919,6 @@
         "demo": "molecules/tabs.html"
       },
       "order": 41,
-      "carbon": "Tabs",
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -972,7 +939,6 @@
         "demo": "molecules/content-switcher.html"
       },
       "order": 42,
-      "carbon": "Content switcher",
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -994,7 +960,6 @@
         "demo": "molecules/accordion.html"
       },
       "order": 43,
-      "carbon": "Accordion",
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -1017,7 +982,6 @@
         "demo": "molecules/pagination.html"
       },
       "order": 44,
-      "carbon": "Pagination",
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -1040,7 +1004,6 @@
         "demo": "molecules/overflow-menu.html"
       },
       "order": 45,
-      "carbon": "Menu buttons",
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -1062,7 +1025,6 @@
         "demo": "molecules/menu.html"
       },
       "order": 46,
-      "carbon": "Menu",
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -1085,7 +1047,6 @@
         "demo": "molecules/tile.html"
       },
       "order": 47,
-      "carbon": "Tile",
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -1107,7 +1068,6 @@
         "demo": "molecules/contained-list.html"
       },
       "order": 48,
-      "carbon": "Contained list",
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -1129,7 +1089,6 @@
         "demo": "molecules/structured-list.html"
       },
       "order": 49,
-      "carbon": "Structured list",
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -1152,7 +1111,6 @@
         "demo": "organisms/data-table.html"
       },
       "order": 50,
-      "carbon": "Data table",
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -1175,7 +1133,6 @@
         "demo": "molecules/tree-view.html"
       },
       "order": 51,
-      "carbon": "Tree view",
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -1226,7 +1183,7 @@
       "name": "UI shell header",
       "layer": "organism",
       "status": "stable",
-      "summary": "Product header bar (Carbon UI shell).",
+      "summary": "Product header bar.",
       "tags": [
         "chrome",
         "shell"
@@ -1239,7 +1196,6 @@
         "demo": "organisms/ui-shell-header.html"
       },
       "order": 54,
-      "carbon": "UI shell header",
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1261,7 +1217,6 @@
         "demo": "organisms/ui-shell-left-panel.html"
       },
       "order": 55,
-      "carbon": "UI shell left panel",
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1283,7 +1238,6 @@
         "demo": "organisms/ui-shell-right-panel.html"
       },
       "order": 56,
-      "carbon": "UI shell right panel",
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1305,7 +1259,6 @@
         "demo": "organisms/ui-shell.html"
       },
       "order": 57,
-      "carbon": "UI shell header",
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1349,7 +1302,6 @@
       ],
       "group": "form-controls",
       "group_label": "Form controls",
-      "carbon": "Text input",
       "files": {
         "css": "components.css",
         "demo": "atoms/password-input.html"
@@ -1371,7 +1323,6 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "carbon": "Menu buttons",
       "files": {
         "css": "components.css",
         "demo": "molecules/combo-button.html"
@@ -1407,7 +1358,7 @@
       "name": "Toast",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Transient toast messages with dismiss (Carbon notification toast).",
+      "summary": "Transient toast messages with dismiss.",
       "tags": [
         "feedback"
       ],
@@ -1422,8 +1373,7 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/toast.html"
-      },
-      "carbon": "Notification"
+      }
     },
     {
       "id": "empty-state",
@@ -1484,7 +1434,6 @@
       "group": "form-patterns",
       "group_label": "Form patterns",
       "order": 65,
-      "carbon": "Search",
       "files": {
         "css": "components.css",
         "demo": "molecules/search-clearable.html"
@@ -1787,8 +1736,7 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/autocomplete.html"
-      },
-      "carbon": "Dropdown"
+      }
     },
     {
       "id": "selectable-tile",
@@ -1810,8 +1758,7 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/selectable-tile.html"
-      },
-      "carbon": "Tile"
+      }
     },
     {
       "id": "toolbar",
@@ -1996,8 +1943,7 @@
       "files": {
         "css": "components.css",
         "demo": "molecules/range-slider.html"
-      },
-      "carbon": "Slider"
+      }
     },
     {
       "id": "table-of-contents",
@@ -2123,8 +2069,7 @@
       "files": {
         "css": "components.css",
         "demo": "organisms/alert-dialog.html"
-      },
-      "carbon": "Modal"
+      }
     },
     {
       "id": "inline-error",
@@ -2182,7 +2127,6 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "carbon": "Date picker",
       "order": 98,
       "files": {
         "css": "components.css",
@@ -2330,7 +2274,6 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "carbon": "Date picker",
       "order": 105,
       "files": {
         "css": "components.css",
@@ -2352,7 +2295,6 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "carbon": "Date picker",
       "order": 106,
       "files": {
         "css": "components.css",
@@ -2375,7 +2317,6 @@
       ],
       "group": "disclosure",
       "group_label": "Disclosure",
-      "carbon": "Menu",
       "order": 107,
       "files": {
         "css": "components.css",

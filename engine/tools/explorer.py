@@ -271,7 +271,6 @@ def component_card(c: dict) -> str:
     summary = c.get("summary") or ""
     tags = ", ".join(c.get("tags") or [])
     states = ", ".join(c.get("states") or [])
-    carbon = c.get("carbon") or ""
     group = c.get("group") or ""
     group_label = c.get("group_label") or group
     files = c.get("files") or {}
@@ -298,7 +297,7 @@ def component_card(c: dict) -> str:
             f'    <p class="eyebrow">{esc(layer)} · {esc(group_label or "—")} · <span class="mono">{esc(status)}</span></p>',
             f'    <h4>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h4>',
             f'    <p class="hint">{esc(summary)}{more}</p>',
-            f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}{(" · Carbon: " + esc(carbon)) if carbon else ""}</p>',
+            f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}</p>',
             "  </header>",
             '  <p class="demo-label">demo</p>',
             f'  <div class="demo k-comp-root">{demo_html}</div>',
@@ -406,7 +405,7 @@ def page_components(catalog: dict) -> str:
         <p class="eyebrow">Information architecture</p>
         <h1>Components</h1>
         <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout primitives stay in the kit engine (not on this rail). UI follows your Controls tokens when a session theme is applied.</p>
-        <p class="hint mono">Coverage: {len(catalog.get("carbon_core_targets") or [])} Carbon core targets · {len(primary)} entries ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
+        <p class="hint mono">Catalog coverage: {len(catalog.get("coverage_targets") or [])} kit targets · {len(primary)} entries ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
       </header>
       <div class="tile-grid ia-layers">
         {"".join(cards)}
