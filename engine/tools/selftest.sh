@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Engine tests at no credit cost: every tool against the 3-page fixture with golden files, on a throwaway copy.
+# Engine tests at no credit cost: every tool against the sample fixture with golden files, on a throwaway copy.
 # One PASS or FAIL line per step, grouped by build phase; exit 1 if any step fails. Run before saving any kit change.
 K="$(cd "$(dirname "$0")/.." && pwd)"; KR="$(cd "$K/.." && pwd)"
 T="$(mktemp -d)"; W="$T/kit"; fails=0; trap 'rm -rf "$T"' EXIT
