@@ -14,7 +14,7 @@ import base64, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kitlib import J, R, ST, die, write_atomic
 
-KIT_PARTS = ('engine/', 'studio.example/', '.claude-plugin/', 'agents/', 'commands/', 'skills/', 'hooks/', 'bin/',
+KIT_PARTS = ('engine/', 'studio.example/', 'agents/', 'bin/',
              'README.md', 'NOTICE', 'LICENSE', 'LICENSE-CONTENT', '.gitignore', 'SECURITY.md', 'CONTRIBUTING.md',
              'CODE_OF_CONDUCT.md')
 ENGINE_SKIP = ('engine/out/', 'engine/tools/node_modules', 'engine/deps/node_modules')

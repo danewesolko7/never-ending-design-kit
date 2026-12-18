@@ -4,7 +4,7 @@ The kit is a clean starting point that every build copies and never changes. A c
 future project, so each one goes through the same path.
 
 ## Making a change
-1. Set `KIT_DEV=1` (hooks refuse engine edits otherwise) and work on a branch.
+1. Set `KIT_DEV=1` (`hook.py` refuses engine edits otherwise) and work on a branch.
 2. Make the change in the narrowest place that solves it: a check before a constraint, a constraint before a step.
 3. Run `bash engine/tools/setup.sh` once, then `bash engine/tools/selftest.sh`. Every step must pass. CI runs the
    self-test on macOS and Linux, and a supply-chain job (dependency audits and an SBOM).

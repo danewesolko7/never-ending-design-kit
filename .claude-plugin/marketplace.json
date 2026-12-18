@@ -1,8 +1,0 @@
-{
-  "name": "never-ending-design-kit",
-  "description": "Optional host packaging for the never-ending design kit (product path is kit explorer + bin/studio).",
-  "owner": { "name": "Dane Wesolko" },
-  "plugins": [
-    { "name": "design-studio-kit", "source": "./", "description": "Optional agent-host packaging; prefer bin/studio and the kit explorer." }
-  ]
-}
