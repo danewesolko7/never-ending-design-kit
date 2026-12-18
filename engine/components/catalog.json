@@ -1,5 +1,5 @@
 {
-  "_about": "Atomic design catalog for the civic kit, plus common interface patterns. Explorer IA: atoms \u2192 molecules \u2192 organisms. components.css ships via build.py. Alias entries hidden from layer pages.",
+  "_about": "Atomic design catalog for the civic kit, plus common interface patterns. Explorer IA: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. components.css ships via build.py. Alias entries hidden from layer pages.",
   "layers": [
     "atom",
     "molecule",
