@@ -7,6 +7,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py
 
 [changes]
+2026-12-18 (CD): kit explorer specimen plate. Explorer page built from fixtures/sample tokens.json and
+  pages/specimen.json — colour, type, space, states and component specimen as a static S7 living style guide demo.
 2026-12-18 (CD): kit explorer. Static HTML catalog under engine/explorer/ (primitives demos, searchable
   technique library from library.md, catalogue seeds, stages/agents, tools). tools/explorer.py builds
   pages; studio explore serves them. No React/Storybook shell.

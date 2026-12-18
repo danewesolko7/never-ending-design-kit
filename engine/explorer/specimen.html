@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Specimen plate · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+  
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <h1>Explorer</h1>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/primitives.html">Primitives</a>
+          <a class="nav" href="/specimen.html" aria-current="page">Specimen plate</a>
+          <a class="nav" href="/library.html">Technique library</a>
+          <a class="nav" href="/catalogue.html">Catalogue seeds</a>
+          <a class="nav" href="/pipeline.html">Stages &amp; agents</a>
+          <a class="nav" href="/tools.html">Tools</a>
+      </nav>
+      <p class="meta">Static catalog of kit pieces. The specimen plate shows the sample fixture’s S7 living style guide shape; live projects still build their own under <code>out/site/specimen.html</code>.</p>
+    </aside>
+    <main class="main">
+
+      <header>
+        <p class="eyebrow">S7 living style guide</p>
+        <h2>Specimen plate</h2>
+        <p class="lede">What the systems stage publishes: tokens as a readable plate, then every component state on one page. Built from <code>fixtures/sample/tokens.json</code> and <code>pages/specimen.json</code> — the same shape as a project’s <code>out/site/specimen.html</code>, kept static inside the explorer.</p>
+      </header>
+
+      <p class="hint">Fixture project: <strong>Larch Street Library</strong>. Plate title: Specimen: Larch Street Library components. Every component in every state, for the system gate.</p>
+
+      <div class="plate" style="--c-paper:#ffffff;--c-ink:#16191d;--c-ink-2:#454b52;--c-tint:#eef1ee;--c-accent:#1f4d3a;--c-focus:#16191d;--f-body:'Public Sans','Arial',sans-serif;--t-1:14px;--t-2:19px;--t-3:24px;--t-4:32px;--t-5:48px;--t-6:72px;--s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;--s-5:48px;--s-6:96px;--r-1:0px;--r-2:4px;--state-hover-underline:3px;--state-focus-ring:3px;--state-active-shift:1px;--state-disabled-opacity:0.5;--state-error-ring:3px;--dur-1:150ms;--dur-2:300ms;--ease:cubic-bezier(.2,.7,.2,1)">
+        <header class="plate-mast">
+          <p class="plate-kicker mono">fixtures/sample</p>
+          <h3 class="plate-title">Larch Street Library</h3>
+          <p class="plate-sub">Design-system plate · colour, type, space, states, then specimen components</p>
+        </header>
+
+        <section class="plate-section" id="colour" aria-labelledby="colour-h">
+          <h4 id="colour-h">Colour roles</h4>
+          <p class="hint">CSS custom properties as <code>var(--c-ROLE)</code> after <code>build.py</code> (ROLE is the token key).</p>
+          <div class="plate-swatches">
+            
+          <div class="plate-swatch" style="background:#ffffff;color:#16191d">
+            <span class="plate-swatch-role">paper</span>
+            <span class="plate-swatch-hex mono">#ffffff</span>
+          </div>
+          <div class="plate-swatch" style="background:#16191d;color:#ffffff">
+            <span class="plate-swatch-role">ink</span>
+            <span class="plate-swatch-hex mono">#16191d</span>
+          </div>
+          <div class="plate-swatch" style="background:#454b52;color:#ffffff">
+            <span class="plate-swatch-role">ink-2</span>
+            <span class="plate-swatch-hex mono">#454b52</span>
+          </div>
+          <div class="plate-swatch" style="background:#eef1ee;color:#16191d">
+            <span class="plate-swatch-role">tint</span>
+            <span class="plate-swatch-hex mono">#eef1ee</span>
+          </div>
+          <div class="plate-swatch" style="background:#1f4d3a;color:#ffffff">
+            <span class="plate-swatch-role">accent</span>
+            <span class="plate-swatch-hex mono">#1f4d3a</span>
+          </div>
+          <div class="plate-swatch" style="background:#16191d;color:#ffffff">
+            <span class="plate-swatch-role">focus</span>
+            <span class="plate-swatch-hex mono">#16191d</span>
+          </div>
+          </div>
+        </section>
+
+        <section class="plate-section" id="type" aria-labelledby="type-h">
+          <h4 id="type-h">Typography</h4>
+          <ul class="plate-faces">
+            <li><strong>Public Sans</strong> · body · OFL-1.1 · fallback Arial</li>
+          </ul>
+          <div class="plate-chips"><span class="plate-chip mono">--t-1: 14px</span><span class="plate-chip mono">--t-2: 19px</span><span class="plate-chip mono">--t-3: 24px</span><span class="plate-chip mono">--t-4: 32px</span><span class="plate-chip mono">--t-5: 48px</span><span class="plate-chip mono">--t-6: 72px</span></div>
+          <div class="plate-type">
+            
+          <div class="plate-type-row">
+            <p class="plate-type-meta mono">h1 · size clamp(40px,7vw,64px) · weight 700 · line 1.05</p>
+            <p class="plate-type-sample" style="font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1.05">Branch title</p>
+          </div>
+          <div class="plate-type-row">
+            <p class="plate-type-meta mono">h2 · size clamp(30px,5vw,48px) · weight 700 · line 1.1</p>
+            <p class="plate-type-sample" style="font-size:clamp(30px,5vw,48px);font-weight:700;line-height:1.1">Section head</p>
+          </div>
+          <div class="plate-type-row">
+            <p class="plate-type-meta mono">body · size 19 · line 1.55</p>
+            <p class="plate-type-sample" style="font-size:19px;line-height:1.55">Body copy sits on the reading measure.</p>
+          </div>
+          <div class="plate-type-row">
+            <p class="plate-type-meta mono">lede · size 24 · line 1.45</p>
+            <p class="plate-type-sample" style="font-size:24px;line-height:1.45">A short lede under the title.</p>
+          </div>
+          </div>
+        </section>
+
+        <section class="plate-section" id="space" aria-labelledby="space-h">
+          <h4 id="space-h">Space and radius</h4>
+          <div class="plate-space">
+            
+          <div class="plate-space-row">
+            <span class="mono">--s-1</span>
+            <span class="plate-space-bar" style="width:8px"></span>
+            <span class="mono">8px</span>
+          </div>
+          <div class="plate-space-row">
+            <span class="mono">--s-2</span>
+            <span class="plate-space-bar" style="width:16px"></span>
+            <span class="mono">16px</span>
+          </div>
+          <div class="plate-space-row">
+            <span class="mono">--s-3</span>
+            <span class="plate-space-bar" style="width:24px"></span>
+            <span class="mono">24px</span>
+          </div>
+          <div class="plate-space-row">
+            <span class="mono">--s-4</span>
+            <span class="plate-space-bar" style="width:32px"></span>
+            <span class="mono">32px</span>
+          </div>
+          <div class="plate-space-row">
+            <span class="mono">--s-5</span>
+            <span class="plate-space-bar" style="width:48px"></span>
+            <span class="mono">48px</span>
+          </div>
+          <div class="plate-space-row">
+            <span class="mono">--s-6</span>
+            <span class="plate-space-bar" style="width:96px"></span>
+            <span class="mono">96px</span>
+          </div>
+          </div>
+          <div class="plate-radii">
+            
+          <div class="plate-radius-chip" style="border-radius:0px">
+            <span class="mono">--r-1</span>
+            <span>0px</span>
+          </div>
+          <div class="plate-radius-chip" style="border-radius:4px">
+            <span class="mono">--r-2</span>
+            <span>4px</span>
+          </div>
+          </div>
+        </section>
+
+        <section class="plate-section" id="states" aria-labelledby="states-h">
+          <h4 id="states-h">States, motion, breakpoints</h4>
+          <div class="table-wrap">
+            <table class="spec">
+              <thead><tr><th>State</th><th>Token</th></tr></thead>
+              <tbody>
+                <tr><td><code>hover</code></td><td class="mono">underline 3px</td></tr><tr><td><code>focus</code></td><td class="mono">ring 3px</td></tr><tr><td><code>active</code></td><td class="mono">shift 1px</td></tr><tr><td><code>disabled</code></td><td class="mono">opacity 0.5</td></tr><tr><td><code>error</code></td><td class="mono">ring 3px</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="plate-dl">
+            <div><dt>Durations</dt><dd class="mono">150ms, 300ms</dd></div>
+            <div><dt>Easing</dt><dd class="mono">cubic-bezier(.2,.7,.2,1)</dd></div>
+            <div><dt>Reduced motion</dt><dd>none: instant state changes</dd></div>
+            <div><dt>Breakpoints</dt><dd class="mono">390, 768, 1440px</dd></div>
+          </dl>
+          <p class="demo-label">link states (token-driven)</p>
+          <div class="plate-state-demo">
+            <a class="plate-link" href="#components">Default link</a>
+            <a class="plate-link is-hover" href="#components" tabindex="-1">Hover · underline 3px</a>
+            <a class="plate-link is-focus" href="#components">Focus · ring 3px</a>
+          </div>
+        </section>
+
+        <section class="plate-section" id="components" aria-labelledby="components-h">
+          <h4 id="components-h">Specimen components</h4>
+          <p class="hint">From <code>pages/specimen.json</code>: each component once, in its states — the page <code>pass.py --system</code> checks.</p>
+          <div class="plate-specimen">
+            <div class="plate-spec-block" id="plate-s1"><h3 class="plate-spec-h1">Components</h3><p>Each component appears here once in each of its states.</p><p class="plate-links"><a class="plate-link" href="#s1">A link in its default state</a><span class="plate-link-state" data-state="hover">hover</span><span class="plate-link-state" data-state="focus">focus</span></p></div><div class="plate-spec-block plate-band" id="plate-s2"><h4 class="plate-spec-h2">Lists and figures</h4><ul class="plate-list"><li>A list item in a band</li><li>A second list item</li></ul><figure class="plate-figure" aria-label="Image slot"><div class="plate-figure-frame">figure · hero slot</div><figcaption class="mono">images[] from specimen.json</figcaption></figure></div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>
