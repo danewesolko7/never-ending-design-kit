@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build and optionally serve the kit explorer: a static catalog of primitives,
-the technique library, catalogue seeds, stages and tools.
+jurisdictions, the technique library, catalogue seeds, stages and tools.
 
 Usage:
   python3 tools/explorer.py --build
@@ -37,6 +37,7 @@ CONSENT_JSON = ROOT / "primitives" / "consent.json"
 CONSENT_CSS = ROOT / "primitives" / "consent.css"
 CONSENT_JS = ROOT / "primitives" / "consent.js"
 WCAG22 = ROOT / "ref" / "compliance" / "wcag22.json"
+JURISDICTIONS = ROOT / "ref" / "compliance" / "jurisdictions.json"
 # Source chrome lives beside generated HTML; copied on each build.
 SRC_CSS = EXP / "css" / "explorer.css"
 SRC_JS = EXP / "js" / "explorer.js"
@@ -48,6 +49,7 @@ NAV = [
     ("/specimen.html", "Specimen plate"),
     ("/tokens.html", "Fixture tokens"),
     ("/consent.html", "Consent banner"),
+    ("/jurisdictions.html", "Jurisdictions"),
     ("/library.html", "Technique library"),
     ("/catalogue.html", "Catalogue seeds"),
     ("/pipeline.html", "Stages & agents"),
@@ -185,6 +187,7 @@ def page_index() -> str:
         <a class="tile" href="/specimen.html"><strong>Specimen plate</strong><span>Fixture tokens and component states — the shape of S7’s living style guide, from <code>fixtures/sample/</code>.</span></a>
         <a class="tile" href="/tokens.html"><strong>Fixture tokens</strong><span>Colour, type and space from the sample project’s <code>tokens.json</code> (what S7 locks in).</span></a>
         <a class="tile" href="/consent.html"><strong>Consent banner</strong><span>Interactive kit consent primitive: equal reject/accept, category choices.</span></a>
+        <a class="tile" href="/jurisdictions.html"><strong>Jurisdictions</strong><span>Markets, consent modes and laws from <code>ref/compliance/jurisdictions.json</code>.</span></a>
         <a class="tile" href="/library.html"><strong>Technique library</strong><span>Searchable rows from <code>ref/library.md</code>, rebuilt when you run the explorer.</span></a>
         <a class="tile" href="/catalogue.html"><strong>Catalogue seeds</strong><span>Page forms, grids, type classes and motions from <code>catalogue.json</code>.</span></a>
         <a class="tile" href="/pipeline.html"><strong>Stages &amp; agents</strong><span>S0–S10 map and which role agent runs each stage.</span></a>
@@ -732,6 +735,97 @@ def page_consent(copy: dict) -> str:
     return shell("Consent banner", "/consent.html", body, extra_head=extra)
 
 
+def page_jurisdictions(data: dict) -> str:
+    """Browse markets, consent modes and laws from jurisdictions.json."""
+    markets = data.get("jurisdictions") or {}
+    mode_counts: dict[str, int] = {}
+    rows = []
+    for code in sorted(markets.keys()):
+        meta = markets[code] or {}
+        if not isinstance(meta, dict):
+            continue
+        name = str(meta.get("name") or code)
+        parent = str(meta.get("parent") or "—")
+        consent = str(meta.get("consent") or "—")
+        mode_counts[consent] = mode_counts.get(consent, 0) + 1
+        laws = meta.get("laws") or []
+        if not isinstance(laws, list):
+            laws = [str(laws)]
+        law_items = "".join(f"<li>{esc(str(law))}</li>" for law in laws)
+        laws_html = f'<ul class="law-list">{law_items}</ul>' if laws else "—"
+        hay = " ".join(
+            [
+                code,
+                name,
+                parent,
+                consent,
+                " ".join(str(law) for law in laws),
+            ]
+        )
+        rows.append(
+            f"""
+            <tr data-filter-row="{esc(hay)}">
+              <td><code>{esc(code)}</code></td>
+              <td>{esc(name)}</td>
+              <td class="mono">{esc(parent)}</td>
+              <td><span class="consent-mode" data-mode="{esc(consent)}">{esc(consent)}</span></td>
+              <td>{laws_html}</td>
+            </tr>"""
+        )
+
+    mode_order = ["opt-in", "opt-out", "notice"]
+    mode_chips = []
+    for mode in mode_order + sorted(k for k in mode_counts if k not in mode_order):
+        if mode not in mode_counts:
+            continue
+        mode_chips.append(
+            f'<button type="button" class="filter-chip" data-filter-chip="{esc(mode)}">'
+            f'{esc(mode)} <span class="pill-count">{mode_counts[mode]}</span></button>'
+        )
+
+    about = data.get("_about", "")
+    about_bit = (
+        f'<p class="hint">{esc(str(about)[:220])}{"…" if len(str(about)) > 220 else ""}</p>'
+        if about
+        else ""
+    )
+    body = f"""
+      <header>
+        <p class="eyebrow">Compliance data</p>
+        <h2>Jurisdictions</h2>
+        <p class="lede">Markets, tracking consent modes and named laws from <code>engine/ref/compliance/jurisdictions.json</code>. Filter by code, market, parent, consent mode or statute. Read by <code>policy.py</code> and <code>comply.py</code> — design-level coverage, not legal advice.</p>
+      </header>
+      <p class="hint">Set WCAG 2.2 AA / AAA on the <a href="/controls.html">Controls</a> page (projects store it as <code>brief.json</code> <code>wcag</code>).</p>
+      {about_bit}
+      <div class="toolbar">
+        <label class="mono" for="q">Filter</label>
+        <input id="q" type="search" data-filter placeholder="Market, code, consent, law…" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="Consent modes">
+        <button type="button" class="filter-chip" data-filter-chip="">All <span class="pill-count">{len(rows)}</span></button>
+        {''.join(mode_chips)}
+      </div>
+      <p class="hint" data-filter-empty hidden>No markets match.</p>
+      <div class="table-wrap">
+        <table class="spec">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Market</th>
+              <th>Parent</th>
+              <th>Consent</th>
+              <th>Laws</th>
+            </tr>
+          </thead>
+          <tbody>
+            {''.join(rows) or '<tr><td colspan="5">No jurisdictions in the file.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+"""
+    return shell("Jurisdictions", "/jurisdictions.html", body)
+
+
 def page_library(sections: list[dict]) -> str:
     chips = []
     blocks = []
@@ -912,6 +1006,7 @@ def build() -> None:
         (CONSENT_JSON, "consent.json"),
         (CONSENT_CSS, "consent.css"),
         (CONSENT_JS, "consent.js"),
+        (JURISDICTIONS, "jurisdictions.json"),
     ):
         if not path.is_file():
             die(f"missing {path} ({label})")
@@ -927,6 +1022,7 @@ def build() -> None:
     specimen = json.loads(FIX_SPECIMEN.read_text(encoding="utf-8"))
     consent = json.loads(CONSENT_JSON.read_text(encoding="utf-8"))
     wcag_doc = json.loads(WCAG22.read_text(encoding="utf-8"))
+    jurisdictions = json.loads(JURISDICTIONS.read_text(encoding="utf-8"))
 
     pages = {
         "index.html": page_index(),
@@ -935,6 +1031,7 @@ def build() -> None:
         "specimen.html": page_specimen(tokens, brief, specimen),
         "tokens.html": page_tokens(tokens),
         "consent.html": page_consent(consent),
+        "jurisdictions.html": page_jurisdictions(jurisdictions),
         "library.html": page_library(sections),
         "catalogue.html": page_catalogue(catalogue),
         "pipeline.html": page_pipeline(),
@@ -942,10 +1039,11 @@ def build() -> None:
     }
     for name, content in pages.items():
         (EXP / name).write_text(content, encoding="utf-8")
+    market_n = len(jurisdictions.get("jurisdictions") or {})
     print(
         f"explorer: wrote {len(pages)} pages · {len(sections)} library sections · "
         f"{sum(1 for k, v in catalogue.items() if k != '_about' and isinstance(v, list))} catalogue lists · "
-        f"specimen plate from fixtures/sample"
+        f"{market_n} jurisdictions · specimen plate from fixtures/sample"
     )
 
 
