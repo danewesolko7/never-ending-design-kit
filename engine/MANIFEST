@@ -10,6 +10,10 @@ policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 [changes]
 2026-12-19 (CD): README matches the current explorer, catalog counts, and local
   run path, and drops the unpublished hosted-copy link.
+2026-12-19 (CD): Component menu layers start open, and layer, group, and component
+  names are visually distinct.
+2026-12-19 (CD): The Components overview is a landing page. The side menu remains
+  the list of every component.
 2026-12-19 (CD): Each Components page includes the full component menu, with the
   current component marked, so the list works without JavaScript.
 2026-12-19 (CD): Component pages load one shared menu, so the catalog can grow

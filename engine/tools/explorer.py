@@ -336,8 +336,7 @@ def components_subnav(current: str, catalog: dict) -> str:
     for layer in layers:
         lid = layer.get("id") or ""
         layer_label = layer.get("label") or lid
-        layer_open = any(c.get("id") == current_id and c.get("layer") == lid for c in primary)
-        bits.append(f'<details class="subnav-layer"{" open" if layer_open else ""}>')
+        bits.append('<details class="subnav-layer" open>')
         bits.append(f"<summary>{esc(layer_label)}</summary>")
         for gid in layer_groups.get(lid) or []:
             items = [
@@ -435,7 +434,7 @@ def component_card(c: dict) -> str:
 
 
 def page_components(catalog: dict) -> str:
-    """Atomic design hub: layers, groups, and counts."""
+    """Components landing page. The side menu is the catalog list."""
     comps = catalog.get("components") or []
     primary = [c for c in comps if not c.get("alias_of")]
     layers = (catalog.get("ia") or {}).get("layers") or []
@@ -446,96 +445,62 @@ def page_components(catalog: dict) -> str:
     cards = []
     for layer in layers:
         lid = layer.get("id") or ""
-        n = counts.get(lid)
-        n_html = f'<span class="pill-count">{n}</span>' if n is not None else ""
+        n = counts.get(lid, 0)
         cards.append(
-            f'<div class="tile"><strong>{esc(layer.get("label") or lid)}{n_html}</strong>'
-            f'<span>{esc(layer.get("summary") or "")}</span></div>'
+            f'<li><strong>{esc(layer.get("label") or lid)}</strong>'
+            f'<span class="pill-count">{n}</span>'
+            f'<span>{esc(layer.get("summary") or "")}</span></li>'
         )
-    # group index
-    groups = catalog.get("groups") or {}
-    layer_groups = catalog.get("layer_groups") or {}
-    group_rows = []
-    for layer_id, gids in layer_groups.items():
-        for gid in gids:
-            g = groups.get(gid) or {}
-            n = sum(1 for c in primary if c.get("group") == gid)
-            group_items = [
-                c for c in primary if c.get("layer") == layer_id and c.get("group") == gid
-            ]
-            group_items.sort(key=lambda c: (c.get("order") or 999, c.get("name") or ""))
-            href = component_href(group_items[0]["id"]) if group_items else "/components.html"
-            group_rows.append(
-                f'<tr data-filter-row="{esc(((g.get("label") or gid) + " " + layer_id + " " + (g.get("summary") or "")).lower())}">'
-                f'<td><a href="{esc(href)}">{esc(g.get("label") or gid)}</a></td>'
-                f'<td class="mono">{esc(layer_id)}</td>'
-                f'<td class="mono">{n}</td>'
-                f'<td class="hint">{esc(g.get("summary") or "")}</td></tr>'
-            )
-    by_id = {c.get("id"): c for c in comps}
-    component_rows = []
-    for c in sorted(comps, key=lambda item: ((item.get("name") or item.get("id") or "").lower(), item.get("id") or "")):
-        cid = c.get("id") or ""
-        name = c.get("name") or cid
-        layer = c.get("layer") or ""
-        alias = c.get("alias_of") or ""
-        target = by_id.get(alias) if alias else c
-        target_layer = (target or c).get("layer") or layer
-        target_id = alias or cid
-        href = component_href(target_id) if target_id else "/components.html"
-        label = f'{name} <span class="hint">alias of {esc(alias)}</span>' if alias else esc(name)
-        hay = f"{cid} {name} {layer} {c.get('group_label') or ''} {c.get('summary') or ''} {alias}".lower()
-        component_rows.append(
-            f'<tr data-filter-row="{esc(hay)}">'
-            f'<td><a href="{esc(href)}">{label}</a></td>'
-            f'<td class="mono">{esc(layer)}</td>'
-            f'<td class="hint">{esc(c.get("group_label") or "—")}</td>'
-            f'<td class="hint">{esc(c.get("summary") or "")}</td></tr>'
+    starts = (
+        ("button", "Button", "A primary action, with the other button styles beside it."),
+        ("form", "Form", "Fields, labels, and the actions that send a civic request."),
+        ("data-table", "Data table", "A working table for queues, records, and staff lists."),
+        ("civic-home-page", "Civic home", "A populated public home page built from the catalog."),
+    )
+    start_cards = []
+    known = {c.get("id") for c in primary}
+    for cid, label, summary in starts:
+        if cid not in known:
+            continue
+        start_cards.append(
+            f'<a class="landing-card" href="{esc(component_href(cid))}">'
+            f'<strong>{esc(label)}</strong><span>{esc(summary)}</span></a>'
         )
     body = f"""
       {components_breadcrumb([("/", "Explorer"), ("", "Components")])}
-      <header>
-        <p class="eyebrow">Information architecture</p>
-        <h1>Components</h1>
-        <p class="lede">Atomic design for civic sites: <strong>atoms → molecules → organisms → templates → pages</strong>. Templates and pages are city service frames. Layout primitives stay in the kit engine (not on this rail). UI follows your Controls tokens when a session theme is applied.</p>
-        <p class="hint mono">Catalog coverage: {len(catalog.get("coverage_targets") or [])} kit targets · {len(primary)} entries ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
-      </header>
-      <div class="tile-grid ia-layers">
-        {"".join(cards)}
-      </div>
-      <section class="section">
-        <h2 class="section-title">Groups and components</h2>
-        <p class="hint">Search a group or a component name, including lists, tables, and cards. Groups nest under each atomic layer.</p>
-        <div class="toolbar">
-          <label class="mono" for="ia-q">Filter catalog</label>
-          <input id="ia-q" type="search" data-filter placeholder="list, table, card…" autocomplete="off">
+      <section class="landing-hero landing-hero--solo" aria-labelledby="components-title">
+        <div class="landing-hero__copy">
+          <p class="landing-hero__kicker">Components</p>
+          <h1 id="components-title">From one control to a finished service.</h1>
+          <p class="landing-hero__support">The catalog runs from atoms to pages. Open any component from the side menu. That menu is the list of every piece in the kit.</p>
+          <p class="landing-hero__meta mono">{len(primary)} components · atoms through pages</p>
         </div>
-        <p class="hint" data-filter-empty hidden role="status">No groups or components match.</p>
-        <div class="table-wrap">
-          <table class="spec">
-            <caption class="k-vh">Component groups</caption>
-            <thead><tr><th>Group</th><th>Layer</th><th>Count</th><th>Role</th></tr></thead>
-            <tbody>
-              {"".join(group_rows)}
-            </tbody>
-          </table>
+      </section>
+      <section class="landing-section" aria-labelledby="layers-title">
+        <p class="eyebrow">Layers</p>
+        <h2 id="layers-title" class="section-title">Five layers, one catalog</h2>
+        <p class="hint">Layer names group the side menu. They do not open a page of every component on that layer.</p>
+        <ul class="layer-summary">
+          {"".join(cards)}
+        </ul>
+      </section>
+      <section class="landing-section" aria-labelledby="start-title">
+        <p class="eyebrow">Start with a page</p>
+        <h2 id="start-title" class="section-title">Open one component and keep going from the menu</h2>
+        <div class="landing-grid landing-grid--pairs">
+          {"".join(start_cards)}
         </div>
-        <div class="table-wrap">
-          <table class="spec">
-            <caption class="k-vh">Components</caption>
-            <thead><tr><th>Component</th><th>Layer</th><th>Group</th><th>Summary</th></tr></thead>
-            <tbody>
-              {"".join(component_rows)}
-            </tbody>
-          </table>
-        </div>
+      </section>
+      <section class="landing-close" aria-labelledby="menu-title">
+        <h2 id="menu-title">The side menu is the catalog</h2>
+        <p>Find a component stays with that menu while you scroll. Without JavaScript, the same menu still lists every component.</p>
       </section>
 """
     return shell(
         "Components",
         "/components.html",
         body,
-        extra_head=components_extra_head(),
+        extra_head='  <link rel="stylesheet" href="/css/components.css">\n',
         subnav=components_subnav("/components.html", catalog),
     )
 
