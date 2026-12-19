@@ -8892,31 +8892,31 @@
       {
         "id": "atom",
         "label": "Atoms",
-        "href": "/components-atoms.html",
+        "href": "/components.html",
         "summary": "Smallest UI units: tokens, actions, inputs, type, media, and feedback."
       },
       {
         "id": "molecule",
         "label": "Molecules",
-        "href": "/components-molecules.html",
+        "href": "/components.html",
         "summary": "Combinations of atoms: form patterns, navigation, lists, and messages."
       },
       {
         "id": "organism",
         "label": "Organisms",
-        "href": "/components-organisms.html",
+        "href": "/components.html",
         "summary": "Interface sections: forms, overlays, tables, cards, data, and chrome."
       },
       {
         "id": "template",
         "label": "Templates",
-        "href": "/components-templates.html",
+        "href": "/components.html",
         "summary": "Page frames for civic sites, service flows, and staff work."
       },
       {
         "id": "page",
         "label": "Pages",
-        "href": "/components-pages.html",
+        "href": "/components.html",
         "summary": "Populated civic, service, staff, and utility screens."
       }
     ],
@@ -8926,23 +8926,23 @@
         "label": "Overview"
       },
       {
-        "href": "/components-atoms.html",
+        "href": "/components.html",
         "label": "Atoms"
       },
       {
-        "href": "/components-molecules.html",
+        "href": "/components.html",
         "label": "Molecules"
       },
       {
-        "href": "/components-organisms.html",
+        "href": "/components.html",
         "label": "Organisms"
       },
       {
-        "href": "/components-templates.html",
+        "href": "/components.html",
         "label": "Templates"
       },
       {
-        "href": "/components-pages.html",
+        "href": "/components.html",
         "label": "Pages"
       }
     ],

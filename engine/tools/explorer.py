@@ -161,8 +161,8 @@ def page_index(catalog: dict | None = None) -> str:
           <label class="k-label" for="land-search">Find a service</label>
           <input class="k-input" id="land-search" type="search" placeholder="Permit, bill, or record">
           <div class="k-btn-group">
-            <a class="k-btn" href="/components-organisms.html#data-table">Open queue</a>
-            <a class="k-btn k-btn--secondary" href="/components-molecules.html#lists">View lists</a>
+            <a class="k-btn" href="/components/data-table.html">Open queue</a>
+            <a class="k-btn k-btn--secondary" href="/components/list.html">View lists</a>
           </div>
         </div>
       </section>
@@ -179,11 +179,11 @@ def page_index(catalog: dict | None = None) -> str:
         <p class="eyebrow">Foundations</p>
         <h2 id="foundations-title" class="section-title">The decisions every screen shares</h2>
         <div class="landing-grid landing-grid--five">
-          <a class="landing-card" href="/components-atoms.html#token-primary"><strong>Color</strong><span>Brand, text, surface, and status roles.</span></a>
-          <a class="landing-card" href="/components-atoms.html#token-font-family"><strong>Type</strong><span>Families, sizes, and line height.</span></a>
-          <a class="landing-card" href="/components-atoms.html#token-space"><strong>Space</strong><span>Spacing, grid, and container widths.</span></a>
-          <a class="landing-card" href="/components-atoms.html#button"><strong>Targets</strong><span>Controls sized for touch and keyboard focus.</span></a>
-          <a class="landing-card" href="/components-atoms.html#token-duration"><strong>Motion</strong><span>Durations and easing, with reduced motion respected.</span></a>
+          <a class="landing-card" href="/components/token-primary.html"><strong>Color</strong><span>Brand, text, surface, and status roles.</span></a>
+          <a class="landing-card" href="/components/token-font-family.html"><strong>Type</strong><span>Families, sizes, and line height.</span></a>
+          <a class="landing-card" href="/components/token-space.html"><strong>Space</strong><span>Spacing, grid, and container widths.</span></a>
+          <a class="landing-card" href="/components/button.html"><strong>Targets</strong><span>Controls sized for touch and keyboard focus.</span></a>
+          <a class="landing-card" href="/components/token-duration.html"><strong>Motion</strong><span>Durations and easing, with reduced motion respected.</span></a>
         </div>
       </section>
       <section class="landing-section" aria-labelledby="layers-title">
@@ -197,12 +197,12 @@ def page_index(catalog: dict | None = None) -> str:
         <p class="eyebrow">Collections</p>
         <h2 id="collections-title" class="section-title">Lists, tables, cards, and the rest of a working interface</h2>
         <div class="landing-grid">
-          <a class="landing-card" href="/components-molecules.html#lists"><strong>Lists</strong><span>Description, action, directory, and collection lists.</span></a>
-          <a class="landing-card" href="/components-organisms.html#tables"><strong>Tables</strong><span>Basic, striped, selectable, and tree tables.</span></a>
-          <a class="landing-card" href="/components-organisms.html#cards"><strong>Cards</strong><span>Cards, card lists, card grids, and galleries.</span></a>
-          <a class="landing-card" href="/components-molecules.html#form-patterns"><strong>Forms</strong><span>Fields, lookups, date and time, and file upload.</span></a>
-          <a class="landing-card" href="/components-organisms.html#overlays"><strong>Overlays</strong><span>Dialogs, drawers, sheets, and menus.</span></a>
-          <a class="landing-card" href="/components-organisms.html#chrome"><strong>Shell</strong><span>Headers, navigation, launchers, and footers.</span></a>
+          <a class="landing-card" href="/components/list.html"><strong>Lists</strong><span>Description, action, directory, and collection lists.</span></a>
+          <a class="landing-card" href="/components/data-table.html"><strong>Tables</strong><span>Basic, striped, selectable, and tree tables.</span></a>
+          <a class="landing-card" href="/components/card.html"><strong>Cards</strong><span>Cards, card lists, card grids, and galleries.</span></a>
+          <a class="landing-card" href="/components/form.html"><strong>Forms</strong><span>Fields, lookups, date and time, and file upload.</span></a>
+          <a class="landing-card" href="/components/modal.html"><strong>Overlays</strong><span>Dialogs, drawers, sheets, and menus.</span></a>
+          <a class="landing-card" href="/components/site-nav.html"><strong>Shell</strong><span>Headers, navigation, launchers, and footers.</span></a>
         </div>
       </section>
       <section class="landing-close" aria-labelledby="close-title">
@@ -332,17 +332,10 @@ def components_subnav(current: str, catalog: dict) -> str:
     bits.append(f'<a class="subnav__link" href="/components.html"{overview_cur}>Overview</a>')
     for layer in layers:
         lid = layer.get("id") or ""
-        layer_href = layer.get("href") or "/components.html"
         layer_label = layer.get("label") or lid
-        layer_open = current == layer_href or any(
-            c.get("id") == current_id and c.get("layer") == lid for c in primary
-        )
+        layer_open = any(c.get("id") == current_id and c.get("layer") == lid for c in primary)
         bits.append(f'<details class="subnav-layer"{" open" if layer_open else ""}>')
         bits.append(f"<summary>{esc(layer_label)}</summary>")
-        layer_cur = ' aria-current="page"' if current == layer_href else ""
-        bits.append(
-            f'<a class="subnav__link" href="{esc(layer_href)}"{layer_cur}>All {esc(layer_label.lower())}</a>'
-        )
         for gid in layer_groups.get(lid) or []:
             items = [
                 c
@@ -373,10 +366,12 @@ def components_breadcrumb(parts: list[tuple[str, str]]) -> str:
     """parts: list of (href|'', label). Last is current."""
     lis = []
     for i, (href, label) in enumerate(parts):
-        if i == len(parts) - 1 or not href:
+        if i == len(parts) - 1:
             lis.append(f'<li><span aria-current="page">{esc(label)}</span></li>')
-        else:
+        elif href:
             lis.append(f'<li><a href="{esc(href)}">{esc(label)}</a></li>')
+        else:
+            lis.append(f"<li><span>{esc(label)}</span></li>")
     return (
         '<nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb">'
         + "".join(lis)
@@ -436,56 +431,6 @@ def component_card(c: dict) -> str:
     )
 
 
-def components_by_layer(catalog: dict, layer: str) -> list[dict]:
-    comps = [
-        c
-        for c in (catalog.get("components") or [])
-        if c.get("layer") == layer and not c.get("alias_of")
-    ]
-    return sorted(comps, key=lambda c: (c.get("order") or 999, c.get("name") or ""))
-
-
-def render_grouped_components(catalog: dict, layer: str) -> str:
-    groups_meta = catalog.get("groups") or {}
-    order = (catalog.get("layer_groups") or {}).get(layer) or []
-    comps = components_by_layer(catalog, layer)
-    by_group: dict[str, list] = {}
-    for c in comps:
-        by_group.setdefault(c.get("group") or "_", []).append(c)
-    parts = []
-    for gid in order:
-        items = by_group.get(gid) or []
-        if not items:
-            continue
-        meta = groups_meta.get(gid) or {}
-        parts.append(f'<section class="section ia-group" id="{esc(gid)}">')
-        parts.append(f'<h3>{esc(meta.get("label") or gid)} <span class="pill-count">{len(items)}</span></h3>')
-        if meta.get("summary"):
-            parts.append(f'<p class="hint">{esc(meta["summary"])}</p>')
-        parts.append('<div class="comp-grid">')
-        parts.extend(component_card(c) for c in items)
-        parts.append("</div></section>")
-    # orphans
-    for gid, items in by_group.items():
-        if gid in order:
-            continue
-        parts.append(f'<section class="section ia-group" id="{esc(gid)}">')
-        parts.append(f'<h3>{esc(gid)} <span class="pill-count">{len(items)}</span></h3>')
-        parts.append('<div class="comp-grid">')
-        parts.extend(component_card(c) for c in items)
-        parts.append("</div></section>")
-    return "\n".join(parts)
-
-
-LAYER_PAGE_HREF = {
-    "atom": "/components-atoms.html",
-    "molecule": "/components-molecules.html",
-    "organism": "/components-organisms.html",
-    "template": "/components-templates.html",
-    "page": "/components-pages.html",
-}
-
-
 def page_components(catalog: dict) -> str:
     """Atomic design hub: layers, groups, and counts."""
     comps = catalog.get("components") or []
@@ -501,8 +446,8 @@ def page_components(catalog: dict) -> str:
         n = counts.get(lid)
         n_html = f'<span class="pill-count">{n}</span>' if n is not None else ""
         cards.append(
-            f'<a class="tile" href="{esc(layer.get("href") or "/components.html")}"><strong>{esc(layer.get("label") or lid)}{n_html}</strong>'
-            f'<span>{esc(layer.get("summary") or "")}</span></a>'
+            f'<div class="tile"><strong>{esc(layer.get("label") or lid)}{n_html}</strong>'
+            f'<span>{esc(layer.get("summary") or "")}</span></div>'
         )
     # group index
     groups = catalog.get("groups") or {}
@@ -512,10 +457,14 @@ def page_components(catalog: dict) -> str:
         for gid in gids:
             g = groups.get(gid) or {}
             n = sum(1 for c in primary if c.get("group") == gid)
-            href = LAYER_PAGE_HREF.get(layer_id, "/components.html")
+            group_items = [
+                c for c in primary if c.get("layer") == layer_id and c.get("group") == gid
+            ]
+            group_items.sort(key=lambda c: (c.get("order") or 999, c.get("name") or ""))
+            href = component_href(group_items[0]["id"]) if group_items else "/components.html"
             group_rows.append(
                 f'<tr data-filter-row="{esc(((g.get("label") or gid) + " " + layer_id + " " + (g.get("summary") or "")).lower())}">'
-                f'<td><a href="{esc(href)}#{esc(gid)}">{esc(g.get("label") or gid)}</a></td>'
+                f'<td><a href="{esc(href)}">{esc(g.get("label") or gid)}</a></td>'
                 f'<td class="mono">{esc(layer_id)}</td>'
                 f'<td class="mono">{n}</td>'
                 f'<td class="hint">{esc(g.get("summary") or "")}</td></tr>'
@@ -530,7 +479,7 @@ def page_components(catalog: dict) -> str:
         target = by_id.get(alias) if alias else c
         target_layer = (target or c).get("layer") or layer
         target_id = alias or cid
-        href = component_href(target_id) if target_id else LAYER_PAGE_HREF.get(target_layer, "/components.html")
+        href = component_href(target_id) if target_id else "/components.html"
         label = f'{name} <span class="hint">alias of {esc(alias)}</span>' if alias else esc(name)
         hay = f"{cid} {name} {layer} {c.get('group_label') or ''} {c.get('summary') or ''} {alias}".lower()
         component_rows.append(
@@ -570,7 +519,7 @@ def page_components(catalog: dict) -> str:
         </div>
         <div class="table-wrap">
           <table class="spec">
-            <caption class="k-vh">All components</caption>
+            <caption class="k-vh">Components</caption>
             <thead><tr><th>Component</th><th>Layer</th><th>Group</th><th>Summary</th></tr></thead>
             <tbody>
               {"".join(component_rows)}
@@ -588,37 +537,10 @@ def page_components(catalog: dict) -> str:
     )
 
 
-def page_components_layer(catalog: dict, layer: str, title: str, path: str, lede: str) -> str:
-    comps = components_by_layer(catalog, layer)
-    body = f"""
-      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", title)])}
-      <header>
-        <p class="eyebrow">Atomic design · {esc(layer)}</p>
-        <h1>{esc(title)}</h1>
-        <p class="lede">{lede}</p>
-        <p class="hint mono"><span data-comp-count>{len(comps)}</span> components on this layer</p>
-      </header>
-      <div class="toolbar">
-        <label class="mono" for="comp-q">Filter</label>
-        <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
-      </div>
-      <p class="hint" data-comp-empty hidden role="status">No components match.</p>
-      {render_grouped_components(catalog, layer)}
-"""
-    return shell(
-        title,
-        path,
-        body,
-        extra_head=components_extra_head(),
-        subnav=components_subnav(path, catalog),
-    )
-
-
 def page_component(catalog: dict, component: dict) -> str:
     cid = component.get("id") or ""
     name = component.get("name") or cid
     layer = component.get("layer") or ""
-    layer_href = LAYER_PAGE_HREF.get(layer, "/components.html")
     layer_label = next(
         (
             item.get("label") or layer
@@ -628,7 +550,7 @@ def page_component(catalog: dict, component: dict) -> str:
         layer,
     )
     body = f"""
-      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), (layer_href, layer_label), ("", name)])}
+      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), ("", layer_label), ("", name)])}
       <header>
         <p class="eyebrow">{esc(layer)} · {esc(component.get("group_label") or component.get("group") or "")}</p>
         <h1>{esc(name)}</h1>
@@ -645,54 +567,21 @@ def page_component(catalog: dict, component: dict) -> str:
     )
 
 
-def page_components_atoms(catalog: dict) -> str:
-    return page_components_layer(
-        catalog,
-        "atom",
-        "Atoms",
-        "/components-atoms.html",
-        "Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.",
-    )
-
-
-def page_components_molecules(catalog: dict) -> str:
-    return page_components_layer(
-        catalog,
-        "molecule",
-        "Molecules",
-        "/components-molecules.html",
-        "Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.",
-    )
-
-
-def page_components_organisms(catalog: dict) -> str:
-    return page_components_layer(
-        catalog,
-        "organism",
-        "Organisms",
-        "/components-organisms.html",
-        "Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.",
-    )
-
-
-def page_components_templates(catalog: dict) -> str:
-    return page_components_layer(
-        catalog,
-        "template",
-        "Templates",
-        "/components-templates.html",
-        "Page-level layouts that place organisms into structure — content is still placeholder.",
-    )
-
-
-def page_components_pages(catalog: dict) -> str:
-    return page_components_layer(
-        catalog,
-        "page",
-        "Pages",
-        "/components-pages.html",
-        "Specific instances of templates with representative content — what users actually open.",
-    )
+def page_layer_redirect(title: str) -> str:
+    """Old layer URLs no longer open an all-components view."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=/components.html">
+  <link rel="canonical" href="/components.html">
+  <title>{esc(title)} · Kit explorer</title>
+</head>
+<body>
+  <p><a href="/components.html">Components</a></p>
+</body>
+</html>
+"""
 
 
 def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
@@ -1166,11 +1055,11 @@ def build() -> None:
         "index.html": page_index(components_catalog),
         "controls.html": page_controls(wcag_doc, jurisdictions),
         "components.html": page_components(components_catalog),
-        "components-atoms.html": page_components_atoms(components_catalog),
-        "components-molecules.html": page_components_molecules(components_catalog),
-        "components-organisms.html": page_components_organisms(components_catalog),
-        "components-templates.html": page_components_templates(components_catalog),
-        "components-pages.html": page_components_pages(components_catalog),
+        "components-atoms.html": page_layer_redirect("Atoms"),
+        "components-molecules.html": page_layer_redirect("Molecules"),
+        "components-organisms.html": page_layer_redirect("Organisms"),
+        "components-templates.html": page_layer_redirect("Templates"),
+        "components-pages.html": page_layer_redirect("Pages"),
         "jurisdictions.html": page_jurisdictions(jurisdictions),
         # Consent demo kept for Components → chrome deep link (not on the rail).
         "consent.html": page_consent(consent),
