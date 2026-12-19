@@ -1491,7 +1491,7 @@
       "name": "Consent banner",
       "layer": "organism",
       "status": "stable",
-      "summary": "Tracking consent UI (kit primitive).",
+      "summary": "Asks a resident before the city site uses optional cookies.",
       "tags": [
         "compliance"
       ],
@@ -1510,7 +1510,7 @@
       "explorer": "/consent.html",
       "group": "chrome",
       "group_label": "Chrome & shell",
-      "use": "Use the consent banner when the site needs a choice about cookies or tracking. Link to the live consent demo for the interactive version.",
+      "use": "Use a consent banner when a resident must accept or reject optional cookies before the city site continues.",
       "keyboard": "Tab moves to each link. Enter follows it. The link text names the destination.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -4571,7 +4571,7 @@
       "name": "Privacy notice page",
       "layer": "page",
       "status": "stable",
-      "summary": "Privacy notice specimen required by kit policy.",
+      "summary": "Privacy notice that tells a resident who holds their data.",
       "tags": [
         "civic",
         "legal"
@@ -4586,7 +4586,7 @@
       "order": 12,
       "group": "utility-pages",
       "group_label": "Utility pages",
-      "use": "Use Privacy notice page when a resident or staff member needs this page: Privacy notice specimen required by kit policy. Start with the task they came to do.",
+      "use": "Use a privacy notice when a resident needs to know who holds their data and how to ask for a copy, a correction, or a deletion.",
       "keyboard": "The privacy notice page is read in document order. There is no separate control. The page starts with its main heading, and the current place stays marked.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -4595,7 +4595,7 @@
       "name": "Accessibility statement page",
       "layer": "page",
       "status": "stable",
-      "summary": "Accessibility statement specimen for public-sector sites.",
+      "summary": "Accessibility statement for a public-sector site.",
       "tags": [
         "civic",
         "legal"
@@ -4610,7 +4610,7 @@
       "order": 13,
       "group": "utility-pages",
       "group_label": "Utility pages",
-      "use": "Use Accessibility statement page when a resident or staff member needs this page: Accessibility statement specimen for public-sector sites. Start with the task they came to do.",
+      "use": "Use an accessibility statement when a resident needs to know the access target and how to ask for another format.",
       "keyboard": "The accessibility statement page is read in document order. There is no separate control. The page starts with its main heading, and the current place stays marked.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -4619,7 +4619,7 @@
       "name": "Cookies page",
       "layer": "page",
       "status": "stable",
-      "summary": "Cookie policy and settings specimen.",
+      "summary": "Cookie policy and settings for the city site.",
       "tags": [
         "civic",
         "legal"
@@ -4634,7 +4634,7 @@
       "order": 14,
       "group": "utility-pages",
       "group_label": "Utility pages",
-      "use": "Use Cookies page when a resident or staff member needs this page: Cookie policy and settings specimen. Start with the task they came to do.",
+      "use": "Use a cookies page when a resident needs to read which cookies the city site uses and change that choice.",
       "keyboard": "Tab moves to each button. Enter or Space activates it. The page starts with its main heading, and the current place stays marked.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced."
     },
@@ -5775,7 +5775,7 @@
       "name": "Hidden input",
       "layer": "atom",
       "status": "stable",
-      "summary": "Hidden form value shown for the catalog.",
+      "summary": "Hidden application id sent with a permit form.",
       "tags": [
         "inventory"
       ],
@@ -5789,7 +5789,7 @@
       "order": 21,
       "group": "form-controls",
       "group_label": "Form controls",
-      "use": "Use a hidden input for a value the form must send that the person does not edit, such as an application id. Show the stored value when staff need to check it.",
+      "use": "Use a hidden input when a permit form must send an application id that the resident does not edit.",
       "keyboard": "The stored application id is shown as text. The hidden field is not a separate stop in the page."
     },
     {
