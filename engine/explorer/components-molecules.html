@@ -118,7 +118,7 @@
     <p class="hint mono">states: empty, selected · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-file"><label class="k-label" for="file-up">Plans</label><div class="k-file__drop">Drop PDF plans here or browse</div><input id="file-up" type="file"><div class="k-file-row"><span>PDF</span><span>site-plan.pdf · 1.2 MB</span><button type="button" class="k-btn k-btn--ghost k-btn--sm">Delete</button></div><div class="k-progress" style="--k-progress:40%"><div class="k-progress__track"><div class="k-progress__bar"></div></div></div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-file"><label class="k-label" for="file-up">Plans</label><div class="k-file__drop">Drop PDF plans here or browse</div><label class="k-btn k-btn--secondary k-file__choose" for="file-up">Choose files</label><input class="k-vh" id="file-up" type="file"><p class="k-helper">No file chosen</p><div class="k-file-row"><span>PDF</span><span>site-plan.pdf · 1.2 MB</span><button type="button" class="k-btn k-btn--ghost">Delete</button></div><div class="k-progress" style="--k-progress:40%"><div class="k-progress__track"><div class="k-progress__bar"></div></div></div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="form-field form field molecule stable label + control + helper as one unit. form default form-patterns form patterns" id="form-field">
@@ -478,7 +478,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="il">Search</label><div class="k-icon-field"><span aria-hidden="true">⌕</span><input class="k-input" id="il"></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="il">Search</label><div class="k-icon-field k-icon-field--icon"><span class="k-icon-field__icon" aria-hidden="true">⌕</span><input class="k-input" id="il"></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="input-icon-right input with right icon molecule stable status icon after the input. inventory default form-patterns form patterns" id="input-icon-right">
@@ -489,7 +489,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="ir">Amount</label><div class="k-icon-field"><input class="k-input" id="ir"><span aria-hidden="true">✓</span></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="ir">Amount</label><div class="k-icon-field k-icon-field--icon k-icon-field--end"><input class="k-input" id="ir"><span class="k-icon-field__icon" aria-hidden="true">✓</span></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="attached-action attached action molecule stable input with attached button. inventory default form-patterns form patterns" id="attached-action">
@@ -742,7 +742,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><nav aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="#">Home</a></li><li>›</li><li><button type="button" class="k-btn k-btn--ghost k-btn--sm">…</button></li><li>›</li><li><span aria-current="page">Permit</span></li></ol></nav></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="#">Home</a></li><li><button type="button" class="k-btn k-btn--ghost">…</button></li><li><span aria-current="page">Permit</span></li></ol></nav></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="compact-pagination compact pagination molecule stable compact previous and next. inventory default navigation navigation" id="compact-pagination">
@@ -786,7 +786,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-btn-group" role="tablist" aria-label="View"><button type="button" class="k-btn k-btn--sm" aria-selected="true">Open</button><button type="button" class="k-btn k-btn--sm k-btn--secondary" aria-selected="false">Closed</button></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-btn-group" role="tablist" aria-label="View"><button type="button" class="k-btn" aria-selected="true">Open</button><button type="button" class="k-btn k-btn--secondary" aria-selected="false">Closed</button></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="vertical-nav-item vertical nav item molecule stable icon, label, and badge. inventory default navigation navigation" id="vertical-nav-item">
@@ -797,7 +797,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><a class="k-link" href="#"><span aria-hidden="true">▣</span> Permits <span class="k-badge-count">3</span></a></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><a class="k-nav-item" href="#"><span aria-hidden="true">▣</span> Permits <span class="k-badge-count">3</span></a></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="menu-item-rich menu item molecule stable menu item with icon and shortcut. inventory default navigation navigation" id="menu-item-rich">
@@ -808,7 +808,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><button type="button" class="k-btn k-btn--ghost">✎ Rename <kbd class="k-kbd">⌘R</kbd></button></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><button type="button" class="k-btn k-btn--ghost"><span aria-hidden="true">✎</span> Rename <kbd class="k-kbd">⌘R</kbd></button></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="user-menu-header user menu header molecule stable avatar, name, and email. inventory default navigation navigation" id="user-menu-header">
@@ -830,7 +830,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-share"><button type="button" class="k-btn k-btn--sm">Copy link</button><button type="button" class="k-btn k-btn--sm k-btn--secondary">Email</button></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-share"><button type="button" class="k-btn">Copy link</button><button type="button" class="k-btn k-btn--secondary">Email</button></div></div>
 </div>
 </article>
 </div></section>
@@ -1469,7 +1469,11 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-rating-break"><div>5★ <span class="k-progress" style="--k-progress:78%;display:inline-block;width:8rem"><span class="k-progress__track"><span class="k-progress__bar"></span></span></span> 78%</div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-rating-break">
+<div class="k-rating-break__row"><span>5★</span><div class="k-progress" style="--k-progress:78%"><div class="k-progress__track"><div class="k-progress__bar"></div></div></div><span>78%</span></div>
+<div class="k-rating-break__row"><span>4★</span><div class="k-progress" style="--k-progress:14%"><div class="k-progress__track"><div class="k-progress__bar"></div></div></div><span>14%</span></div>
+<div class="k-rating-break__row"><span>3★</span><div class="k-progress" style="--k-progress:8%"><div class="k-progress__track"><div class="k-progress__bar"></div></div></div><span>8%</span></div>
+</div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="audio-player audio player molecule stable mini audio player. inventory default data-molecules data display" id="audio-player">
@@ -1480,7 +1484,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-audio"><button type="button" class="k-btn k-btn--sm">Play</button><input type="range" min="0" max="100" value="20" aria-label="Progress"><span>0:20</span><button type="button" class="k-icon-btn" aria-label="Mute">Mute</button></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-audio"><button type="button" class="k-btn">Play</button><input type="range" min="0" max="100" value="20" aria-label="Progress"><span>0:20</span><button type="button" class="k-btn k-btn--secondary">Mute</button></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="video-thumb video thumbnail molecule stable thumbnail with play and duration. inventory default data-molecules data display" id="video-thumb">
@@ -1535,7 +1539,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-react"><button type="button" class="k-btn k-btn--sm">Like 12</button><button type="button" class="k-btn k-btn--sm k-btn--secondary">Comment 3</button><button type="button" class="k-btn k-btn--sm k-btn--secondary">Share</button></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-react"><button type="button" class="k-btn">Like 12</button><button type="button" class="k-btn k-btn--secondary">Comment 3</button><button type="button" class="k-btn k-btn--secondary">Share</button></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="verified-badge verified badge molecule stable verification badge. inventory default data-molecules data display" id="verified-badge">

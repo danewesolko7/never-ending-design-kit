@@ -293,7 +293,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><aside class="k-drawer" style="position:relative"><p class="k-heading k-heading--h4">Fees</p><p>Residential permit · $120.00</p><label class="k-label" for="cart-code">Assistance code</label><input class="k-input" id="cart-code"><p>Total $120.00</p><button type="button" class="k-btn">Checkout</button></aside></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-drawer-demo"><div class="k-drawer-backdrop" aria-hidden="true"></div><aside class="k-drawer" aria-label="Fees"><p class="k-heading k-heading--h4">Fees</p><p>Residential permit · $120.00</p><label class="k-label" for="cart-code">Assistance code</label><input class="k-input" id="cart-code"><p>Total $120.00</p><button type="button" class="k-btn">Checkout</button></aside></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="lightbox lightbox organism stable image gallery. inventory default overlays overlays" id="lightbox">
@@ -304,7 +304,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-lightbox"><div class="k-aspect" style="--k-aspect:16/9">Main image</div><div class="k-btn-group"><button type="button" class="k-btn k-btn--sm">Previous</button><button type="button" class="k-btn k-btn--sm">Next</button></div><div class="k-lightbox__strip"><span></span><span></span></div><p class="k-caption">Oak Street closure</p></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-lightbox"><div class="k-aspect" style="--k-aspect:16/9">Street closure photo</div><div class="k-btn-group"><button type="button" class="k-btn k-btn--secondary">Previous</button><button type="button" class="k-btn">Next</button></div><div class="k-lightbox__strip"><span></span><span></span><span></span></div><p class="k-caption">Oak Street closure</p></div></div>
 </div>
 </article>
 </div></section>
@@ -331,7 +331,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><table class="k-table"><tbody><tr><td><button type="button" aria-expanded="true">▾ Planning</button></td></tr><tr><td> Building permit</td></tr></tbody></table></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><table class="k-table"><tbody><tr><td><button type="button" aria-expanded="true">▾ Planning</button></td></tr><tr><td>Building permit</td></tr></tbody></table></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="card-table card list table organism stable table rows stacked as cards. inventory default data-organisms data" id="card-table">
@@ -353,7 +353,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><aside><div class="k-filter-bar"><span class="k-tag">Permits</span><button type="button" class="k-btn k-btn--ghost k-btn--sm">Clear all</button></div><details open><summary>Office</summary><label class="k-check"><input type="checkbox" checked> Planning</label></details><label class="k-label">Fee<input type="range" min="0" max="200" value="120"></label></aside></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><aside><div class="k-filter-bar"><span class="k-tag">Permits</span><button type="button" class="k-btn k-btn--ghost">Clear all</button></div><details open><summary>Office</summary><label class="k-check"><input type="checkbox" checked> Planning</label></details><label class="k-label" for="facet-fee">Fee</label><input id="facet-fee" type="range" min="0" max="200" value="120"></aside></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="kanban-column kanban column organism stable board column with cards. inventory default data-organisms data" id="kanban-column">
@@ -397,7 +397,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz"><figcaption>Requests</figcaption><svg class="k-chart-line" viewBox="0 0 200 80" role="img" aria-label="Requests rising"><polyline fill="none" stroke="currentColor" stroke-width="3" points="0,60 50,40 100,48 150,20 200,28"/></svg></figure></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz"><figcaption>Requests</figcaption><svg class="k-chart-line" viewBox="0 0 200 80" role="img" aria-label="Requests rising"><polyline fill="none" stroke="var(--kc-accent)" stroke-width="3" points="0,60 50,40 100,48 150,20 200,28"/></svg></figure></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="donut-chart donut chart organism stable donut breakdown. inventory default data-organisms data" id="donut-chart">
@@ -419,7 +419,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-heat" aria-label="Request volume"><span style="--v:20%"></span><span style="--v:40%"></span><span style="--v:70%"></span><span style="--v:30%"></span><span style="--v:90%"></span><span style="--v:50%"></span><span style="--v:10%"></span></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-heat-wrap"><p class="k-heading k-heading--h4">Request volume</p><div class="k-heat" role="img" aria-label="Request volume by day, Monday through Sunday"><span style="--v:20%"></span><span style="--v:40%"></span><span style="--v:70%"></span><span style="--v:30%"></span><span style="--v:90%"></span><span style="--v:50%"></span><span style="--v:10%"></span></div><p class="k-heat-legend"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></p><p class="k-caption">Lighter cells are quieter days. Darker cells are busier.</p></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="code-viewer code viewer organism stable code block with line numbers. inventory default data-organisms data" id="code-viewer">
@@ -443,7 +443,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-aspect" style="--k-aspect:4/3">Image</div><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Parking permit</h3><p class="k-num">$40.00</p><button type="button" class="k-btn k-btn--sm">Start</button></article></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-aspect" style="--k-aspect:4/3">Permit image</div><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Parking permit</h3><p class="k-num">$40.00</p><button type="button" class="k-btn">Start</button></article></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="cart-item cart item organism stable checkout line item. inventory default data-organisms data" id="cart-item">
@@ -498,7 +498,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-profile-card"><div class="k-aspect" style="--k-aspect:3/1">Banner</div><span class="k-avatar">JH</span><h3>Jordan Hale</h3><p>Permit clerk</p><button type="button" class="k-btn k-btn--sm">Message</button></article></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-profile-card"><div class="k-aspect" style="--k-aspect:3/1">Banner</div><span class="k-avatar">JH</span><h3>Jordan Hale</h3><p>Permit clerk</p><button type="button" class="k-btn">Message</button></article></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="video-card video card organism stable video card. inventory default data-organisms data" id="video-card">
@@ -764,7 +764,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><header class="k-shell__header"><a class="k-logo" href="#"><span class="k-logo__mark">CE</span> Staff</a><input class="k-input" type="search" aria-label="Search"><button type="button" class="k-btn k-btn--sm">Create</button><button type="button" class="k-icon-btn" aria-label="Notifications, 2 unread">2</button><span class="k-avatar">JH</span></header></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><header class="k-app-header"><a class="k-logo" href="#"><span class="k-logo__mark">CE</span> Staff</a><input class="k-input" type="search" aria-label="Search" placeholder="Search"><button type="button" class="k-btn">Create</button><button type="button" class="k-btn k-btn--secondary" aria-label="Notifications, 2 unread">Alerts 2</button><span class="k-avatar">JH</span></header></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="commerce-header commerce header organism stable promo bar, search, and cart trigger. inventory default chrome chrome &amp; shell" id="commerce-header">
@@ -808,7 +808,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-inbox"><nav aria-label="Icon rail"><a href="#">⌂</a><a href="#">▣</a></nav><nav aria-label="Section"><a href="#">Open requests</a><a href="#">Assigned</a></nav></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-dual-rail"><nav class="k-dual-rail__icons" aria-label="Icon rail"><a href="#" aria-current="page" aria-label="Home">⌂</a><a href="#" aria-label="Requests">▣</a></nav><nav class="k-dual-rail__nav" aria-label="Section"><a href="#" aria-current="page">Open requests</a><a href="#">Assigned</a></nav><div class="k-dual-rail__main"><p class="k-heading k-heading--h4">Open requests</p><p class="k-helper">12 permits waiting for review.</p></div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="mobile-menu mobile menu organism stable slide-out mobile navigation. inventory default chrome chrome &amp; shell" id="mobile-menu">
@@ -819,7 +819,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-drawer" style="position:relative"><p class="k-heading k-heading--h4">Menu</p><input class="k-input" type="search" aria-label="Search"><details><summary>Services</summary><a href="#">Permits</a></details><button type="button" class="k-btn">Report an issue</button></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-drawer-demo"><div class="k-drawer-backdrop" aria-hidden="true"></div><aside class="k-drawer k-drawer--left" aria-label="Menu"><p class="k-heading k-heading--h4">Menu</p><input class="k-input" type="search" aria-label="Search"><details open><summary>Services</summary><a class="k-nav-item" href="#">Permits</a></details><button type="button" class="k-btn">Report an issue</button></aside></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="notification-center notification center organism stable notification popover. inventory default chrome chrome &amp; shell" id="notification-center">

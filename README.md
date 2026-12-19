@@ -80,7 +80,7 @@ save/publish for optional agent hosts; the product path is explorer + CLI on you
 | `bin/studio tool <name> …` | run an engine tool (`pass`, `build`, `comply`, …) |
 | `bin/studio explore [--port N]` | open the kit explorer |
 
-Roles in `agents/` document stage work (research, direction, systems, production, …). Choice
+Roles in `agents/` document stage work (research, direction, systems, production, …) and the explorer visual designer. Choice
 stages (concepts at S3, directions at S4) produce options for the CD to pick. Stage prompts live
 under `engine/prompts/` (S0–S10). Gates (`gate.py`) and optional `hook.py` keep structure, tokens,
 and packaging in order when an agent host is attached; the CLI and explorer stand alone.

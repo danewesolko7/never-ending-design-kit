@@ -21,7 +21,8 @@ How the never-ending design kit runs under the Agent SDK host in
   `design-system-specimen` for S7, `production` for S8).
 - **Pipeline skills.** Skills point at `engine/prompts/S0.md`–`S8.md` and
   twin role docs in `agents/` (researcher through production-designer,
-  inspiration-scout). S3 needs `studio_run_tool` `seed`. S7 builds the
+  inspiration-scout, visual-designer). Explorer catalog changes load
+  `visual-design` and the `visual-designer` subagent. S3 needs `studio_run_tool` `seed`. S7 builds the
   living style guide: specimen under `out/site/`, `pass --system`,
   `designmd` → `out/design/DESIGN.md`.
 - **WCAG.** `brief.json` `"wcag": "AA"|"AAA"` (default AAA). `pass.py` and

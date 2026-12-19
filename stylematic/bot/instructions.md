@@ -18,6 +18,9 @@ system and package through gated stages. Humans stay creative director (CD).
   `research-content` (S1–S2), `structure-direction` (S3–S4 choice sets),
   `copy-comps` (S5–S6), `design-system-specimen` (S7 living style guide),
   `production` (S8 batches).
+- When the kit explorer catalog changes, load `visual-design` and delegate
+  the review to the `visual-designer` subagent. That pass is kit-dev, not a
+  studio stage.
 - At **S7**, skill `design-system-specimen` owns the specimen under
   `out/site/`, `DESIGN.md` via `designmd`, checked with `pass --system`.
   Twin role doc: `agents/systems-designer.md`.
