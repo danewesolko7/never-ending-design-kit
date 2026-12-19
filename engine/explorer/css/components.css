@@ -1619,3 +1619,68 @@
 }
 .k-scroll-region { max-height: 8rem; overflow: auto; padding: 0.75rem; border: 1px solid color-mix(in srgb, var(--kc-ink-2) 28%, transparent); border-radius: var(--kc-r2); background: var(--kc-paper); }
 .k-scroll-region p { margin: 0 0 0.75rem; }
+
+/* civic report charts */
+.k-flow-chart {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem;
+}
+.k-flow-chart__step {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 0.75rem;
+  align-items: baseline; margin: 0; padding: 0.55rem 0.7rem;
+  border: 1px solid var(--kc-ink); background: var(--kc-paper); color: var(--kc-ink);
+}
+.k-flow-chart__name { font-weight: 700; overflow-wrap: anywhere; }
+.k-flow-chart__count { font-weight: 700; overflow-wrap: anywhere; }
+.k-flow-chart__bars { display: grid; gap: 0.4rem; }
+.k-flow-chart__bar-row { min-height: 0.85rem; }
+.k-flow-chart__bar {
+  display: block; height: 0.85rem; width: var(--v); max-width: 100%;
+  background: var(--kc-accent); border: 1px solid var(--kc-ink);
+}
+.k-flow-chart__bar--b { background: repeating-linear-gradient(135deg, var(--kc-ink) 0 2px, var(--kc-tint) 2px 6px); }
+.k-flow-chart__bar--c { background: radial-gradient(circle, var(--kc-ink) 1px, var(--kc-tint) 1.5px) 0 0 / 6px 6px; }
+.k-ward-map {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-rows: minmax(5.5rem, auto) minmax(5.5rem, auto);
+  gap: 0.4rem; max-width: 100%;
+}
+.k-ward-map__area {
+  display: grid; align-content: center; justify-items: start; gap: 0.15rem;
+  min-width: 0; padding: 0.7rem 0.75rem;
+  border: 2px solid var(--kc-ink); color: var(--kc-ink); background: var(--kc-paper);
+}
+.k-ward-map__area--a { background: color-mix(in srgb, var(--kc-accent) 18%, var(--kc-paper)); }
+.k-ward-map__area--b { background: repeating-linear-gradient(135deg, var(--kc-ink) 0 2px, var(--kc-tint) 2px 6px); }
+.k-ward-map__area--c { background: radial-gradient(circle, var(--kc-ink) 1px, var(--kc-tint) 1.5px) 0 0 / 6px 6px; }
+.k-ward-map__area--d { border-style: double; border-width: 4px; background: var(--kc-tint); }
+.k-ward-map__name, .k-ward-map__count {
+  background: var(--kc-paper); color: var(--kc-ink); font-weight: 700;
+  padding: 0 0.25rem; overflow-wrap: anywhere;
+}
+.k-ward-map__count { font-size: 1.15rem; }
+.k-gantt-chart { display: grid; gap: 0.75rem; }
+.k-gantt-chart__scale, .k-gantt-chart__task, .k-gantt-chart__when { margin: 0; color: var(--kc-ink); overflow-wrap: anywhere; }
+.k-gantt-chart__task { font-weight: 700; }
+.k-gantt-chart__when { font-size: 0.9rem; }
+.k-gantt-chart__row { display: grid; gap: 0.25rem; min-width: 0; }
+.k-gantt-chart__track {
+  position: relative; height: 1.15rem; width: 100%;
+  border: 1px solid var(--kc-ink); background: var(--kc-tint);
+}
+.k-gantt-chart__bar {
+  position: absolute; top: 0; bottom: 0; left: var(--start); width: var(--span);
+  border-right: 1px solid var(--kc-ink); border-left: 1px solid var(--kc-ink);
+}
+.k-gantt-chart__bar--a { background: var(--kc-accent); }
+.k-gantt-chart__bar--b { background: repeating-linear-gradient(135deg, var(--kc-ink) 0 2px, var(--kc-tint) 2px 6px); }
+.k-gantt-chart__bar--c { background: radial-gradient(circle, var(--kc-ink) 1px, var(--kc-tint) 1.5px) 0 0 / 6px 6px; }
+.k-viz .k-structured { max-width: 100%; box-sizing: border-box; }
+.k-viz .k-structured th, .k-viz .k-structured td { overflow-wrap: anywhere; box-sizing: border-box; }
+@media (max-width: 640px) {
+  .k-flow-chart__step { grid-template-columns: minmax(0, 1fr); }
+  .k-ward-map { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+}
+@media (max-width: 320px) {
+  .k-flow-chart__step, .k-ward-map__area, .k-gantt-chart__row { min-width: 0; }
+  .k-viz .k-structured th, .k-viz .k-structured td { padding: 0.5rem 0.4rem; }
+}
