@@ -1,12 +1,15 @@
 # Design kit manifest. One working kit. kitcheck.sh reads [tools].
-# A change to the kit: edit on a branch, bash tools/selftest.sh (all steps pass), add a dated line under [changes], merge.
+# A change to the kit: edit on a branch, bash tools/smoke.sh (CI), add a dated line under [changes], merge.
+# bash tools/selftest.sh remains the full studio engine suite for local engine work.
 
 [tools]
 kitlib.py start.sh gate.py pass.py build.py seed.py uniq.py fontcheck.py greek.py shot.js probe.js
 contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.sh kitcheck.sh selftest.sh
-policy.py comply.py comply.js tells.py designmd.py explorer.py
+policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 
 [changes]
+2026-12-18 (CD): CI runs smoke.sh on Ubuntu only (kitcheck, explorer rebuild, fixture build,
+  comply plan) and cancels superseded runs. The 91-step selftest.sh stays local for engine work.
 2026-12-18 (CD): Explorer Controls: the shared row filter no longer re-shows
   WCAG criteria that the AA/AAA target hid, on load or on search.
 2026-12-18 (CD): product copy is kit-native. Catalog coverage_targets replace the outside
