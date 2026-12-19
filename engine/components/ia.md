@@ -22,11 +22,11 @@ Components
 
 | Layer | Role |
 | --- | --- |
-| **Atoms** | Smallest UI units |
+| **Atoms** | Smallest UI units, including token specimens |
 | **Molecules** | Combinations of atoms |
 | **Organisms** | Distinct interface sections |
-| **Templates** | Civic page frames: site shell, forms, check answers, confirmation, notices |
-| **Pages** | Civic instances: home, services, start, review, receipt, legal, and error pages |
+| **Templates** | Page frames: civic services plus application, content, and utility layouts |
+| **Pages** | Populated instances, including service, staff, and edge-case screens |
 
 Engine-only (not explorer pages): layout primitives, S0–S10 studio pipeline, per-project S7 specimens, technique library / catalogue seeds / tools. Consent keeps a deep-link demo for Components → chrome.
 

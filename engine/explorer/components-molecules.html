@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · molecule</p>
         <h1>Molecules</h1>
         <p class="lede">Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.</p>
-        <p class="hint mono"><span data-comp-count>73</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>103</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,14 +62,14 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#form-patterns">Form patterns</a> <span class="mono">(25)</span></li>
-<li><a href="#navigation">Navigation</a> <span class="mono">(11)</span></li>
+<li><a href="#form-patterns">Form patterns</a> <span class="mono">(35)</span></li>
+<li><a href="#navigation">Navigation</a> <span class="mono">(19)</span></li>
 <li><a href="#disclosure">Disclosure</a> <span class="mono">(6)</span></li>
-<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(11)</span></li>
-<li><a href="#data-molecules">Data display</a> <span class="mono">(20)</span></li>
+<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(13)</span></li>
+<li><a href="#data-molecules">Data display</a> <span class="mono">(30)</span></li>
 </ul></div>
 <section class="section ia-group" id="form-patterns">
-<h3>Form patterns <span class="pill-count">25</span></h3>
+<h3>Form patterns <span class="pill-count">35</span></h3>
 <p class="hint">Fields, search, pickers, groups</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="dropdown dropdown molecule stable custom single-select menu (vs native select). form closed, open form-patterns form patterns" id="dropdown">
@@ -118,12 +118,7 @@
     <p class="hint mono">states: empty, selected · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-file" data-file>
-<label class="k-label" for="demo-file">Brand assets</label>
-<div class="k-file__drop">Drop files here or choose below</div>
-<input id="demo-file" type="file" multiple data-file-input>
-<ul class="k-file__list" data-file-list aria-live="polite"></ul>
-</div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-file"><label class="k-label" for="file-up">Plans</label><div class="k-file__drop">Drop PDF plans here or browse</div><input id="file-up" type="file"><div class="k-file-row"><span>PDF</span><span>site-plan.pdf · 1.2 MB</span><button type="button" class="k-btn k-btn--ghost k-btn--sm">Delete</button></div><div class="k-progress" style="--k-progress:40%"><div class="k-progress__track"><div class="k-progress__bar"></div></div></div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="form-field form field molecule stable label + control + helper as one unit. form default form-patterns form patterns" id="form-field">
@@ -134,10 +129,7 @@
     <p class="hint mono">states: default · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field">
-<label class="k-label" for="demo-ff">Company</label>
-<input class="k-input" id="demo-ff" type="text" autocomplete="organization" aria-describedby="demo-ff-h">
-<span class="k-helper" id="demo-ff-h">As it should appear publicly.</span></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field"><label class="k-label" for="ff-ok">Company</label><input class="k-input" id="ff-ok" aria-describedby="ff-ok-h"><span class="k-helper" id="ff-ok-h">As it should appear publicly.</span></div><div class="k-field"><label class="k-label" for="ff-req">Email <span aria-hidden="true">*</span></label><input class="k-input" id="ff-req" type="email" required></div><div class="k-field"><label class="k-label" for="ff-opt">Middle name (Optional)</label><input class="k-input" id="ff-opt"></div><div class="k-field"><label class="k-label" for="ff-err">Phone</label><input class="k-input k-input--error" id="ff-err" aria-invalid="true" aria-describedby="ff-err-m"><span class="k-helper k-helper--error" id="ff-err-m">Enter a phone number.</span></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="search search molecule stable search field with submit. form, navigation default form-patterns form patterns" id="search">
@@ -467,9 +459,119 @@
 </div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="password-strength password strength molecule stable password field with strength meter. inventory default form-patterns form patterns" id="password-strength">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Password strength <span class="pill-count mono">password-strength</span></h4>
+    <p class="hint">Password field with strength meter.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="pw-s">Password</label><input class="k-input" id="pw-s" type="password" data-strength><div class="k-strength" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="k-helper">Use 12 characters, a number, and a symbol.</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="input-icon-left input with left icon molecule stable icon before the input. inventory default form-patterns form patterns" id="input-icon-left">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Input with left icon <span class="pill-count mono">input-icon-left</span></h4>
+    <p class="hint">Icon before the input.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="il">Search</label><div class="k-icon-field"><span aria-hidden="true">⌕</span><input class="k-input" id="il"></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="input-icon-right input with right icon molecule stable status icon after the input. inventory default form-patterns form patterns" id="input-icon-right">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Input with right icon <span class="pill-count mono">input-icon-right</span></h4>
+    <p class="hint">Status icon after the input.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="ir">Amount</label><div class="k-icon-field"><input class="k-input" id="ir"><span aria-hidden="true">✓</span></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="attached-action attached action molecule stable input with attached button. inventory default form-patterns form patterns" id="attached-action">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Attached action <span class="pill-count mono">attached-action</span></h4>
+    <p class="hint">Input with attached button.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="sub-em">Email</label><div class="k-icon-field"><input class="k-input" id="sub-em" type="email"><button type="button" class="k-btn">Subscribe</button></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="checkbox-description checkbox with description molecule stable checkbox title and subtext. inventory default form-patterns form patterns" id="checkbox-description">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Checkbox with description <span class="pill-count mono">checkbox-description</span></h4>
+    <p class="hint">Checkbox title and subtext.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-check-desc"><span><input type="checkbox"> Text alerts</span><span class="k-helper">We send meeting changes only.</span></label></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="radio-card radio card molecule stable selectable radio card. inventory default form-patterns form patterns" id="radio-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Radio card <span class="pill-count mono">radio-card</span></h4>
+    <p class="hint">Selectable radio card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-radio-card"><span><input type="radio" name="rc"> Residential</span><span class="k-helper">Interior work</span><span class="k-tag">$120</span></label></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="toggle-row toggle row molecule stable setting row with toggle. inventory default form-patterns form patterns" id="toggle-row">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Toggle row <span class="pill-count mono">toggle-row</span></h4>
+    <p class="hint">Setting row with toggle.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-toggle-row"><div><strong>Email notices</strong><p class="k-helper">Send status changes.</p></div><label class="k-toggle"><input type="checkbox" role="switch"><span class="k-toggle__track"><span class="k-toggle__thumb"></span></span></label></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="inline-edit inline edit molecule stable display text that becomes an input. inventory default form-patterns form patterns" id="inline-edit">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Inline edit <span class="pill-count mono">inline-edit</span></h4>
+    <p class="hint">Display text that becomes an input.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-inline-edit" data-inline-edit><span data-inline-view>Alex Rivera</span><button type="button" class="k-btn k-btn--ghost k-btn--sm" data-inline-start>Edit</button><span data-inline-form hidden><input class="k-input" value="Alex Rivera" aria-label="Display name"><button type="button" class="k-btn k-btn--sm" data-inline-save>Save</button></span></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="size-selector size selector molecule stable selectable option boxes. inventory default form-patterns form patterns" id="size-selector">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Size selector <span class="pill-count mono">size-selector</span></h4>
+    <p class="hint">Selectable option boxes.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-label">Permit duration</p><div class="k-sizes"><button type="button" class="k-btn k-btn--secondary">30</button><button type="button" class="k-btn">90</button></div><a class="k-link" href="#">Duration guide</a></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="promo-code promo code molecule stable code input, apply, and applied state. inventory default form-patterns form patterns" id="promo-code">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Promo code <span class="pill-count mono">promo-code</span></h4>
+    <p class="hint">Code input, apply, and applied state.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="promo">Assistance code</label><div class="k-icon-field"><input class="k-input" id="promo"><button type="button" class="k-btn">Apply</button></div><span class="k-tag">Fee waived</span></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="navigation">
-<h3>Navigation <span class="pill-count">11</span></h3>
+<h3>Navigation <span class="pill-count">19</span></h3>
 <p class="hint">Wayfinding across views</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="breadcrumb breadcrumb molecule stable hierarchy path with current page. navigation default navigation navigation" id="breadcrumb">
@@ -480,9 +582,7 @@
     <p class="hint mono">states: default · tags: navigation</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><nav aria-label="Breadcrumb"><ol class="k-breadcrumb">
-<li><a href="#">Kit</a></li><li><a href="#">Components</a></li>
-<li><span aria-current="page">Button</span></li></ol></nav></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="#">Home</a></li><li aria-hidden="true">›</li><li><a href="#">Services</a></li><li aria-hidden="true">›</li><li><span aria-current="page">Permits</span></li></ol></nav></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="tabs tabs molecule stable organize related panels in one context. navigation selected navigation navigation" id="tabs">
@@ -493,16 +593,7 @@
     <p class="hint mono">states: selected · tags: navigation</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tabs" data-tabs>
-<div class="k-tabs__list" role="tablist" aria-label="Component docs">
-<button type="button" class="k-tabs__tab" role="tab" aria-selected="true" aria-controls="tab-u" id="t-u">Usage</button>
-<button type="button" class="k-tabs__tab" role="tab" aria-selected="false" aria-controls="tab-s" id="t-s">Style</button>
-<button type="button" class="k-tabs__tab" role="tab" aria-selected="false" aria-controls="tab-a" id="t-a">Accessibility</button>
-</div>
-<div class="k-tabs__panel" role="tabpanel" id="tab-u" aria-labelledby="t-u">When to use this component in a flow.</div>
-<div class="k-tabs__panel" role="tabpanel" id="tab-s" aria-labelledby="t-s" hidden>Token and spacing notes.</div>
-<div class="k-tabs__panel" role="tabpanel" id="tab-a" aria-labelledby="t-a" hidden>Keyboard and screen reader expectations.</div>
-</div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tabs" data-tabs><div class="k-tabs__list" role="tablist" aria-label="Service"><button type="button" class="k-tabs__tab" role="tab" aria-selected="true" aria-controls="tab-a" id="t-a">Overview <span class="k-badge-count">2</span></button><button type="button" class="k-tabs__tab" role="tab" aria-selected="false" aria-controls="tab-b" id="t-b">Fees</button></div><div class="k-tabs__panel" role="tabpanel" id="tab-a">Service overview.</div><div class="k-tabs__panel" role="tabpanel" id="tab-b" hidden>Fee schedule.</div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="content-switcher content switcher molecule stable toggle between peer views in the same space. navigation selected navigation navigation" id="content-switcher">
@@ -528,17 +619,7 @@
     <p class="hint mono">states: default, active · tags: navigation, data</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><nav class="k-pagination" data-pagination aria-label="Pagination">
-<span class="k-pagination__meta" data-page-meta>Page 1 of 5</span>
-<div class="k-btn-group">
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page-prev>Previous</button>
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm is-active" data-page="1" aria-current="page">1</button>
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="2" aria-current="false">2</button>
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="3" aria-current="false">3</button>
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="4" aria-current="false">4</button>
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page="5" aria-current="false">5</button>
-<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-page-next>Next</button>
-</div></nav></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav class="k-pagination" aria-label="Pagination"><span class="k-pagination__meta">Page 2 of 10</span><div class="k-btn-group"><button type="button" class="k-btn k-btn--tertiary k-btn--sm">Previous</button><button type="button" class="k-btn k-btn--tertiary k-btn--sm">1</button><span aria-hidden="true">…</span><button type="button" class="k-btn k-btn--tertiary k-btn--sm" aria-current="page">2</button><button type="button" class="k-btn k-btn--tertiary k-btn--sm">Next</button></div></nav></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="overflow-menu overflow menu molecule stable compact menu for secondary actions. action, navigation closed, open navigation navigation" id="overflow-menu">
@@ -653,6 +734,105 @@
 </div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="collapsed-breadcrumb collapsed breadcrumb molecule stable breadcrumb with collapsed middle. inventory default navigation navigation" id="collapsed-breadcrumb">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Collapsed breadcrumb <span class="pill-count mono">collapsed-breadcrumb</span></h4>
+    <p class="hint">Breadcrumb with collapsed middle.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="#">Home</a></li><li>›</li><li><button type="button" class="k-btn k-btn--ghost k-btn--sm">…</button></li><li>›</li><li><span aria-current="page">Permit</span></li></ol></nav></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="compact-pagination compact pagination molecule stable compact previous and next. inventory default navigation navigation" id="compact-pagination">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Compact pagination <span class="pill-count mono">compact-pagination</span></h4>
+    <p class="hint">Compact previous and next.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav class="k-pagination" aria-label="Pagination"><button type="button" class="k-icon-btn" aria-label="Previous">‹</button><span>Page 2 of 10</span><button type="button" class="k-icon-btn" aria-label="Next">›</button></nav></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="load-more load more molecule stable progressive list loading. inventory default navigation navigation" id="load-more">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Load more <span class="pill-count mono">load-more</span></h4>
+    <p class="hint">Progressive list loading.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-load-more" data-load-more-wrap>
+<p data-load-more-status>Showing 2 of 4</p>
+<ul class="k-list" data-load-more-list>
+<li>Building permit</li>
+<li>Parking permit</li>
+<li hidden data-load-more-extra>Special event permit</li>
+<li hidden data-load-more-extra>Records request</li>
+</ul>
+<div class="k-progress" style="--k-progress:50%;width:8rem"><div class="k-progress__track" role="progressbar" aria-label="Results loaded" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" data-load-more-bar><div class="k-progress__bar"></div></div></div>
+<button type="button" class="k-btn" data-load-more>Load more</button>
+</div></div>
+
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="pill-tabs pill tabs molecule stable pill-shaped tabs. inventory default navigation navigation" id="pill-tabs">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Pill tabs <span class="pill-count mono">pill-tabs</span></h4>
+    <p class="hint">Pill-shaped tabs.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-btn-group" role="tablist" aria-label="View"><button type="button" class="k-btn k-btn--sm" aria-selected="true">Open</button><button type="button" class="k-btn k-btn--sm k-btn--secondary" aria-selected="false">Closed</button></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="vertical-nav-item vertical nav item molecule stable icon, label, and badge. inventory default navigation navigation" id="vertical-nav-item">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Vertical nav item <span class="pill-count mono">vertical-nav-item</span></h4>
+    <p class="hint">Icon, label, and badge.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><a class="k-link" href="#"><span aria-hidden="true">▣</span> Permits <span class="k-badge-count">3</span></a></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="menu-item-rich menu item molecule stable menu item with icon and shortcut. inventory default navigation navigation" id="menu-item-rich">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Menu item <span class="pill-count mono">menu-item-rich</span></h4>
+    <p class="hint">Menu item with icon and shortcut.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><button type="button" class="k-btn k-btn--ghost">✎ Rename <kbd class="k-kbd">⌘R</kbd></button></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="user-menu-header user menu header molecule stable avatar, name, and email. inventory default navigation navigation" id="user-menu-header">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>User menu header <span class="pill-count mono">user-menu-header</span></h4>
+    <p class="hint">Avatar, name, and email.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-media"><span class="k-avatar">JH</span><div><p class="k-media__title">Jordan Hale</p><p class="k-media__text">jordan.hale@example.gov</p></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="share-group share group molecule stable copy link and share actions. inventory default navigation navigation" id="share-group">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Share group <span class="pill-count mono">share-group</span></h4>
+    <p class="hint">Copy link and share actions.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-share"><button type="button" class="k-btn k-btn--sm">Copy link</button><button type="button" class="k-btn k-btn--sm k-btn--secondary">Email</button></div></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="disclosure">
 <h3>Disclosure <span class="pill-count">6</span></h3>
@@ -763,7 +943,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="feedback-molecules">
-<h3>Feedback <span class="pill-count">11</span></h3>
+<h3>Feedback <span class="pill-count">13</span></h3>
 <p class="hint">Notifications and step progress</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline status messages (info/success/warning/error). feedback info, success, warning, error feedback-molecules feedback" id="notification">
@@ -804,20 +984,7 @@
     <p class="hint mono">states: info, success, error · tags: feedback</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-toast-stack" aria-live="polite">
-<div class="k-toast" data-toast role="status">
-<div><p class="k-toast__title">Saved</p><p class="k-toast__body">Tokens written to the project.</p></div>
-<button type="button" class="k-toast__close" data-toast-close aria-label="Dismiss">×</button>
-</div>
-<div class="k-toast k-toast--success" data-toast role="status">
-<div><p class="k-toast__title">Published</p><p class="k-toast__body">Specimen is live for review.</p></div>
-<button type="button" class="k-toast__close" data-toast-close aria-label="Dismiss">×</button>
-</div>
-<div class="k-toast k-toast--error" data-toast role="alert">
-<div><p class="k-toast__title">Build failed</p><p class="k-toast__body">Schema error in pages/home.json.</p></div>
-<button type="button" class="k-toast__close" data-toast-close aria-label="Dismiss">×</button>
-</div>
-</div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-toast" role="status"><div><p class="k-toast__title">Saved</p><p class="k-toast__body">Application draft saved. <a class="k-link" href="#">View draft</a></p></div><button type="button" class="k-toast__close" aria-label="Dismiss">×</button></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="callout callout molecule stable inline highlighted guidance block. content, feedback default feedback-molecules feedback" id="callout">
@@ -927,16 +1094,34 @@
     <p class="hint mono">states: info, success, error · tags: feedback</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:0.75rem">
-<div class="k-alert" role="status"><h3 class="k-alert__title">Office closed Monday</h3><p>Permit counters reopen Tuesday at 8 a.m.</p></div>
-<div class="k-alert k-alert--success" role="status"><h3 class="k-alert__title">Payment received</h3><p>Keep the receipt for your records.</p></div>
-<div class="k-alert k-alert--error" role="alert"><h3 class="k-alert__title">There is a problem</h3><p>Fix the errors below and submit again.</p></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-alert" role="status"><h3 class="k-alert__title">Office closed Monday</h3><p>Permit counters reopen Tuesday.</p><button type="button" class="k-btn k-btn--ghost k-btn--sm">Dismiss</button></div></div>
 </div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="error-state error state molecule stable error prompt with retry. inventory default feedback-molecules feedback" id="error-state">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Error state <span class="pill-count mono">error-state</span></h4>
+    <p class="hint">Error prompt with retry.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-error-state"><p class="k-heading k-heading--h4">Could not load services</p><p class="k-caption">Error 503</p><button type="button" class="k-btn">Retry</button></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="countdown countdown molecule stable days, hours, minutes, seconds. inventory default feedback-molecules feedback" id="countdown">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Countdown <span class="pill-count mono">countdown</span></h4>
+    <p class="hint">Days, hours, minutes, seconds.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-countdown" data-countdown><span>02<small>Days</small></span><span>04<small>Hours</small></span><span>12<small>Min</small></span><span>09<small>Sec</small></span></div></div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="data-molecules">
-<h3>Data display <span class="pill-count">20</span></h3>
+<h3>Data display <span class="pill-count">30</span></h3>
 <p class="hint">Tiles, lists, trees</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="tile tile molecule stable flexible content container; optional clickable. content, layout default, clickable data-molecules data display" id="tile">
@@ -1103,10 +1288,7 @@
     <p class="hint mono">states: default · tags: content, data</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:flex;flex-wrap:wrap;gap:0.75rem">
-<div class="k-stat"><p class="k-stat__value">63</p><p class="k-stat__label">Components</p></div>
-<div class="k-stat"><p class="k-stat__value">AAA</p><p class="k-stat__label">Default WCAG</p></div>
-</div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-stat"><p class="k-stat__label">Permits this month <button type="button" class="k-icon-btn" aria-label="About this metric">i</button></p><p class="k-stat__value k-num">128</p><p class="k-tag">+14.2%</p><p class="k-helper">Compared with last month</p></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="carousel carousel molecule stable horizontal slides with previous/next controls. content, media slide data-molecules data display" id="carousel">
@@ -1255,6 +1437,116 @@
 <thead><tr><th scope="col">Month</th><th scope="col">Permits</th></tr></thead>
 <tbody><tr><th scope="row">January</th><td>62</td></tr><tr><th scope="row">February</th><td>78</td></tr><tr><th scope="row">March</th><td>54</td></tr></tbody>
 </table></figure></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="sparkline sparkline stat molecule stable metric with mini line chart. inventory default data-molecules data display" id="sparkline">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Sparkline stat <span class="pill-count mono">sparkline</span></h4>
+    <p class="hint">Metric with mini line chart.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-stat__label">Requests</p><p class="k-stat__value">86</p><svg class="k-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline fill="none" stroke="currentColor" points="0,18 16,12 32,14 48,6 64,10 80,4"/></svg></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="rating-summary rating summary molecule stable average score and review count. inventory default data-molecules data display" id="rating-summary">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Rating summary <span class="pill-count mono">rating-summary</span></h4>
+    <p class="hint">Average score and review count.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p>★★★★☆ 4.9 · 320 reviews</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="rating-breakdown rating breakdown molecule stable star distribution bars. inventory default data-molecules data display" id="rating-breakdown">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Rating breakdown <span class="pill-count mono">rating-breakdown</span></h4>
+    <p class="hint">Star distribution bars.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-rating-break"><div>5★ <span class="k-progress" style="--k-progress:78%;display:inline-block;width:8rem"><span class="k-progress__track"><span class="k-progress__bar"></span></span></span> 78%</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="audio-player audio player molecule stable mini audio player. inventory default data-molecules data display" id="audio-player">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Audio player <span class="pill-count mono">audio-player</span></h4>
+    <p class="hint">Mini audio player.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-audio"><button type="button" class="k-btn k-btn--sm">Play</button><input type="range" min="0" max="100" value="20" aria-label="Progress"><span>0:20</span><button type="button" class="k-icon-btn" aria-label="Mute">Mute</button></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="video-thumb video thumbnail molecule stable thumbnail with play and duration. inventory default data-molecules data display" id="video-thumb">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Video thumbnail <span class="pill-count mono">video-thumb</span></h4>
+    <p class="hint">Thumbnail with play and duration.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-video-thumb"><div class="k-video"><button type="button" class="k-btn">Play</button></div><span class="k-tag">12:04</span></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="price-display price display molecule stable current price, previous price, and badge. inventory default data-molecules data display" id="price-display">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Price display <span class="pill-count mono">price-display</span></h4>
+    <p class="hint">Current price, previous price, and badge.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-price"><strong class="k-num">$120.00</strong> <s>$140.00</s> <span class="k-tag">Fee reduced</span></p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="installment-note installment note molecule stable installment note. inventory default data-molecules data display" id="installment-note">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Installment note <span class="pill-count mono">installment-note</span></h4>
+    <p class="hint">Installment note.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p>Pay in 4 installments <span class="k-tag">City pay</span> <button type="button" class="k-icon-btn" aria-label="Installment details">i</button></p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="stock-status stock status molecule stable availability status. inventory default data-molecules data display" id="stock-status">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Stock status <span class="pill-count mono">stock-status</span></h4>
+    <p class="hint">Availability status.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-status k-status--ok"><span class="k-status__dot"></span> Appointments available</p><p class="k-status k-status--warn"><span class="k-status__dot"></span> Only 3 left today</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="reaction-bar reaction bar molecule stable like, comment, and share counts. inventory default data-molecules data display" id="reaction-bar">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Reaction bar <span class="pill-count mono">reaction-bar</span></h4>
+    <p class="hint">Like, comment, and share counts.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-react"><button type="button" class="k-btn k-btn--sm">Like 12</button><button type="button" class="k-btn k-btn--sm k-btn--secondary">Comment 3</button><button type="button" class="k-btn k-btn--sm k-btn--secondary">Share</button></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="verified-badge verified badge molecule stable verification badge. inventory default data-molecules data display" id="verified-badge">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Verified badge <span class="pill-count mono">verified-badge</span></h4>
+    <p class="hint">Verification badge.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><span class="k-tag">✓ Verified resident</span></div>
 </div>
 </article>
 </div></section>

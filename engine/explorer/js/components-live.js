@@ -769,4 +769,75 @@
     field.addEventListener("input", sync);
     sync();
   });
+
+  root.querySelectorAll("[data-indeterminate]").forEach((box) => {
+    box.indeterminate = true;
+  });
+
+  root.querySelectorAll("[data-autogrow]").forEach((field) => {
+    const grow = () => {
+      field.style.height = "auto";
+      field.style.height = field.scrollHeight + "px";
+    };
+    field.addEventListener("input", grow);
+    grow();
+  });
+
+  root.querySelectorAll("[data-toggle-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const on = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", on ? "false" : "true");
+    });
+  });
+
+  root.querySelectorAll("[data-scroll-top]").forEach((btn) => {
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  });
+
+  root.querySelectorAll("[data-strength]").forEach((field) => {
+    const bars = field.parentElement.querySelectorAll(".k-strength span");
+    const sync = () => {
+      const n = Math.min(4, Math.floor(field.value.length / 3));
+      bars.forEach((bar, i) => bar.classList.toggle("is-on", i < n));
+    };
+    field.addEventListener("input", sync);
+  });
+
+  root.querySelectorAll("[data-inline-edit]").forEach((wrap) => {
+    const view = wrap.querySelector("[data-inline-view]");
+    const form = wrap.querySelector("[data-inline-form]");
+    const start = wrap.querySelector("[data-inline-start]");
+    const save = wrap.querySelector("[data-inline-save]");
+    const input = form && form.querySelector("input");
+    if (!view || !form || !start || !save || !input) return;
+    start.addEventListener("click", () => {
+      form.hidden = false;
+      start.hidden = true;
+      view.hidden = true;
+      input.focus();
+    });
+    save.addEventListener("click", () => {
+      view.textContent = input.value;
+      form.hidden = true;
+      start.hidden = false;
+      view.hidden = false;
+    });
+  });
+
+  root.querySelectorAll("[data-load-more]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest("[data-load-more-wrap]") || btn.parentElement;
+      wrap.querySelectorAll("[data-load-more-extra]").forEach((item) => {
+        item.hidden = false;
+      });
+      const status = wrap.querySelector("[data-load-more-status]");
+      if (status) status.textContent = "Showing 4 of 4";
+      const progress = wrap.querySelector(".k-progress");
+      if (progress) progress.style.setProperty("--k-progress", "100%");
+      const bar = wrap.querySelector("[data-load-more-bar]");
+      if (bar) bar.setAttribute("aria-valuenow", "4");
+      btn.textContent = "All items loaded";
+      btn.disabled = true;
+    });
+  });
 })();
