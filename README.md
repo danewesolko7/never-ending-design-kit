@@ -50,9 +50,9 @@ Static HTML/CSS catalog—open it in a browser. Rail:
    token colors with live contrast gates, required-pages preview from `policy.py` rules, apply
    theme in-session, export `brief.json` / `tokens.json` / `tokens.css` / pages checklist
    (export stays locked until contrast and markets pass).
-2. **Components** — atomic design: atoms → molecules → organisms → templates → pages
-   (406 components, token-driven `engine/components/`). Each component has its own page,
-   and the side navigation lists every component under Components.
+2. **Components** — a landing page, then one page per component
+   (406 components, token-driven `engine/components/`). The side navigation lists every
+   component under Components. The overview introduces the catalog. It is not the list.
 3. **Compliance** — 34 jurisdictions, consent modes, and laws as data for `policy.py` /
    `comply.py`.
 

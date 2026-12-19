@@ -1010,7 +1010,7 @@ table.spec tr.is-hidden {
   transition: border-color 160ms ease, transform 160ms var(--ease-hero), box-shadow 160ms ease;
 }
 
-.tile:hover {
+a.tile:hover {
   border-color: var(--accent-ink);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-ink) 10%, transparent);
@@ -1629,7 +1629,7 @@ table.spec tr.is-hidden {
     transition: none;
   }
 
-  .tile:hover {
+  a.tile:hover {
     transform: none;
     box-shadow: none;
   }
@@ -1698,6 +1698,12 @@ table.spec tr.is-hidden {
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: #fff;
+}
+.landing-hero--solo {
+  grid-template-columns: 1fr;
+}
+.landing-hero--solo h1 {
+  max-width: 16ch;
 }
 .landing-hero__kicker {
   margin: 0 0 0.7rem;
@@ -1770,6 +1776,34 @@ table.spec tr.is-hidden {
   gap: 0.85rem;
 }
 .landing-grid--five { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+.landing-grid--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.layer-summary {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.layer-summary li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.layer-summary strong {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+.layer-summary li > span:last-child {
+  color: var(--mute);
+}
+@media (max-width: 860px) {
+  .landing-grid--pairs { grid-template-columns: 1fr; }
+  .layer-summary li { grid-template-columns: auto auto; }
+  .layer-summary li > span:last-child { grid-column: 1 / -1; }
+}
 .landing-card {
   display: grid;
   gap: 0.35rem;
