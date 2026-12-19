@@ -688,6 +688,26 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
           <input id="site-name" type="text" data-pref="site_name" value="City services" autocomplete="organization">
         </label>
         <div class="studio-grid studio-grid--prefs">
+          <label class="studio-field" for="site-lang">
+            <span class="studio-field-label">Language</span>
+            <span class="studio-field-hint">Written into the brief as lang. The first site includes English and Spanish civic pages.</span>
+            <select id="site-lang" data-pref="lang">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+            </select>
+          </label>
+          <label class="studio-field" for="site-url">
+            <span class="studio-field-label">Site address</span>
+            <span class="studio-field-hint">Public https address. The build uses it for canonical links and the sitemap.</span>
+            <input id="site-url" type="url" data-pref="site_url" value="https://example.gov" inputmode="url">
+          </label>
+          <label class="studio-field" for="security-contact">
+            <span class="studio-field-label">Security contact</span>
+            <span class="studio-field-hint">Email or https link written into security.txt.</span>
+            <input id="security-contact" type="text" data-pref="security_contact" value="mailto:security@example.gov">
+          </label>
+        </div>
+        <div class="studio-grid studio-grid--prefs">
           <fieldset class="studio-fieldset">
             <legend class="studio-field-label">Sector</legend>
             <div class="control-bar" role="group" aria-label="Sector">
@@ -832,7 +852,7 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
       <section class="section export-panel" id="export">
         <h2 class="section-title">Apply &amp; export</h2>
         <p class="hint">Download the brief first. The other files carry the same colors and required pages. Apply shows these colors in Components for this browser session.</p>
-        <p class="hint">After you download brief.json, put it in projects/your-city/brief.json. From the kit folder, run <code class="mono">bin/studio start your-city</code>.</p>
+        <p class="hint">After you download brief.json and tokens.json, put both files in projects/your-city/. From the kit folder, run <code class="mono">bin/studio start your-city</code>, then <code class="mono">bin/studio tool civic_site</code>, then <code class="mono">bin/studio tool build --all</code>. The built pages are in projects/your-city/out/site/.</p>
         <p class="export-status" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
         <p class="hint" data-export-note role="status" hidden></p>
         <div class="control-bar studio-actions" role="group" aria-label="Export files" aria-describedby="export-status">
@@ -938,7 +958,9 @@ def page_jurisdictions(data: dict) -> str:
     markets = data.get("jurisdictions") or {}
     mode_counts: dict[str, int] = {}
     rows = []
-    for code in sorted(markets.keys()):
+    civic_first = ["US", "US-CA", "US-states", "EU", "UK", "CA", "CA-ON"]
+    market_codes = [c for c in civic_first if c in markets] + sorted(c for c in markets if c not in civic_first)
+    for code in market_codes:
         meta = markets[code] or {}
         if not isinstance(meta, dict):
             continue
@@ -988,17 +1010,13 @@ def page_jurisdictions(data: dict) -> str:
         "markets for a brief; this page is the full catalog."
     )
     about_bit = f'<p class="hint">{esc(about_civic)}</p>'
-    if about:
-        about_bit += (
-            f'<details class="studio-details"><summary>Data file notes</summary>'
-            f'<p class="hint">{esc(about)}</p></details>'
-        )
     body = f"""
       <header>
         <p class="eyebrow">Controls</p>
         <h1>Compliance</h1>
-        <p class="lede">Markets, tracking consent modes, and named laws. Filter by code, market, parent, consent mode, or statute. Design-level coverage for civic briefs — not legal advice.</p>
+        <p class="lede">Markets, tracking consent modes, and named laws. Civic preset markets are listed first. Design-level coverage for civic briefs — not legal advice.</p>
         <p class="hint">This catalog sits under <a href="/controls.html">Controls</a>. Set WCAG AA or AAA and pick markets there. The consent modes and laws here feed the required-pages preview and packaging checks. See the <a href="/components/consent.html">consent banner</a> a resident uses before optional cookies run.</p>
+        <p class="hint"><strong>Opt-in</strong> means optional cookies stay off until the resident agrees. <strong>Opt-out</strong> means the resident can refuse sale or sharing. <strong>Notice</strong> means the site tells the resident what it collects and does not wait for a cookie choice.</p>
         {about_bit}
       </header>
       <div class="toolbar">

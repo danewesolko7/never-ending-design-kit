@@ -63,6 +63,9 @@ print(f'kit ok | project {proj}' + (' (new)' if new else '') + (' | check only' 
 print(f'stage {stage} | status {st.get("status")}' + (f' | waiting on {st["gate_pending"]}' if st.get('gate_pending') else '')
       + (f' | fixes to apply: {st["fixes"]}' if st.get('fixes') else ''))
 print(f'paths: engine {J()} | studio {ST()} | project {P()}')
+pages = [f for f in os.listdir(P('pages')) if f.endswith('.json')] if os.path.isdir(P('pages')) else []
+if brief and not pages:
+    print('pages: none yet. Run bin/studio tool civic_site, then bin/studio tool build --all.')
 print(f'read, in order: ' + ', '.join(reads))
 print(f'limits: read {caps.get("read", "?")} words, view {caps.get("images", 0)} image(s)')
 print(f'options this stage: {1 if brief.get("lean_mode") else st.get("options_next", read_json(J("settings.json"))["options_default"])}' + (' (lean mode)' if brief.get('lean_mode') else ''))

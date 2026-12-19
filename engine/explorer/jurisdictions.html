@@ -33,9 +33,10 @@
       <header>
         <p class="eyebrow">Controls</p>
         <h1>Compliance</h1>
-        <p class="lede">Markets, tracking consent modes, and named laws. Filter by code, market, parent, consent mode, or statute. Design-level coverage for civic briefs — not legal advice.</p>
+        <p class="lede">Markets, tracking consent modes, and named laws. Civic preset markets are listed first. Design-level coverage for civic briefs — not legal advice.</p>
         <p class="hint">This catalog sits under <a href="/controls.html">Controls</a>. Set WCAG AA or AAA and pick markets there. The consent modes and laws here feed the required-pages preview and packaging checks. See the <a href="/components/consent.html">consent banner</a> a resident uses before optional cookies run.</p>
-        <p class="hint">Each market names a consent mode and the laws that drive required pages (privacy, cookies, accessibility statement, and more). Use Controls to pick markets for a brief; this page is the full catalog.</p><details class="studio-details"><summary>Data file notes</summary><p class="hint">Compliance rules as data, read by tools/policy.py (build.py and comply.py). brief.json compliance.jurisdictions names codes from &#x27;jurisdictions&#x27; (or &#x27;all&#x27;); a code also brings in its parent. A requirement applies when &#x27;when&#x27; matches: &#x27;in&#x27; (any selected code), &#x27;flags&#x27; (all true) and &#x27;not&#x27; (all false). Flags come from brief.json compliance{} (policy.py flags()). Cover patterns are English regular expressions, checked on the built page text when brief.lang is English. This is the kit&#x27;s design-level reading of each law: it makes sure the pages, links and patterns exist and work. It is not legal advice; a lawyer approves the words (compliance.legal_review). Add a jurisdiction or a rule here, with the self-test passing (G10).</p></details>
+        <p class="hint"><strong>Opt-in</strong> means optional cookies stay off until the resident agrees. <strong>Opt-out</strong> means the resident can refuse sale or sharing. <strong>Notice</strong> means the site tells the resident what it collects and does not wait for a cookie choice.</p>
+        <p class="hint">Each market names a consent mode and the laws that drive required pages (privacy, cookies, accessibility statement, and more). Use Controls to pick markets for a brief; this page is the full catalog.</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="q">Filter</label>
@@ -59,6 +60,55 @@
           </thead>
           <tbody>
             
+            <tr data-filter-row="US United States (federal) — opt-out ADA Titles II and III Section 508 (federal agencies and their contractors) COPPA (children under 13) CAN-SPAM Act FTC Act § 5 (unfair or deceptive practices)">
+              <td><code>US</code></td>
+              <td>United States (federal)</td>
+              <td class="mono">—</td>
+              <td><span class="consent-mode" data-mode="opt-out">opt-out</span></td>
+              <td><ul class="law-list"><li>ADA Titles II and III</li><li>Section 508 (federal agencies and their contractors)</li><li>COPPA (children under 13)</li><li>CAN-SPAM Act</li><li>FTC Act § 5 (unfair or deceptive practices)</li></ul></td>
+            </tr>
+            <tr data-filter-row="US-CA California US opt-out CCPA as amended by the CPRA (Cal. Civ. Code § 1798.100 and following) CalOPPA (Bus. &amp; Prof. Code § 22575) Unruh Civil Rights Act">
+              <td><code>US-CA</code></td>
+              <td>California</td>
+              <td class="mono">US</td>
+              <td><span class="consent-mode" data-mode="opt-out">opt-out</span></td>
+              <td><ul class="law-list"><li>CCPA as amended by the CPRA (Cal. Civ. Code § 1798.100 and following)</li><li>CalOPPA (Bus. &amp; Prof. Code § 22575)</li><li>Unruh Civil Rights Act</li></ul></td>
+            </tr>
+            <tr data-filter-row="US-states US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others) US opt-out State consumer privacy acts: opt-out of sale, sharing and targeted advertising; universal opt-out signals where the state requires them">
+              <td><code>US-states</code></td>
+              <td>US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others)</td>
+              <td class="mono">US</td>
+              <td><span class="consent-mode" data-mode="opt-out">opt-out</span></td>
+              <td><ul class="law-list"><li>State consumer privacy acts: opt-out of sale, sharing and targeted advertising; universal opt-out signals where the state requires them</li></ul></td>
+            </tr>
+            <tr data-filter-row="EU European Union and EEA — opt-in GDPR (Regulation (EU) 2016/679) ePrivacy Directive 2002/58/EC, Art. 5(3) European Accessibility Act (Directive (EU) 2019/882) Web Accessibility Directive (EU) 2016/2102 (public sector) E-Commerce Directive 2000/31/EC, Art. 5 Consumer Rights Directive 2011/83/EU Digital Services Act (Regulation (EU) 2022/2065), Art. 25">
+              <td><code>EU</code></td>
+              <td>European Union and EEA</td>
+              <td class="mono">—</td>
+              <td><span class="consent-mode" data-mode="opt-in">opt-in</span></td>
+              <td><ul class="law-list"><li>GDPR (Regulation (EU) 2016/679)</li><li>ePrivacy Directive 2002/58/EC, Art. 5(3)</li><li>European Accessibility Act (Directive (EU) 2019/882)</li><li>Web Accessibility Directive (EU) 2016/2102 (public sector)</li><li>E-Commerce Directive 2000/31/EC, Art. 5</li><li>Consumer Rights Directive 2011/83/EU</li><li>Digital Services Act (Regulation (EU) 2022/2065), Art. 25</li></ul></td>
+            </tr>
+            <tr data-filter-row="UK United Kingdom — opt-in UK GDPR and Data Protection Act 2018 PECR reg. 6 (storage on devices) Electronic Commerce (EC Directive) Regulations 2002, reg. 6 Consumer Contracts Regulations 2013 Equality Act 2010 Public Sector Bodies Accessibility Regulations 2018">
+              <td><code>UK</code></td>
+              <td>United Kingdom</td>
+              <td class="mono">—</td>
+              <td><span class="consent-mode" data-mode="opt-in">opt-in</span></td>
+              <td><ul class="law-list"><li>UK GDPR and Data Protection Act 2018</li><li>PECR reg. 6 (storage on devices)</li><li>Electronic Commerce (EC Directive) Regulations 2002, reg. 6</li><li>Consumer Contracts Regulations 2013</li><li>Equality Act 2010</li><li>Public Sector Bodies Accessibility Regulations 2018</li></ul></td>
+            </tr>
+            <tr data-filter-row="CA Canada (federal) — notice PIPEDA CASL (commercial electronic messages) Accessible Canada Act (federally regulated bodies)">
+              <td><code>CA</code></td>
+              <td>Canada (federal)</td>
+              <td class="mono">—</td>
+              <td><span class="consent-mode" data-mode="notice">notice</span></td>
+              <td><ul class="law-list"><li>PIPEDA</li><li>CASL (commercial electronic messages)</li><li>Accessible Canada Act (federally regulated bodies)</li></ul></td>
+            </tr>
+            <tr data-filter-row="CA-ON Ontario CA notice AODA, Integrated Accessibility Standards Regulation (WCAG 2.0 AA)">
+              <td><code>CA-ON</code></td>
+              <td>Ontario</td>
+              <td class="mono">CA</td>
+              <td><span class="consent-mode" data-mode="notice">notice</span></td>
+              <td><ul class="law-list"><li>AODA, Integrated Accessibility Standards Regulation (WCAG 2.0 AA)</li></ul></td>
+            </tr>
             <tr data-filter-row="AE United Arab Emirates — opt-in Federal Decree-Law 45 of 2021 (PDPL)">
               <td><code>AE</code></td>
               <td>United Arab Emirates</td>
@@ -93,20 +143,6 @@
               <td class="mono">—</td>
               <td><span class="consent-mode" data-mode="opt-in">opt-in</span></td>
               <td><ul class="law-list"><li>LGPD (Lei 13.709/2018)</li><li>Lei Brasileira de Inclusão (Lei 13.146/2015), Art. 63</li></ul></td>
-            </tr>
-            <tr data-filter-row="CA Canada (federal) — notice PIPEDA CASL (commercial electronic messages) Accessible Canada Act (federally regulated bodies)">
-              <td><code>CA</code></td>
-              <td>Canada (federal)</td>
-              <td class="mono">—</td>
-              <td><span class="consent-mode" data-mode="notice">notice</span></td>
-              <td><ul class="law-list"><li>PIPEDA</li><li>CASL (commercial electronic messages)</li><li>Accessible Canada Act (federally regulated bodies)</li></ul></td>
-            </tr>
-            <tr data-filter-row="CA-ON Ontario CA notice AODA, Integrated Accessibility Standards Regulation (WCAG 2.0 AA)">
-              <td><code>CA-ON</code></td>
-              <td>Ontario</td>
-              <td class="mono">CA</td>
-              <td><span class="consent-mode" data-mode="notice">notice</span></td>
-              <td><ul class="law-list"><li>AODA, Integrated Accessibility Standards Regulation (WCAG 2.0 AA)</li></ul></td>
             </tr>
             <tr data-filter-row="CA-QC Quebec CA opt-in Law 25 (Act respecting the protection of personal information in the private sector) Charter of the French Language">
               <td><code>CA-QC</code></td>
@@ -149,13 +185,6 @@
               <td class="mono">EU</td>
               <td><span class="consent-mode" data-mode="opt-in">opt-in</span></td>
               <td><ul class="law-list"><li>LSSI Art. 10 (aviso legal)</li><li>LOPDGDD (Ley Orgánica 3/2018)</li><li>Real Decreto 1112/2018 (public sector accessibility)</li></ul></td>
-            </tr>
-            <tr data-filter-row="EU European Union and EEA — opt-in GDPR (Regulation (EU) 2016/679) ePrivacy Directive 2002/58/EC, Art. 5(3) European Accessibility Act (Directive (EU) 2019/882) Web Accessibility Directive (EU) 2016/2102 (public sector) E-Commerce Directive 2000/31/EC, Art. 5 Consumer Rights Directive 2011/83/EU Digital Services Act (Regulation (EU) 2022/2065), Art. 25">
-              <td><code>EU</code></td>
-              <td>European Union and EEA</td>
-              <td class="mono">—</td>
-              <td><span class="consent-mode" data-mode="opt-in">opt-in</span></td>
-              <td><ul class="law-list"><li>GDPR (Regulation (EU) 2016/679)</li><li>ePrivacy Directive 2002/58/EC, Art. 5(3)</li><li>European Accessibility Act (Directive (EU) 2019/882)</li><li>Web Accessibility Directive (EU) 2016/2102 (public sector)</li><li>E-Commerce Directive 2000/31/EC, Art. 5</li><li>Consumer Rights Directive 2011/83/EU</li><li>Digital Services Act (Regulation (EU) 2022/2065), Art. 25</li></ul></td>
             </tr>
             <tr data-filter-row="FR France EU opt-in LCEN Art. 6 (mentions légales) Loi 2005-102 Art. 47 and RGAA (accessibility statement; compliance status in the footer) CNIL guidelines on cookies and trackers">
               <td><code>FR</code></td>
@@ -254,34 +283,6 @@
               <td class="mono">—</td>
               <td><span class="consent-mode" data-mode="opt-in">opt-in</span></td>
               <td><ul class="law-list"><li>KVKK (Law 6698) and its cookie guidance</li></ul></td>
-            </tr>
-            <tr data-filter-row="UK United Kingdom — opt-in UK GDPR and Data Protection Act 2018 PECR reg. 6 (storage on devices) Electronic Commerce (EC Directive) Regulations 2002, reg. 6 Consumer Contracts Regulations 2013 Equality Act 2010 Public Sector Bodies Accessibility Regulations 2018">
-              <td><code>UK</code></td>
-              <td>United Kingdom</td>
-              <td class="mono">—</td>
-              <td><span class="consent-mode" data-mode="opt-in">opt-in</span></td>
-              <td><ul class="law-list"><li>UK GDPR and Data Protection Act 2018</li><li>PECR reg. 6 (storage on devices)</li><li>Electronic Commerce (EC Directive) Regulations 2002, reg. 6</li><li>Consumer Contracts Regulations 2013</li><li>Equality Act 2010</li><li>Public Sector Bodies Accessibility Regulations 2018</li></ul></td>
-            </tr>
-            <tr data-filter-row="US United States (federal) — opt-out ADA Titles II and III Section 508 (federal agencies and their contractors) COPPA (children under 13) CAN-SPAM Act FTC Act § 5 (unfair or deceptive practices)">
-              <td><code>US</code></td>
-              <td>United States (federal)</td>
-              <td class="mono">—</td>
-              <td><span class="consent-mode" data-mode="opt-out">opt-out</span></td>
-              <td><ul class="law-list"><li>ADA Titles II and III</li><li>Section 508 (federal agencies and their contractors)</li><li>COPPA (children under 13)</li><li>CAN-SPAM Act</li><li>FTC Act § 5 (unfair or deceptive practices)</li></ul></td>
-            </tr>
-            <tr data-filter-row="US-CA California US opt-out CCPA as amended by the CPRA (Cal. Civ. Code § 1798.100 and following) CalOPPA (Bus. &amp; Prof. Code § 22575) Unruh Civil Rights Act">
-              <td><code>US-CA</code></td>
-              <td>California</td>
-              <td class="mono">US</td>
-              <td><span class="consent-mode" data-mode="opt-out">opt-out</span></td>
-              <td><ul class="law-list"><li>CCPA as amended by the CPRA (Cal. Civ. Code § 1798.100 and following)</li><li>CalOPPA (Bus. &amp; Prof. Code § 22575)</li><li>Unruh Civil Rights Act</li></ul></td>
-            </tr>
-            <tr data-filter-row="US-states US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others) US opt-out State consumer privacy acts: opt-out of sale, sharing and targeted advertising; universal opt-out signals where the state requires them">
-              <td><code>US-states</code></td>
-              <td>US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others)</td>
-              <td class="mono">US</td>
-              <td><span class="consent-mode" data-mode="opt-out">opt-out</span></td>
-              <td><ul class="law-list"><li>State consumer privacy acts: opt-out of sale, sharing and targeted advertising; universal opt-out signals where the state requires them</li></ul></td>
             </tr>
             <tr data-filter-row="VN Vietnam — opt-in Personal Data Protection Law (2025) and Decree 13/2023/ND-CP">
               <td><code>VN</code></td>

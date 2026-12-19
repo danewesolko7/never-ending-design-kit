@@ -14,6 +14,9 @@
       focus: "#16191d",
     },
     site_name: "City services",
+    lang: "en",
+    site_url: "https://example.gov",
+    security_contact: "mailto:security@example.gov",
     lean_mode: true,
     reading_level: 8,
     page_weight_mb: 1.5,
@@ -123,6 +126,13 @@
       }
       if (typeof stored.site_name === "string" && stored.site_name.trim()) {
         next.site_name = stored.site_name.trim().slice(0, 80);
+      }
+      if (stored.lang === "en" || stored.lang === "es") next.lang = stored.lang;
+      if (typeof stored.site_url === "string" && stored.site_url.trim()) {
+        next.site_url = stored.site_url.trim().slice(0, 200);
+      }
+      if (typeof stored.security_contact === "string" && stored.security_contact.trim()) {
+        next.security_contact = stored.security_contact.trim().slice(0, 200);
       }
       if (typeof stored.lean_mode === "boolean") next.lean_mode = stored.lean_mode;
       const rl = Number(stored.reading_level);
@@ -457,10 +467,16 @@
       if (err) err.hidden = true;
     }
     const site = document.querySelector('[data-pref="site_name"]');
+    const lang = document.querySelector('[data-pref="lang"]');
+    const siteUrl = document.querySelector('[data-pref="site_url"]');
+    const security = document.querySelector('[data-pref="security_contact"]');
     const lean = document.querySelector('[data-pref="lean_mode"]');
     const reading = document.querySelector('[data-pref="reading_level"]');
     const weight = document.querySelector('[data-pref="page_weight_mb"]');
     if (site) site.value = state.site_name;
+    if (lang) lang.value = state.lang === "es" ? "es" : "en";
+    if (siteUrl) siteUrl.value = state.site_url;
+    if (security) security.value = state.security_contact;
     if (lean) lean.checked = !!state.lean_mode;
     if (reading) reading.value = String(state.reading_level);
     if (weight) weight.value = String(state.page_weight_mb);
@@ -613,7 +629,8 @@
     return {
       project: "civic",
       site_name: state.site_name,
-      lang: "en",
+      site_url: state.site_url,
+      lang: state.lang === "es" ? "es" : "en",
       wcag: state.wcag,
       goals: [
         "Ship a public front-end that meets the selected WCAG level",
@@ -637,6 +654,7 @@
         children: !!state.children,
         tracking: !!state.tracking,
         sells_or_shares: !!state.sells_or_shares,
+        security_contact: state.security_contact,
         third_parties: [],
         pages: Object.fromEntries(pages.map((p) => [p.page, p.page])),
       },
@@ -919,6 +937,15 @@
     site_name: (el) => {
       state.site_name = (el.value || "Custom kit").trim().slice(0, 80) || "Custom kit";
     },
+    lang: (el) => {
+      state.lang = el.value === "es" ? "es" : "en";
+    },
+    site_url: (el) => {
+      state.site_url = (el.value || "").trim().slice(0, 200) || "https://example.gov";
+    },
+    security_contact: (el) => {
+      state.security_contact = (el.value || "").trim().slice(0, 200) || "mailto:security@example.gov";
+    },
     lean_mode: (el) => {
       state.lean_mode = !!el.checked;
     },
@@ -1077,7 +1104,7 @@
         exportNote.hidden = false;
         const saved = downloaded.join(", ");
         exportNote.textContent = downloaded.includes("brief.json")
-          ? `Downloaded ${saved}. Put brief.json in projects/your-city/brief.json, then run bin/studio start your-city.`
+          ? `Downloaded ${saved}. Put brief.json and tokens.json in projects/your-city/, then run bin/studio start your-city, bin/studio tool civic_site, and bin/studio tool build --all.`
           : `Downloaded ${saved}.`;
       }
     });

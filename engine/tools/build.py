@@ -356,7 +356,7 @@ def build_page(pj, pages, brief, briefs, site, legal=()):
         var = f' k-{prim}-{sec["variant"]}' if sec.get('variant') else ''
         label = next((v for k, v in (sec.get('text') or {}).items() if re.match(r'h[1-4]', k)), sid)
         body.append(tpl.replace('{{id}}', E(sid)).replace('{{variant}}', var).replace('{{label}}', E(label)).replace('{{content}}', inner))
-    lang = brief.get('lang', 'en')
+    lang = pj.get('lang') or brief.get('lang', 'en')
     title = meta.get('title') or f'{pj.get("title")} | {site_name(brief)}'
     og = meta.get('og_image') or 'images/og.png'
     if os.path.exists(P(og)) and not os.path.exists(os.path.join(site, og)):   # the sharing image ships with the site

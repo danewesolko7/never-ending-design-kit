@@ -64,4 +64,15 @@ pass "build.py --all"
 out="$(python3 tools/comply.py --plan 2>&1)" || fail "comply.py --plan" "$out"
 pass "comply.py --plan"
 
+mkdir -p "$W/projects/civic"
+cat > "$W/projects/civic/brief.json" <<'EOF'
+{"project":"civic","site_name":"City services","site_url":"https://example.gov","lang":"en","wcag":"AA","lean_mode":true,"compliance":{"jurisdictions":["US"],"sector":"public","ecommerce":false,"accounts":false,"forms_personal_data":true,"newsletter":false,"children":false,"sells_or_shares":false,"third_parties":[],"security_contact":"mailto:security@example.gov","legal_review":"pending"}}
+EOF
+out="$(KIT_PROJECT=civic python3 tools/civic_site.py 2>&1)" || fail "civic_site.py" "$out"
+out="$(KIT_PROJECT=civic python3 tools/build.py --all 2>&1)" || fail "civic build" "$out"
+[ -f ../projects/civic/out/site/home.html ] || fail "civic build" "home.html missing"
+[ -f ../projects/civic/out/site/permit-confirmation.html ] || fail "civic build" "permit confirmation missing"
+[ -f ../projects/civic/out/site/records-status.html ] || fail "civic build" "records status missing"
+pass "civic_site.py builds a first site"
+
 echo "smoke: all steps pass"
