@@ -8,6 +8,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 
 [changes]
+2026-12-19 (CD): README matches the current explorer, catalog counts, and local
+  run path, and drops the unpublished hosted-copy link.
 2026-12-19 (CD): Component menu layers start open, and layer, group, and component
   names are visually distinct.
 2026-12-19 (CD): The Components overview is a landing page. The side menu remains
