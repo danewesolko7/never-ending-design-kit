@@ -263,6 +263,14 @@ code,
   .main {
     padding-inline: var(--s-4);
   }
+
+  .overview-hero__visual {
+    margin-inline: calc(-1 * var(--s-4));
+  }
+
+  .overview-hero__plane {
+    padding-inline: var(--s-4);
+  }
 }
 
 .main > header {
@@ -822,7 +830,7 @@ table.spec tr.is-hidden {
 
 .overview-hero__visual {
   position: relative;
-  margin: 0 calc(-1 * clamp(1.25rem, 4vw, 3rem));
+  margin-inline: calc(-1 * var(--s-3));
   min-height: clamp(13rem, 34vh, 19rem);
   overflow: hidden;
   border-block: 1px solid var(--line);
@@ -850,7 +858,7 @@ table.spec tr.is-hidden {
   gap: var(--s-3);
   align-items: end;
   min-height: inherit;
-  padding: var(--s-3) clamp(1.25rem, 4vw, 3rem);
+  padding: var(--s-3);
 }
 
 .overview-hero__glyph {
@@ -1576,7 +1584,7 @@ table.spec tr.is-hidden {
   }
 
   .overview-hero__visual {
-    margin-inline: calc(-1 * clamp(1rem, 3vw, 1.25rem));
+    margin-inline: calc(-1 * var(--s-3));
   }
 
   .overview-hero__plane {
