@@ -3616,7 +3616,7 @@
       "order": 1,
       "group": "media",
       "group_label": "Media & identity",
-      "use": "Use an icon beside a text label for hours, place, search, warning, documents, contact, dates, and downloads. Do not use an icon as the only name of a control.",
+      "use": "Use an icon beside a text label for hours, place, search, warning, documents, contact, dates, downloads, pay, apply, tracking, and reporting. Do not use an icon as the only name of a control.",
       "keyboard": "Decorative icons are hidden from assistive technology. The visible text carries the meaning. An icon-only button needs an accessible name.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -4724,7 +4724,7 @@
       "order": 1,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the brand primary scale when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the brand primary scale for the city's main actions and identity. Use the darker steps for buttons and links, and change the token instead of inventing a one-off shade.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced."
     },
@@ -4747,7 +4747,7 @@
       "order": 2,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the brand secondary scale when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the brand secondary scale for quieter fills and secondary actions. Do not use secondary as the only color on a required civic action.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced, color-contrast."
     },
@@ -4770,7 +4770,7 @@
       "order": 3,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the brand accent scale when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the brand accent scale for highlights, tags, and a selected state. Use it sparingly, and keep most of the page on primary and neutral.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced, color-contrast."
     },
@@ -4793,7 +4793,7 @@
       "order": 4,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the neutral scale when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the neutral scale for ink, muted text, quiet borders, and page surfaces. Use darker steps for text and lighter steps for backgrounds.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced, color-contrast."
     },
@@ -4816,7 +4816,7 @@
       "order": 5,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the success roles when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use success roles for a completed civic task, such as a paid fee or a submitted form. Pair the color with the word Success so the status is not color alone.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced."
     },
@@ -4839,7 +4839,7 @@
       "order": 6,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the warning roles when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use warning roles for something that needs attention soon, such as a closing comment period. Pair the color with the word Warning so the status is not color alone.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced."
     },
@@ -4862,7 +4862,7 @@
       "order": 7,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the error roles when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use error roles for a blocked task the person can fix, such as a missing permit field. Pair the color with the error message so the problem is not color alone.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -4885,7 +4885,7 @@
       "order": 8,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the info roles when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use info roles for extra context that does not stop the task, such as office hours or a processing time. Pair the color with the information text.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -4954,7 +4954,7 @@
       "order": 11,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the border roles when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use border roles to mark fields, cards, and the current control. Use the default role for inputs, and keep the focus ring for the control that has keyboard focus.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -4977,7 +4977,7 @@
       "order": 12,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the font families when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the font families for body and interface text, display titles, and codes. Set body copy in the sans family, and keep monospace for reference numbers.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5023,7 +5023,7 @@
       "order": 14,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the font weights when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use font weights to separate body text from headings and labels. Use regular for instructions, and keep bold for headings and short labels.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5046,7 +5046,7 @@
       "order": 15,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the line heights when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use line height to set how tightly lines sit in a heading or a paragraph. Use the tighter step for short headings, and the looser step for service instructions.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5069,7 +5069,7 @@
       "order": 16,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the letter spacing when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use letter spacing to adjust how open a line of type feels. Keep body text at normal tracking, and widen only short labels.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5115,7 +5115,7 @@
       "order": 18,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the icon sizes when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use icon sizes that match the text beside them. Use 16 to 24 beside body text and labels, and keep visible text next to every icon.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5138,7 +5138,7 @@
       "order": 19,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the container widths when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use container widths to cap how wide civic content reads. Use a narrower width for a form, and do not stretch instructions across the full screen.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5161,7 +5161,7 @@
       "order": 20,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the breakpoints when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use breakpoints to change the layout at phone, tablet, laptop, and desktop widths. Design the narrow layout first, and keep to these widths instead of a one-off breakpoint.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5184,7 +5184,7 @@
       "order": 21,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the grid columns when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use grid columns to arrange cards, forms, and page regions. Use fewer columns on a phone, and keep gutters even across the page.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5207,7 +5207,7 @@
       "order": 22,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the shadow scale when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the shadow scale to lift cards, menus, and dialogs off the page. Use a small shadow for a card, and keep the larger steps for overlays.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5230,7 +5230,7 @@
       "order": 23,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the backdrop blur when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use backdrop blur to soften the page behind a dialog or overlay. Keep the task readable in front of the blur, and do not blur the form itself.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast."
     },
@@ -5253,7 +5253,7 @@
       "order": 24,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the z-index layers when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use z-index layers to stack sticky bars, menus, drawers, dialogs, and tooltips. Use the named layer for each overlay, and do not invent a higher number for one page.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5276,7 +5276,7 @@
       "order": 25,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the border widths when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use border widths to mark fields, selected states, and emphasis. Use 1px for most controls, and 2px when a control is selected or needs a stronger edge.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5299,7 +5299,7 @@
       "order": 26,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the border styles when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use border styles to tell a field from a drop zone or an unfinished step. Use solid for fields and cards, and keep dashed for a drop zone or a draft.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5322,7 +5322,7 @@
       "order": 27,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the radius scale when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the radius scale to round buttons, inputs, cards, and pills. Use the small steps for controls, and keep to one or two radii on a page.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5345,7 +5345,7 @@
       "order": 28,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the motion durations when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use motion durations to time a menu, a dialog, or a toast as it opens. Keep most transitions at the fast or normal step, and use instant when the person asks for reduced motion.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5368,7 +5368,7 @@
       "order": 29,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the easing curves when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use easing curves to shape how a panel starts and stops. Use ease-out when something appears, and keep civic form steps on a simple curve.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
@@ -5391,7 +5391,7 @@
       "order": 30,
       "group": "tokens",
       "group_label": "Tokens",
-      "use": "Use the opacity scale when every screen should share the same values. Change the token, not a one-off value.",
+      "use": "Use the opacity scale to hide, fade, or quiet a layer. Do not lower opacity on body text; use a text role instead.",
       "keyboard": "The token samples are read in document order. There is no separate control.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced, color-contrast."
     },
