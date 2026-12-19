@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · organism</p>
         <h1>Organisms</h1>
         <p class="lede">Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.</p>
-        <p class="hint mono"><span data-comp-count>62</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>71</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -64,7 +64,9 @@
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#forms">Forms</a> <span class="mono">(10)</span></li>
 <li><a href="#overlays">Overlays</a> <span class="mono">(5)</span></li>
-<li><a href="#data-organisms">Data</a> <span class="mono">(24)</span></li>
+<li><a href="#tables">Tables</a> <span class="mono">(8)</span></li>
+<li><a href="#cards">Cards</a> <span class="mono">(13)</span></li>
+<li><a href="#data-organisms">Data</a> <span class="mono">(12)</span></li>
 <li><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(23)</span></li>
 </ul></div>
 <section class="section ia-group" id="forms">
@@ -308,43 +310,341 @@
 </div>
 </article>
 </div></section>
-<section class="section ia-group" id="data-organisms">
-<h3>Data <span class="pill-count">24</span></h3>
-<p class="hint">Tables and dense data</p>
+<section class="section ia-group" id="tables">
+<h3>Tables <span class="pill-count">8</span></h3>
+<p class="hint">Basic, striped, comparison, responsive, and selectable tables</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="data-table data table organism stable tabular data with selection, batch toolbar and expandable rows. data default, selected, expanded data-organisms data" id="data-table">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="data-table data table organism stable selectable table with sort, batch actions, and expandable rows. data default, selected, expanded tables tables" id="data-table">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
     <h4>Data table <span class="pill-count mono">data-table</span></h4>
-    <p class="hint">Tabular data with selection, batch toolbar and expandable rows.</p>
+    <p class="hint">Selectable table with sort, batch actions, and expandable rows.</p>
     <p class="hint mono">states: default, selected, expanded · tags: data</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><div class="k-table-toolbar"><input class="k-input" type="search" aria-label="Search rows" placeholder="Search"><button type="button" class="k-btn k-btn--sm k-btn--secondary">Export</button></div><table class="k-table"><thead><tr><th scope="col"><button type="button" class="k-btn k-btn--ghost k-btn--sm" data-sort>Name ↑</button></th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody><tr><td>Building permit</td><td>Open</td><td><button type="button" class="k-btn k-btn--ghost k-btn--sm">Edit</button></td></tr><tr><td>Parking permit</td><td>Closed</td><td><button type="button" class="k-btn k-btn--ghost k-btn--sm">Edit</button></td></tr></tbody></table><nav class="k-pagination" aria-label="Table pages"><span class="k-pagination__meta">Page 1 of 3</span></nav></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-helper k-table-scroll-hint">Scroll sideways to see every column.</p><div class="k-table-wrap" data-table tabindex="0" role="region" aria-label="Permit requests">
+<div class="k-table-toolbar">
+<div class="k-table-toolbar__default"><label class="k-label" for="permit-search">Search permits</label><input class="k-input" id="permit-search" type="search" placeholder="Search"></div>
+<div class="k-table-toolbar__batch"><span data-table-count>0 selected</span><button type="button" class="k-btn k-btn--secondary" data-table-clear>Clear</button><button type="button" class="k-btn">Export selected</button></div>
+</div>
+<table class="k-table">
+<caption class="k-vh">Permit requests</caption>
+<thead><tr>
+<th class="k-table__check" scope="col"><input type="checkbox" data-table-all aria-label="Select all permits"></th>
+<th scope="col"><span class="k-vh">Expand</span></th>
+<th scope="col"><button type="button" class="k-table__sort" data-sort aria-sort="ascending">Permit</button></th>
+<th scope="col">Status</th>
+<th scope="col">Office</th>
+</tr></thead>
+<tbody>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20418"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20418" aria-label="Show details for PER-20418">▸</button></td><td>PER-20418 · Oak Street</td><td>In review</td><td>Planning</td></tr>
+<tr class="k-table__detail" id="permit-20418" hidden><td colspan="5">Residential alteration. Submitted 12 March by Jordan Hale.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20419"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20419" aria-label="Show details for PER-20419">▸</button></td><td>PER-20419 · Pine Avenue</td><td>Issued</td><td>Planning</td></tr>
+<tr class="k-table__detail" id="permit-20419" hidden><td colspan="5">Fence permit issued 8 March. Inspection window closes 30 March.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20420"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20420" aria-label="Show details for PER-20420">▸</button></td><td>PER-20420 · Harbor lot</td><td>Due</td><td>Transportation</td></tr>
+<tr class="k-table__detail" id="permit-20420" hidden><td colspan="5">Parking renewal. Payment is due Friday.</td></tr>
+</tbody></table>
+</div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="tree-table tree table organism stable hierarchical table rows. inventory default data-organisms data" id="tree-table">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="tree-table tree table organism stable hierarchical table rows. inventory default tables tables" id="tree-table">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
     <h4>Tree table <span class="pill-count mono">tree-table</span></h4>
     <p class="hint">Hierarchical table rows.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><table class="k-table"><tbody><tr><td><button type="button" aria-expanded="true">▾ Planning</button></td></tr><tr><td>Building permit</td></tr></tbody></table></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><table class="k-table k-table--stack">
+<caption>Requests by office</caption>
+<thead><tr><th scope="col">Office or request</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead>
+<tbody>
+<tr>
+<td data-label="Office or request"><button type="button" class="k-table__tree" data-tree-toggle aria-expanded="true" aria-controls="tree-planning">Planning</button></td>
+<td data-label="Status">2 open</td><td data-label="Updated">12 March</td>
+</tr>
+<tr data-tree-parent="tree-planning"><td class="k-table__child" data-label="Office or request">Building permit · PER-20418</td><td data-label="Status">In review</td><td data-label="Updated">12 March</td></tr>
+<tr data-tree-parent="tree-planning"><td class="k-table__child" data-label="Office or request">Fence permit · PER-20419</td><td data-label="Status">Issued</td><td data-label="Updated">8 March</td></tr>
+<tr>
+<td data-label="Office or request"><button type="button" class="k-table__tree" data-tree-toggle aria-expanded="false" aria-controls="tree-transport">Transportation</button></td>
+<td data-label="Status">1 open</td><td data-label="Updated">10 March</td>
+</tr>
+<tr data-tree-parent="tree-transport" hidden><td class="k-table__child" data-label="Office or request">Parking renewal · PER-20420</td><td data-label="Status">Due</td><td data-label="Updated">10 March</td></tr>
+</tbody></table></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="card-table card list table organism stable table rows stacked as cards. inventory default data-organisms data" id="card-table">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="card-table card list table organism stable table rows presented as a list of cards. inventory default tables tables" id="card-table">
   <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
     <h4>Card list table <span class="pill-count mono">card-table</span></h4>
-    <p class="hint">Table rows stacked as cards.</p>
+    <p class="hint">Table rows presented as a list of cards.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-product"><p><strong>Building permit</strong></p><p>Status: Open</p><p>Office: Planning</p></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ul class="k-card-list">
+<li class="k-card"><p class="k-overline">PER-20418</p><h3 class="k-heading k-heading--h4">Building permit</h3><p>Status: In review</p><p class="k-helper">Office: Planning</p><a class="k-btn k-btn--secondary" href="#">Open</a></li>
+<li class="k-card"><p class="k-overline">PER-20419</p><h3 class="k-heading k-heading--h4">Fence permit</h3><p>Status: Issued</p><p class="k-helper">Office: Planning</p><a class="k-btn k-btn--secondary" href="#">Open</a></li>
+<li class="k-card"><p class="k-overline">PER-20420</p><h3 class="k-heading k-heading--h4">Parking renewal</h3><p>Status: Due</p><p class="k-helper">Office: Transportation</p><a class="k-btn k-btn--secondary" href="#">Open</a></li>
+</ul></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="basic-table table organism stable a basic data table with a caption and header row. tables, collection default tables tables" id="basic-table">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
+    <h4>Table <span class="pill-count mono">basic-table</span></h4>
+    <p class="hint">A basic data table with a caption and header row.</p>
+    <p class="hint mono">states: default · tags: tables, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><table class="k-table">
+<caption>Office hours</caption>
+<thead><tr><th scope="col">Office</th><th scope="col">Weekdays</th><th scope="col">Saturday</th></tr></thead>
+<tbody>
+<tr><th scope="row">Planning</th><td>8:00–5:00</td><td>Closed</td></tr>
+<tr><th scope="row">Public Works</th><td>7:00–4:00</td><td>Closed</td></tr>
+<tr><th scope="row">City Clerk</th><td>9:00–5:00</td><td>9:00–12:00</td></tr>
+</tbody></table></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="striped-table striped table organism stable table rows with alternating surfaces. tables, collection default tables tables" id="striped-table">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
+    <h4>Striped table <span class="pill-count mono">striped-table</span></h4>
+    <p class="hint">Table rows with alternating surfaces.</p>
+    <p class="hint mono">states: default · tags: tables, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><table class="k-table k-table--striped">
+<caption>Fee schedule</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">Fee</th></tr></thead>
+<tbody>
+<tr><td>Standard review</td><td>$120.00</td></tr>
+<tr><td>Express review</td><td>$240.00</td></tr>
+<tr><td>Records request</td><td>$15.00</td></tr>
+<tr><td>Parking permit</td><td>$40.00</td></tr>
+</tbody></table></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="comparison-table comparison table organism stable side-by-side comparison of service options. tables, collection default tables tables" id="comparison-table">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
+    <h4>Comparison table <span class="pill-count mono">comparison-table</span></h4>
+    <p class="hint">Side-by-side comparison of service options.</p>
+    <p class="hint mono">states: default · tags: tables, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><table class="k-table">
+<caption>Review options</caption>
+<thead><tr><th scope="col">Feature</th><th scope="col">Standard</th><th scope="col">Express</th></tr></thead>
+<tbody>
+<tr><th scope="row">Decision</th><td>10 business days</td><td>3 business days</td></tr>
+<tr><th scope="row">Fee</th><td>$120</td><td>$240</td></tr>
+<tr><th scope="row">Inspection</th><td>Included</td><td>Included</td></tr>
+</tbody></table></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="responsive-table responsive table organism stable table that stacks into labeled rows on a narrow screen. tables, collection default tables tables" id="responsive-table">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
+    <h4>Responsive table <span class="pill-count mono">responsive-table</span></h4>
+    <p class="hint">Table that stacks into labeled rows on a narrow screen.</p>
+    <p class="hint mono">states: default · tags: tables, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><table class="k-table k-table--stack">
+<caption>Open requests</caption>
+<thead><tr><th scope="col">Request</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead>
+<tbody>
+<tr><td data-label="Request">PER-20418</td><td data-label="Status">In review</td><td data-label="Updated">12 March</td></tr>
+<tr><td data-label="Request">REC-118</td><td data-label="Status">Ready</td><td data-label="Updated">10 March</td></tr>
+</tbody></table></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="empty-table empty table organism stable table with column headers and an empty state. tables, collection empty tables tables" id="empty-table">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
+    <h4>Empty table <span class="pill-count mono">empty-table</span></h4>
+    <p class="hint">Table with column headers and an empty state.</p>
+    <p class="hint mono">states: empty · tags: tables, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-table-wrap"><table class="k-table">
+<caption>Assigned requests</caption>
+<thead><tr><th scope="col">Request</th><th scope="col">Status</th><th scope="col">Office</th></tr></thead>
+<tbody><tr><td colspan="3"><div class="k-empty"><p class="k-heading k-heading--h4">No assigned requests</p><p class="k-helper">New permits appear here when they are assigned to you.</p><button type="button" class="k-btn">View all requests</button></div></td></tr></tbody>
+</table></div></div>
+</div>
+</article>
+</div></section>
+<section class="section ia-group" id="cards">
+<h3>Cards <span class="pill-count">13</span></h3>
+<p class="hint">Card, card list, card grid, and gallery</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="card card organism stable content card with a title, body, and actions. content, card default cards cards" id="card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Card <span class="pill-count mono">card</span></h4>
+    <p class="hint">Content card with a title, body, and actions.</p>
+    <p class="hint mono">states: default · tags: content, card</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-card">
+<p class="k-overline">Planning</p>
+<h3 class="k-heading k-heading--h4">Building permit</h3>
+<p>Apply online and track the review.</p>
+<div class="k-btn-group"><a class="k-btn" href="#">Start</a><a class="k-btn k-btn--secondary" href="#">Requirements</a></div>
+</article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="product-card product card organism stable media card with badge, price, and action. inventory default cards cards" id="product-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Product card <span class="pill-count mono">product-card</span></h4>
+    <p class="hint">Media card with badge, price, and action.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-aspect" style="--k-aspect:4/3">Permit image</div><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Parking permit</h3><p class="k-num">$40.00</p><button type="button" class="k-btn">Start</button></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="editorial-card editorial card organism stable notice card. inventory default cards cards" id="editorial-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Editorial card <span class="pill-count mono">editorial-card</span></h4>
+    <p class="hint">Notice card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-aspect" style="--k-aspect:16/9">Photo</div><span class="k-tag">Notice</span><h3 class="k-heading k-heading--h4">Water main work</h3><p>Crews close one lane.</p><p class="k-caption">Public Works · 3 min read</p></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="pricing-card pricing card organism stable plan card. inventory default cards cards" id="pricing-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Pricing card <span class="pill-count mono">pricing-card</span></h4>
+    <p class="hint">Plan card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><span class="k-tag">Most used</span><h3>Standard review</h3><p class="k-num">$120</p><ul><li>10 business days</li></ul><button type="button" class="k-btn">Choose</button></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="profile-card profile card organism stable team member card. inventory default cards cards" id="profile-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Profile card <span class="pill-count mono">profile-card</span></h4>
+    <p class="hint">Team member card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-profile-card"><div class="k-aspect" style="--k-aspect:3/1">Banner</div><span class="k-avatar">JH</span><h3>Jordan Hale</h3><p>Permit clerk</p><button type="button" class="k-btn">Message</button></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="video-card video card organism stable video card. inventory default cards cards" id="video-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Video card <span class="pill-count mono">video-card</span></h4>
+    <p class="hint">Video card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-video">Play</div><h3>Council meeting</h3><p class="k-caption">48:12 · Public Works</p></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="testimonial-card testimonial card organism stable quote card. inventory default cards cards" id="testimonial-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Testimonial card <span class="pill-count mono">testimonial-card</span></h4>
+    <p class="hint">Quote card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><p>★★★★★</p><p>“The permit steps were clear.”</p><p class="k-caption">Alex Rivera, resident</p></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="feature-card feature card organism stable feature highlight. inventory default cards cards" id="feature-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Feature card <span class="pill-count mono">feature-card</span></h4>
+    <p class="hint">Feature highlight.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-feature"><span class="k-logo__mark">↗</span><h3>Track a request</h3><p>See status without calling.</p><a class="k-link" href="#">Learn more</a></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="file-card file card organism stable file grid card. inventory default cards cards" id="file-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>File card <span class="pill-count mono">file-card</span></h4>
+    <p class="hint">File grid card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><strong>site-plan.pdf</strong><p class="k-caption">Updated yesterday</p><span class="k-avatar">PL</span><button type="button" class="k-icon-btn" aria-label="File actions">⋯</button></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="job-card job card organism stable job listing card. inventory default cards cards" id="job-card">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Job card <span class="pill-count mono">job-card</span></h4>
+    <p class="hint">Job listing card.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-job"><span class="k-logo__mark">CE</span><h3>Permit technician</h3><p><span class="k-tag">Example City</span> <span class="k-tag">$28/hr</span></p><button type="button" class="k-btn k-btn--sm">Apply</button></article></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="card-list card list organism stable a vertical list of content cards. cards, collection default cards cards" id="card-list">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Card list <span class="pill-count mono">card-list</span></h4>
+    <p class="hint">A vertical list of content cards.</p>
+    <p class="hint mono">states: default · tags: cards, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ul class="k-card-list">
+<li><article class="k-card"><p class="k-overline">Notice</p><h3 class="k-heading k-heading--h4">Water main work</h3><p>Oak Street is one lane through Friday.</p><a class="k-link" href="#">Read the notice</a></article></li>
+<li><article class="k-card"><p class="k-overline">Meeting</p><h3 class="k-heading k-heading--h4">Council agenda</h3><p>March materials are posted.</p><a class="k-link" href="#">Open the agenda</a></article></li>
+<li><article class="k-card"><p class="k-overline">Service</p><h3 class="k-heading k-heading--h4">Parking permit</h3><p>Renew a residential permit online.</p><a class="k-link" href="#">Start renewal</a></article></li>
+</ul></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="card-grid card grid organism stable cards arranged in a responsive grid. cards, collection default cards cards" id="card-grid">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Card grid <span class="pill-count mono">card-grid</span></h4>
+    <p class="hint">Cards arranged in a responsive grid.</p>
+    <p class="hint mono">states: default · tags: cards, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-card-grid">
+<article class="k-card"><p class="k-overline">Planning</p><h3 class="k-heading k-heading--h4">Permits</h3><p>Building, event, and park permits.</p><a class="k-btn" href="#">Apply</a></article>
+<article class="k-card"><p class="k-overline">Utilities</p><h3 class="k-heading k-heading--h4">Bills</h3><p>Start, stop, or pay a city bill.</p><a class="k-btn k-btn--secondary" href="#">Open</a></article>
+<article class="k-card"><p class="k-overline">Clerk</p><h3 class="k-heading k-heading--h4">Records</h3><p>Request a public record.</p><a class="k-btn k-btn--secondary" href="#">Request</a></article>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="gallery gallery organism stable a grid of captioned images. cards, collection default cards cards" id="gallery">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
+    <h4>Gallery <span class="pill-count mono">gallery</span></h4>
+    <p class="hint">A grid of captioned images.</p>
+    <p class="hint mono">states: default · tags: cards, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ul class="k-gallery">
+<li><figure><div class="k-aspect" style="--k-aspect:4/3" role="img" aria-label="City Hall exterior">Photo</div><figcaption>City Hall</figcaption></figure></li>
+<li><figure><div class="k-aspect" style="--k-aspect:4/3" role="img" aria-label="Oak Street lane closure">Photo</div><figcaption>Oak Street closure</figcaption></figure></li>
+<li><figure><div class="k-aspect" style="--k-aspect:4/3" role="img" aria-label="Harbor parking lot">Photo</div><figcaption>Harbor parking</figcaption></figure></li>
+</ul></div>
+</div>
+</article>
+</div></section>
+<section class="section ia-group" id="data-organisms">
+<h3>Data <span class="pill-count">12</span></h3>
+<p class="hint">Charts, feeds, and dense records</p>
+<div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="facet-sidebar facet sidebar organism stable faceted filters. inventory default data-organisms data" id="facet-sidebar">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
@@ -435,17 +735,6 @@
 3  }</pre><button type="button" class="k-btn k-btn--sm">Copy</button></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="product-card product card organism stable media card with badge, price, and action. inventory default data-organisms data" id="product-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Product card <span class="pill-count mono">product-card</span></h4>
-    <p class="hint">Media card with badge, price, and action.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-aspect" style="--k-aspect:4/3">Permit image</div><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Parking permit</h3><p class="k-num">$40.00</p><button type="button" class="k-btn">Start</button></article></div>
-</div>
-</article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="cart-item cart item organism stable checkout line item. inventory default data-organisms data" id="cart-item">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
@@ -457,28 +746,6 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><strong>Residential permit</strong><p>Duration 90 days</p><div class="k-stepper"><button type="button" class="k-btn k-btn--sm">−</button><span>1</span><button type="button" class="k-btn k-btn--sm">+</button></div><p class="k-num">$120.00</p><button type="button" class="k-btn k-btn--link">Remove</button></article></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="editorial-card editorial card organism stable notice card. inventory default data-organisms data" id="editorial-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Editorial card <span class="pill-count mono">editorial-card</span></h4>
-    <p class="hint">Notice card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-aspect" style="--k-aspect:16/9">Photo</div><span class="k-tag">Notice</span><h3 class="k-heading k-heading--h4">Water main work</h3><p>Crews close one lane.</p><p class="k-caption">Public Works · 3 min read</p></article></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="pricing-card pricing card organism stable plan card. inventory default data-organisms data" id="pricing-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Pricing card <span class="pill-count mono">pricing-card</span></h4>
-    <p class="hint">Plan card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><span class="k-tag">Most used</span><h3>Standard review</h3><p class="k-num">$120</p><ul><li>10 business days</li></ul><button type="button" class="k-btn">Choose</button></article></div>
-</div>
-</article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="pricing-matrix pricing matrix organism stable feature comparison. inventory default data-organisms data" id="pricing-matrix">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
@@ -488,72 +755,6 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><table class="k-table"><thead><tr><th>Feature</th><th>Standard</th><th>Express</th></tr></thead><tbody><tr><th>Review time</th><td>10 days</td><td>3 days</td></tr></tbody></table></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="profile-card profile card organism stable team member card. inventory default data-organisms data" id="profile-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Profile card <span class="pill-count mono">profile-card</span></h4>
-    <p class="hint">Team member card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-profile-card"><div class="k-aspect" style="--k-aspect:3/1">Banner</div><span class="k-avatar">JH</span><h3>Jordan Hale</h3><p>Permit clerk</p><button type="button" class="k-btn">Message</button></article></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="video-card video card organism stable video card. inventory default data-organisms data" id="video-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Video card <span class="pill-count mono">video-card</span></h4>
-    <p class="hint">Video card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><div class="k-video">Play</div><h3>Council meeting</h3><p class="k-caption">48:12 · Public Works</p></article></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="testimonial-card testimonial card organism stable quote card. inventory default data-organisms data" id="testimonial-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Testimonial card <span class="pill-count mono">testimonial-card</span></h4>
-    <p class="hint">Quote card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><p>★★★★★</p><p>“The permit steps were clear.”</p><p class="k-caption">Alex Rivera, resident</p></article></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="feature-card feature card organism stable feature highlight. inventory default data-organisms data" id="feature-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Feature card <span class="pill-count mono">feature-card</span></h4>
-    <p class="hint">Feature highlight.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-feature"><span class="k-logo__mark">↗</span><h3>Track a request</h3><p>See status without calling.</p><a class="k-link" href="#">Learn more</a></article></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="file-card file card organism stable file grid card. inventory default data-organisms data" id="file-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>File card <span class="pill-count mono">file-card</span></h4>
-    <p class="hint">File grid card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-product"><strong>site-plan.pdf</strong><p class="k-caption">Updated yesterday</p><span class="k-avatar">PL</span><button type="button" class="k-icon-btn" aria-label="File actions">⋯</button></article></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="job-card job card organism stable job listing card. inventory default data-organisms data" id="job-card">
-  <header class="comp-card__head">
-    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Job card <span class="pill-count mono">job-card</span></h4>
-    <p class="hint">Job listing card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><article class="k-job"><span class="k-logo__mark">CE</span><h3>Permit technician</h3><p><span class="k-tag">Example City</span> <span class="k-tag">$28/hr</span></p><button type="button" class="k-btn k-btn--sm">Apply</button></article></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="comment-thread comment thread organism stable nested comments. inventory default data-organisms data" id="comment-thread">

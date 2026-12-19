@@ -8,6 +8,8 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 
 [changes]
+2026-12-19 (CD): Catalog adds list, table, and card collections, including card lists
+  and selectable data tables, and the Components overview can search by component name.
 2026-12-19 (CD): Visual designer role and Stylematic subagent review explorer demos.
   New catalog specimens match the civic frames, kit type, and 44px targets.
 2026-12-19 (CD): Component demos use a plain panel background so the graph-paper grid

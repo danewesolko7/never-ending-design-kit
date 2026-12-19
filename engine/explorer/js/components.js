@@ -5,14 +5,22 @@
     const rows = Array.from(document.querySelectorAll("tbody tr[data-filter-row]"));
     const input = document.querySelector("[data-filter]");
     if (!input || !rows.length) return;
+    const empty = document.querySelector("[data-filter-empty]");
     const paintRows = () => {
       const q = (input.value.trim() || "").toLowerCase();
+      let shown = 0;
+      const tokens = q.split(/[^a-z0-9]+/).filter(Boolean);
       for (const row of rows) {
         const hay = (row.getAttribute("data-filter-row") || row.textContent || "").toLowerCase();
-        row.hidden = Boolean(q) && !hay.includes(q);
+        const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
+        const match = !tokens.length || tokens.every((token) => words.some((word) => word === token || word.startsWith(token) || word === token + "s"));
+        row.hidden = !match;
+        if (match) shown += 1;
       }
+      if (empty) empty.hidden = shown > 0;
     };
     input.addEventListener("input", paintRows);
+    paintRows();
     return;
   }
 

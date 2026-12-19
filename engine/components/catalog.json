@@ -81,7 +81,9 @@
     "Language selector",
     "Skip link",
     "Password input",
-    "Text area"
+    "Text area",
+    "Card",
+    "Table"
   ],
   "components": [
     {
@@ -246,7 +248,7 @@
       "name": "List",
       "layer": "atom",
       "status": "stable",
-      "summary": "Ordered and unordered lists for related content.",
+      "summary": "Ordered, unordered, and nested lists for related content.",
       "tags": [
         "content"
       ],
@@ -1100,8 +1102,8 @@
         "demo": "molecules/contained-list.html"
       },
       "order": 48,
-      "group": "data-molecules",
-      "group_label": "Data display"
+      "group": "lists",
+      "group_label": "Lists"
     },
     {
       "id": "structured-list",
@@ -1121,15 +1123,15 @@
         "demo": "molecules/structured-list.html"
       },
       "order": 49,
-      "group": "data-molecules",
-      "group_label": "Data display"
+      "group": "lists",
+      "group_label": "Lists"
     },
     {
       "id": "data-table",
       "name": "Data table",
       "layer": "organism",
       "status": "stable",
-      "summary": "Tabular data with selection, batch toolbar and expandable rows.",
+      "summary": "Selectable table with sort, batch actions, and expandable rows.",
       "tags": [
         "data"
       ],
@@ -1143,8 +1145,8 @@
         "demo": "organisms/data-table.html"
       },
       "order": 50,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "tables",
+      "group_label": "Tables"
     },
     {
       "id": "tree-view",
@@ -2529,24 +2531,23 @@
     {
       "id": "card",
       "name": "Card",
-      "layer": "molecule",
-      "status": "alias",
-      "summary": "Content card surface (alias of Tile).",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Content card with a title, body, and actions.",
       "tags": [
-        "content"
+        "content",
+        "card"
       ],
       "states": [
-        "default",
-        "clickable"
+        "default"
       ],
       "files": {
         "css": "components.css",
-        "demo": "molecules/tile.html"
+        "demo": "organisms/card.html"
       },
       "order": 47,
-      "group": "data-molecules",
-      "group_label": "Data display",
-      "alias_of": "tile"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "navbar",
@@ -3364,8 +3365,8 @@
         "demo": "molecules/icon-list.html"
       },
       "order": 144,
-      "group": "data-molecules",
-      "group_label": "Data display"
+      "group": "lists",
+      "group_label": "Lists"
     },
     {
       "id": "process-list",
@@ -3384,8 +3385,8 @@
         "demo": "molecules/process-list.html"
       },
       "order": 145,
-      "group": "data-molecules",
-      "group_label": "Data display"
+      "group": "lists",
+      "group_label": "Lists"
     },
     {
       "id": "summary-box",
@@ -3424,8 +3425,8 @@
         "demo": "molecules/collection.html"
       },
       "order": 147,
-      "group": "data-molecules",
-      "group_label": "Data display"
+      "group": "lists",
+      "group_label": "Lists"
     },
     {
       "id": "prose",
@@ -3525,8 +3526,8 @@
         "demo": "molecules/summary-list.html"
       },
       "order": 152,
-      "group": "data-molecules",
-      "group_label": "Data display"
+      "group": "lists",
+      "group_label": "Lists"
     },
     {
       "id": "data-viz",
@@ -6300,15 +6301,15 @@
         "demo": "organisms/tree-table.html"
       },
       "order": 290,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "tables",
+      "group_label": "Tables"
     },
     {
       "id": "card-table",
       "name": "Card list table",
       "layer": "organism",
       "status": "stable",
-      "summary": "Table rows stacked as cards.",
+      "summary": "Table rows presented as a list of cards.",
       "tags": [
         "inventory"
       ],
@@ -6320,8 +6321,8 @@
         "demo": "organisms/card-table.html"
       },
       "order": 291,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "tables",
+      "group_label": "Tables"
     },
     {
       "id": "facet-sidebar",
@@ -6520,8 +6521,8 @@
         "demo": "organisms/product-card.html"
       },
       "order": 301,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "cart-item",
@@ -6560,8 +6561,8 @@
         "demo": "organisms/editorial-card.html"
       },
       "order": 303,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "pricing-card",
@@ -6580,8 +6581,8 @@
         "demo": "organisms/pricing-card.html"
       },
       "order": 304,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "pricing-matrix",
@@ -6620,8 +6621,8 @@
         "demo": "organisms/profile-card.html"
       },
       "order": 306,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "video-card",
@@ -6640,8 +6641,8 @@
         "demo": "organisms/video-card.html"
       },
       "order": 307,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "testimonial-card",
@@ -6660,8 +6661,8 @@
         "demo": "organisms/testimonial-card.html"
       },
       "order": 308,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "feature-card",
@@ -6680,8 +6681,8 @@
         "demo": "organisms/feature-card.html"
       },
       "order": 309,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "file-card",
@@ -6700,8 +6701,8 @@
         "demo": "organisms/file-card.html"
       },
       "order": 310,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "job-card",
@@ -6720,8 +6721,8 @@
         "demo": "organisms/job-card.html"
       },
       "order": 311,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "group": "cards",
+      "group_label": "Cards"
     },
     {
       "id": "signup-form",
@@ -7682,14 +7683,435 @@
       "order": 359,
       "group": "service-pages",
       "group_label": "Service pages"
+    },
+    {
+      "id": "description-list",
+      "name": "Description list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Term and detail pairs for office facts.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/description-list.html"
+      },
+      "order": 360,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "link-list",
+      "name": "Link list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "A list of related links.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/link-list.html"
+      },
+      "order": 361,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "action-list",
+      "name": "Action list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "List rows with a primary action.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/action-list.html"
+      },
+      "order": 362,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "checklist",
+      "name": "Checklist",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Requirements with complete and incomplete items.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "complete",
+        "incomplete"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/checklist.html"
+      },
+      "order": 363,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "ranked-list",
+      "name": "Ranked list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Ordered ranking with a count.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/ranked-list.html"
+      },
+      "order": 364,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "nested-list",
+      "name": "Nested list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "A list with nested items.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/nested-list.html"
+      },
+      "order": 365,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "media-list",
+      "name": "Media list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "List rows with an avatar, title, and meta.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/media-list.html"
+      },
+      "order": 366,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "directory-list",
+      "name": "Directory list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Office directory with a phone link.",
+      "tags": [
+        "lists",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/directory-list.html"
+      },
+      "order": 367,
+      "group": "lists",
+      "group_label": "Lists"
+    },
+    {
+      "id": "basic-table",
+      "name": "Table",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "A basic data table with a caption and header row.",
+      "tags": [
+        "tables",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/basic-table.html"
+      },
+      "order": 368,
+      "group": "tables",
+      "group_label": "Tables"
+    },
+    {
+      "id": "striped-table",
+      "name": "Striped table",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Table rows with alternating surfaces.",
+      "tags": [
+        "tables",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/striped-table.html"
+      },
+      "order": 369,
+      "group": "tables",
+      "group_label": "Tables"
+    },
+    {
+      "id": "comparison-table",
+      "name": "Comparison table",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Side-by-side comparison of service options.",
+      "tags": [
+        "tables",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/comparison-table.html"
+      },
+      "order": 370,
+      "group": "tables",
+      "group_label": "Tables"
+    },
+    {
+      "id": "responsive-table",
+      "name": "Responsive table",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Table that stacks into labeled rows on a narrow screen.",
+      "tags": [
+        "tables",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/responsive-table.html"
+      },
+      "order": 371,
+      "group": "tables",
+      "group_label": "Tables"
+    },
+    {
+      "id": "empty-table",
+      "name": "Empty table",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Table with column headers and an empty state.",
+      "tags": [
+        "tables",
+        "collection"
+      ],
+      "states": [
+        "empty"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/empty-table.html"
+      },
+      "order": 372,
+      "group": "tables",
+      "group_label": "Tables"
+    },
+    {
+      "id": "card-list",
+      "name": "Card list",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "A vertical list of content cards.",
+      "tags": [
+        "cards",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/card-list.html"
+      },
+      "order": 373,
+      "group": "cards",
+      "group_label": "Cards"
+    },
+    {
+      "id": "card-grid",
+      "name": "Card grid",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Cards arranged in a responsive grid.",
+      "tags": [
+        "cards",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/card-grid.html"
+      },
+      "order": 374,
+      "group": "cards",
+      "group_label": "Cards"
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "A grid of captioned images.",
+      "tags": [
+        "cards",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/gallery.html"
+      },
+      "order": 375,
+      "group": "cards",
+      "group_label": "Cards"
+    },
+    {
+      "id": "records-table-template",
+      "name": "Records table layout",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Staff frame with a records table.",
+      "tags": [
+        "layout-templates",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/records-table-template.html"
+      },
+      "order": 376,
+      "group": "layout-templates",
+      "group_label": "Layout templates"
+    },
+    {
+      "id": "card-list-template",
+      "name": "Card list layout",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Public frame with a list of notice cards.",
+      "tags": [
+        "civic-content",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/card-list-template.html"
+      },
+      "order": 377,
+      "group": "civic-content",
+      "group_label": "Civic content"
+    },
+    {
+      "id": "records-table-page",
+      "name": "Records table page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Staff page of permit requests in a striped table.",
+      "tags": [
+        "service-pages",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/records-table-page.html"
+      },
+      "order": 378,
+      "group": "service-pages",
+      "group_label": "Service pages"
+    },
+    {
+      "id": "card-list-page",
+      "name": "Card list page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Public services page as a card grid.",
+      "tags": [
+        "civic-pages",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/card-list-page.html"
+      },
+      "order": 379,
+      "group": "civic-pages",
+      "group_label": "Civic pages"
     }
   ],
   "_coverage": {
-    "mapped": 74,
-    "targets": 74,
+    "mapped": 76,
+    "targets": 76,
     "unmapped": [],
-    "primary": 356,
-    "aliases": 14
+    "primary": 377,
+    "aliases": 13
   },
   "groups": {
     "actions": {
@@ -7749,7 +8171,7 @@
     "data-molecules": {
       "id": "data-molecules",
       "label": "Data display",
-      "summary": "Tiles, lists, trees",
+      "summary": "Tiles, trees, stats, and media",
       "layer": "molecule"
     },
     "forms": {
@@ -7767,7 +8189,7 @@
     "data-organisms": {
       "id": "data-organisms",
       "label": "Data",
-      "summary": "Tables and dense data",
+      "summary": "Charts, feeds, and dense records",
       "layer": "organism"
     },
     "chrome": {
@@ -7817,6 +8239,24 @@
       "label": "Tokens",
       "summary": "Color, type, space, layout, elevation, and motion scales",
       "layer": "atom"
+    },
+    "lists": {
+      "id": "lists",
+      "label": "Lists",
+      "summary": "Contained, structured, collection, description, and directory lists",
+      "layer": "molecule"
+    },
+    "tables": {
+      "id": "tables",
+      "label": "Tables",
+      "summary": "Basic, striped, comparison, responsive, and selectable tables",
+      "layer": "organism"
+    },
+    "cards": {
+      "id": "cards",
+      "label": "Cards",
+      "summary": "Card, card list, card grid, and gallery",
+      "layer": "organism"
     }
   },
   "layer_groups": {
@@ -7831,6 +8271,7 @@
     "molecule": [
       "form-patterns",
       "navigation",
+      "lists",
       "disclosure",
       "feedback-molecules",
       "data-molecules"
@@ -7838,6 +8279,8 @@
     "organism": [
       "forms",
       "overlays",
+      "tables",
+      "cards",
       "data-organisms",
       "chrome"
     ],

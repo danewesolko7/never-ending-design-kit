@@ -263,6 +263,19 @@
     });
   });
 
+  // Tree table rows
+  root.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("aria-controls");
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      if (!id) return;
+      root.querySelectorAll('[data-tree-parent="' + id + '"]').forEach((row) => {
+        row.hidden = open;
+      });
+    });
+  });
+
   // Data table selection + expand
   root.querySelectorAll("[data-table]").forEach((wrap) => {
     const rows = Array.from(wrap.querySelectorAll("[data-table-row]"));
@@ -294,6 +307,38 @@
         paint();
       });
     }
+    wrap.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const th = btn.closest("th");
+        const table = btn.closest("table");
+        const tbody = table && table.tBodies[0];
+        if (!th || !tbody) return;
+        const index = th.cellIndex;
+        const dir = btn.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+        btn.setAttribute("aria-sort", dir);
+        const packs = [];
+        const rows = Array.from(tbody.rows);
+        for (let i = 0; i < rows.length; i += 1) {
+          const row = rows[i];
+          if (!row.hasAttribute("data-table-row-wrap")) continue;
+          const next = rows[i + 1];
+          const detail = next && next.classList.contains("k-table__detail") ? next : null;
+          packs.push({
+            row,
+            detail,
+            text: ((row.cells[index] && row.cells[index].textContent) || "").trim(),
+          });
+        }
+        packs.sort((a, b) => {
+          const cmp = a.text.localeCompare(b.text, undefined, { numeric: true, sensitivity: "base" });
+          return dir === "ascending" ? cmp : -cmp;
+        });
+        packs.forEach((pack) => {
+          tbody.appendChild(pack.row);
+          if (pack.detail) tbody.appendChild(pack.detail);
+        });
+      });
+    });
     wrap.querySelectorAll("[data-table-expand]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("aria-controls");

@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · page</p>
         <h1>Pages</h1>
         <p class="lede">Specific instances of templates with representative content — what users actually open.</p>
-        <p class="hint mono"><span data-comp-count>37</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>39</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,12 +62,12 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#civic-pages">Civic pages</a> <span class="mono">(8)</span></li>
-<li><a href="#service-pages">Service pages</a> <span class="mono">(14)</span></li>
+<li><a href="#civic-pages">Civic pages</a> <span class="mono">(9)</span></li>
+<li><a href="#service-pages">Service pages</a> <span class="mono">(15)</span></li>
 <li><a href="#utility-pages">Utility pages</a> <span class="mono">(15)</span></li>
 </ul></div>
 <section class="section ia-group" id="civic-pages">
-<h3>Civic pages <span class="pill-count">8</span></h3>
+<h3>Civic pages <span class="pill-count">9</span></h3>
 <p class="hint">Public home, services, and notices</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="civic-home-page civic home page page stable city home instance of the civic home template. civic default civic-pages civic pages" id="civic-home-page">
@@ -217,9 +217,27 @@
 </div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="card-list-page card list page page stable public services page as a card grid. civic-pages, collection default civic-pages civic pages" id="card-list-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
+    <h4>Card list page <span class="pill-count mono">card-list-page</span></h4>
+    <p class="hint">Public services page as a card grid.</p>
+    <p class="hint mono">states: default · tags: civic-pages, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Card list page">
+<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#">Home</a><a href="#" aria-current="page">Services</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">City services</p>
+<div class="k-card-grid"><article class="k-card"><h3 class="k-heading k-heading--h4">Permits</h3><p>Apply for building, event, or park permits.</p><a class="k-btn" href="#">Apply</a></article><article class="k-card"><h3 class="k-heading k-heading--h4">Parking</h3><p>Renew a residential parking permit.</p><a class="k-btn k-btn--secondary" href="#">Renew</a></article><article class="k-card"><h3 class="k-heading k-heading--h4">Records</h3><p>Ask for a public record.</p><a class="k-btn k-btn--secondary" href="#">Request</a></article></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="service-pages">
-<h3>Service pages <span class="pill-count">14</span></h3>
+<h3>Service pages <span class="pill-count">15</span></h3>
 <p class="hint">Department, search, and staff screens</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="department-hub-page department hub page page stable department overview with programs, facilities, and notices. civic, data default service-pages service pages" id="department-hub-page">
@@ -474,6 +492,24 @@
 <p class="k-heading k-heading--h3">No requests yet</p>
 <ol><li>Create a request</li><li>Attach the site plan</li></ol>
 <button type="button" class="k-btn">Create request</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="records-table-page records table page page stable staff page of permit requests in a striped table. service-pages, collection default service-pages service pages" id="records-table-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <h4>Records table page <span class="pill-count mono">records-table-page</span></h4>
+    <p class="hint">Staff page of permit requests in a striped table.</p>
+    <p class="hint mono">states: default · tags: service-pages, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Records table page">
+<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Requests</a><a href="#">Reports</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Open permit requests</p>
+<div class="k-table-wrap"><table class="k-table k-table--striped"><caption>Requests assigned to Planning</caption><thead><tr><th scope="col">Permit</th><th scope="col">Address</th><th scope="col">Status</th></tr></thead><tbody><tr><td>PER-20418</td><td>18 Oak Street</td><td>In review</td></tr><tr><td>PER-20421</td><td>42 Pine Avenue</td><td>Inspection</td></tr><tr><td>PER-20422</td><td>9 Harbor Way</td><td>Due</td></tr></tbody></table></div>
 </div>
 <footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
 </div></div>

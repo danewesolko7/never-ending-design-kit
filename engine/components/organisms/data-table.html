@@ -1,1 +1,23 @@
-<div class="k-comp-demo"><div class="k-table-wrap"><div class="k-table-toolbar"><input class="k-input" type="search" aria-label="Search rows" placeholder="Search"><button type="button" class="k-btn k-btn--sm k-btn--secondary">Export</button></div><table class="k-table"><thead><tr><th scope="col"><button type="button" class="k-btn k-btn--ghost k-btn--sm" data-sort>Name ↑</button></th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody><tr><td>Building permit</td><td>Open</td><td><button type="button" class="k-btn k-btn--ghost k-btn--sm">Edit</button></td></tr><tr><td>Parking permit</td><td>Closed</td><td><button type="button" class="k-btn k-btn--ghost k-btn--sm">Edit</button></td></tr></tbody></table><nav class="k-pagination" aria-label="Table pages"><span class="k-pagination__meta">Page 1 of 3</span></nav></div></div>
+<div class="k-comp-demo"><p class="k-helper k-table-scroll-hint">Scroll sideways to see every column.</p><div class="k-table-wrap" data-table tabindex="0" role="region" aria-label="Permit requests">
+<div class="k-table-toolbar">
+<div class="k-table-toolbar__default"><label class="k-label" for="permit-search">Search permits</label><input class="k-input" id="permit-search" type="search" placeholder="Search"></div>
+<div class="k-table-toolbar__batch"><span data-table-count>0 selected</span><button type="button" class="k-btn k-btn--secondary" data-table-clear>Clear</button><button type="button" class="k-btn">Export selected</button></div>
+</div>
+<table class="k-table">
+<caption class="k-vh">Permit requests</caption>
+<thead><tr>
+<th class="k-table__check" scope="col"><input type="checkbox" data-table-all aria-label="Select all permits"></th>
+<th scope="col"><span class="k-vh">Expand</span></th>
+<th scope="col"><button type="button" class="k-table__sort" data-sort aria-sort="ascending">Permit</button></th>
+<th scope="col">Status</th>
+<th scope="col">Office</th>
+</tr></thead>
+<tbody>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20418"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20418" aria-label="Show details for PER-20418">▸</button></td><td>PER-20418 · Oak Street</td><td>In review</td><td>Planning</td></tr>
+<tr class="k-table__detail" id="permit-20418" hidden><td colspan="5">Residential alteration. Submitted 12 March by Jordan Hale.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20419"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20419" aria-label="Show details for PER-20419">▸</button></td><td>PER-20419 · Pine Avenue</td><td>Issued</td><td>Planning</td></tr>
+<tr class="k-table__detail" id="permit-20419" hidden><td colspan="5">Fence permit issued 8 March. Inspection window closes 30 March.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20420"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20420" aria-label="Show details for PER-20420">▸</button></td><td>PER-20420 · Harbor lot</td><td>Due</td><td>Transportation</td></tr>
+<tr class="k-table__detail" id="permit-20420" hidden><td colspan="5">Parking renewal. Payment is due Friday.</td></tr>
+</tbody></table>
+</div></div>

@@ -407,12 +407,32 @@ def page_components(catalog: dict) -> str:
             n = sum(1 for c in primary if c.get("group") == gid)
             href = LAYER_PAGE_HREF.get(layer_id, "/components.html")
             group_rows.append(
-                f'<tr data-filter-row="{esc((g.get("label") or gid) + " " + layer_id)}">'
+                f'<tr data-filter-row="{esc(((g.get("label") or gid) + " " + layer_id + " " + (g.get("summary") or "")).lower())}">'
                 f'<td><a href="{esc(href)}#{esc(gid)}">{esc(g.get("label") or gid)}</a></td>'
                 f'<td class="mono">{esc(layer_id)}</td>'
                 f'<td class="mono">{n}</td>'
                 f'<td class="hint">{esc(g.get("summary") or "")}</td></tr>'
             )
+    by_id = {c.get("id"): c for c in comps}
+    component_rows = []
+    for c in sorted(comps, key=lambda item: ((item.get("name") or item.get("id") or "").lower(), item.get("id") or "")):
+        cid = c.get("id") or ""
+        name = c.get("name") or cid
+        layer = c.get("layer") or ""
+        alias = c.get("alias_of") or ""
+        target = by_id.get(alias) if alias else c
+        target_layer = (target or c).get("layer") or layer
+        target_id = alias or cid
+        href = LAYER_PAGE_HREF.get(target_layer, "/components.html")
+        label = f'{name} <span class="hint">alias of {esc(alias)}</span>' if alias else esc(name)
+        hay = f"{cid} {name} {layer} {c.get('group_label') or ''} {c.get('summary') or ''} {alias}".lower()
+        component_rows.append(
+            f'<tr data-filter-row="{esc(hay)}">'
+            f'<td><a href="{esc(href)}#{esc(target_id)}">{label}</a></td>'
+            f'<td class="mono">{esc(layer)}</td>'
+            f'<td class="hint">{esc(c.get("group_label") or "—")}</td>'
+            f'<td class="hint">{esc(c.get("summary") or "")}</td></tr>'
+        )
     body = f"""
       {components_breadcrumb([("/", "Explorer"), ("", "Components")])}
       <header>
@@ -425,18 +445,28 @@ def page_components(catalog: dict) -> str:
         {"".join(cards)}
       </div>
       <section class="section">
-        <h2 class="section-title">Groups index</h2>
-        <p class="hint">Groups nest under each atomic layer. Use the rail subnav to move between layers without losing place.</p>
+        <h2 class="section-title">Groups and components</h2>
+        <p class="hint">Search a group or a component name, including lists, tables, and cards. Groups nest under each atomic layer.</p>
         <div class="toolbar">
-          <label class="mono" for="ia-q">Filter groups</label>
-          <input id="ia-q" type="search" data-filter placeholder="form, navigation, shell…" autocomplete="off">
+          <label class="mono" for="ia-q">Filter catalog</label>
+          <input id="ia-q" type="search" data-filter placeholder="list, table, card…" autocomplete="off">
         </div>
-        <p class="hint" data-filter-empty hidden role="status">No groups match.</p>
+        <p class="hint" data-filter-empty hidden role="status">No groups or components match.</p>
         <div class="table-wrap">
           <table class="spec">
+            <caption class="k-vh">Component groups</caption>
             <thead><tr><th>Group</th><th>Layer</th><th>Count</th><th>Role</th></tr></thead>
             <tbody>
               {"".join(group_rows)}
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table class="spec">
+            <caption class="k-vh">All components</caption>
+            <thead><tr><th>Component</th><th>Layer</th><th>Group</th><th>Summary</th></tr></thead>
+            <tbody>
+              {"".join(component_rows)}
             </tbody>
           </table>
         </div>

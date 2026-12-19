@@ -24,7 +24,7 @@ Components
 | --- | --- |
 | **Atoms** | Smallest UI units, including token specimens |
 | **Molecules** | Combinations of atoms |
-| **Organisms** | Distinct interface sections |
+| **Organisms** | Distinct interface sections, including tables, card lists, and card grids |
 | **Templates** | Page frames: civic services plus application, content, and utility layouts |
 | **Pages** | Populated instances, including service, staff, and edge-case screens |
 
