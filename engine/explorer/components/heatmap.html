@@ -387,8 +387,10 @@
           <a class="subnav__link subnav__component" href="/components/line-chart.html" data-component-nav="line-chart">Line chart</a>
           <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Share chart</a>
           <a class="subnav__link subnav__component" href="/components/heatmap.html" aria-current="page" data-component-nav="heatmap">Heatmap</a>
+          <a class="subnav__link subnav__component" href="/components/grouped-bar.html" data-component-nav="grouped-bar">Grouped bar chart</a>
           <a class="subnav__link subnav__component" href="/components/pricing-matrix.html" data-component-nav="pricing-matrix">Pricing matrix</a>
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
+          <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
           </details>
           <details class="subnav-group">
@@ -553,22 +555,29 @@
       <header>
         <p class="eyebrow">organism · Data</p>
         <h1>Heatmap</h1>
-        <p class="lede">Weekday volume, with a darker cell for a busier day and a table of the counts.</p>
+        <p class="lede">Weekday volume, with the day and visit count printed in each cell and a table of the same counts.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="heatmap heatmap organism stable weekday volume, with a darker cell for a busier day and a table of the counts. data default data-organisms data use a heatmap for a small grid of counts, such as visits by weekday. pair the shading with a table of the same numbers. the shaded cells are hidden from assistive technology. the table names each day and its visit count.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="heatmap">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="heatmap heatmap organism stable weekday volume, with the day and visit count printed in each cell and a table of the same counts. data default data-organisms data use a heatmap for a small grid of counts, such as visits by weekday. print the day and the count in each cell, and pair the grid with a table of the same numbers. the cell grid is hidden from assistive technology. the summary and the table name each day and its visit count.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="heatmap">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
     <h4><a href="/components/heatmap.html">Heatmap</a> <span class="pill-count mono">heatmap</span></h4>
-    <p class="hint">Weekday volume, with a darker cell for a busier day and a table of the counts.</p>
+    <p class="hint">Weekday volume, with the day and visit count printed in each cell and a table of the same counts.</p>
     <p class="hint mono">states: default · tags: data</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz k-viz--wide">
 <figcaption>Counter visits by weekday</figcaption>
-<p class="k-helper">Darker cells are busier days. The table lists the visit count for each day.</p>
+<p class="k-helper">Friday had the most visits, 82. Sunday had the fewest, 9. Each cell names the day and the count.</p>
 <div class="k-heat-wrap">
-<div class="k-heat" aria-hidden="true"><span style="--v:22%"></span><span style="--v:44%"></span><span style="--v:78%"></span><span style="--v:33%"></span><span style="--v:100%"></span><span style="--v:56%"></span><span style="--v:11%"></span></div>
-<p class="k-heat-legend"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></p>
+<div class="k-heat" aria-hidden="true">
+<span class="k-heat__cell" style="--v:22%"><span>Mon</span><span>18</span></span>
+<span class="k-heat__cell" style="--v:44%"><span>Tue</span><span>36</span></span>
+<span class="k-heat__cell" style="--v:78%"><span>Wed</span><span>64</span></span>
+<span class="k-heat__cell" style="--v:33%"><span>Thu</span><span>27</span></span>
+<span class="k-heat__cell" style="--v:100%"><span>Fri</span><span>82</span></span>
+<span class="k-heat__cell" style="--v:56%"><span>Sat</span><span>46</span></span>
+<span class="k-heat__cell" style="--v:11%"><span>Sun</span><span>9</span></span>
+</div>
 </div>
 <table class="k-structured"><caption>Counter visits by weekday</caption>
 <thead><tr><th scope="col">Day</th><th scope="col">Visits</th></tr></thead>
@@ -585,9 +594,9 @@
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use a heatmap for a small grid of counts, such as visits by weekday. Pair the shading with a table of the same numbers.</p>
+    <p>Use a heatmap for a small grid of counts, such as visits by weekday. Print the day and the count in each cell, and pair the grid with a table of the same numbers.</p>
     <h2>Keyboard and reading</h2>
-    <p>The shaded cells are hidden from assistive technology. The table names each day and its visit count.</p>
+    <p>The cell grid is hidden from assistive technology. The summary and the table name each day and its visit count.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

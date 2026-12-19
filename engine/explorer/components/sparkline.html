@@ -387,8 +387,10 @@
           <a class="subnav__link subnav__component" href="/components/line-chart.html" data-component-nav="line-chart">Line chart</a>
           <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Share chart</a>
           <a class="subnav__link subnav__component" href="/components/heatmap.html" data-component-nav="heatmap">Heatmap</a>
+          <a class="subnav__link subnav__component" href="/components/grouped-bar.html" data-component-nav="grouped-bar">Grouped bar chart</a>
           <a class="subnav__link subnav__component" href="/components/pricing-matrix.html" data-component-nav="pricing-matrix">Pricing matrix</a>
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
+          <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
           </details>
           <details class="subnav-group">
@@ -553,22 +555,25 @@
       <header>
         <p class="eyebrow">molecule · Data display</p>
         <h1>Sparkline stat</h1>
-        <p class="lede">Latest civic count, the direction of change, and the weekly values in a table.</p>
+        <p class="lede">Latest civic count, a word summary of the recent change, week labels, and the weekly values in a table.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="sparkline sparkline stat molecule stable latest civic count, the direction of change, and the weekly values in a table. data default data-molecules data display use a sparkline beside a current total when the recent direction matters. state the change in words and keep the weekly values in a table. the small line is hidden from assistive technology. the current value, the change, and the weekly table remain readable.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="sparkline">
+      <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="sparkline sparkline stat molecule stable latest civic count, a word summary of the recent change, week labels, and the weekly values in a table. data default data-molecules data display use a sparkline beside a current total when the recent direction matters. state the change in words, name the first and last weeks, and keep the weekly values in a table with a visible caption. the small line is hidden from assistive technology. the current value, the change, the week labels, and the weekly table remain readable.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="sparkline">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
     <h4><a href="/components/sparkline.html">Sparkline stat</a> <span class="pill-count mono">sparkline</span></h4>
-    <p class="hint">Latest civic count, the direction of change, and the weekly values in a table.</p>
+    <p class="hint">Latest civic count, a word summary of the recent change, week labels, and the weekly values in a table.</p>
     <p class="hint mono">states: default · tags: data</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz">
 <figcaption>Permit requests this week</figcaption>
 <p class="k-stat__value">86</p>
-<p class="k-helper">Up from 40 six weeks ago.</p>
+<p class="k-helper">Requests rose from 40 in week 1 to 86 in week 6, with a dip to 48 in week 3.</p>
+<div class="k-spark-wrap">
 <svg class="k-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,18 16,12 32,14 48,6 64,10 80,4"/></svg>
-<table class="k-structured"><caption class="k-vh">Permit requests over six weeks</caption>
+<p class="k-spark-legend"><span>Week 1, 40</span><span>Week 6, 86</span></p>
+</div>
+<table class="k-structured"><caption>Permit requests over six weeks</caption>
 <thead><tr><th scope="col">Week</th><th scope="col">Requests</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td>40</td></tr>
@@ -582,9 +587,9 @@
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use a sparkline beside a current total when the recent direction matters. State the change in words and keep the weekly values in a table.</p>
+    <p>Use a sparkline beside a current total when the recent direction matters. State the change in words, name the first and last weeks, and keep the weekly values in a table with a visible caption.</p>
     <h2>Keyboard and reading</h2>
-    <p>The small line is hidden from assistive technology. The current value, the change, and the weekly table remain readable.</p>
+    <p>The small line is hidden from assistive technology. The current value, the change, the week labels, and the weekly table remain readable.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>
