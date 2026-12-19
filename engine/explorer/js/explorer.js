@@ -1,4 +1,87 @@
 (() => {
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const rail = document.getElementById("explorer-rail");
+  const backdrop = document.querySelector("[data-nav-backdrop]");
+  const mobileNav = window.matchMedia("(max-width: 860px)");
+
+  function navFocusables() {
+    const items = [];
+    if (navToggle) items.push(navToggle);
+    if (!rail) return items;
+    return items.concat(
+      Array.from(rail.querySelectorAll('a[href], button:not([disabled])')).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement
+      )
+    );
+  }
+
+  function syncRailInert() {
+    if (!rail) return;
+    const hide = mobileNav.matches && !document.body.classList.contains("nav-open");
+    rail.toggleAttribute("inert", hide);
+    if (hide) rail.setAttribute("aria-hidden", "true");
+    else rail.removeAttribute("aria-hidden");
+  }
+
+  function setNavOpen(open) {
+    if (!navToggle || !rail) return;
+    const next = Boolean(open) && mobileNav.matches;
+    document.body.classList.toggle("nav-open", next);
+    navToggle.setAttribute("aria-expanded", next ? "true" : "false");
+    navToggle.textContent = next ? "Close" : "Menu";
+    if (backdrop) backdrop.hidden = !next;
+    rail.toggleAttribute("data-open", next);
+    syncRailInert();
+    if (next) {
+      const first = navFocusables()[0];
+      if (first) first.focus();
+    }
+  }
+
+  if (navToggle && rail) {
+    navToggle.addEventListener("click", () => {
+      setNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
+    });
+    if (backdrop) {
+      backdrop.addEventListener("click", () => {
+        setNavOpen(false);
+        navToggle.focus();
+      });
+    }
+    document.addEventListener("keydown", (event) => {
+      if (!document.body.classList.contains("nav-open")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setNavOpen(false);
+        navToggle.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = navFocusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    rail.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (link && mobileNav.matches) setNavOpen(false);
+    });
+    const onViewport = () => {
+      if (!mobileNav.matches) setNavOpen(false);
+      else syncRailInert();
+    };
+    if (mobileNav.addEventListener) mobileNav.addEventListener("change", onViewport);
+    else mobileNav.addListener(onViewport);
+    syncRailInert();
+  }
+
   // Apply customized kit theme from Controls across the explorer — only when
   // the user explicitly applied a contrast-safe theme (themeApplied).
   const STUDIO_KEY = "kit-explorer-studio";

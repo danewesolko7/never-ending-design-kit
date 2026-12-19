@@ -69,6 +69,14 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
         if href == "/components.html" and components_section(current) and subnav:
             links.append(subnav)
     nav = "\n          ".join(links)
+    layer_bar = ""
+    if subnav:
+        layer_bar = (
+            subnav.replace('class="subnav"', 'class="subnav layer-bar"', 1).replace(
+                'aria-label="Atomic design"', 'aria-label="Component layers"', 1
+            )
+            + "\n"
+        )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +90,11 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
 <body>
   <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
-    <aside class="rail">
+    <div class="mobile-bar">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="explorer-rail">Menu</button>
+    </div>
+    <aside class="rail" id="explorer-rail">
       <a class="brand" href="/">Never-ending design kit</a>
       <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
@@ -91,8 +103,9 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
       <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
       <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
+    <div class="nav-backdrop" data-nav-backdrop hidden></div>
     <main class="main" id="main" tabindex="-1">
-{body}
+{layer_bar}{body}
     </main>
   </div>
   <script src="/js/explorer.js" defer></script>
