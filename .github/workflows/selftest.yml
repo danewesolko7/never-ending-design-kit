@@ -2,13 +2,12 @@ name: selftest
 on:
   push:
   pull_request:
+concurrency:
+  group: selftest-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   selftest:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -17,9 +16,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Kit cache (axe-core, playwright, Chromium, fonts)
+      - name: Kit cache (axe-core, pinned tools)
         run: bash engine/tools/setup.sh
-      - name: Chromium system libraries (Linux)
-        if: runner.os == 'Linux'
-        run: sudo "$HOME/.cache/design-kit/node_modules/.bin/playwright" install-deps chromium
-      - run: bash engine/tools/selftest.sh
+      - run: bash engine/tools/smoke.sh

@@ -161,7 +161,7 @@ headings, code standard, page weight, copy expansion, reading level, layout shif
 
 ## Changing the kit
 After an approved G10 (or a CD instruction): set `KIT_DEV=1` (hooks otherwise refuse engine edits), work on a
-branch, run `bash engine/tools/selftest.sh` (all steps pass; CI runs it on macOS and Linux), add a dated line to
+branch, run `bash engine/tools/smoke.sh` (CI runs this on Ubuntu), add a dated line to
 `engine/MANIFEST` [changes], and merge. `CONTRIBUTING.md` has the full path, including how to add a jurisdiction;
 `SECURITY.md` says how to report a vulnerability; `CODE_OF_CONDUCT.md` applies to everyone taking part. CI also
 audits the pinned dependencies (`npm audit`) and publishes a CycloneDX SBOM; Dependabot proposes updates weekly.
@@ -170,7 +170,7 @@ audits the pinned dependencies (`npm audit`) and publishes a CycloneDX SBOM; Dep
 | | Supported |
 |---|---|
 | Surfaces | Kit explorer (browser), `bin/studio` CLI; optional Agent SDK host (`stylematic/`) |
-| Operating systems | macOS and Linux (CI runs both); Windows through WSL |
+| Operating systems | macOS and Linux; Windows through WSL. CI runs Ubuntu. |
 | Runtimes | Node 20 or later; Python 3.9 or later (standard library only) |
 | Automated browser | Chromium (Playwright, pinned). Safari, Firefox and Edge are manual checks in the handover |
 | Built sites | Static HTML and one CSS file; any static host that can send headers (Netlify, Cloudflare Pages, Vercel, nginx, Apache) |

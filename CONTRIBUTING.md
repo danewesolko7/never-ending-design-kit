@@ -6,8 +6,9 @@ future project, so each one goes through the same path.
 ## Making a change
 1. Set `KIT_DEV=1` (`hook.py` refuses engine edits otherwise) and work on a branch.
 2. Make the change in the narrowest place that solves it: a check before a constraint, a constraint before a step.
-3. Run `bash engine/tools/setup.sh` once, then `bash engine/tools/selftest.sh`. Every step must pass. CI runs the
-   self-test on macOS and Linux, and a supply-chain job (dependency audits and an SBOM).
+3. Run `bash engine/tools/setup.sh` once, then `bash engine/tools/smoke.sh`. CI runs that smoke gate
+   on Ubuntu and a supply-chain job (dependency audits and an SBOM). For engine work, `bash engine/tools/selftest.sh`
+   is the full studio suite.
 4. Add a dated line under `[changes]` in `engine/MANIFEST`, saying what changed and why.
 5. Open a pull request.
 

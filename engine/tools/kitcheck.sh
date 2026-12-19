@@ -3,6 +3,7 @@
 # is present and under its word cap, the kit holds no images, the setup cache has axe-core, the studio overlay is
 # complete, and the engine holds no studio or project value.
 # Exit 1 on any failure: stop and tell the creative director; never rewrite a tool by hand.
+# CI runs tools/smoke.sh; tools/selftest.sh is the full studio suite.
 K="$(cd "$(dirname "$0")/.." && pwd)"; cd "$K"; fail=0
 H="${KIT_HOME:-$(cd .. && pwd)}"; export KIT_H="$H"
 say() { printf '%-8s %s\n' "$1" "$2"; fail=1; }

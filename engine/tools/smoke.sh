@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Short kit gate for CI and local checks: setup cache, kitcheck, explorer rebuild matches committed pages,
+# sample fixture builds, and comply.py --plan passes. Does not launch Chromium or run pass.py.
+# Full studio checks stay in selftest.sh. Exit 1 on any failure.
+set -euo pipefail
+K="$(cd "$(dirname "$0")/.." && pwd)"
+KR="$(cd "$K/.." && pwd)"
+[ -f "$KR/.node" ] || { echo "smoke: run tools/setup.sh first"; exit 1; }
+T="$(mktemp -d)"
+trap 'rm -rf "$T"' EXIT
+W="$T/kit"
+mkdir -p "$W"
+rsync -a --exclude=/projects --exclude=/studio --exclude=/engine/out --exclude=/.current --exclude=/.git "$KR/" "$W/"
+cp -R "$W/studio.example" "$W/studio"
+mkdir -p "$W/projects"
+cp -R "$W/engine/fixtures/sample" "$W/projects/fx"
+export KIT_HOME="$W" KIT_PROJECT=fx NODE_PATH="$(cat "$KR/.node")"
+cd "$W/engine"
+python3 - <<'PY'
+import json
+f = "../projects/fx/brief.json"
+d = json.load(open(f))
+d["project"] = "fx"
+json.dump(d, open(f, "w"))
+PY
+
+fail() { echo "FAIL  $1"; echo "$2" | tail -8 | sed 's/^/      /'; exit 1; }
+pass() { echo "PASS  $1"; }
+
+out="$(bash tools/kitcheck.sh 2>&1)" || fail "kitcheck.sh" "$out"
+pass "kitcheck.sh"
+
+out="$(python3 tools/explorer.py --build 2>&1)" || fail "explorer.py --build" "$out"
+pass "explorer.py --build"
+
+# Rebuild must match the committed explorer pages (kitcheck writes into the throwaway copy).
+if ! diff -rq "$KR/engine/explorer" "$W/engine/explorer" >/tmp/smoke-explorer-diff.$$ 2>&1; then
+  fail "explorer rebuild matches committed pages" "$(cat /tmp/smoke-explorer-diff.$$)"
+fi
+rm -f /tmp/smoke-explorer-diff.$$
+pass "explorer rebuild matches committed pages"
+
+for page in index.html controls.html components.html jurisdictions.html; do
+  [ -f "explorer/$page" ] || fail "explorer page $page" "missing explorer/$page"
+done
+grep -q 'href="/controls.html"' explorer/index.html || fail "explorer rail" "index missing Controls"
+grep -q 'href="/components.html"' explorer/index.html || fail "explorer rail" "index missing Components"
+grep -q 'href="/jurisdictions.html"' explorer/index.html || fail "explorer rail" "index missing Compliance"
+pass "explorer rail Controls, Components, Compliance"
+
+out="$(python3 tools/build.py --all 2>&1)" || fail "build.py --all" "$out"
+[ -f ../projects/fx/out/site/home.html ] || fail "build.py --all" "home.html missing"
+pass "build.py --all"
+
+out="$(python3 tools/comply.py --plan 2>&1)" || fail "comply.py --plan" "$out"
+pass "comply.py --plan"
+
+echo "smoke: all steps pass"
