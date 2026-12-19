@@ -53,7 +53,15 @@ def esc(s: str) -> str:
 
 
 def components_section(current: str) -> bool:
-    return current == "/components.html" or current.startswith("/components-")
+    return (
+        current == "/components.html"
+        or current.startswith("/components-")
+        or current.startswith("/components/")
+    )
+
+
+def component_href(cid: str) -> str:
+    return f"/components/{cid}.html"
 
 
 def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str = "") -> str:
@@ -69,14 +77,6 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
         if href == "/components.html" and components_section(current) and subnav:
             links.append(subnav)
     nav = "\n          ".join(links)
-    layer_bar = ""
-    if subnav:
-        layer_bar = (
-            subnav.replace('class="subnav"', 'class="subnav layer-bar"', 1).replace(
-                'aria-label="Atomic design"', 'aria-label="Component layers"', 1
-            )
-            + "\n"
-        )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,7 +105,7 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
     </aside>
     <div class="nav-backdrop" data-nav-backdrop hidden></div>
     <main class="main" id="main" tabindex="-1">
-{layer_bar}{body}
+{body}
     </main>
   </div>
   <script src="/js/explorer.js" defer></script>
@@ -315,18 +315,56 @@ def components_extra_head() -> str:
 
 
 def components_subnav(current: str, catalog: dict) -> str:
-    items = (catalog.get("ia") or {}).get("nav") or [
-        {"href": "/components.html", "label": "Overview"},
-        {"href": "/components-atoms.html", "label": "Atoms"},
-        {"href": "/components-molecules.html", "label": "Molecules"},
-        {"href": "/components-organisms.html", "label": "Organisms"},
+    """Side navigation: Components overview, then every component under its layer and group."""
+    layers = (catalog.get("ia") or {}).get("layers") or []
+    groups_meta = catalog.get("groups") or {}
+    layer_groups = catalog.get("layer_groups") or {}
+    primary = [c for c in (catalog.get("components") or []) if not c.get("alias_of")]
+    current_id = ""
+    if current.startswith("/components/") and current.endswith(".html"):
+        current_id = current[len("/components/") : -len(".html")]
+    bits = [
+        '<nav class="subnav" aria-label="Components">',
+        '<label class="subnav-filter" for="component-nav-q">Find a component</label>',
+        '<input id="component-nav-q" type="search" data-component-nav-filter placeholder="button, table, card…" autocomplete="off">',
     ]
-    bits = ['<nav class="subnav" aria-label="Atomic design">']
-    for it in items:
-        href = it.get("href") or "/components.html"
-        label = it.get("label") or href
-        cur = ' aria-current="page"' if href == current else ""
-        bits.append(f'<a class="subnav__link" href="{esc(href)}"{cur}>{esc(label)}</a>')
+    overview_cur = ' aria-current="page"' if current == "/components.html" else ""
+    bits.append(f'<a class="subnav__link" href="/components.html"{overview_cur}>Overview</a>')
+    for layer in layers:
+        lid = layer.get("id") or ""
+        layer_href = layer.get("href") or "/components.html"
+        layer_label = layer.get("label") or lid
+        layer_open = current == layer_href or any(
+            c.get("id") == current_id and c.get("layer") == lid for c in primary
+        )
+        bits.append(f'<details class="subnav-layer"{" open" if layer_open else ""}>')
+        bits.append(f"<summary>{esc(layer_label)}</summary>")
+        layer_cur = ' aria-current="page"' if current == layer_href else ""
+        bits.append(
+            f'<a class="subnav__link" href="{esc(layer_href)}"{layer_cur}>All {esc(layer_label.lower())}</a>'
+        )
+        for gid in layer_groups.get(lid) or []:
+            items = [
+                c
+                for c in primary
+                if c.get("layer") == lid and c.get("group") == gid
+            ]
+            items.sort(key=lambda c: (c.get("order") or 999, c.get("name") or ""))
+            if not items:
+                continue
+            meta = groups_meta.get(gid) or {}
+            group_open = any(c.get("id") == current_id for c in items)
+            bits.append(f'<details class="subnav-group"{" open" if group_open else ""}>')
+            bits.append(f'<summary>{esc(meta.get("label") or gid)}</summary>')
+            for c in items:
+                cid = c.get("id") or ""
+                href = component_href(cid)
+                cur = ' aria-current="page"' if cid == current_id else ""
+                bits.append(
+                    f'<a class="subnav__link subnav__component" href="{esc(href)}"{cur} data-component-nav="{esc(cid)}">{esc(c.get("name") or cid)}</a>'
+                )
+            bits.append("</details>")
+        bits.append("</details>")
     bits.append("</nav>")
     return "\n          ".join(bits)
 
@@ -387,7 +425,7 @@ def component_card(c: dict) -> str:
             f'<article class="comp-card" data-comp-card data-layer="{esc(layer)}" data-group="{esc(group)}" data-filter-row="{hay}" id="{esc(cid)}">',
             '  <header class="comp-card__head">',
             f'    <p class="eyebrow">{esc(layer)} · {esc(group_label or "—")} · <span class="mono">{esc(status)}</span></p>',
-            f'    <h4>{esc(name)} <span class="pill-count mono">{esc(cid)}</span></h4>',
+            f'    <h4><a href="{esc(component_href(cid))}">{esc(name)}</a> <span class="pill-count mono">{esc(cid)}</span></h4>',
             f'    <p class="hint">{esc(summary)}{more}</p>',
             f'    <p class="hint mono">states: {esc(states) or "—"} · tags: {esc(tags) or "—"}</p>',
             "  </header>",
@@ -414,16 +452,7 @@ def render_grouped_components(catalog: dict, layer: str) -> str:
     by_group: dict[str, list] = {}
     for c in comps:
         by_group.setdefault(c.get("group") or "_", []).append(c)
-    parts = ['<nav class="ia-toc" aria-label="Groups on this layer"><p class="eyebrow">On this layer</p><ul>']
-    for gid in order:
-        meta = groups_meta.get(gid) or {}
-        n = len(by_group.get(gid) or [])
-        if not n:
-            continue
-        parts.append(
-            f'<li data-group-toc="{esc(gid)}"><a href="#{esc(gid)}">{esc(meta.get("label") or gid)}</a> <span class="mono">({n})</span></li>'
-        )
-    parts.append("</ul></nav>")
+    parts = []
     for gid in order:
         items = by_group.get(gid) or []
         if not items:
@@ -501,12 +530,12 @@ def page_components(catalog: dict) -> str:
         target = by_id.get(alias) if alias else c
         target_layer = (target or c).get("layer") or layer
         target_id = alias or cid
-        href = LAYER_PAGE_HREF.get(target_layer, "/components.html")
+        href = component_href(target_id) if target_id else LAYER_PAGE_HREF.get(target_layer, "/components.html")
         label = f'{name} <span class="hint">alias of {esc(alias)}</span>' if alias else esc(name)
         hay = f"{cid} {name} {layer} {c.get('group_label') or ''} {c.get('summary') or ''} {alias}".lower()
         component_rows.append(
             f'<tr data-filter-row="{esc(hay)}">'
-            f'<td><a href="{esc(href)}#{esc(target_id)}">{label}</a></td>'
+            f'<td><a href="{esc(href)}">{label}</a></td>'
             f'<td class="mono">{esc(layer)}</td>'
             f'<td class="hint">{esc(c.get("group_label") or "—")}</td>'
             f'<td class="hint">{esc(c.get("summary") or "")}</td></tr>'
@@ -582,6 +611,37 @@ def page_components_layer(catalog: dict, layer: str, title: str, path: str, lede
         body,
         extra_head=components_extra_head(),
         subnav=components_subnav(path, catalog),
+    )
+
+
+def page_component(catalog: dict, component: dict) -> str:
+    cid = component.get("id") or ""
+    name = component.get("name") or cid
+    layer = component.get("layer") or ""
+    layer_href = LAYER_PAGE_HREF.get(layer, "/components.html")
+    layer_label = next(
+        (
+            item.get("label") or layer
+            for item in ((catalog.get("ia") or {}).get("layers") or [])
+            if item.get("id") == layer
+        ),
+        layer,
+    )
+    body = f"""
+      {components_breadcrumb([("/", "Explorer"), ("/components.html", "Components"), (layer_href, layer_label), ("", name)])}
+      <header>
+        <p class="eyebrow">{esc(layer)} · {esc(component.get("group_label") or component.get("group") or "")}</p>
+        <h1>{esc(name)}</h1>
+        <p class="lede">{esc(component.get("summary") or "")}</p>
+      </header>
+      {component_card(component)}
+"""
+    return shell(
+        name,
+        component_href(cid),
+        body,
+        extra_head=components_extra_head(),
+        subnav=components_subnav(component_href(cid), catalog),
     )
 
 
@@ -1117,9 +1177,25 @@ def build() -> None:
     }
     for name, content in pages.items():
         (EXP / name).write_text(content, encoding="utf-8")
+    component_dir = EXP / "components"
+    component_dir.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    for component in components_catalog.get("components") or []:
+        if component.get("alias_of"):
+            continue
+        cid = component.get("id") or ""
+        if not cid:
+            continue
+        keep.add(f"{cid}.html")
+        (component_dir / f"{cid}.html").write_text(
+            page_component(components_catalog, component), encoding="utf-8"
+        )
+    for stale in component_dir.glob("*.html"):
+        if stale.name not in keep:
+            stale.unlink()
     market_n = len(jurisdictions.get("jurisdictions") or {})
     print(
-        f"explorer: wrote {len(pages)} pages · {market_n} jurisdictions · "
+        f"explorer: wrote {len(pages)} pages and {len(keep)} component pages · {market_n} jurisdictions · "
         f"{len(components_catalog.get('components') or [])} components"
     )
 

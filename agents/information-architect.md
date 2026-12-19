@@ -11,7 +11,7 @@ The explorer path stays Controls, Components, Compliance. Components stay on the
 1. Read `engine/components/ia.md` and `engine/components/catalog.json`. Source of truth is the catalog: `layer`, `group`, `group_label`, `order`, `groups`, and `layer_groups`.
 2. Place each primary component on the layer that matches its role. Atoms are single units. Molecules combine atoms. Organisms are interface sections. Templates are frames. Pages are populated instances.
 3. Keep groups scannable. A group holds one kind of thing a civic staff member would look for: actions, form controls, lists, tables, cards, chrome, service flows. Split a grab-bag group. Do not add rail pages outside Controls, Components, and Compliance.
-4. Build the explorer with `python3 engine/tools/explorer.py --build`. On each layer page, the component layer links and the groups on that layer stay visible while the catalog scrolls. Group links move to that group. They do not send the reader to the top of the page.
+4. Build the explorer with `python3 engine/tools/explorer.py --build`. Each primary component has its own page under `engine/explorer/components/`. The side navigation lists every component under Components, grouped by layer and group.
 5. Demo links with no destination must not jump the explorer to the top. In-demo links that point at a field inside the same specimen, such as an error summary, stay. The explorer skip link stays.
 6. In a kit-dev session, edit `engine/components/catalog.json`, `engine/components/ia.md`, and explorer source in `engine/tools/explorer.py`, `engine/explorer/css/explorer.css`, and `engine/explorer/js/`. Rebuild. Do not edit generated explorer HTML by hand.
 

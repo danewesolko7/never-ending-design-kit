@@ -25,13 +25,523 @@
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
           <a class="nav" href="/components.html" aria-current="true">Components</a>
-          <nav class="subnav" aria-label="Atomic design">
+          <nav class="subnav" aria-label="Components">
+          <label class="subnav-filter" for="component-nav-q">Find a component</label>
+          <input id="component-nav-q" type="search" data-component-nav-filter placeholder="button, table, card…" autocomplete="off">
           <a class="subnav__link" href="/components.html">Overview</a>
-          <a class="subnav__link" href="/components-atoms.html">Atoms</a>
-          <a class="subnav__link" href="/components-molecules.html">Molecules</a>
-          <a class="subnav__link" href="/components-organisms.html" aria-current="page">Organisms</a>
-          <a class="subnav__link" href="/components-templates.html">Templates</a>
-          <a class="subnav__link" href="/components-pages.html">Pages</a>
+          <details class="subnav-layer">
+          <summary>Atoms</summary>
+          <a class="subnav__link" href="/components-atoms.html">All atoms</a>
+          <details class="subnav-group">
+          <summary>Tokens</summary>
+          <a class="subnav__link subnav__component" href="/components/token-primary.html" data-component-nav="token-primary">Brand primary scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-secondary.html" data-component-nav="token-secondary">Brand secondary scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-accent-scale.html" data-component-nav="token-accent-scale">Brand accent scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-neutral.html" data-component-nav="token-neutral">Neutral scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-success.html" data-component-nav="token-success">Success roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-warning.html" data-component-nav="token-warning">Warning roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-error.html" data-component-nav="token-error">Error roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-info.html" data-component-nav="token-info">Info roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-surface.html" data-component-nav="token-surface">Surface roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-text.html" data-component-nav="token-text">Text roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-border.html" data-component-nav="token-border">Border roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-font-family.html" data-component-nav="token-font-family">Font families</a>
+          <a class="subnav__link subnav__component" href="/components/token-font-size.html" data-component-nav="token-font-size">Font size scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-font-weight.html" data-component-nav="token-font-weight">Font weights</a>
+          <a class="subnav__link subnav__component" href="/components/token-line-height.html" data-component-nav="token-line-height">Line heights</a>
+          <a class="subnav__link subnav__component" href="/components/token-tracking.html" data-component-nav="token-tracking">Letter spacing</a>
+          <a class="subnav__link subnav__component" href="/components/token-space.html" data-component-nav="token-space">Spacing scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-icon-size.html" data-component-nav="token-icon-size">Icon sizes</a>
+          <a class="subnav__link subnav__component" href="/components/token-container.html" data-component-nav="token-container">Container widths</a>
+          <a class="subnav__link subnav__component" href="/components/token-breakpoint.html" data-component-nav="token-breakpoint">Breakpoints</a>
+          <a class="subnav__link subnav__component" href="/components/token-grid.html" data-component-nav="token-grid">Grid columns</a>
+          <a class="subnav__link subnav__component" href="/components/token-shadow.html" data-component-nav="token-shadow">Shadow scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-blur.html" data-component-nav="token-blur">Backdrop blur</a>
+          <a class="subnav__link subnav__component" href="/components/token-z.html" data-component-nav="token-z">Z-index layers</a>
+          <a class="subnav__link subnav__component" href="/components/token-border-width.html" data-component-nav="token-border-width">Border widths</a>
+          <a class="subnav__link subnav__component" href="/components/token-border-style.html" data-component-nav="token-border-style">Border styles</a>
+          <a class="subnav__link subnav__component" href="/components/token-radius.html" data-component-nav="token-radius">Radius scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-duration.html" data-component-nav="token-duration">Motion durations</a>
+          <a class="subnav__link subnav__component" href="/components/token-easing.html" data-component-nav="token-easing">Easing curves</a>
+          <a class="subnav__link subnav__component" href="/components/token-opacity.html" data-component-nav="token-opacity">Opacity scale</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Actions</summary>
+          <a class="subnav__link subnav__component" href="/components/button.html" data-component-nav="button">Button</a>
+          <a class="subnav__link subnav__component" href="/components/link.html" data-component-nav="link">Link</a>
+          <a class="subnav__link subnav__component" href="/components/back-link.html" data-component-nav="back-link">Back link</a>
+          <a class="subnav__link subnav__component" href="/components/icon-button.html" data-component-nav="icon-button">Icon button</a>
+          <a class="subnav__link subnav__component" href="/components/close-button.html" data-component-nav="close-button">Close button</a>
+          <a class="subnav__link subnav__component" href="/components/copy-button.html" data-component-nav="copy-button">Copy button</a>
+          <a class="subnav__link subnav__component" href="/components/skip-link.html" data-component-nav="skip-link">Skip link</a>
+          <a class="subnav__link subnav__component" href="/components/menu-trigger.html" data-component-nav="menu-trigger">Menu trigger</a>
+          <a class="subnav__link subnav__component" href="/components/fab.html" data-component-nav="fab">Floating action button</a>
+          <a class="subnav__link subnav__component" href="/components/extended-fab.html" data-component-nav="extended-fab">Extended action button</a>
+          <a class="subnav__link subnav__component" href="/components/bookmark-toggle.html" data-component-nav="bookmark-toggle">Bookmark toggle</a>
+          <a class="subnav__link subnav__component" href="/components/like-toggle.html" data-component-nav="like-toggle">Like toggle</a>
+          <a class="subnav__link subnav__component" href="/components/vote-control.html" data-component-nav="vote-control">Vote control</a>
+          <a class="subnav__link subnav__component" href="/components/sort-indicator.html" data-component-nav="sort-indicator">Sort indicator</a>
+          <a class="subnav__link subnav__component" href="/components/drag-handle.html" data-component-nav="drag-handle">Drag handle</a>
+          <a class="subnav__link subnav__component" href="/components/scroll-top.html" data-component-nav="scroll-top">Scroll to top</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Form controls</summary>
+          <a class="subnav__link subnav__component" href="/components/label.html" data-component-nav="label">Label</a>
+          <a class="subnav__link subnav__component" href="/components/helper-text.html" data-component-nav="helper-text">Helper text</a>
+          <a class="subnav__link subnav__component" href="/components/text-input.html" data-component-nav="text-input">Text input</a>
+          <a class="subnav__link subnav__component" href="/components/email-input.html" data-component-nav="email-input">Email input</a>
+          <a class="subnav__link subnav__component" href="/components/url-input.html" data-component-nav="url-input">URL input</a>
+          <a class="subnav__link subnav__component" href="/components/password-input.html" data-component-nav="password-input">Password input</a>
+          <a class="subnav__link subnav__component" href="/components/search-input.html" data-component-nav="search-input">Search input</a>
+          <a class="subnav__link subnav__component" href="/components/number-input.html" data-component-nav="number-input">Number input</a>
+          <a class="subnav__link subnav__component" href="/components/textarea.html" data-component-nav="textarea">Text area</a>
+          <a class="subnav__link subnav__component" href="/components/textarea-auto.html" data-component-nav="textarea-auto">Auto-expanding textarea</a>
+          <a class="subnav__link subnav__component" href="/components/select.html" data-component-nav="select">Select</a>
+          <a class="subnav__link subnav__component" href="/components/checkbox.html" data-component-nav="checkbox">Checkbox</a>
+          <a class="subnav__link subnav__component" href="/components/radio.html" data-component-nav="radio">Radio button</a>
+          <a class="subnav__link subnav__component" href="/components/toggle.html" data-component-nav="toggle">Toggle</a>
+          <a class="subnav__link subnav__component" href="/components/slider.html" data-component-nav="slider">Slider</a>
+          <a class="subnav__link subnav__component" href="/components/date-picker.html" data-component-nav="date-picker">Date picker</a>
+          <a class="subnav__link subnav__component" href="/components/rating.html" data-component-nav="rating">Rating</a>
+          <a class="subnav__link subnav__component" href="/components/color-swatch.html" data-component-nav="color-swatch">Color swatch</a>
+          <a class="subnav__link subnav__component" href="/components/inline-error.html" data-component-nav="inline-error">Inline error</a>
+          <a class="subnav__link subnav__component" href="/components/success-message.html" data-component-nav="success-message">Success message</a>
+          <a class="subnav__link subnav__component" href="/components/hidden-input.html" data-component-nav="hidden-input">Hidden input</a>
+          <a class="subnav__link subnav__component" href="/components/placeholder-text.html" data-component-nav="placeholder-text">Placeholder text</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Status &amp; labels</summary>
+          <a class="subnav__link subnav__component" href="/components/tag.html" data-component-nav="tag">Tag</a>
+          <a class="subnav__link subnav__component" href="/components/chip.html" data-component-nav="chip">Chip</a>
+          <a class="subnav__link subnav__component" href="/components/pill.html" data-component-nav="pill">Pill</a>
+          <a class="subnav__link subnav__component" href="/components/badge.html" data-component-nav="badge">Badge</a>
+          <a class="subnav__link subnav__component" href="/components/badge-count.html" data-component-nav="badge-count">Badge count</a>
+          <a class="subnav__link subnav__component" href="/components/unread-dot.html" data-component-nav="unread-dot">Unread dot</a>
+          <a class="subnav__link subnav__component" href="/components/ai-label.html" data-component-nav="ai-label">AI label</a>
+          <a class="subnav__link subnav__component" href="/components/avatar.html" data-component-nav="avatar">Avatar</a>
+          <a class="subnav__link subnav__component" href="/components/avatar-group.html" data-component-nav="avatar-group">Avatar group</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Type &amp; text</summary>
+          <a class="subnav__link subnav__component" href="/components/heading.html" data-component-nav="heading">Heading</a>
+          <a class="subnav__link subnav__component" href="/components/display-heading.html" data-component-nav="display-heading">Display heading</a>
+          <a class="subnav__link subnav__component" href="/components/typography.html" data-component-nav="typography">Typography</a>
+          <a class="subnav__link subnav__component" href="/components/lead-text.html" data-component-nav="lead-text">Lead paragraph</a>
+          <a class="subnav__link subnav__component" href="/components/overline.html" data-component-nav="overline">Overline</a>
+          <a class="subnav__link subnav__component" href="/components/caption.html" data-component-nav="caption">Caption</a>
+          <a class="subnav__link subnav__component" href="/components/blockquote.html" data-component-nav="blockquote">Blockquote</a>
+          <a class="subnav__link subnav__component" href="/components/pull-quote.html" data-component-nav="pull-quote">Pull quote</a>
+          <a class="subnav__link subnav__component" href="/components/marked-text.html" data-component-nav="marked-text">Marked text</a>
+          <a class="subnav__link subnav__component" href="/components/truncated-text.html" data-component-nav="truncated-text">Truncated text</a>
+          <a class="subnav__link subnav__component" href="/components/strikethrough.html" data-component-nav="strikethrough">Strikethrough</a>
+          <a class="subnav__link subnav__component" href="/components/sup-sub.html" data-component-nav="sup-sub">Superscript and subscript</a>
+          <a class="subnav__link subnav__component" href="/components/timestamp.html" data-component-nav="timestamp">Timestamp</a>
+          <a class="subnav__link subnav__component" href="/components/tabular-number.html" data-component-nav="tabular-number">Tabular number</a>
+          <a class="subnav__link subnav__component" href="/components/list.html" data-component-nav="list">List</a>
+          <a class="subnav__link subnav__component" href="/components/divider.html" data-component-nav="divider">Divider</a>
+          <a class="subnav__link subnav__component" href="/components/vertical-divider.html" data-component-nav="vertical-divider">Vertical divider</a>
+          <a class="subnav__link subnav__component" href="/components/code-snippet.html" data-component-nav="code-snippet">Code snippet</a>
+          <a class="subnav__link subnav__component" href="/components/kbd.html" data-component-nav="kbd">Keyboard shortcut</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Media &amp; identity</summary>
+          <a class="subnav__link subnav__component" href="/components/icon.html" data-component-nav="icon">Icon</a>
+          <a class="subnav__link subnav__component" href="/components/image.html" data-component-nav="image">Image</a>
+          <a class="subnav__link subnav__component" href="/components/aspect-ratio.html" data-component-nav="aspect-ratio">Aspect ratio</a>
+          <a class="subnav__link subnav__component" href="/components/video-player.html" data-component-nav="video-player">Video player</a>
+          <a class="subnav__link subnav__component" href="/components/audio-wave.html" data-component-nav="audio-wave">Audio waveform</a>
+          <a class="subnav__link subnav__component" href="/components/map-pin.html" data-component-nav="map-pin">Map pin</a>
+          <a class="subnav__link subnav__component" href="/components/qr-code.html" data-component-nav="qr-code">QR code</a>
+          <a class="subnav__link subnav__component" href="/components/social-icons.html" data-component-nav="social-icons">Social icons</a>
+          <a class="subnav__link subnav__component" href="/components/payment-icons.html" data-component-nav="payment-icons">Payment icons</a>
+          <a class="subnav__link subnav__component" href="/components/flag-icons.html" data-component-nav="flag-icons">Country flags</a>
+          <a class="subnav__link subnav__component" href="/components/wordmark.html" data-component-nav="wordmark">Brand wordmark</a>
+          <a class="subnav__link subnav__component" href="/components/logomark.html" data-component-nav="logomark">Brand logomark</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Feedback</summary>
+          <a class="subnav__link subnav__component" href="/components/loading.html" data-component-nav="loading">Loading</a>
+          <a class="subnav__link subnav__component" href="/components/inline-loading.html" data-component-nav="inline-loading">Inline loading</a>
+          <a class="subnav__link subnav__component" href="/components/dots-loader.html" data-component-nav="dots-loader">Dots loader</a>
+          <a class="subnav__link subnav__component" href="/components/skeleton.html" data-component-nav="skeleton">Skeleton</a>
+          <a class="subnav__link subnav__component" href="/components/progress-bar.html" data-component-nav="progress-bar">Progress bar</a>
+          <a class="subnav__link subnav__component" href="/components/progress-ring.html" data-component-nav="progress-ring">Progress ring</a>
+          <a class="subnav__link subnav__component" href="/components/meter.html" data-component-nav="meter">Meter</a>
+          <a class="subnav__link subnav__component" href="/components/status-indicator.html" data-component-nav="status-indicator">Status indicator</a>
+          <a class="subnav__link subnav__component" href="/components/tooltip.html" data-component-nav="tooltip">Tooltip</a>
+          <a class="subnav__link subnav__component" href="/components/scrim.html" data-component-nav="scrim">Overlay scrim</a>
+          </details>
+          </details>
+          <details class="subnav-layer">
+          <summary>Molecules</summary>
+          <a class="subnav__link" href="/components-molecules.html">All molecules</a>
+          <details class="subnav-group">
+          <summary>Form patterns</summary>
+          <a class="subnav__link subnav__component" href="/components/form-field.html" data-component-nav="form-field">Form field</a>
+          <a class="subnav__link subnav__component" href="/components/fieldset.html" data-component-nav="fieldset">Fieldset</a>
+          <a class="subnav__link subnav__component" href="/components/choice-group.html" data-component-nav="choice-group">Choice group</a>
+          <a class="subnav__link subnav__component" href="/components/checkbox-description.html" data-component-nav="checkbox-description">Checkbox with description</a>
+          <a class="subnav__link subnav__component" href="/components/checkbox-button.html" data-component-nav="checkbox-button">Checkbox button</a>
+          <a class="subnav__link subnav__component" href="/components/radio-card.html" data-component-nav="radio-card">Radio card</a>
+          <a class="subnav__link subnav__component" href="/components/toggle-row.html" data-component-nav="toggle-row">Toggle row</a>
+          <a class="subnav__link subnav__component" href="/components/selectable-tile.html" data-component-nav="selectable-tile">Selectable tile</a>
+          <a class="subnav__link subnav__component" href="/components/dropdown.html" data-component-nav="dropdown">Dropdown</a>
+          <a class="subnav__link subnav__component" href="/components/multiselect.html" data-component-nav="multiselect">Multiselect</a>
+          <a class="subnav__link subnav__component" href="/components/autocomplete.html" data-component-nav="autocomplete">Autocomplete</a>
+          <a class="subnav__link subnav__component" href="/components/lookup.html" data-component-nav="lookup">Lookup</a>
+          <a class="subnav__link subnav__component" href="/components/search.html" data-component-nav="search">Search</a>
+          <a class="subnav__link subnav__component" href="/components/search-clearable.html" data-component-nav="search-clearable">Search with clear</a>
+          <a class="subnav__link subnav__component" href="/components/file-uploader.html" data-component-nav="file-uploader">File uploader</a>
+          <a class="subnav__link subnav__component" href="/components/date-range.html" data-component-nav="date-range">Date range</a>
+          <a class="subnav__link subnav__component" href="/components/datetime-picker.html" data-component-nav="datetime-picker">Date and time</a>
+          <a class="subnav__link subnav__component" href="/components/time-picker.html" data-component-nav="time-picker">Time picker</a>
+          <a class="subnav__link subnav__component" href="/components/calendar.html" data-component-nav="calendar">Calendar</a>
+          <a class="subnav__link subnav__component" href="/components/memorable-date.html" data-component-nav="memorable-date">Memorable date</a>
+          <a class="subnav__link subnav__component" href="/components/pin-input.html" data-component-nav="pin-input">PIN input</a>
+          <a class="subnav__link subnav__component" href="/components/phone-input.html" data-component-nav="phone-input">Phone input</a>
+          <a class="subnav__link subnav__component" href="/components/input-mask.html" data-component-nav="input-mask">Input mask</a>
+          <a class="subnav__link subnav__component" href="/components/input-affix.html" data-component-nav="input-affix">Input prefix/suffix</a>
+          <a class="subnav__link subnav__component" href="/components/input-icon-left.html" data-component-nav="input-icon-left">Input with left icon</a>
+          <a class="subnav__link subnav__component" href="/components/input-icon-right.html" data-component-nav="input-icon-right">Input with right icon</a>
+          <a class="subnav__link subnav__component" href="/components/attached-action.html" data-component-nav="attached-action">Attached action</a>
+          <a class="subnav__link subnav__component" href="/components/character-count.html" data-component-nav="character-count">Character count</a>
+          <a class="subnav__link subnav__component" href="/components/password-strength.html" data-component-nav="password-strength">Password strength</a>
+          <a class="subnav__link subnav__component" href="/components/stepper.html" data-component-nav="stepper">Stepper</a>
+          <a class="subnav__link subnav__component" href="/components/range-slider.html" data-component-nav="range-slider">Range slider</a>
+          <a class="subnav__link subnav__component" href="/components/color-picker.html" data-component-nav="color-picker">Color picker</a>
+          <a class="subnav__link subnav__component" href="/components/inline-edit.html" data-component-nav="inline-edit">Inline edit</a>
+          <a class="subnav__link subnav__component" href="/components/size-selector.html" data-component-nav="size-selector">Size selector</a>
+          <a class="subnav__link subnav__component" href="/components/promo-code.html" data-component-nav="promo-code">Promo code</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Action patterns</summary>
+          <a class="subnav__link subnav__component" href="/components/button-group.html" data-component-nav="button-group">Button group</a>
+          <a class="subnav__link subnav__component" href="/components/combo-button.html" data-component-nav="combo-button">Combo button</a>
+          <a class="subnav__link subnav__component" href="/components/segmented-button.html" data-component-nav="segmented-button">Segmented button</a>
+          <a class="subnav__link subnav__component" href="/components/fab-menu.html" data-component-nav="fab-menu">Action button menu</a>
+          <a class="subnav__link subnav__component" href="/components/theme-toggle.html" data-component-nav="theme-toggle">Theme toggle</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Navigation</summary>
+          <a class="subnav__link subnav__component" href="/components/breadcrumb.html" data-component-nav="breadcrumb">Breadcrumb</a>
+          <a class="subnav__link subnav__component" href="/components/collapsed-breadcrumb.html" data-component-nav="collapsed-breadcrumb">Collapsed breadcrumb</a>
+          <a class="subnav__link subnav__component" href="/components/tabs.html" data-component-nav="tabs">Tabs</a>
+          <a class="subnav__link subnav__component" href="/components/pill-tabs.html" data-component-nav="pill-tabs">Pill tabs</a>
+          <a class="subnav__link subnav__component" href="/components/vertical-tabs.html" data-component-nav="vertical-tabs">Vertical tabs</a>
+          <a class="subnav__link subnav__component" href="/components/content-switcher.html" data-component-nav="content-switcher">Content switcher</a>
+          <a class="subnav__link subnav__component" href="/components/pagination.html" data-component-nav="pagination">Pagination</a>
+          <a class="subnav__link subnav__component" href="/components/compact-pagination.html" data-component-nav="compact-pagination">Compact pagination</a>
+          <a class="subnav__link subnav__component" href="/components/load-more.html" data-component-nav="load-more">Load more</a>
+          <a class="subnav__link subnav__component" href="/components/menu.html" data-component-nav="menu">Menu</a>
+          <a class="subnav__link subnav__component" href="/components/overflow-menu.html" data-component-nav="overflow-menu">Overflow menu</a>
+          <a class="subnav__link subnav__component" href="/components/menu-item-rich.html" data-component-nav="menu-item-rich">Menu item</a>
+          <a class="subnav__link subnav__component" href="/components/context-menu.html" data-component-nav="context-menu">Context menu</a>
+          <a class="subnav__link subnav__component" href="/components/toolbar.html" data-component-nav="toolbar">Toolbar</a>
+          <a class="subnav__link subnav__component" href="/components/filter-bar.html" data-component-nav="filter-bar">Filter bar</a>
+          <a class="subnav__link subnav__component" href="/components/bottom-nav.html" data-component-nav="bottom-nav">Bottom navigation</a>
+          <a class="subnav__link subnav__component" href="/components/vertical-nav-item.html" data-component-nav="vertical-nav-item">Vertical nav item</a>
+          <a class="subnav__link subnav__component" href="/components/table-of-contents.html" data-component-nav="table-of-contents">Table of contents</a>
+          <a class="subnav__link subnav__component" href="/components/language-selector.html" data-component-nav="language-selector">Language selector</a>
+          <a class="subnav__link subnav__component" href="/components/user-menu-header.html" data-component-nav="user-menu-header">User menu header</a>
+          <a class="subnav__link subnav__component" href="/components/share-group.html" data-component-nav="share-group">Share group</a>
+          <a class="subnav__link subnav__component" href="/components/path.html" data-component-nav="path">Path</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Lists</summary>
+          <a class="subnav__link subnav__component" href="/components/contained-list.html" data-component-nav="contained-list">Contained list</a>
+          <a class="subnav__link subnav__component" href="/components/structured-list.html" data-component-nav="structured-list">Structured list</a>
+          <a class="subnav__link subnav__component" href="/components/description-list.html" data-component-nav="description-list">Description list</a>
+          <a class="subnav__link subnav__component" href="/components/summary-list.html" data-component-nav="summary-list">Summary list</a>
+          <a class="subnav__link subnav__component" href="/components/icon-list.html" data-component-nav="icon-list">Icon list</a>
+          <a class="subnav__link subnav__component" href="/components/process-list.html" data-component-nav="process-list">Process list</a>
+          <a class="subnav__link subnav__component" href="/components/checklist.html" data-component-nav="checklist">Checklist</a>
+          <a class="subnav__link subnav__component" href="/components/link-list.html" data-component-nav="link-list">Link list</a>
+          <a class="subnav__link subnav__component" href="/components/action-list.html" data-component-nav="action-list">Action list</a>
+          <a class="subnav__link subnav__component" href="/components/collection.html" data-component-nav="collection">Collection</a>
+          <a class="subnav__link subnav__component" href="/components/ranked-list.html" data-component-nav="ranked-list">Ranked list</a>
+          <a class="subnav__link subnav__component" href="/components/nested-list.html" data-component-nav="nested-list">Nested list</a>
+          <a class="subnav__link subnav__component" href="/components/media-list.html" data-component-nav="media-list">Media list</a>
+          <a class="subnav__link subnav__component" href="/components/directory-list.html" data-component-nav="directory-list">Directory list</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Disclosure</summary>
+          <a class="subnav__link subnav__component" href="/components/details.html" data-component-nav="details">Details</a>
+          <a class="subnav__link subnav__component" href="/components/accordion.html" data-component-nav="accordion">Accordion</a>
+          <a class="subnav__link subnav__component" href="/components/expandable-section.html" data-component-nav="expandable-section">Expandable section</a>
+          <a class="subnav__link subnav__component" href="/components/toggletip.html" data-component-nav="toggletip">Toggletip</a>
+          <a class="subnav__link subnav__component" href="/components/popover.html" data-component-nav="popover">Popover</a>
+          <a class="subnav__link subnav__component" href="/components/drawer.html" data-component-nav="drawer">Drawer</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Feedback</summary>
+          <a class="subnav__link subnav__component" href="/components/alert.html" data-component-nav="alert">Alert</a>
+          <a class="subnav__link subnav__component" href="/components/notification.html" data-component-nav="notification">Notification</a>
+          <a class="subnav__link subnav__component" href="/components/scoped-notification.html" data-component-nav="scoped-notification">Scoped notification</a>
+          <a class="subnav__link subnav__component" href="/components/toast.html" data-component-nav="toast">Toast</a>
+          <a class="subnav__link subnav__component" href="/components/snackbar.html" data-component-nav="snackbar">Snackbar</a>
+          <a class="subnav__link subnav__component" href="/components/banner.html" data-component-nav="banner">Banner</a>
+          <a class="subnav__link subnav__component" href="/components/phase-banner.html" data-component-nav="phase-banner">Phase banner</a>
+          <a class="subnav__link subnav__component" href="/components/callout.html" data-component-nav="callout">Callout</a>
+          <a class="subnav__link subnav__component" href="/components/inset-text.html" data-component-nav="inset-text">Inset text</a>
+          <a class="subnav__link subnav__component" href="/components/warning-text.html" data-component-nav="warning-text">Warning text</a>
+          <a class="subnav__link subnav__component" href="/components/panel.html" data-component-nav="panel">Panel</a>
+          <a class="subnav__link subnav__component" href="/components/feedback.html" data-component-nav="feedback">Feedback</a>
+          <a class="subnav__link subnav__component" href="/components/progress-indicator.html" data-component-nav="progress-indicator">Progress indicator</a>
+          <a class="subnav__link subnav__component" href="/components/error-state.html" data-component-nav="error-state">Error state</a>
+          <a class="subnav__link subnav__component" href="/components/countdown.html" data-component-nav="countdown">Countdown</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Data display</summary>
+          <a class="subnav__link subnav__component" href="/components/tile.html" data-component-nav="tile">Tile</a>
+          <a class="subnav__link subnav__component" href="/components/stat.html" data-component-nav="stat">Stat</a>
+          <a class="subnav__link subnav__component" href="/components/sparkline.html" data-component-nav="sparkline">Sparkline stat</a>
+          <a class="subnav__link subnav__component" href="/components/empty-state.html" data-component-nav="empty-state">Empty state</a>
+          <a class="subnav__link subnav__component" href="/components/tree-view.html" data-component-nav="tree-view">Tree view</a>
+          <a class="subnav__link subnav__component" href="/components/timeline.html" data-component-nav="timeline">Timeline</a>
+          <a class="subnav__link subnav__component" href="/components/media-object.html" data-component-nav="media-object">Media object</a>
+          <a class="subnav__link subnav__component" href="/components/figure.html" data-component-nav="figure">Figure</a>
+          <a class="subnav__link subnav__component" href="/components/prose.html" data-component-nav="prose">Prose</a>
+          <a class="subnav__link subnav__component" href="/components/summary-box.html" data-component-nav="summary-box">Summary box</a>
+          <a class="subnav__link subnav__component" href="/components/data-viz.html" data-component-nav="data-viz">Data visualizations</a>
+          <a class="subnav__link subnav__component" href="/components/carousel.html" data-component-nav="carousel">Carousel</a>
+          <a class="subnav__link subnav__component" href="/components/splitter.html" data-component-nav="splitter">Splitter</a>
+          <a class="subnav__link subnav__component" href="/components/chat-bubble.html" data-component-nav="chat-bubble">Chat bubble</a>
+          <a class="subnav__link subnav__component" href="/components/comment.html" data-component-nav="comment">Comment</a>
+          <a class="subnav__link subnav__component" href="/components/rating-summary.html" data-component-nav="rating-summary">Rating summary</a>
+          <a class="subnav__link subnav__component" href="/components/rating-breakdown.html" data-component-nav="rating-breakdown">Rating breakdown</a>
+          <a class="subnav__link subnav__component" href="/components/audio-player.html" data-component-nav="audio-player">Audio player</a>
+          <a class="subnav__link subnav__component" href="/components/video-thumb.html" data-component-nav="video-thumb">Video thumbnail</a>
+          <a class="subnav__link subnav__component" href="/components/price-display.html" data-component-nav="price-display">Price display</a>
+          <a class="subnav__link subnav__component" href="/components/installment-note.html" data-component-nav="installment-note">Installment note</a>
+          <a class="subnav__link subnav__component" href="/components/stock-status.html" data-component-nav="stock-status">Stock status</a>
+          <a class="subnav__link subnav__component" href="/components/reaction-bar.html" data-component-nav="reaction-bar">Reaction bar</a>
+          <a class="subnav__link subnav__component" href="/components/verified-badge.html" data-component-nav="verified-badge">Verified badge</a>
+          <a class="subnav__link subnav__component" href="/components/illustration.html" data-component-nav="illustration">Illustration</a>
+          </details>
+          </details>
+          <details class="subnav-layer" open>
+          <summary>Organisms</summary>
+          <a class="subnav__link" href="/components-organisms.html" aria-current="page">All organisms</a>
+          <details class="subnav-group">
+          <summary>Forms</summary>
+          <a class="subnav__link subnav__component" href="/components/form.html" data-component-nav="form">Form</a>
+          <a class="subnav__link subnav__component" href="/components/wizard.html" data-component-nav="wizard">Wizard</a>
+          <a class="subnav__link subnav__component" href="/components/validation.html" data-component-nav="validation">Validation</a>
+          <a class="subnav__link subnav__component" href="/components/error-summary.html" data-component-nav="error-summary">Error summary</a>
+          <a class="subnav__link subnav__component" href="/components/task-list.html" data-component-nav="task-list">Task list</a>
+          <a class="subnav__link subnav__component" href="/components/transfer-list.html" data-component-nav="transfer-list">Transfer list</a>
+          <a class="subnav__link subnav__component" href="/components/rich-text.html" data-component-nav="rich-text">Rich text editor</a>
+          <a class="subnav__link subnav__component" href="/components/signup-form.html" data-component-nav="signup-form">Sign-up form</a>
+          <a class="subnav__link subnav__component" href="/components/docked-form-footer.html" data-component-nav="docked-form-footer">Docked form footer</a>
+          <a class="subnav__link subnav__component" href="/components/drop-zone.html" data-component-nav="drop-zone">Drop zone</a>
+          <a class="subnav__link subnav__component" href="/components/publisher.html" data-component-nav="publisher">Publisher</a>
+          <a class="subnav__link subnav__component" href="/components/setup-assistant.html" data-component-nav="setup-assistant">Setup assistant</a>
+          <a class="subnav__link subnav__component" href="/components/list-builder.html" data-component-nav="list-builder">List builder</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Overlays</summary>
+          <a class="subnav__link subnav__component" href="/components/modal.html" data-component-nav="modal">Modal</a>
+          <a class="subnav__link subnav__component" href="/components/alert-dialog.html" data-component-nav="alert-dialog">Alert dialog</a>
+          <a class="subnav__link subnav__component" href="/components/command-palette.html" data-component-nav="command-palette">Command palette</a>
+          <a class="subnav__link subnav__component" href="/components/cart-drawer.html" data-component-nav="cart-drawer">Cart drawer</a>
+          <a class="subnav__link subnav__component" href="/components/lightbox.html" data-component-nav="lightbox">Lightbox</a>
+          <a class="subnav__link subnav__component" href="/components/bottom-sheet.html" data-component-nav="bottom-sheet">Bottom sheet</a>
+          <a class="subnav__link subnav__component" href="/components/side-sheet.html" data-component-nav="side-sheet">Side sheet</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Tables</summary>
+          <a class="subnav__link subnav__component" href="/components/basic-table.html" data-component-nav="basic-table">Table</a>
+          <a class="subnav__link subnav__component" href="/components/striped-table.html" data-component-nav="striped-table">Striped table</a>
+          <a class="subnav__link subnav__component" href="/components/comparison-table.html" data-component-nav="comparison-table">Comparison table</a>
+          <a class="subnav__link subnav__component" href="/components/responsive-table.html" data-component-nav="responsive-table">Responsive table</a>
+          <a class="subnav__link subnav__component" href="/components/empty-table.html" data-component-nav="empty-table">Empty table</a>
+          <a class="subnav__link subnav__component" href="/components/data-table.html" data-component-nav="data-table">Data table</a>
+          <a class="subnav__link subnav__component" href="/components/tree-table.html" data-component-nav="tree-table">Tree table</a>
+          <a class="subnav__link subnav__component" href="/components/card-table.html" data-component-nav="card-table">Card list table</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Cards</summary>
+          <a class="subnav__link subnav__component" href="/components/card.html" data-component-nav="card">Card</a>
+          <a class="subnav__link subnav__component" href="/components/feature-card.html" data-component-nav="feature-card">Feature card</a>
+          <a class="subnav__link subnav__component" href="/components/editorial-card.html" data-component-nav="editorial-card">Editorial card</a>
+          <a class="subnav__link subnav__component" href="/components/profile-card.html" data-component-nav="profile-card">Profile card</a>
+          <a class="subnav__link subnav__component" href="/components/product-card.html" data-component-nav="product-card">Product card</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-card.html" data-component-nav="pricing-card">Pricing card</a>
+          <a class="subnav__link subnav__component" href="/components/job-card.html" data-component-nav="job-card">Job card</a>
+          <a class="subnav__link subnav__component" href="/components/file-card.html" data-component-nav="file-card">File card</a>
+          <a class="subnav__link subnav__component" href="/components/video-card.html" data-component-nav="video-card">Video card</a>
+          <a class="subnav__link subnav__component" href="/components/testimonial-card.html" data-component-nav="testimonial-card">Testimonial card</a>
+          <a class="subnav__link subnav__component" href="/components/card-list.html" data-component-nav="card-list">Card list</a>
+          <a class="subnav__link subnav__component" href="/components/card-grid.html" data-component-nav="card-grid">Card grid</a>
+          <a class="subnav__link subnav__component" href="/components/gallery.html" data-component-nav="gallery">Gallery</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Data</summary>
+          <a class="subnav__link subnav__component" href="/components/search-results.html" data-component-nav="search-results">Search results</a>
+          <a class="subnav__link subnav__component" href="/components/facet-sidebar.html" data-component-nav="facet-sidebar">Facet sidebar</a>
+          <a class="subnav__link subnav__component" href="/components/split-view.html" data-component-nav="split-view">Split view</a>
+          <a class="subnav__link subnav__component" href="/components/activity-feed.html" data-component-nav="activity-feed">Activity feed</a>
+          <a class="subnav__link subnav__component" href="/components/kanban-column.html" data-component-nav="kanban-column">Kanban column</a>
+          <a class="subnav__link subnav__component" href="/components/scheduler.html" data-component-nav="scheduler">Scheduler</a>
+          <a class="subnav__link subnav__component" href="/components/line-chart.html" data-component-nav="line-chart">Line chart</a>
+          <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Donut chart</a>
+          <a class="subnav__link subnav__component" href="/components/heatmap.html" data-component-nav="heatmap">Heatmap</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-matrix.html" data-component-nav="pricing-matrix">Pricing matrix</a>
+          <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
+          <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Sections</summary>
+          <a class="subnav__link subnav__component" href="/components/page-header.html" data-component-nav="page-header">Page header</a>
+          <a class="subnav__link subnav__component" href="/components/hero-centered.html" data-component-nav="hero-centered">Centered hero</a>
+          <a class="subnav__link subnav__component" href="/components/hero-split.html" data-component-nav="hero-split">Split hero</a>
+          <a class="subnav__link subnav__component" href="/components/brand-band.html" data-component-nav="brand-band">Brand band</a>
+          <a class="subnav__link subnav__component" href="/components/welcome-mat.html" data-component-nav="welcome-mat">Welcome panel</a>
+          <a class="subnav__link subnav__component" href="/components/logo-cloud.html" data-component-nav="logo-cloud">Logo cloud</a>
+          <a class="subnav__link subnav__component" href="/components/faq-section.html" data-component-nav="faq-section">FAQ section</a>
+          <a class="subnav__link subnav__component" href="/components/newsletter-section.html" data-component-nav="newsletter-section">Newsletter section</a>
+          <a class="subnav__link subnav__component" href="/components/buy-box.html" data-component-nav="buy-box">Buy box</a>
+          <a class="subnav__link subnav__component" href="/components/comment-thread.html" data-component-nav="comment-thread">Comment thread</a>
+          <a class="subnav__link subnav__component" href="/components/app-launcher.html" data-component-nav="app-launcher">App launcher</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Chrome &amp; shell</summary>
+          <a class="subnav__link subnav__component" href="/components/official-banner.html" data-component-nav="official-banner">Official banner</a>
+          <a class="subnav__link subnav__component" href="/components/site-alert.html" data-component-nav="site-alert">Site alert</a>
+          <a class="subnav__link subnav__component" href="/components/identifier.html" data-component-nav="identifier">Identifier</a>
+          <a class="subnav__link subnav__component" href="/components/site-nav.html" data-component-nav="site-nav">Site nav</a>
+          <a class="subnav__link subnav__component" href="/components/mega-menu.html" data-component-nav="mega-menu">Mega menu</a>
+          <a class="subnav__link subnav__component" href="/components/mobile-menu.html" data-component-nav="mobile-menu">Mobile menu</a>
+          <a class="subnav__link subnav__component" href="/components/app-header.html" data-component-nav="app-header">App header</a>
+          <a class="subnav__link subnav__component" href="/components/commerce-header.html" data-component-nav="commerce-header">Commerce header</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell-header.html" data-component-nav="ui-shell-header">UI shell header</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell-left-panel.html" data-component-nav="ui-shell-left-panel">UI shell left panel</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell-right-panel.html" data-component-nav="ui-shell-right-panel">UI shell right panel</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell.html" data-component-nav="ui-shell">UI shell</a>
+          <a class="subnav__link subnav__component" href="/components/collapsible-sidebar.html" data-component-nav="collapsible-sidebar">Collapsible sidebar</a>
+          <a class="subnav__link subnav__component" href="/components/dual-rail.html" data-component-nav="dual-rail">Dual-rail sidebar</a>
+          <a class="subnav__link subnav__component" href="/components/navigation-rail.html" data-component-nav="navigation-rail">Navigation rail</a>
+          <a class="subnav__link subnav__component" href="/components/notification-center.html" data-component-nav="notification-center">Notification center</a>
+          <a class="subnav__link subnav__component" href="/components/docked-utility-bar.html" data-component-nav="docked-utility-bar">Docked utility bar</a>
+          <a class="subnav__link subnav__component" href="/components/consent.html" data-component-nav="consent">Consent banner</a>
+          <a class="subnav__link subnav__component" href="/components/exit-page.html" data-component-nav="exit-page">Exit this page</a>
+          <a class="subnav__link subnav__component" href="/components/site-footer.html" data-component-nav="site-footer">Site footer</a>
+          <a class="subnav__link subnav__component" href="/components/footer-minimal.html" data-component-nav="footer-minimal">Minimal footer</a>
+          </details>
+          </details>
+          <details class="subnav-layer">
+          <summary>Templates</summary>
+          <a class="subnav__link" href="/components-templates.html">All templates</a>
+          <details class="subnav-group">
+          <summary>Site frames</summary>
+          <a class="subnav__link subnav__component" href="/components/site-shell-template.html" data-component-nav="site-shell-template">Site shell template</a>
+          <a class="subnav__link subnav__component" href="/components/department-hub-template.html" data-component-nav="department-hub-template">Department hub template</a>
+          <a class="subnav__link subnav__component" href="/components/services-listing-template.html" data-component-nav="services-listing-template">Services listing template</a>
+          <a class="subnav__link subnav__component" href="/components/service-detail-template.html" data-component-nav="service-detail-template">Service detail template</a>
+          <a class="subnav__link subnav__component" href="/components/card-list-template.html" data-component-nav="card-list-template">Card list layout</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Staff frames</summary>
+          <a class="subnav__link subnav__component" href="/components/staff-settings-template.html" data-component-nav="staff-settings-template">Staff settings template</a>
+          <a class="subnav__link subnav__component" href="/components/dashboard-template.html" data-component-nav="dashboard-template">Analytics dashboard</a>
+          <a class="subnav__link subnav__component" href="/components/inbox-template.html" data-component-nav="inbox-template">Inbox layout</a>
+          <a class="subnav__link subnav__component" href="/components/kanban-template.html" data-component-nav="kanban-template">Kanban layout</a>
+          <a class="subnav__link subnav__component" href="/components/crud-template.html" data-component-nav="crud-template">Record index</a>
+          <a class="subnav__link subnav__component" href="/components/record-template.html" data-component-nav="record-template">Record detail</a>
+          <a class="subnav__link subnav__component" href="/components/records-table-template.html" data-component-nav="records-table-template">Records table layout</a>
+          <a class="subnav__link subnav__component" href="/components/calendar-template.html" data-component-nav="calendar-template">Calendar layout</a>
+          <a class="subnav__link subnav__component" href="/components/files-template.html" data-component-nav="files-template">File manager</a>
+          <a class="subnav__link subnav__component" href="/components/chat-template.html" data-component-nav="chat-template">Chat layout</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Service flows</summary>
+          <a class="subnav__link subnav__component" href="/components/start-service-template.html" data-component-nav="start-service-template">Start service template</a>
+          <a class="subnav__link subnav__component" href="/components/question-template.html" data-component-nav="question-template">Question template</a>
+          <a class="subnav__link subnav__component" href="/components/name-form-template.html" data-component-nav="name-form-template">Name form template</a>
+          <a class="subnav__link subnav__component" href="/components/address-form-template.html" data-component-nav="address-form-template">Address form template</a>
+          <a class="subnav__link subnav__component" href="/components/profile-form-template.html" data-component-nav="profile-form-template">Profile form template</a>
+          <a class="subnav__link subnav__component" href="/components/civic-form-template.html" data-component-nav="civic-form-template">Civic form template</a>
+          <a class="subnav__link subnav__component" href="/components/check-answers-template.html" data-component-nav="check-answers-template">Check answers template</a>
+          <a class="subnav__link subnav__component" href="/components/confirmation-template.html" data-component-nav="confirmation-template">Confirmation template</a>
+          <a class="subnav__link subnav__component" href="/components/fee-payment-template.html" data-component-nav="fee-payment-template">Fee payment template</a>
+          <a class="subnav__link subnav__component" href="/components/cart-template.html" data-component-nav="cart-template">Cart layout</a>
+          <a class="subnav__link subnav__component" href="/components/checkout-template.html" data-component-nav="checkout-template">Checkout layout</a>
+          <a class="subnav__link subnav__component" href="/components/orders-template.html" data-component-nav="orders-template">Order history</a>
+          <a class="subnav__link subnav__component" href="/components/staff-signin-template.html" data-component-nav="staff-signin-template">Staff sign-in template</a>
+          <a class="subnav__link subnav__component" href="/components/split-auth-template.html" data-component-nav="split-auth-template">Split auth</a>
+          <a class="subnav__link subnav__component" href="/components/onboarding-template.html" data-component-nav="onboarding-template">Onboarding wizard</a>
+          <a class="subnav__link subnav__component" href="/components/flow-template.html" data-component-nav="flow-template">Full-screen flow</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Civic content</summary>
+          <a class="subnav__link subnav__component" href="/components/civic-home-template.html" data-component-nav="civic-home-template">Civic home template</a>
+          <a class="subnav__link subnav__component" href="/components/notice-template.html" data-component-nav="notice-template">Notice template</a>
+          <a class="subnav__link subnav__component" href="/components/blog-index-template.html" data-component-nav="blog-index-template">Notice index</a>
+          <a class="subnav__link subnav__component" href="/components/contact-template.html" data-component-nav="contact-template">Contact template</a>
+          <a class="subnav__link subnav__component" href="/components/docs-template.html" data-component-nav="docs-template">Documentation layout</a>
+          <a class="subnav__link subnav__component" href="/components/map-template.html" data-component-nav="map-template">Directory map</a>
+          <a class="subnav__link subnav__component" href="/components/legal-page-template.html" data-component-nav="legal-page-template">Legal page template</a>
+          <a class="subnav__link subnav__component" href="/components/landing-template.html" data-component-nav="landing-template">Landing layout</a>
+          <a class="subnav__link subnav__component" href="/components/changelog-template.html" data-component-nav="changelog-template">Changelog layout</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-template.html" data-component-nav="pricing-template">Pricing layout</a>
+          <a class="subnav__link subnav__component" href="/components/storefront-template.html" data-component-nav="storefront-template">Storefront layout</a>
+          </details>
+          </details>
+          <details class="subnav-layer">
+          <summary>Pages</summary>
+          <a class="subnav__link" href="/components-pages.html">All pages</a>
+          <details class="subnav-group">
+          <summary>Civic pages</summary>
+          <a class="subnav__link subnav__component" href="/components/civic-home-page.html" data-component-nav="civic-home-page">Civic home page</a>
+          <a class="subnav__link subnav__component" href="/components/services-page.html" data-component-nav="services-page">Services page</a>
+          <a class="subnav__link subnav__component" href="/components/card-list-page.html" data-component-nav="card-list-page">Card list page</a>
+          <a class="subnav__link subnav__component" href="/components/notice-page.html" data-component-nav="notice-page">Notice page</a>
+          <a class="subnav__link subnav__component" href="/components/blog-page.html" data-component-nav="blog-page">Notice index page</a>
+          <a class="subnav__link subnav__component" href="/components/contact-page.html" data-component-nav="contact-page">Contact page</a>
+          <a class="subnav__link subnav__component" href="/components/help-page.html" data-component-nav="help-page">Help center</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-page.html" data-component-nav="pricing-page">Pricing page</a>
+          <a class="subnav__link subnav__component" href="/components/storefront-page.html" data-component-nav="storefront-page">Storefront page</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Service pages</summary>
+          <a class="subnav__link subnav__component" href="/components/department-hub-page.html" data-component-nav="department-hub-page">Department hub page</a>
+          <a class="subnav__link subnav__component" href="/components/service-detail-page.html" data-component-nav="service-detail-page">Service detail page</a>
+          <a class="subnav__link subnav__component" href="/components/service-search-page.html" data-component-nav="service-search-page">Service search page</a>
+          <a class="subnav__link subnav__component" href="/components/start-service-page.html" data-component-nav="start-service-page">Start service page</a>
+          <a class="subnav__link subnav__component" href="/components/question-page.html" data-component-nav="question-page">Question page</a>
+          <a class="subnav__link subnav__component" href="/components/check-answers-page.html" data-component-nav="check-answers-page">Check answers page</a>
+          <a class="subnav__link subnav__component" href="/components/confirmation-page.html" data-component-nav="confirmation-page">Confirmation page</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Staff pages</summary>
+          <a class="subnav__link subnav__component" href="/components/staff-settings-page.html" data-component-nav="staff-settings-page">Staff settings page</a>
+          <a class="subnav__link subnav__component" href="/components/dashboard-page.html" data-component-nav="dashboard-page">Analytics dashboard page</a>
+          <a class="subnav__link subnav__component" href="/components/empty-dashboard-page.html" data-component-nav="empty-dashboard-page">Empty dashboard</a>
+          <a class="subnav__link subnav__component" href="/components/team-page.html" data-component-nav="team-page">Team management</a>
+          <a class="subnav__link subnav__component" href="/components/kanban-page.html" data-component-nav="kanban-page">Kanban page</a>
+          <a class="subnav__link subnav__component" href="/components/inbox-page.html" data-component-nav="inbox-page">Inbox page</a>
+          <a class="subnav__link subnav__component" href="/components/billing-page.html" data-component-nav="billing-page">Billing settings</a>
+          <a class="subnav__link subnav__component" href="/components/records-table-page.html" data-component-nav="records-table-page">Records table page</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Utility pages</summary>
+          <a class="subnav__link subnav__component" href="/components/staff-signin-page.html" data-component-nav="staff-signin-page">Staff sign-in page</a>
+          <a class="subnav__link subnav__component" href="/components/signup-page.html" data-component-nav="signup-page">Registration page</a>
+          <a class="subnav__link subnav__component" href="/components/reset-page.html" data-component-nav="reset-page">Password reset</a>
+          <a class="subnav__link subnav__component" href="/components/error-404-page.html" data-component-nav="error-404-page">404 page</a>
+          <a class="subnav__link subnav__component" href="/components/error-500-page.html" data-component-nav="error-500-page">Service error page</a>
+          <a class="subnav__link subnav__component" href="/components/error-503-page.html" data-component-nav="error-503-page">Service unavailable page</a>
+          <a class="subnav__link subnav__component" href="/components/denied-page.html" data-component-nav="denied-page">403 page</a>
+          <a class="subnav__link subnav__component" href="/components/offline-page.html" data-component-nav="offline-page">Offline page</a>
+          <a class="subnav__link subnav__component" href="/components/empty-services-page.html" data-component-nav="empty-services-page">Empty services page</a>
+          <a class="subnav__link subnav__component" href="/components/skeleton-page.html" data-component-nav="skeleton-page">Skeleton page</a>
+          <a class="subnav__link subnav__component" href="/components/paywall-page.html" data-component-nav="paywall-page">Upgrade page</a>
+          <a class="subnav__link subnav__component" href="/components/privacy-page.html" data-component-nav="privacy-page">Privacy notice page</a>
+          <a class="subnav__link subnav__component" href="/components/accessibility-page.html" data-component-nav="accessibility-page">Accessibility statement page</a>
+          <a class="subnav__link subnav__component" href="/components/cookies-page.html" data-component-nav="cookies-page">Cookies page</a>
+          <a class="subnav__link subnav__component" href="/components/stress-page.html" data-component-nav="stress-page">Localization stress page</a>
+          </details>
+          </details>
           </nav>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
@@ -40,14 +550,6 @@
     </aside>
     <div class="nav-backdrop" data-nav-backdrop hidden></div>
     <main class="main" id="main" tabindex="-1">
-<nav class="subnav layer-bar" aria-label="Component layers">
-          <a class="subnav__link" href="/components.html">Overview</a>
-          <a class="subnav__link" href="/components-atoms.html">Atoms</a>
-          <a class="subnav__link" href="/components-molecules.html">Molecules</a>
-          <a class="subnav__link" href="/components-organisms.html" aria-current="page">Organisms</a>
-          <a class="subnav__link" href="/components-templates.html">Templates</a>
-          <a class="subnav__link" href="/components-pages.html">Pages</a>
-          </nav>
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Organisms</span></li></ol></nav>
       <header>
@@ -61,23 +563,14 @@
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
-      <nav class="ia-toc" aria-label="Groups on this layer"><p class="eyebrow">On this layer</p><ul>
-<li data-group-toc="forms"><a href="#forms">Forms</a> <span class="mono">(13)</span></li>
-<li data-group-toc="overlays"><a href="#overlays">Overlays</a> <span class="mono">(7)</span></li>
-<li data-group-toc="tables"><a href="#tables">Tables</a> <span class="mono">(8)</span></li>
-<li data-group-toc="cards"><a href="#cards">Cards</a> <span class="mono">(13)</span></li>
-<li data-group-toc="data-organisms"><a href="#data-organisms">Data</a> <span class="mono">(12)</span></li>
-<li data-group-toc="sections"><a href="#sections">Sections</a> <span class="mono">(11)</span></li>
-<li data-group-toc="chrome"><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(21)</span></li>
-</ul></nav>
-<section class="section ia-group" id="forms">
+      <section class="section ia-group" id="forms">
 <h3>Forms <span class="pill-count">13</span></h3>
 <p class="hint">Complete form compositions and staff form tools</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="form form organism stable grouped fields with primary and secondary actions. form default forms forms" id="form">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Form <span class="pill-count mono">form</span></h4>
+    <h4><a href="/components/form.html">Form</a> <span class="pill-count mono">form</span></h4>
     <p class="hint">Grouped fields with primary and secondary actions.</p>
     <p class="hint mono">states: default · tags: form</p>
   </header>
@@ -93,7 +586,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="wizard wizard organism stable multi-step flow with progress and navigation. form, navigation step-1, step-2, step-3 forms forms" id="wizard">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Wizard <span class="pill-count mono">wizard</span></h4>
+    <h4><a href="/components/wizard.html">Wizard</a> <span class="pill-count mono">wizard</span></h4>
     <p class="hint">Multi-step flow with progress and navigation.</p>
     <p class="hint mono">states: step-1, step-2, step-3 · tags: form, navigation</p>
   </header>
@@ -104,7 +597,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="validation validation organism stable error summary, field errors, and a privacy line before submit. form error forms forms" id="validation">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Validation <span class="pill-count mono">validation</span></h4>
+    <h4><a href="/components/validation.html">Validation</a> <span class="pill-count mono">validation</span></h4>
     <p class="hint">Error summary, field errors, and a privacy line before submit.</p>
     <p class="hint mono">states: error · tags: form</p>
   </header>
@@ -126,7 +619,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="error-summary error summary organism stable top-of-page list of validation errors that links to each field. form, feedback error forms forms" id="error-summary">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Error summary <span class="pill-count mono">error-summary</span></h4>
+    <h4><a href="/components/error-summary.html">Error summary</a> <span class="pill-count mono">error-summary</span></h4>
     <p class="hint">Top-of-page list of validation errors that links to each field.</p>
     <p class="hint mono">states: error · tags: form, feedback</p>
   </header>
@@ -148,7 +641,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="task-list task list organism stable lets residents complete civic application sections in any order. form completed, incomplete, blocked forms forms" id="task-list">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Task list <span class="pill-count mono">task-list</span></h4>
+    <h4><a href="/components/task-list.html">Task list</a> <span class="pill-count mono">task-list</span></h4>
     <p class="hint">Lets residents complete civic application sections in any order.</p>
     <p class="hint mono">states: completed, incomplete, blocked · tags: form</p>
   </header>
@@ -163,7 +656,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="transfer-list transfer list organism stable move items between available and selected lists. form, data default forms forms" id="transfer-list">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Transfer list <span class="pill-count mono">transfer-list</span></h4>
+    <h4><a href="/components/transfer-list.html">Transfer list</a> <span class="pill-count mono">transfer-list</span></h4>
     <p class="hint">Move items between available and selected lists.</p>
     <p class="hint mono">states: default · tags: form, data</p>
   </header>
@@ -190,7 +683,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="rich-text rich text editor organism stable formatting toolbar and editable area. inventory default forms forms" id="rich-text">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Rich text editor <span class="pill-count mono">rich-text</span></h4>
+    <h4><a href="/components/rich-text.html">Rich text editor</a> <span class="pill-count mono">rich-text</span></h4>
     <p class="hint">Formatting toolbar and editable area.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -201,7 +694,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="signup-form sign-up form organism stable registration form. inventory default forms forms" id="signup-form">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Sign-up form <span class="pill-count mono">signup-form</span></h4>
+    <h4><a href="/components/signup-form.html">Sign-up form</a> <span class="pill-count mono">signup-form</span></h4>
     <p class="hint">Registration form.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -212,7 +705,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="docked-form-footer docked form footer organism stable form actions that stay at the bottom of the form. forms, collection default forms forms" id="docked-form-footer">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Docked form footer <span class="pill-count mono">docked-form-footer</span></h4>
+    <h4><a href="/components/docked-form-footer.html">Docked form footer</a> <span class="pill-count mono">docked-form-footer</span></h4>
     <p class="hint">Form actions that stay at the bottom of the form.</p>
     <p class="hint mono">states: default · tags: forms, collection</p>
   </header>
@@ -231,7 +724,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="drop-zone drop zone organism stable drop files or browse to attach them. forms, collection default forms forms" id="drop-zone">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Drop zone <span class="pill-count mono">drop-zone</span></h4>
+    <h4><a href="/components/drop-zone.html">Drop zone</a> <span class="pill-count mono">drop-zone</span></h4>
     <p class="hint">Drop files or browse to attach them.</p>
     <p class="hint mono">states: default · tags: forms, collection</p>
   </header>
@@ -246,7 +739,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="publisher publisher organism stable compose a case note and post it. forms, collection default forms forms" id="publisher">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Publisher <span class="pill-count mono">publisher</span></h4>
+    <h4><a href="/components/publisher.html">Publisher</a> <span class="pill-count mono">publisher</span></h4>
     <p class="hint">Compose a case note and post it.</p>
     <p class="hint mono">states: default · tags: forms, collection</p>
   </header>
@@ -261,7 +754,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="setup-assistant setup assistant organism stable guided checklist for getting a service ready. forms, collection complete, current, future forms forms" id="setup-assistant">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>Setup assistant <span class="pill-count mono">setup-assistant</span></h4>
+    <h4><a href="/components/setup-assistant.html">Setup assistant</a> <span class="pill-count mono">setup-assistant</span></h4>
     <p class="hint">Guided checklist for getting a service ready.</p>
     <p class="hint mono">states: complete, current, future · tags: forms, collection</p>
   </header>
@@ -276,7 +769,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="list-builder list builder organism stable move requirements between available and selected lists. forms, collection default forms forms" id="list-builder">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
-    <h4>List builder <span class="pill-count mono">list-builder</span></h4>
+    <h4><a href="/components/list-builder.html">List builder</a> <span class="pill-count mono">list-builder</span></h4>
     <p class="hint">Move requirements between available and selected lists.</p>
     <p class="hint mono">states: default · tags: forms, collection</p>
   </header>
@@ -295,7 +788,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="modal modal organism stable dialog chrome for a single task (demo traps focus, escape closes, returns focus). overlay, feedback open, closed overlays overlays" id="modal">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h4>Modal <span class="pill-count mono">modal</span></h4>
+    <h4><a href="/components/modal.html">Modal</a> <span class="pill-count mono">modal</span></h4>
     <p class="hint">Dialog chrome for a single task (demo traps focus, Escape closes, returns focus).</p>
     <p class="hint mono">states: open, closed · tags: overlay, feedback</p>
   </header>
@@ -315,7 +808,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="alert-dialog alert dialog organism stable confirm/destructive modal variant. overlay, feedback open overlays overlays" id="alert-dialog">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h4>Alert dialog <span class="pill-count mono">alert-dialog</span></h4>
+    <h4><a href="/components/alert-dialog.html">Alert dialog</a> <span class="pill-count mono">alert-dialog</span></h4>
     <p class="hint">Confirm/destructive modal variant.</p>
     <p class="hint mono">states: open · tags: overlay, feedback</p>
   </header>
@@ -326,7 +819,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="command-palette command palette organism stable keyboard-first command search overlay. overlay, navigation closed, open overlays overlays" id="command-palette">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h4>Command palette <span class="pill-count mono">command-palette</span></h4>
+    <h4><a href="/components/command-palette.html">Command palette</a> <span class="pill-count mono">command-palette</span></h4>
     <p class="hint">Keyboard-first command search overlay.</p>
     <p class="hint mono">states: closed, open · tags: overlay, navigation</p>
   </header>
@@ -347,7 +840,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="cart-drawer cart drawer organism stable slide-over fee cart. inventory default overlays overlays" id="cart-drawer">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h4>Cart drawer <span class="pill-count mono">cart-drawer</span></h4>
+    <h4><a href="/components/cart-drawer.html">Cart drawer</a> <span class="pill-count mono">cart-drawer</span></h4>
     <p class="hint">Slide-over fee cart.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -358,7 +851,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="lightbox lightbox organism stable image gallery. inventory default overlays overlays" id="lightbox">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h4>Lightbox <span class="pill-count mono">lightbox</span></h4>
+    <h4><a href="/components/lightbox.html">Lightbox</a> <span class="pill-count mono">lightbox</span></h4>
     <p class="hint">Image gallery.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -369,7 +862,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="bottom-sheet bottom sheet organism stable secondary actions that rise from the bottom of the screen. overlays, collection open overlays overlays" id="bottom-sheet">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h4>Bottom sheet <span class="pill-count mono">bottom-sheet</span></h4>
+    <h4><a href="/components/bottom-sheet.html">Bottom sheet</a> <span class="pill-count mono">bottom-sheet</span></h4>
     <p class="hint">Secondary actions that rise from the bottom of the screen.</p>
     <p class="hint mono">states: open · tags: overlays, collection</p>
   </header>
@@ -388,7 +881,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="side-sheet side sheet organism stable supporting details in a side panel. overlays, collection open overlays overlays" id="side-sheet">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
-    <h4>Side sheet <span class="pill-count mono">side-sheet</span></h4>
+    <h4><a href="/components/side-sheet.html">Side sheet</a> <span class="pill-count mono">side-sheet</span></h4>
     <p class="hint">Supporting details in a side panel.</p>
     <p class="hint mono">states: open · tags: overlays, collection</p>
   </header>
@@ -411,7 +904,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="basic-table table organism stable a basic data table with a caption and header row. tables, collection default tables tables" id="basic-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Table <span class="pill-count mono">basic-table</span></h4>
+    <h4><a href="/components/basic-table.html">Table</a> <span class="pill-count mono">basic-table</span></h4>
     <p class="hint">A basic data table with a caption and header row.</p>
     <p class="hint mono">states: default · tags: tables, collection</p>
   </header>
@@ -429,7 +922,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="striped-table striped table organism stable table rows with alternating surfaces. tables, collection default tables tables" id="striped-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Striped table <span class="pill-count mono">striped-table</span></h4>
+    <h4><a href="/components/striped-table.html">Striped table</a> <span class="pill-count mono">striped-table</span></h4>
     <p class="hint">Table rows with alternating surfaces.</p>
     <p class="hint mono">states: default · tags: tables, collection</p>
   </header>
@@ -448,7 +941,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="comparison-table comparison table organism stable side-by-side comparison of service options. tables, collection default tables tables" id="comparison-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Comparison table <span class="pill-count mono">comparison-table</span></h4>
+    <h4><a href="/components/comparison-table.html">Comparison table</a> <span class="pill-count mono">comparison-table</span></h4>
     <p class="hint">Side-by-side comparison of service options.</p>
     <p class="hint mono">states: default · tags: tables, collection</p>
   </header>
@@ -466,7 +959,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="responsive-table responsive table organism stable table that stacks into labeled rows on a narrow screen. tables, collection default tables tables" id="responsive-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Responsive table <span class="pill-count mono">responsive-table</span></h4>
+    <h4><a href="/components/responsive-table.html">Responsive table</a> <span class="pill-count mono">responsive-table</span></h4>
     <p class="hint">Table that stacks into labeled rows on a narrow screen.</p>
     <p class="hint mono">states: default · tags: tables, collection</p>
   </header>
@@ -483,7 +976,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="empty-table empty table organism stable table with column headers and an empty state. tables, collection empty tables tables" id="empty-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Empty table <span class="pill-count mono">empty-table</span></h4>
+    <h4><a href="/components/empty-table.html">Empty table</a> <span class="pill-count mono">empty-table</span></h4>
     <p class="hint">Table with column headers and an empty state.</p>
     <p class="hint mono">states: empty · tags: tables, collection</p>
   </header>
@@ -498,7 +991,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="data-table data table organism stable selectable table with sort, batch actions, and expandable rows. data default, selected, expanded tables tables" id="data-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Data table <span class="pill-count mono">data-table</span></h4>
+    <h4><a href="/components/data-table.html">Data table</a> <span class="pill-count mono">data-table</span></h4>
     <p class="hint">Selectable table with sort, batch actions, and expandable rows.</p>
     <p class="hint mono">states: default, selected, expanded · tags: data</p>
   </header>
@@ -531,7 +1024,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="tree-table tree table organism stable hierarchical table rows. inventory default tables tables" id="tree-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Tree table <span class="pill-count mono">tree-table</span></h4>
+    <h4><a href="/components/tree-table.html">Tree table</a> <span class="pill-count mono">tree-table</span></h4>
     <p class="hint">Hierarchical table rows.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -557,7 +1050,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="card-table card list table organism stable table rows presented as a list of cards. inventory default tables tables" id="card-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
-    <h4>Card list table <span class="pill-count mono">card-table</span></h4>
+    <h4><a href="/components/card-table.html">Card list table</a> <span class="pill-count mono">card-table</span></h4>
     <p class="hint">Table rows presented as a list of cards.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -577,7 +1070,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="card card organism stable content card with a title, body, and actions. content, card default cards cards" id="card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Card <span class="pill-count mono">card</span></h4>
+    <h4><a href="/components/card.html">Card</a> <span class="pill-count mono">card</span></h4>
     <p class="hint">Content card with a title, body, and actions.</p>
     <p class="hint mono">states: default · tags: content, card</p>
   </header>
@@ -593,7 +1086,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="feature-card feature card organism stable feature highlight. inventory default cards cards" id="feature-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Feature card <span class="pill-count mono">feature-card</span></h4>
+    <h4><a href="/components/feature-card.html">Feature card</a> <span class="pill-count mono">feature-card</span></h4>
     <p class="hint">Feature highlight.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -604,7 +1097,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="editorial-card editorial card organism stable notice card. inventory default cards cards" id="editorial-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Editorial card <span class="pill-count mono">editorial-card</span></h4>
+    <h4><a href="/components/editorial-card.html">Editorial card</a> <span class="pill-count mono">editorial-card</span></h4>
     <p class="hint">Notice card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -615,7 +1108,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="profile-card profile card organism stable team member card. inventory default cards cards" id="profile-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Profile card <span class="pill-count mono">profile-card</span></h4>
+    <h4><a href="/components/profile-card.html">Profile card</a> <span class="pill-count mono">profile-card</span></h4>
     <p class="hint">Team member card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -626,7 +1119,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="product-card product card organism stable media card with badge, price, and action. inventory default cards cards" id="product-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Product card <span class="pill-count mono">product-card</span></h4>
+    <h4><a href="/components/product-card.html">Product card</a> <span class="pill-count mono">product-card</span></h4>
     <p class="hint">Media card with badge, price, and action.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -637,7 +1130,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="pricing-card pricing card organism stable plan card. inventory default cards cards" id="pricing-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Pricing card <span class="pill-count mono">pricing-card</span></h4>
+    <h4><a href="/components/pricing-card.html">Pricing card</a> <span class="pill-count mono">pricing-card</span></h4>
     <p class="hint">Plan card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -648,7 +1141,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="job-card job card organism stable job listing card. inventory default cards cards" id="job-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Job card <span class="pill-count mono">job-card</span></h4>
+    <h4><a href="/components/job-card.html">Job card</a> <span class="pill-count mono">job-card</span></h4>
     <p class="hint">Job listing card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -659,7 +1152,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="file-card file card organism stable file grid card. inventory default cards cards" id="file-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>File card <span class="pill-count mono">file-card</span></h4>
+    <h4><a href="/components/file-card.html">File card</a> <span class="pill-count mono">file-card</span></h4>
     <p class="hint">File grid card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -670,7 +1163,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="video-card video card organism stable video card. inventory default cards cards" id="video-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Video card <span class="pill-count mono">video-card</span></h4>
+    <h4><a href="/components/video-card.html">Video card</a> <span class="pill-count mono">video-card</span></h4>
     <p class="hint">Video card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -681,7 +1174,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="testimonial-card testimonial card organism stable quote card. inventory default cards cards" id="testimonial-card">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Testimonial card <span class="pill-count mono">testimonial-card</span></h4>
+    <h4><a href="/components/testimonial-card.html">Testimonial card</a> <span class="pill-count mono">testimonial-card</span></h4>
     <p class="hint">Quote card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -692,7 +1185,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="card-list card list organism stable a vertical list of content cards. cards, collection default cards cards" id="card-list">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Card list <span class="pill-count mono">card-list</span></h4>
+    <h4><a href="/components/card-list.html">Card list</a> <span class="pill-count mono">card-list</span></h4>
     <p class="hint">A vertical list of content cards.</p>
     <p class="hint mono">states: default · tags: cards, collection</p>
   </header>
@@ -707,7 +1200,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="card-grid card grid organism stable cards arranged in a responsive grid. cards, collection default cards cards" id="card-grid">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Card grid <span class="pill-count mono">card-grid</span></h4>
+    <h4><a href="/components/card-grid.html">Card grid</a> <span class="pill-count mono">card-grid</span></h4>
     <p class="hint">Cards arranged in a responsive grid.</p>
     <p class="hint mono">states: default · tags: cards, collection</p>
   </header>
@@ -722,7 +1215,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="cards" data-filter-row="gallery gallery organism stable a grid of captioned images. cards, collection default cards cards" id="gallery">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Cards · <span class="mono">stable</span></p>
-    <h4>Gallery <span class="pill-count mono">gallery</span></h4>
+    <h4><a href="/components/gallery.html">Gallery</a> <span class="pill-count mono">gallery</span></h4>
     <p class="hint">A grid of captioned images.</p>
     <p class="hint mono">states: default · tags: cards, collection</p>
   </header>
@@ -742,7 +1235,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="search-results search results organism stable matching services with a short description. data-organisms, collection default data-organisms data" id="search-results">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Search results <span class="pill-count mono">search-results</span></h4>
+    <h4><a href="/components/search-results.html">Search results</a> <span class="pill-count mono">search-results</span></h4>
     <p class="hint">Matching services with a short description.</p>
     <p class="hint mono">states: default · tags: data-organisms, collection</p>
   </header>
@@ -760,7 +1253,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="facet-sidebar facet sidebar organism stable faceted filters. inventory default data-organisms data" id="facet-sidebar">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Facet sidebar <span class="pill-count mono">facet-sidebar</span></h4>
+    <h4><a href="/components/facet-sidebar.html">Facet sidebar</a> <span class="pill-count mono">facet-sidebar</span></h4>
     <p class="hint">Faceted filters.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -771,7 +1264,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="split-view split view organism stable request list beside the selected record. data-organisms, collection selected data-organisms data" id="split-view">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Split view <span class="pill-count mono">split-view</span></h4>
+    <h4><a href="/components/split-view.html">Split view</a> <span class="pill-count mono">split-view</span></h4>
     <p class="hint">Request list beside the selected record.</p>
     <p class="hint mono">states: selected · tags: data-organisms, collection</p>
   </header>
@@ -791,7 +1284,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="activity-feed activity feed organism stable audit activity list. inventory default data-organisms data" id="activity-feed">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Activity feed <span class="pill-count mono">activity-feed</span></h4>
+    <h4><a href="/components/activity-feed.html">Activity feed</a> <span class="pill-count mono">activity-feed</span></h4>
     <p class="hint">Audit activity list.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -802,7 +1295,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="kanban-column kanban column organism stable board column with cards. inventory default data-organisms data" id="kanban-column">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Kanban column <span class="pill-count mono">kanban-column</span></h4>
+    <h4><a href="/components/kanban-column.html">Kanban column</a> <span class="pill-count mono">kanban-column</span></h4>
     <p class="hint">Board column with cards.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -813,7 +1306,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="scheduler scheduler organism stable week time grid. inventory default data-organisms data" id="scheduler">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Scheduler <span class="pill-count mono">scheduler</span></h4>
+    <h4><a href="/components/scheduler.html">Scheduler</a> <span class="pill-count mono">scheduler</span></h4>
     <p class="hint">Week time grid.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -824,7 +1317,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="line-chart line chart organism stable line chart card. inventory default data-organisms data" id="line-chart">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Line chart <span class="pill-count mono">line-chart</span></h4>
+    <h4><a href="/components/line-chart.html">Line chart</a> <span class="pill-count mono">line-chart</span></h4>
     <p class="hint">Line chart card.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -835,7 +1328,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="donut-chart donut chart organism stable donut breakdown. inventory default data-organisms data" id="donut-chart">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Donut chart <span class="pill-count mono">donut-chart</span></h4>
+    <h4><a href="/components/donut-chart.html">Donut chart</a> <span class="pill-count mono">donut-chart</span></h4>
     <p class="hint">Donut breakdown.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -846,7 +1339,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="heatmap heatmap organism stable contribution matrix. inventory default data-organisms data" id="heatmap">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Heatmap <span class="pill-count mono">heatmap</span></h4>
+    <h4><a href="/components/heatmap.html">Heatmap</a> <span class="pill-count mono">heatmap</span></h4>
     <p class="hint">Contribution matrix.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -857,7 +1350,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="pricing-matrix pricing matrix organism stable feature comparison. inventory default data-organisms data" id="pricing-matrix">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Pricing matrix <span class="pill-count mono">pricing-matrix</span></h4>
+    <h4><a href="/components/pricing-matrix.html">Pricing matrix</a> <span class="pill-count mono">pricing-matrix</span></h4>
     <p class="hint">Feature comparison.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -868,7 +1361,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="cart-item cart item organism stable checkout line item. inventory default data-organisms data" id="cart-item">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Cart item <span class="pill-count mono">cart-item</span></h4>
+    <h4><a href="/components/cart-item.html">Cart item</a> <span class="pill-count mono">cart-item</span></h4>
     <p class="hint">Checkout line item.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -879,7 +1372,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="code-viewer code viewer organism stable code block with line numbers. inventory default data-organisms data" id="code-viewer">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
-    <h4>Code viewer <span class="pill-count mono">code-viewer</span></h4>
+    <h4><a href="/components/code-viewer.html">Code viewer</a> <span class="pill-count mono">code-viewer</span></h4>
     <p class="hint">Code block with line numbers.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -897,7 +1390,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="page-header page header organism stable title, description and primary actions. chrome, page default sections sections" id="page-header">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Page header <span class="pill-count mono">page-header</span></h4>
+    <h4><a href="/components/page-header.html">Page header</a> <span class="pill-count mono">page-header</span></h4>
     <p class="hint">Title, description and primary actions.</p>
     <p class="hint mono">states: default · tags: chrome, page</p>
   </header>
@@ -916,7 +1409,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="hero-centered centered hero organism stable centered hero. inventory default sections sections" id="hero-centered">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Centered hero <span class="pill-count mono">hero-centered</span></h4>
+    <h4><a href="/components/hero-centered.html">Centered hero</a> <span class="pill-count mono">hero-centered</span></h4>
     <p class="hint">Centered hero.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -927,7 +1420,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="hero-split split hero organism stable split hero. inventory default sections sections" id="hero-split">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Split hero <span class="pill-count mono">hero-split</span></h4>
+    <h4><a href="/components/hero-split.html">Split hero</a> <span class="pill-count mono">hero-split</span></h4>
     <p class="hint">Split hero.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -938,7 +1431,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="brand-band brand band organism stable service header with the city name and purpose. chrome, collection default sections sections" id="brand-band">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Brand band <span class="pill-count mono">brand-band</span></h4>
+    <h4><a href="/components/brand-band.html">Brand band</a> <span class="pill-count mono">brand-band</span></h4>
     <p class="hint">Service header with the city name and purpose.</p>
     <p class="hint mono">states: default · tags: chrome, collection</p>
   </header>
@@ -953,7 +1446,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="welcome-mat welcome panel organism stable first-run guidance for a staff desk. chrome, collection default sections sections" id="welcome-mat">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Welcome panel <span class="pill-count mono">welcome-mat</span></h4>
+    <h4><a href="/components/welcome-mat.html">Welcome panel</a> <span class="pill-count mono">welcome-mat</span></h4>
     <p class="hint">First-run guidance for a staff desk.</p>
     <p class="hint mono">states: default · tags: chrome, collection</p>
   </header>
@@ -969,7 +1462,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="logo-cloud logo cloud organism stable social proof strip. inventory default sections sections" id="logo-cloud">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Logo cloud <span class="pill-count mono">logo-cloud</span></h4>
+    <h4><a href="/components/logo-cloud.html">Logo cloud</a> <span class="pill-count mono">logo-cloud</span></h4>
     <p class="hint">Social proof strip.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -980,7 +1473,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="faq-section faq section organism stable searchable faq. inventory default sections sections" id="faq-section">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>FAQ section <span class="pill-count mono">faq-section</span></h4>
+    <h4><a href="/components/faq-section.html">FAQ section</a> <span class="pill-count mono">faq-section</span></h4>
     <p class="hint">Searchable FAQ.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -991,7 +1484,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="newsletter-section newsletter section organism stable newsletter signup. inventory default sections sections" id="newsletter-section">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Newsletter section <span class="pill-count mono">newsletter-section</span></h4>
+    <h4><a href="/components/newsletter-section.html">Newsletter section</a> <span class="pill-count mono">newsletter-section</span></h4>
     <p class="hint">Newsletter signup.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1002,7 +1495,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="buy-box buy box organism stable purchase summary and actions. inventory default sections sections" id="buy-box">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Buy box <span class="pill-count mono">buy-box</span></h4>
+    <h4><a href="/components/buy-box.html">Buy box</a> <span class="pill-count mono">buy-box</span></h4>
     <p class="hint">Purchase summary and actions.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1013,7 +1506,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="comment-thread comment thread organism stable nested comments. inventory default sections sections" id="comment-thread">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>Comment thread <span class="pill-count mono">comment-thread</span></h4>
+    <h4><a href="/components/comment-thread.html">Comment thread</a> <span class="pill-count mono">comment-thread</span></h4>
     <p class="hint">Nested comments.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1024,7 +1517,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="sections" data-filter-row="app-launcher app launcher organism stable grid of city services a resident can open. chrome, collection default sections sections" id="app-launcher">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Sections · <span class="mono">stable</span></p>
-    <h4>App launcher <span class="pill-count mono">app-launcher</span></h4>
+    <h4><a href="/components/app-launcher.html">App launcher</a> <span class="pill-count mono">app-launcher</span></h4>
     <p class="hint">Grid of city services a resident can open.</p>
     <p class="hint mono">states: default · tags: chrome, collection</p>
   </header>
@@ -1045,7 +1538,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="official-banner official banner organism stable identifies an official city or county website. chrome default chrome chrome &amp; shell" id="official-banner">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Official banner <span class="pill-count mono">official-banner</span></h4>
+    <h4><a href="/components/official-banner.html">Official banner</a> <span class="pill-count mono">official-banner</span></h4>
     <p class="hint">Identifies an official city or county website.</p>
     <p class="hint mono">states: default · tags: chrome</p>
   </header>
@@ -1060,7 +1553,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-alert site alert organism stable sitewide emergency, closure, or outage message. feedback, chrome emergency chrome chrome &amp; shell" id="site-alert">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Site alert <span class="pill-count mono">site-alert</span></h4>
+    <h4><a href="/components/site-alert.html">Site alert</a> <span class="pill-count mono">site-alert</span></h4>
     <p class="hint">Sitewide emergency, closure, or outage message.</p>
     <p class="hint mono">states: emergency · tags: feedback, chrome</p>
   </header>
@@ -1075,7 +1568,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="identifier identifier organism stable parent agency identity and required civic links. chrome default chrome chrome &amp; shell" id="identifier">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Identifier <span class="pill-count mono">identifier</span></h4>
+    <h4><a href="/components/identifier.html">Identifier</a> <span class="pill-count mono">identifier</span></h4>
     <p class="hint">Parent agency identity and required civic links.</p>
     <p class="hint mono">states: default · tags: chrome</p>
   </header>
@@ -1090,7 +1583,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-nav site nav organism stable brand + primary navigation list. chrome, navigation default chrome chrome &amp; shell" id="site-nav">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Site nav <span class="pill-count mono">site-nav</span></h4>
+    <h4><a href="/components/site-nav.html">Site nav</a> <span class="pill-count mono">site-nav</span></h4>
     <p class="hint">Brand + primary navigation list.</p>
     <p class="hint mono">states: default · tags: chrome, navigation</p>
   </header>
@@ -1101,7 +1594,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="mega-menu mega menu organism stable multi-column service menu. inventory default chrome chrome &amp; shell" id="mega-menu">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Mega menu <span class="pill-count mono">mega-menu</span></h4>
+    <h4><a href="/components/mega-menu.html">Mega menu</a> <span class="pill-count mono">mega-menu</span></h4>
     <p class="hint">Multi-column service menu.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1112,7 +1605,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="mobile-menu mobile menu organism stable slide-out mobile navigation. inventory default chrome chrome &amp; shell" id="mobile-menu">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Mobile menu <span class="pill-count mono">mobile-menu</span></h4>
+    <h4><a href="/components/mobile-menu.html">Mobile menu</a> <span class="pill-count mono">mobile-menu</span></h4>
     <p class="hint">Slide-out mobile navigation.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1123,7 +1616,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="app-header app header organism stable staff header with search, create, notifications, and user. inventory default chrome chrome &amp; shell" id="app-header">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>App header <span class="pill-count mono">app-header</span></h4>
+    <h4><a href="/components/app-header.html">App header</a> <span class="pill-count mono">app-header</span></h4>
     <p class="hint">Staff header with search, create, notifications, and user.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1134,7 +1627,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="commerce-header commerce header organism stable promo bar, search, and cart trigger. inventory default chrome chrome &amp; shell" id="commerce-header">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Commerce header <span class="pill-count mono">commerce-header</span></h4>
+    <h4><a href="/components/commerce-header.html">Commerce header</a> <span class="pill-count mono">commerce-header</span></h4>
     <p class="hint">Promo bar, search, and cart trigger.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1145,7 +1638,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-header ui shell header organism stable product header bar. chrome, shell default chrome chrome &amp; shell" id="ui-shell-header">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>UI shell header <span class="pill-count mono">ui-shell-header</span></h4>
+    <h4><a href="/components/ui-shell-header.html">UI shell header</a> <span class="pill-count mono">ui-shell-header</span></h4>
     <p class="hint">Product header bar.</p>
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
@@ -1161,7 +1654,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-left-panel ui shell left panel organism stable side navigation panel for product ia. chrome, shell default chrome chrome &amp; shell" id="ui-shell-left-panel">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>UI shell left panel <span class="pill-count mono">ui-shell-left-panel</span></h4>
+    <h4><a href="/components/ui-shell-left-panel.html">UI shell left panel</a> <span class="pill-count mono">ui-shell-left-panel</span></h4>
     <p class="hint">Side navigation panel for product IA.</p>
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
@@ -1175,7 +1668,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-right-panel ui shell right panel organism stable contextual right panel for details or filters. chrome, shell default chrome chrome &amp; shell" id="ui-shell-right-panel">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>UI shell right panel <span class="pill-count mono">ui-shell-right-panel</span></h4>
+    <h4><a href="/components/ui-shell-right-panel.html">UI shell right panel</a> <span class="pill-count mono">ui-shell-right-panel</span></h4>
     <p class="hint">Contextual right panel for details or filters.</p>
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
@@ -1190,7 +1683,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell ui shell organism stable header + left panel + main composed shell. chrome, shell default chrome chrome &amp; shell" id="ui-shell">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>UI shell <span class="pill-count mono">ui-shell</span></h4>
+    <h4><a href="/components/ui-shell.html">UI shell</a> <span class="pill-count mono">ui-shell</span></h4>
     <p class="hint">Header + left panel + main composed shell.</p>
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
@@ -1208,7 +1701,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="collapsible-sidebar collapsible sidebar organism stable sidebar with search, groups, and profile. inventory default chrome chrome &amp; shell" id="collapsible-sidebar">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Collapsible sidebar <span class="pill-count mono">collapsible-sidebar</span></h4>
+    <h4><a href="/components/collapsible-sidebar.html">Collapsible sidebar</a> <span class="pill-count mono">collapsible-sidebar</span></h4>
     <p class="hint">Sidebar with search, groups, and profile.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1219,7 +1712,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="dual-rail dual-rail sidebar organism stable icon rail and contextual submenu. inventory default chrome chrome &amp; shell" id="dual-rail">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Dual-rail sidebar <span class="pill-count mono">dual-rail</span></h4>
+    <h4><a href="/components/dual-rail.html">Dual-rail sidebar</a> <span class="pill-count mono">dual-rail</span></h4>
     <p class="hint">Icon rail and contextual submenu.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1230,7 +1723,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="navigation-rail navigation rail organism stable compact vertical destinations for a staff desk. chrome, collection current chrome chrome &amp; shell" id="navigation-rail">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Navigation rail <span class="pill-count mono">navigation-rail</span></h4>
+    <h4><a href="/components/navigation-rail.html">Navigation rail</a> <span class="pill-count mono">navigation-rail</span></h4>
     <p class="hint">Compact vertical destinations for a staff desk.</p>
     <p class="hint mono">states: current · tags: chrome, collection</p>
   </header>
@@ -1245,7 +1738,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="notification-center notification center organism stable notification popover. inventory default chrome chrome &amp; shell" id="notification-center">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Notification center <span class="pill-count mono">notification-center</span></h4>
+    <h4><a href="/components/notification-center.html">Notification center</a> <span class="pill-count mono">notification-center</span></h4>
     <p class="hint">Notification popover.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
@@ -1256,7 +1749,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="docked-utility-bar docked utility bar organism stable persistent utilities along the bottom of a work queue. chrome, collection default chrome chrome &amp; shell" id="docked-utility-bar">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Docked utility bar <span class="pill-count mono">docked-utility-bar</span></h4>
+    <h4><a href="/components/docked-utility-bar.html">Docked utility bar</a> <span class="pill-count mono">docked-utility-bar</span></h4>
     <p class="hint">Persistent utilities along the bottom of a work queue.</p>
     <p class="hint mono">states: default · tags: chrome, collection</p>
   </header>
@@ -1274,7 +1767,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="consent consent banner organism stable tracking consent ui (kit primitive). compliance reject, accept, customize chrome chrome &amp; shell" id="consent">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Consent banner <span class="pill-count mono">consent</span></h4>
+    <h4><a href="/components/consent.html">Consent banner</a> <span class="pill-count mono">consent</span></h4>
     <p class="hint">Tracking consent UI (kit primitive). <a class="k-link" href="/consent.html">Open full demo →</a></p>
     <p class="hint mono">states: reject, accept, customize · tags: compliance</p>
   </header>
@@ -1285,7 +1778,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="exit-page exit this page organism stable lets a resident leave a sensitive civic page quickly. navigation default chrome chrome &amp; shell" id="exit-page">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Exit this page <span class="pill-count mono">exit-page</span></h4>
+    <h4><a href="/components/exit-page.html">Exit this page</a> <span class="pill-count mono">exit-page</span></h4>
     <p class="hint">Lets a resident leave a sensitive civic page quickly.</p>
     <p class="hint mono">states: default · tags: navigation</p>
   </header>
@@ -1298,7 +1791,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-footer site footer organism stable civic footer with agency identity, contact, and legal links. chrome, page default chrome chrome &amp; shell" id="site-footer">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Site footer <span class="pill-count mono">site-footer</span></h4>
+    <h4><a href="/components/site-footer.html">Site footer</a> <span class="pill-count mono">site-footer</span></h4>
     <p class="hint">Civic footer with agency identity, contact, and legal links.</p>
     <p class="hint mono">states: default · tags: chrome, page</p>
   </header>
@@ -1309,7 +1802,7 @@
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="footer-minimal minimal footer organism stable compact footer with language and legal links. inventory default chrome chrome &amp; shell" id="footer-minimal">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
-    <h4>Minimal footer <span class="pill-count mono">footer-minimal</span></h4>
+    <h4><a href="/components/footer-minimal.html">Minimal footer</a> <span class="pill-count mono">footer-minimal</span></h4>
     <p class="hint">Compact footer with language and legal links.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>

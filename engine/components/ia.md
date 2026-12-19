@@ -28,7 +28,7 @@ Components
 | **Templates** | Site frames, Staff frames, Service flows, Civic content |
 | **Pages** | Civic pages, Service pages, Staff pages, Utility pages |
 
-Each primary component sits in one group. On a wide screen, the rail keeps the layer links visible while a Components page scrolls. On a small screen, the layer links stay in a strip under the mobile bar. On a layer page, the groups on that layer stay visible across the full content column, and a group link moves to that group.
+Each primary component sits in one group and has its own explorer page. The side navigation lists every component under Components, grouped by layer and group. A layer page remains an index of that layer.
 
 Placeholder demo links do not jump the explorer to the top. Links inside a specimen that point at a field in that same specimen, such as an error summary, still move to the field. The explorer skip link stays.
 

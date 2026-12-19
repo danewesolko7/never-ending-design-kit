@@ -9,7 +9,7 @@
     if (navToggle) items.push(navToggle);
     if (!rail) return items;
     return items.concat(
-      Array.from(rail.querySelectorAll('a[href], button:not([disabled])')).filter(
+      Array.from(rail.querySelectorAll('a[href], button:not([disabled]), summary')).filter(
         (el) => el.offsetParent !== null || el === document.activeElement
       )
     );
@@ -172,8 +172,26 @@
   window.addEventListener("resize", syncCatalogChrome);
   window.addEventListener("load", syncCatalogChrome);
 
-  const currentLayer = document.querySelector(".layer-bar [aria-current='page']");
-  if (currentLayer) currentLayer.scrollIntoView({ inline: "nearest", block: "nearest" });
+  const currentComponent = document.querySelector(".rail .subnav [aria-current='page']");
+  if (currentComponent) currentComponent.scrollIntoView({ block: "nearest" });
+
+  const navFilter = document.querySelector("[data-component-nav-filter]");
+  if (navFilter) {
+    const links = Array.from(document.querySelectorAll("[data-component-nav]"));
+    const applyNavFilter = () => {
+      const q = navFilter.value.trim().toLowerCase();
+      for (const link of links) {
+        const hay = (link.textContent || "").toLowerCase() + " " + (link.getAttribute("data-component-nav") || "");
+        link.hidden = Boolean(q) && !hay.includes(q);
+      }
+      for (const group of document.querySelectorAll(".subnav-group, .subnav-layer")) {
+        const any = Array.from(group.querySelectorAll("[data-component-nav]")).some((link) => !link.hidden);
+        group.hidden = Boolean(q) && !any;
+        if (q && any) group.open = true;
+      }
+    };
+    navFilter.addEventListener("input", applyNavFilter);
+  }
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");

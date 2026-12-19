@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Details · Kit explorer</title>
+  <link rel="stylesheet" href="/css/primitives.css">
+  <link rel="stylesheet" href="/css/explorer.css">
+    <link rel="stylesheet" href="/css/components.css">
+  <script src="/js/components.js" defer></script>
+  <script src="/js/components-live.js" defer></script>
+
+</head>
+<body>
+  <a class="explorer-skip" href="#main">Skip to main content</a>
+  <div class="shell">
+    <div class="mobile-bar">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="explorer-rail">Menu</button>
+    </div>
+    <aside class="rail" id="explorer-rail">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <p class="rail-label">Explorer</p>
+      <nav aria-label="Explorer">
+          <a class="nav" href="/">Overview</a>
+          <a class="nav" href="/controls.html">Controls</a>
+          <a class="nav" href="/components.html" aria-current="true">Components</a>
+          <nav class="subnav" aria-label="Components">
+          <label class="subnav-filter" for="component-nav-q">Find a component</label>
+          <input id="component-nav-q" type="search" data-component-nav-filter placeholder="button, table, card…" autocomplete="off">
+          <a class="subnav__link" href="/components.html">Overview</a>
+          <details class="subnav-layer">
+          <summary>Atoms</summary>
+          <a class="subnav__link" href="/components-atoms.html">All atoms</a>
+          <details class="subnav-group">
+          <summary>Tokens</summary>
+          <a class="subnav__link subnav__component" href="/components/token-primary.html" data-component-nav="token-primary">Brand primary scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-secondary.html" data-component-nav="token-secondary">Brand secondary scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-accent-scale.html" data-component-nav="token-accent-scale">Brand accent scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-neutral.html" data-component-nav="token-neutral">Neutral scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-success.html" data-component-nav="token-success">Success roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-warning.html" data-component-nav="token-warning">Warning roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-error.html" data-component-nav="token-error">Error roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-info.html" data-component-nav="token-info">Info roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-surface.html" data-component-nav="token-surface">Surface roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-text.html" data-component-nav="token-text">Text roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-border.html" data-component-nav="token-border">Border roles</a>
+          <a class="subnav__link subnav__component" href="/components/token-font-family.html" data-component-nav="token-font-family">Font families</a>
+          <a class="subnav__link subnav__component" href="/components/token-font-size.html" data-component-nav="token-font-size">Font size scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-font-weight.html" data-component-nav="token-font-weight">Font weights</a>
+          <a class="subnav__link subnav__component" href="/components/token-line-height.html" data-component-nav="token-line-height">Line heights</a>
+          <a class="subnav__link subnav__component" href="/components/token-tracking.html" data-component-nav="token-tracking">Letter spacing</a>
+          <a class="subnav__link subnav__component" href="/components/token-space.html" data-component-nav="token-space">Spacing scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-icon-size.html" data-component-nav="token-icon-size">Icon sizes</a>
+          <a class="subnav__link subnav__component" href="/components/token-container.html" data-component-nav="token-container">Container widths</a>
+          <a class="subnav__link subnav__component" href="/components/token-breakpoint.html" data-component-nav="token-breakpoint">Breakpoints</a>
+          <a class="subnav__link subnav__component" href="/components/token-grid.html" data-component-nav="token-grid">Grid columns</a>
+          <a class="subnav__link subnav__component" href="/components/token-shadow.html" data-component-nav="token-shadow">Shadow scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-blur.html" data-component-nav="token-blur">Backdrop blur</a>
+          <a class="subnav__link subnav__component" href="/components/token-z.html" data-component-nav="token-z">Z-index layers</a>
+          <a class="subnav__link subnav__component" href="/components/token-border-width.html" data-component-nav="token-border-width">Border widths</a>
+          <a class="subnav__link subnav__component" href="/components/token-border-style.html" data-component-nav="token-border-style">Border styles</a>
+          <a class="subnav__link subnav__component" href="/components/token-radius.html" data-component-nav="token-radius">Radius scale</a>
+          <a class="subnav__link subnav__component" href="/components/token-duration.html" data-component-nav="token-duration">Motion durations</a>
+          <a class="subnav__link subnav__component" href="/components/token-easing.html" data-component-nav="token-easing">Easing curves</a>
+          <a class="subnav__link subnav__component" href="/components/token-opacity.html" data-component-nav="token-opacity">Opacity scale</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Actions</summary>
+          <a class="subnav__link subnav__component" href="/components/button.html" data-component-nav="button">Button</a>
+          <a class="subnav__link subnav__component" href="/components/link.html" data-component-nav="link">Link</a>
+          <a class="subnav__link subnav__component" href="/components/back-link.html" data-component-nav="back-link">Back link</a>
+          <a class="subnav__link subnav__component" href="/components/icon-button.html" data-component-nav="icon-button">Icon button</a>
+          <a class="subnav__link subnav__component" href="/components/close-button.html" data-component-nav="close-button">Close button</a>
+          <a class="subnav__link subnav__component" href="/components/copy-button.html" data-component-nav="copy-button">Copy button</a>
+          <a class="subnav__link subnav__component" href="/components/skip-link.html" data-component-nav="skip-link">Skip link</a>
+          <a class="subnav__link subnav__component" href="/components/menu-trigger.html" data-component-nav="menu-trigger">Menu trigger</a>
+          <a class="subnav__link subnav__component" href="/components/fab.html" data-component-nav="fab">Floating action button</a>
+          <a class="subnav__link subnav__component" href="/components/extended-fab.html" data-component-nav="extended-fab">Extended action button</a>
+          <a class="subnav__link subnav__component" href="/components/bookmark-toggle.html" data-component-nav="bookmark-toggle">Bookmark toggle</a>
+          <a class="subnav__link subnav__component" href="/components/like-toggle.html" data-component-nav="like-toggle">Like toggle</a>
+          <a class="subnav__link subnav__component" href="/components/vote-control.html" data-component-nav="vote-control">Vote control</a>
+          <a class="subnav__link subnav__component" href="/components/sort-indicator.html" data-component-nav="sort-indicator">Sort indicator</a>
+          <a class="subnav__link subnav__component" href="/components/drag-handle.html" data-component-nav="drag-handle">Drag handle</a>
+          <a class="subnav__link subnav__component" href="/components/scroll-top.html" data-component-nav="scroll-top">Scroll to top</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Form controls</summary>
+          <a class="subnav__link subnav__component" href="/components/label.html" data-component-nav="label">Label</a>
+          <a class="subnav__link subnav__component" href="/components/helper-text.html" data-component-nav="helper-text">Helper text</a>
+          <a class="subnav__link subnav__component" href="/components/text-input.html" data-component-nav="text-input">Text input</a>
+          <a class="subnav__link subnav__component" href="/components/email-input.html" data-component-nav="email-input">Email input</a>
+          <a class="subnav__link subnav__component" href="/components/url-input.html" data-component-nav="url-input">URL input</a>
+          <a class="subnav__link subnav__component" href="/components/password-input.html" data-component-nav="password-input">Password input</a>
+          <a class="subnav__link subnav__component" href="/components/search-input.html" data-component-nav="search-input">Search input</a>
+          <a class="subnav__link subnav__component" href="/components/number-input.html" data-component-nav="number-input">Number input</a>
+          <a class="subnav__link subnav__component" href="/components/textarea.html" data-component-nav="textarea">Text area</a>
+          <a class="subnav__link subnav__component" href="/components/textarea-auto.html" data-component-nav="textarea-auto">Auto-expanding textarea</a>
+          <a class="subnav__link subnav__component" href="/components/select.html" data-component-nav="select">Select</a>
+          <a class="subnav__link subnav__component" href="/components/checkbox.html" data-component-nav="checkbox">Checkbox</a>
+          <a class="subnav__link subnav__component" href="/components/radio.html" data-component-nav="radio">Radio button</a>
+          <a class="subnav__link subnav__component" href="/components/toggle.html" data-component-nav="toggle">Toggle</a>
+          <a class="subnav__link subnav__component" href="/components/slider.html" data-component-nav="slider">Slider</a>
+          <a class="subnav__link subnav__component" href="/components/date-picker.html" data-component-nav="date-picker">Date picker</a>
+          <a class="subnav__link subnav__component" href="/components/rating.html" data-component-nav="rating">Rating</a>
+          <a class="subnav__link subnav__component" href="/components/color-swatch.html" data-component-nav="color-swatch">Color swatch</a>
+          <a class="subnav__link subnav__component" href="/components/inline-error.html" data-component-nav="inline-error">Inline error</a>
+          <a class="subnav__link subnav__component" href="/components/success-message.html" data-component-nav="success-message">Success message</a>
+          <a class="subnav__link subnav__component" href="/components/hidden-input.html" data-component-nav="hidden-input">Hidden input</a>
+          <a class="subnav__link subnav__component" href="/components/placeholder-text.html" data-component-nav="placeholder-text">Placeholder text</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Status &amp; labels</summary>
+          <a class="subnav__link subnav__component" href="/components/tag.html" data-component-nav="tag">Tag</a>
+          <a class="subnav__link subnav__component" href="/components/chip.html" data-component-nav="chip">Chip</a>
+          <a class="subnav__link subnav__component" href="/components/pill.html" data-component-nav="pill">Pill</a>
+          <a class="subnav__link subnav__component" href="/components/badge.html" data-component-nav="badge">Badge</a>
+          <a class="subnav__link subnav__component" href="/components/badge-count.html" data-component-nav="badge-count">Badge count</a>
+          <a class="subnav__link subnav__component" href="/components/unread-dot.html" data-component-nav="unread-dot">Unread dot</a>
+          <a class="subnav__link subnav__component" href="/components/ai-label.html" data-component-nav="ai-label">AI label</a>
+          <a class="subnav__link subnav__component" href="/components/avatar.html" data-component-nav="avatar">Avatar</a>
+          <a class="subnav__link subnav__component" href="/components/avatar-group.html" data-component-nav="avatar-group">Avatar group</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Type &amp; text</summary>
+          <a class="subnav__link subnav__component" href="/components/heading.html" data-component-nav="heading">Heading</a>
+          <a class="subnav__link subnav__component" href="/components/display-heading.html" data-component-nav="display-heading">Display heading</a>
+          <a class="subnav__link subnav__component" href="/components/typography.html" data-component-nav="typography">Typography</a>
+          <a class="subnav__link subnav__component" href="/components/lead-text.html" data-component-nav="lead-text">Lead paragraph</a>
+          <a class="subnav__link subnav__component" href="/components/overline.html" data-component-nav="overline">Overline</a>
+          <a class="subnav__link subnav__component" href="/components/caption.html" data-component-nav="caption">Caption</a>
+          <a class="subnav__link subnav__component" href="/components/blockquote.html" data-component-nav="blockquote">Blockquote</a>
+          <a class="subnav__link subnav__component" href="/components/pull-quote.html" data-component-nav="pull-quote">Pull quote</a>
+          <a class="subnav__link subnav__component" href="/components/marked-text.html" data-component-nav="marked-text">Marked text</a>
+          <a class="subnav__link subnav__component" href="/components/truncated-text.html" data-component-nav="truncated-text">Truncated text</a>
+          <a class="subnav__link subnav__component" href="/components/strikethrough.html" data-component-nav="strikethrough">Strikethrough</a>
+          <a class="subnav__link subnav__component" href="/components/sup-sub.html" data-component-nav="sup-sub">Superscript and subscript</a>
+          <a class="subnav__link subnav__component" href="/components/timestamp.html" data-component-nav="timestamp">Timestamp</a>
+          <a class="subnav__link subnav__component" href="/components/tabular-number.html" data-component-nav="tabular-number">Tabular number</a>
+          <a class="subnav__link subnav__component" href="/components/list.html" data-component-nav="list">List</a>
+          <a class="subnav__link subnav__component" href="/components/divider.html" data-component-nav="divider">Divider</a>
+          <a class="subnav__link subnav__component" href="/components/vertical-divider.html" data-component-nav="vertical-divider">Vertical divider</a>
+          <a class="subnav__link subnav__component" href="/components/code-snippet.html" data-component-nav="code-snippet">Code snippet</a>
+          <a class="subnav__link subnav__component" href="/components/kbd.html" data-component-nav="kbd">Keyboard shortcut</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Media &amp; identity</summary>
+          <a class="subnav__link subnav__component" href="/components/icon.html" data-component-nav="icon">Icon</a>
+          <a class="subnav__link subnav__component" href="/components/image.html" data-component-nav="image">Image</a>
+          <a class="subnav__link subnav__component" href="/components/aspect-ratio.html" data-component-nav="aspect-ratio">Aspect ratio</a>
+          <a class="subnav__link subnav__component" href="/components/video-player.html" data-component-nav="video-player">Video player</a>
+          <a class="subnav__link subnav__component" href="/components/audio-wave.html" data-component-nav="audio-wave">Audio waveform</a>
+          <a class="subnav__link subnav__component" href="/components/map-pin.html" data-component-nav="map-pin">Map pin</a>
+          <a class="subnav__link subnav__component" href="/components/qr-code.html" data-component-nav="qr-code">QR code</a>
+          <a class="subnav__link subnav__component" href="/components/social-icons.html" data-component-nav="social-icons">Social icons</a>
+          <a class="subnav__link subnav__component" href="/components/payment-icons.html" data-component-nav="payment-icons">Payment icons</a>
+          <a class="subnav__link subnav__component" href="/components/flag-icons.html" data-component-nav="flag-icons">Country flags</a>
+          <a class="subnav__link subnav__component" href="/components/wordmark.html" data-component-nav="wordmark">Brand wordmark</a>
+          <a class="subnav__link subnav__component" href="/components/logomark.html" data-component-nav="logomark">Brand logomark</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Feedback</summary>
+          <a class="subnav__link subnav__component" href="/components/loading.html" data-component-nav="loading">Loading</a>
+          <a class="subnav__link subnav__component" href="/components/inline-loading.html" data-component-nav="inline-loading">Inline loading</a>
+          <a class="subnav__link subnav__component" href="/components/dots-loader.html" data-component-nav="dots-loader">Dots loader</a>
+          <a class="subnav__link subnav__component" href="/components/skeleton.html" data-component-nav="skeleton">Skeleton</a>
+          <a class="subnav__link subnav__component" href="/components/progress-bar.html" data-component-nav="progress-bar">Progress bar</a>
+          <a class="subnav__link subnav__component" href="/components/progress-ring.html" data-component-nav="progress-ring">Progress ring</a>
+          <a class="subnav__link subnav__component" href="/components/meter.html" data-component-nav="meter">Meter</a>
+          <a class="subnav__link subnav__component" href="/components/status-indicator.html" data-component-nav="status-indicator">Status indicator</a>
+          <a class="subnav__link subnav__component" href="/components/tooltip.html" data-component-nav="tooltip">Tooltip</a>
+          <a class="subnav__link subnav__component" href="/components/scrim.html" data-component-nav="scrim">Overlay scrim</a>
+          </details>
+          </details>
+          <details class="subnav-layer" open>
+          <summary>Molecules</summary>
+          <a class="subnav__link" href="/components-molecules.html">All molecules</a>
+          <details class="subnav-group">
+          <summary>Form patterns</summary>
+          <a class="subnav__link subnav__component" href="/components/form-field.html" data-component-nav="form-field">Form field</a>
+          <a class="subnav__link subnav__component" href="/components/fieldset.html" data-component-nav="fieldset">Fieldset</a>
+          <a class="subnav__link subnav__component" href="/components/choice-group.html" data-component-nav="choice-group">Choice group</a>
+          <a class="subnav__link subnav__component" href="/components/checkbox-description.html" data-component-nav="checkbox-description">Checkbox with description</a>
+          <a class="subnav__link subnav__component" href="/components/checkbox-button.html" data-component-nav="checkbox-button">Checkbox button</a>
+          <a class="subnav__link subnav__component" href="/components/radio-card.html" data-component-nav="radio-card">Radio card</a>
+          <a class="subnav__link subnav__component" href="/components/toggle-row.html" data-component-nav="toggle-row">Toggle row</a>
+          <a class="subnav__link subnav__component" href="/components/selectable-tile.html" data-component-nav="selectable-tile">Selectable tile</a>
+          <a class="subnav__link subnav__component" href="/components/dropdown.html" data-component-nav="dropdown">Dropdown</a>
+          <a class="subnav__link subnav__component" href="/components/multiselect.html" data-component-nav="multiselect">Multiselect</a>
+          <a class="subnav__link subnav__component" href="/components/autocomplete.html" data-component-nav="autocomplete">Autocomplete</a>
+          <a class="subnav__link subnav__component" href="/components/lookup.html" data-component-nav="lookup">Lookup</a>
+          <a class="subnav__link subnav__component" href="/components/search.html" data-component-nav="search">Search</a>
+          <a class="subnav__link subnav__component" href="/components/search-clearable.html" data-component-nav="search-clearable">Search with clear</a>
+          <a class="subnav__link subnav__component" href="/components/file-uploader.html" data-component-nav="file-uploader">File uploader</a>
+          <a class="subnav__link subnav__component" href="/components/date-range.html" data-component-nav="date-range">Date range</a>
+          <a class="subnav__link subnav__component" href="/components/datetime-picker.html" data-component-nav="datetime-picker">Date and time</a>
+          <a class="subnav__link subnav__component" href="/components/time-picker.html" data-component-nav="time-picker">Time picker</a>
+          <a class="subnav__link subnav__component" href="/components/calendar.html" data-component-nav="calendar">Calendar</a>
+          <a class="subnav__link subnav__component" href="/components/memorable-date.html" data-component-nav="memorable-date">Memorable date</a>
+          <a class="subnav__link subnav__component" href="/components/pin-input.html" data-component-nav="pin-input">PIN input</a>
+          <a class="subnav__link subnav__component" href="/components/phone-input.html" data-component-nav="phone-input">Phone input</a>
+          <a class="subnav__link subnav__component" href="/components/input-mask.html" data-component-nav="input-mask">Input mask</a>
+          <a class="subnav__link subnav__component" href="/components/input-affix.html" data-component-nav="input-affix">Input prefix/suffix</a>
+          <a class="subnav__link subnav__component" href="/components/input-icon-left.html" data-component-nav="input-icon-left">Input with left icon</a>
+          <a class="subnav__link subnav__component" href="/components/input-icon-right.html" data-component-nav="input-icon-right">Input with right icon</a>
+          <a class="subnav__link subnav__component" href="/components/attached-action.html" data-component-nav="attached-action">Attached action</a>
+          <a class="subnav__link subnav__component" href="/components/character-count.html" data-component-nav="character-count">Character count</a>
+          <a class="subnav__link subnav__component" href="/components/password-strength.html" data-component-nav="password-strength">Password strength</a>
+          <a class="subnav__link subnav__component" href="/components/stepper.html" data-component-nav="stepper">Stepper</a>
+          <a class="subnav__link subnav__component" href="/components/range-slider.html" data-component-nav="range-slider">Range slider</a>
+          <a class="subnav__link subnav__component" href="/components/color-picker.html" data-component-nav="color-picker">Color picker</a>
+          <a class="subnav__link subnav__component" href="/components/inline-edit.html" data-component-nav="inline-edit">Inline edit</a>
+          <a class="subnav__link subnav__component" href="/components/size-selector.html" data-component-nav="size-selector">Size selector</a>
+          <a class="subnav__link subnav__component" href="/components/promo-code.html" data-component-nav="promo-code">Promo code</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Action patterns</summary>
+          <a class="subnav__link subnav__component" href="/components/button-group.html" data-component-nav="button-group">Button group</a>
+          <a class="subnav__link subnav__component" href="/components/combo-button.html" data-component-nav="combo-button">Combo button</a>
+          <a class="subnav__link subnav__component" href="/components/segmented-button.html" data-component-nav="segmented-button">Segmented button</a>
+          <a class="subnav__link subnav__component" href="/components/fab-menu.html" data-component-nav="fab-menu">Action button menu</a>
+          <a class="subnav__link subnav__component" href="/components/theme-toggle.html" data-component-nav="theme-toggle">Theme toggle</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Navigation</summary>
+          <a class="subnav__link subnav__component" href="/components/breadcrumb.html" data-component-nav="breadcrumb">Breadcrumb</a>
+          <a class="subnav__link subnav__component" href="/components/collapsed-breadcrumb.html" data-component-nav="collapsed-breadcrumb">Collapsed breadcrumb</a>
+          <a class="subnav__link subnav__component" href="/components/tabs.html" data-component-nav="tabs">Tabs</a>
+          <a class="subnav__link subnav__component" href="/components/pill-tabs.html" data-component-nav="pill-tabs">Pill tabs</a>
+          <a class="subnav__link subnav__component" href="/components/vertical-tabs.html" data-component-nav="vertical-tabs">Vertical tabs</a>
+          <a class="subnav__link subnav__component" href="/components/content-switcher.html" data-component-nav="content-switcher">Content switcher</a>
+          <a class="subnav__link subnav__component" href="/components/pagination.html" data-component-nav="pagination">Pagination</a>
+          <a class="subnav__link subnav__component" href="/components/compact-pagination.html" data-component-nav="compact-pagination">Compact pagination</a>
+          <a class="subnav__link subnav__component" href="/components/load-more.html" data-component-nav="load-more">Load more</a>
+          <a class="subnav__link subnav__component" href="/components/menu.html" data-component-nav="menu">Menu</a>
+          <a class="subnav__link subnav__component" href="/components/overflow-menu.html" data-component-nav="overflow-menu">Overflow menu</a>
+          <a class="subnav__link subnav__component" href="/components/menu-item-rich.html" data-component-nav="menu-item-rich">Menu item</a>
+          <a class="subnav__link subnav__component" href="/components/context-menu.html" data-component-nav="context-menu">Context menu</a>
+          <a class="subnav__link subnav__component" href="/components/toolbar.html" data-component-nav="toolbar">Toolbar</a>
+          <a class="subnav__link subnav__component" href="/components/filter-bar.html" data-component-nav="filter-bar">Filter bar</a>
+          <a class="subnav__link subnav__component" href="/components/bottom-nav.html" data-component-nav="bottom-nav">Bottom navigation</a>
+          <a class="subnav__link subnav__component" href="/components/vertical-nav-item.html" data-component-nav="vertical-nav-item">Vertical nav item</a>
+          <a class="subnav__link subnav__component" href="/components/table-of-contents.html" data-component-nav="table-of-contents">Table of contents</a>
+          <a class="subnav__link subnav__component" href="/components/language-selector.html" data-component-nav="language-selector">Language selector</a>
+          <a class="subnav__link subnav__component" href="/components/user-menu-header.html" data-component-nav="user-menu-header">User menu header</a>
+          <a class="subnav__link subnav__component" href="/components/share-group.html" data-component-nav="share-group">Share group</a>
+          <a class="subnav__link subnav__component" href="/components/path.html" data-component-nav="path">Path</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Lists</summary>
+          <a class="subnav__link subnav__component" href="/components/contained-list.html" data-component-nav="contained-list">Contained list</a>
+          <a class="subnav__link subnav__component" href="/components/structured-list.html" data-component-nav="structured-list">Structured list</a>
+          <a class="subnav__link subnav__component" href="/components/description-list.html" data-component-nav="description-list">Description list</a>
+          <a class="subnav__link subnav__component" href="/components/summary-list.html" data-component-nav="summary-list">Summary list</a>
+          <a class="subnav__link subnav__component" href="/components/icon-list.html" data-component-nav="icon-list">Icon list</a>
+          <a class="subnav__link subnav__component" href="/components/process-list.html" data-component-nav="process-list">Process list</a>
+          <a class="subnav__link subnav__component" href="/components/checklist.html" data-component-nav="checklist">Checklist</a>
+          <a class="subnav__link subnav__component" href="/components/link-list.html" data-component-nav="link-list">Link list</a>
+          <a class="subnav__link subnav__component" href="/components/action-list.html" data-component-nav="action-list">Action list</a>
+          <a class="subnav__link subnav__component" href="/components/collection.html" data-component-nav="collection">Collection</a>
+          <a class="subnav__link subnav__component" href="/components/ranked-list.html" data-component-nav="ranked-list">Ranked list</a>
+          <a class="subnav__link subnav__component" href="/components/nested-list.html" data-component-nav="nested-list">Nested list</a>
+          <a class="subnav__link subnav__component" href="/components/media-list.html" data-component-nav="media-list">Media list</a>
+          <a class="subnav__link subnav__component" href="/components/directory-list.html" data-component-nav="directory-list">Directory list</a>
+          </details>
+          <details class="subnav-group" open>
+          <summary>Disclosure</summary>
+          <a class="subnav__link subnav__component" href="/components/details.html" aria-current="page" data-component-nav="details">Details</a>
+          <a class="subnav__link subnav__component" href="/components/accordion.html" data-component-nav="accordion">Accordion</a>
+          <a class="subnav__link subnav__component" href="/components/expandable-section.html" data-component-nav="expandable-section">Expandable section</a>
+          <a class="subnav__link subnav__component" href="/components/toggletip.html" data-component-nav="toggletip">Toggletip</a>
+          <a class="subnav__link subnav__component" href="/components/popover.html" data-component-nav="popover">Popover</a>
+          <a class="subnav__link subnav__component" href="/components/drawer.html" data-component-nav="drawer">Drawer</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Feedback</summary>
+          <a class="subnav__link subnav__component" href="/components/alert.html" data-component-nav="alert">Alert</a>
+          <a class="subnav__link subnav__component" href="/components/notification.html" data-component-nav="notification">Notification</a>
+          <a class="subnav__link subnav__component" href="/components/scoped-notification.html" data-component-nav="scoped-notification">Scoped notification</a>
+          <a class="subnav__link subnav__component" href="/components/toast.html" data-component-nav="toast">Toast</a>
+          <a class="subnav__link subnav__component" href="/components/snackbar.html" data-component-nav="snackbar">Snackbar</a>
+          <a class="subnav__link subnav__component" href="/components/banner.html" data-component-nav="banner">Banner</a>
+          <a class="subnav__link subnav__component" href="/components/phase-banner.html" data-component-nav="phase-banner">Phase banner</a>
+          <a class="subnav__link subnav__component" href="/components/callout.html" data-component-nav="callout">Callout</a>
+          <a class="subnav__link subnav__component" href="/components/inset-text.html" data-component-nav="inset-text">Inset text</a>
+          <a class="subnav__link subnav__component" href="/components/warning-text.html" data-component-nav="warning-text">Warning text</a>
+          <a class="subnav__link subnav__component" href="/components/panel.html" data-component-nav="panel">Panel</a>
+          <a class="subnav__link subnav__component" href="/components/feedback.html" data-component-nav="feedback">Feedback</a>
+          <a class="subnav__link subnav__component" href="/components/progress-indicator.html" data-component-nav="progress-indicator">Progress indicator</a>
+          <a class="subnav__link subnav__component" href="/components/error-state.html" data-component-nav="error-state">Error state</a>
+          <a class="subnav__link subnav__component" href="/components/countdown.html" data-component-nav="countdown">Countdown</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Data display</summary>
+          <a class="subnav__link subnav__component" href="/components/tile.html" data-component-nav="tile">Tile</a>
+          <a class="subnav__link subnav__component" href="/components/stat.html" data-component-nav="stat">Stat</a>
+          <a class="subnav__link subnav__component" href="/components/sparkline.html" data-component-nav="sparkline">Sparkline stat</a>
+          <a class="subnav__link subnav__component" href="/components/empty-state.html" data-component-nav="empty-state">Empty state</a>
+          <a class="subnav__link subnav__component" href="/components/tree-view.html" data-component-nav="tree-view">Tree view</a>
+          <a class="subnav__link subnav__component" href="/components/timeline.html" data-component-nav="timeline">Timeline</a>
+          <a class="subnav__link subnav__component" href="/components/media-object.html" data-component-nav="media-object">Media object</a>
+          <a class="subnav__link subnav__component" href="/components/figure.html" data-component-nav="figure">Figure</a>
+          <a class="subnav__link subnav__component" href="/components/prose.html" data-component-nav="prose">Prose</a>
+          <a class="subnav__link subnav__component" href="/components/summary-box.html" data-component-nav="summary-box">Summary box</a>
+          <a class="subnav__link subnav__component" href="/components/data-viz.html" data-component-nav="data-viz">Data visualizations</a>
+          <a class="subnav__link subnav__component" href="/components/carousel.html" data-component-nav="carousel">Carousel</a>
+          <a class="subnav__link subnav__component" href="/components/splitter.html" data-component-nav="splitter">Splitter</a>
+          <a class="subnav__link subnav__component" href="/components/chat-bubble.html" data-component-nav="chat-bubble">Chat bubble</a>
+          <a class="subnav__link subnav__component" href="/components/comment.html" data-component-nav="comment">Comment</a>
+          <a class="subnav__link subnav__component" href="/components/rating-summary.html" data-component-nav="rating-summary">Rating summary</a>
+          <a class="subnav__link subnav__component" href="/components/rating-breakdown.html" data-component-nav="rating-breakdown">Rating breakdown</a>
+          <a class="subnav__link subnav__component" href="/components/audio-player.html" data-component-nav="audio-player">Audio player</a>
+          <a class="subnav__link subnav__component" href="/components/video-thumb.html" data-component-nav="video-thumb">Video thumbnail</a>
+          <a class="subnav__link subnav__component" href="/components/price-display.html" data-component-nav="price-display">Price display</a>
+          <a class="subnav__link subnav__component" href="/components/installment-note.html" data-component-nav="installment-note">Installment note</a>
+          <a class="subnav__link subnav__component" href="/components/stock-status.html" data-component-nav="stock-status">Stock status</a>
+          <a class="subnav__link subnav__component" href="/components/reaction-bar.html" data-component-nav="reaction-bar">Reaction bar</a>
+          <a class="subnav__link subnav__component" href="/components/verified-badge.html" data-component-nav="verified-badge">Verified badge</a>
+          <a class="subnav__link subnav__component" href="/components/illustration.html" data-component-nav="illustration">Illustration</a>
+          </details>
+          </details>
+          <details class="subnav-layer">
+          <summary>Organisms</summary>
+          <a class="subnav__link" href="/components-organisms.html">All organisms</a>
+          <details class="subnav-group">
+          <summary>Forms</summary>
+          <a class="subnav__link subnav__component" href="/components/form.html" data-component-nav="form">Form</a>
+          <a class="subnav__link subnav__component" href="/components/wizard.html" data-component-nav="wizard">Wizard</a>
+          <a class="subnav__link subnav__component" href="/components/validation.html" data-component-nav="validation">Validation</a>
+          <a class="subnav__link subnav__component" href="/components/error-summary.html" data-component-nav="error-summary">Error summary</a>
+          <a class="subnav__link subnav__component" href="/components/task-list.html" data-component-nav="task-list">Task list</a>
+          <a class="subnav__link subnav__component" href="/components/transfer-list.html" data-component-nav="transfer-list">Transfer list</a>
+          <a class="subnav__link subnav__component" href="/components/rich-text.html" data-component-nav="rich-text">Rich text editor</a>
+          <a class="subnav__link subnav__component" href="/components/signup-form.html" data-component-nav="signup-form">Sign-up form</a>
+          <a class="subnav__link subnav__component" href="/components/docked-form-footer.html" data-component-nav="docked-form-footer">Docked form footer</a>
+          <a class="subnav__link subnav__component" href="/components/drop-zone.html" data-component-nav="drop-zone">Drop zone</a>
+          <a class="subnav__link subnav__component" href="/components/publisher.html" data-component-nav="publisher">Publisher</a>
+          <a class="subnav__link subnav__component" href="/components/setup-assistant.html" data-component-nav="setup-assistant">Setup assistant</a>
+          <a class="subnav__link subnav__component" href="/components/list-builder.html" data-component-nav="list-builder">List builder</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Overlays</summary>
+          <a class="subnav__link subnav__component" href="/components/modal.html" data-component-nav="modal">Modal</a>
+          <a class="subnav__link subnav__component" href="/components/alert-dialog.html" data-component-nav="alert-dialog">Alert dialog</a>
+          <a class="subnav__link subnav__component" href="/components/command-palette.html" data-component-nav="command-palette">Command palette</a>
+          <a class="subnav__link subnav__component" href="/components/cart-drawer.html" data-component-nav="cart-drawer">Cart drawer</a>
+          <a class="subnav__link subnav__component" href="/components/lightbox.html" data-component-nav="lightbox">Lightbox</a>
+          <a class="subnav__link subnav__component" href="/components/bottom-sheet.html" data-component-nav="bottom-sheet">Bottom sheet</a>
+          <a class="subnav__link subnav__component" href="/components/side-sheet.html" data-component-nav="side-sheet">Side sheet</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Tables</summary>
+          <a class="subnav__link subnav__component" href="/components/basic-table.html" data-component-nav="basic-table">Table</a>
+          <a class="subnav__link subnav__component" href="/components/striped-table.html" data-component-nav="striped-table">Striped table</a>
+          <a class="subnav__link subnav__component" href="/components/comparison-table.html" data-component-nav="comparison-table">Comparison table</a>
+          <a class="subnav__link subnav__component" href="/components/responsive-table.html" data-component-nav="responsive-table">Responsive table</a>
+          <a class="subnav__link subnav__component" href="/components/empty-table.html" data-component-nav="empty-table">Empty table</a>
+          <a class="subnav__link subnav__component" href="/components/data-table.html" data-component-nav="data-table">Data table</a>
+          <a class="subnav__link subnav__component" href="/components/tree-table.html" data-component-nav="tree-table">Tree table</a>
+          <a class="subnav__link subnav__component" href="/components/card-table.html" data-component-nav="card-table">Card list table</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Cards</summary>
+          <a class="subnav__link subnav__component" href="/components/card.html" data-component-nav="card">Card</a>
+          <a class="subnav__link subnav__component" href="/components/feature-card.html" data-component-nav="feature-card">Feature card</a>
+          <a class="subnav__link subnav__component" href="/components/editorial-card.html" data-component-nav="editorial-card">Editorial card</a>
+          <a class="subnav__link subnav__component" href="/components/profile-card.html" data-component-nav="profile-card">Profile card</a>
+          <a class="subnav__link subnav__component" href="/components/product-card.html" data-component-nav="product-card">Product card</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-card.html" data-component-nav="pricing-card">Pricing card</a>
+          <a class="subnav__link subnav__component" href="/components/job-card.html" data-component-nav="job-card">Job card</a>
+          <a class="subnav__link subnav__component" href="/components/file-card.html" data-component-nav="file-card">File card</a>
+          <a class="subnav__link subnav__component" href="/components/video-card.html" data-component-nav="video-card">Video card</a>
+          <a class="subnav__link subnav__component" href="/components/testimonial-card.html" data-component-nav="testimonial-card">Testimonial card</a>
+          <a class="subnav__link subnav__component" href="/components/card-list.html" data-component-nav="card-list">Card list</a>
+          <a class="subnav__link subnav__component" href="/components/card-grid.html" data-component-nav="card-grid">Card grid</a>
+          <a class="subnav__link subnav__component" href="/components/gallery.html" data-component-nav="gallery">Gallery</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Data</summary>
+          <a class="subnav__link subnav__component" href="/components/search-results.html" data-component-nav="search-results">Search results</a>
+          <a class="subnav__link subnav__component" href="/components/facet-sidebar.html" data-component-nav="facet-sidebar">Facet sidebar</a>
+          <a class="subnav__link subnav__component" href="/components/split-view.html" data-component-nav="split-view">Split view</a>
+          <a class="subnav__link subnav__component" href="/components/activity-feed.html" data-component-nav="activity-feed">Activity feed</a>
+          <a class="subnav__link subnav__component" href="/components/kanban-column.html" data-component-nav="kanban-column">Kanban column</a>
+          <a class="subnav__link subnav__component" href="/components/scheduler.html" data-component-nav="scheduler">Scheduler</a>
+          <a class="subnav__link subnav__component" href="/components/line-chart.html" data-component-nav="line-chart">Line chart</a>
+          <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Donut chart</a>
+          <a class="subnav__link subnav__component" href="/components/heatmap.html" data-component-nav="heatmap">Heatmap</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-matrix.html" data-component-nav="pricing-matrix">Pricing matrix</a>
+          <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
+          <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Sections</summary>
+          <a class="subnav__link subnav__component" href="/components/page-header.html" data-component-nav="page-header">Page header</a>
+          <a class="subnav__link subnav__component" href="/components/hero-centered.html" data-component-nav="hero-centered">Centered hero</a>
+          <a class="subnav__link subnav__component" href="/components/hero-split.html" data-component-nav="hero-split">Split hero</a>
+          <a class="subnav__link subnav__component" href="/components/brand-band.html" data-component-nav="brand-band">Brand band</a>
+          <a class="subnav__link subnav__component" href="/components/welcome-mat.html" data-component-nav="welcome-mat">Welcome panel</a>
+          <a class="subnav__link subnav__component" href="/components/logo-cloud.html" data-component-nav="logo-cloud">Logo cloud</a>
+          <a class="subnav__link subnav__component" href="/components/faq-section.html" data-component-nav="faq-section">FAQ section</a>
+          <a class="subnav__link subnav__component" href="/components/newsletter-section.html" data-component-nav="newsletter-section">Newsletter section</a>
+          <a class="subnav__link subnav__component" href="/components/buy-box.html" data-component-nav="buy-box">Buy box</a>
+          <a class="subnav__link subnav__component" href="/components/comment-thread.html" data-component-nav="comment-thread">Comment thread</a>
+          <a class="subnav__link subnav__component" href="/components/app-launcher.html" data-component-nav="app-launcher">App launcher</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Chrome &amp; shell</summary>
+          <a class="subnav__link subnav__component" href="/components/official-banner.html" data-component-nav="official-banner">Official banner</a>
+          <a class="subnav__link subnav__component" href="/components/site-alert.html" data-component-nav="site-alert">Site alert</a>
+          <a class="subnav__link subnav__component" href="/components/identifier.html" data-component-nav="identifier">Identifier</a>
+          <a class="subnav__link subnav__component" href="/components/site-nav.html" data-component-nav="site-nav">Site nav</a>
+          <a class="subnav__link subnav__component" href="/components/mega-menu.html" data-component-nav="mega-menu">Mega menu</a>
+          <a class="subnav__link subnav__component" href="/components/mobile-menu.html" data-component-nav="mobile-menu">Mobile menu</a>
+          <a class="subnav__link subnav__component" href="/components/app-header.html" data-component-nav="app-header">App header</a>
+          <a class="subnav__link subnav__component" href="/components/commerce-header.html" data-component-nav="commerce-header">Commerce header</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell-header.html" data-component-nav="ui-shell-header">UI shell header</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell-left-panel.html" data-component-nav="ui-shell-left-panel">UI shell left panel</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell-right-panel.html" data-component-nav="ui-shell-right-panel">UI shell right panel</a>
+          <a class="subnav__link subnav__component" href="/components/ui-shell.html" data-component-nav="ui-shell">UI shell</a>
+          <a class="subnav__link subnav__component" href="/components/collapsible-sidebar.html" data-component-nav="collapsible-sidebar">Collapsible sidebar</a>
+          <a class="subnav__link subnav__component" href="/components/dual-rail.html" data-component-nav="dual-rail">Dual-rail sidebar</a>
+          <a class="subnav__link subnav__component" href="/components/navigation-rail.html" data-component-nav="navigation-rail">Navigation rail</a>
+          <a class="subnav__link subnav__component" href="/components/notification-center.html" data-component-nav="notification-center">Notification center</a>
+          <a class="subnav__link subnav__component" href="/components/docked-utility-bar.html" data-component-nav="docked-utility-bar">Docked utility bar</a>
+          <a class="subnav__link subnav__component" href="/components/consent.html" data-component-nav="consent">Consent banner</a>
+          <a class="subnav__link subnav__component" href="/components/exit-page.html" data-component-nav="exit-page">Exit this page</a>
+          <a class="subnav__link subnav__component" href="/components/site-footer.html" data-component-nav="site-footer">Site footer</a>
+          <a class="subnav__link subnav__component" href="/components/footer-minimal.html" data-component-nav="footer-minimal">Minimal footer</a>
+          </details>
+          </details>
+          <details class="subnav-layer">
+          <summary>Templates</summary>
+          <a class="subnav__link" href="/components-templates.html">All templates</a>
+          <details class="subnav-group">
+          <summary>Site frames</summary>
+          <a class="subnav__link subnav__component" href="/components/site-shell-template.html" data-component-nav="site-shell-template">Site shell template</a>
+          <a class="subnav__link subnav__component" href="/components/department-hub-template.html" data-component-nav="department-hub-template">Department hub template</a>
+          <a class="subnav__link subnav__component" href="/components/services-listing-template.html" data-component-nav="services-listing-template">Services listing template</a>
+          <a class="subnav__link subnav__component" href="/components/service-detail-template.html" data-component-nav="service-detail-template">Service detail template</a>
+          <a class="subnav__link subnav__component" href="/components/card-list-template.html" data-component-nav="card-list-template">Card list layout</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Staff frames</summary>
+          <a class="subnav__link subnav__component" href="/components/staff-settings-template.html" data-component-nav="staff-settings-template">Staff settings template</a>
+          <a class="subnav__link subnav__component" href="/components/dashboard-template.html" data-component-nav="dashboard-template">Analytics dashboard</a>
+          <a class="subnav__link subnav__component" href="/components/inbox-template.html" data-component-nav="inbox-template">Inbox layout</a>
+          <a class="subnav__link subnav__component" href="/components/kanban-template.html" data-component-nav="kanban-template">Kanban layout</a>
+          <a class="subnav__link subnav__component" href="/components/crud-template.html" data-component-nav="crud-template">Record index</a>
+          <a class="subnav__link subnav__component" href="/components/record-template.html" data-component-nav="record-template">Record detail</a>
+          <a class="subnav__link subnav__component" href="/components/records-table-template.html" data-component-nav="records-table-template">Records table layout</a>
+          <a class="subnav__link subnav__component" href="/components/calendar-template.html" data-component-nav="calendar-template">Calendar layout</a>
+          <a class="subnav__link subnav__component" href="/components/files-template.html" data-component-nav="files-template">File manager</a>
+          <a class="subnav__link subnav__component" href="/components/chat-template.html" data-component-nav="chat-template">Chat layout</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Service flows</summary>
+          <a class="subnav__link subnav__component" href="/components/start-service-template.html" data-component-nav="start-service-template">Start service template</a>
+          <a class="subnav__link subnav__component" href="/components/question-template.html" data-component-nav="question-template">Question template</a>
+          <a class="subnav__link subnav__component" href="/components/name-form-template.html" data-component-nav="name-form-template">Name form template</a>
+          <a class="subnav__link subnav__component" href="/components/address-form-template.html" data-component-nav="address-form-template">Address form template</a>
+          <a class="subnav__link subnav__component" href="/components/profile-form-template.html" data-component-nav="profile-form-template">Profile form template</a>
+          <a class="subnav__link subnav__component" href="/components/civic-form-template.html" data-component-nav="civic-form-template">Civic form template</a>
+          <a class="subnav__link subnav__component" href="/components/check-answers-template.html" data-component-nav="check-answers-template">Check answers template</a>
+          <a class="subnav__link subnav__component" href="/components/confirmation-template.html" data-component-nav="confirmation-template">Confirmation template</a>
+          <a class="subnav__link subnav__component" href="/components/fee-payment-template.html" data-component-nav="fee-payment-template">Fee payment template</a>
+          <a class="subnav__link subnav__component" href="/components/cart-template.html" data-component-nav="cart-template">Cart layout</a>
+          <a class="subnav__link subnav__component" href="/components/checkout-template.html" data-component-nav="checkout-template">Checkout layout</a>
+          <a class="subnav__link subnav__component" href="/components/orders-template.html" data-component-nav="orders-template">Order history</a>
+          <a class="subnav__link subnav__component" href="/components/staff-signin-template.html" data-component-nav="staff-signin-template">Staff sign-in template</a>
+          <a class="subnav__link subnav__component" href="/components/split-auth-template.html" data-component-nav="split-auth-template">Split auth</a>
+          <a class="subnav__link subnav__component" href="/components/onboarding-template.html" data-component-nav="onboarding-template">Onboarding wizard</a>
+          <a class="subnav__link subnav__component" href="/components/flow-template.html" data-component-nav="flow-template">Full-screen flow</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Civic content</summary>
+          <a class="subnav__link subnav__component" href="/components/civic-home-template.html" data-component-nav="civic-home-template">Civic home template</a>
+          <a class="subnav__link subnav__component" href="/components/notice-template.html" data-component-nav="notice-template">Notice template</a>
+          <a class="subnav__link subnav__component" href="/components/blog-index-template.html" data-component-nav="blog-index-template">Notice index</a>
+          <a class="subnav__link subnav__component" href="/components/contact-template.html" data-component-nav="contact-template">Contact template</a>
+          <a class="subnav__link subnav__component" href="/components/docs-template.html" data-component-nav="docs-template">Documentation layout</a>
+          <a class="subnav__link subnav__component" href="/components/map-template.html" data-component-nav="map-template">Directory map</a>
+          <a class="subnav__link subnav__component" href="/components/legal-page-template.html" data-component-nav="legal-page-template">Legal page template</a>
+          <a class="subnav__link subnav__component" href="/components/landing-template.html" data-component-nav="landing-template">Landing layout</a>
+          <a class="subnav__link subnav__component" href="/components/changelog-template.html" data-component-nav="changelog-template">Changelog layout</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-template.html" data-component-nav="pricing-template">Pricing layout</a>
+          <a class="subnav__link subnav__component" href="/components/storefront-template.html" data-component-nav="storefront-template">Storefront layout</a>
+          </details>
+          </details>
+          <details class="subnav-layer">
+          <summary>Pages</summary>
+          <a class="subnav__link" href="/components-pages.html">All pages</a>
+          <details class="subnav-group">
+          <summary>Civic pages</summary>
+          <a class="subnav__link subnav__component" href="/components/civic-home-page.html" data-component-nav="civic-home-page">Civic home page</a>
+          <a class="subnav__link subnav__component" href="/components/services-page.html" data-component-nav="services-page">Services page</a>
+          <a class="subnav__link subnav__component" href="/components/card-list-page.html" data-component-nav="card-list-page">Card list page</a>
+          <a class="subnav__link subnav__component" href="/components/notice-page.html" data-component-nav="notice-page">Notice page</a>
+          <a class="subnav__link subnav__component" href="/components/blog-page.html" data-component-nav="blog-page">Notice index page</a>
+          <a class="subnav__link subnav__component" href="/components/contact-page.html" data-component-nav="contact-page">Contact page</a>
+          <a class="subnav__link subnav__component" href="/components/help-page.html" data-component-nav="help-page">Help center</a>
+          <a class="subnav__link subnav__component" href="/components/pricing-page.html" data-component-nav="pricing-page">Pricing page</a>
+          <a class="subnav__link subnav__component" href="/components/storefront-page.html" data-component-nav="storefront-page">Storefront page</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Service pages</summary>
+          <a class="subnav__link subnav__component" href="/components/department-hub-page.html" data-component-nav="department-hub-page">Department hub page</a>
+          <a class="subnav__link subnav__component" href="/components/service-detail-page.html" data-component-nav="service-detail-page">Service detail page</a>
+          <a class="subnav__link subnav__component" href="/components/service-search-page.html" data-component-nav="service-search-page">Service search page</a>
+          <a class="subnav__link subnav__component" href="/components/start-service-page.html" data-component-nav="start-service-page">Start service page</a>
+          <a class="subnav__link subnav__component" href="/components/question-page.html" data-component-nav="question-page">Question page</a>
+          <a class="subnav__link subnav__component" href="/components/check-answers-page.html" data-component-nav="check-answers-page">Check answers page</a>
+          <a class="subnav__link subnav__component" href="/components/confirmation-page.html" data-component-nav="confirmation-page">Confirmation page</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Staff pages</summary>
+          <a class="subnav__link subnav__component" href="/components/staff-settings-page.html" data-component-nav="staff-settings-page">Staff settings page</a>
+          <a class="subnav__link subnav__component" href="/components/dashboard-page.html" data-component-nav="dashboard-page">Analytics dashboard page</a>
+          <a class="subnav__link subnav__component" href="/components/empty-dashboard-page.html" data-component-nav="empty-dashboard-page">Empty dashboard</a>
+          <a class="subnav__link subnav__component" href="/components/team-page.html" data-component-nav="team-page">Team management</a>
+          <a class="subnav__link subnav__component" href="/components/kanban-page.html" data-component-nav="kanban-page">Kanban page</a>
+          <a class="subnav__link subnav__component" href="/components/inbox-page.html" data-component-nav="inbox-page">Inbox page</a>
+          <a class="subnav__link subnav__component" href="/components/billing-page.html" data-component-nav="billing-page">Billing settings</a>
+          <a class="subnav__link subnav__component" href="/components/records-table-page.html" data-component-nav="records-table-page">Records table page</a>
+          </details>
+          <details class="subnav-group">
+          <summary>Utility pages</summary>
+          <a class="subnav__link subnav__component" href="/components/staff-signin-page.html" data-component-nav="staff-signin-page">Staff sign-in page</a>
+          <a class="subnav__link subnav__component" href="/components/signup-page.html" data-component-nav="signup-page">Registration page</a>
+          <a class="subnav__link subnav__component" href="/components/reset-page.html" data-component-nav="reset-page">Password reset</a>
+          <a class="subnav__link subnav__component" href="/components/error-404-page.html" data-component-nav="error-404-page">404 page</a>
+          <a class="subnav__link subnav__component" href="/components/error-500-page.html" data-component-nav="error-500-page">Service error page</a>
+          <a class="subnav__link subnav__component" href="/components/error-503-page.html" data-component-nav="error-503-page">Service unavailable page</a>
+          <a class="subnav__link subnav__component" href="/components/denied-page.html" data-component-nav="denied-page">403 page</a>
+          <a class="subnav__link subnav__component" href="/components/offline-page.html" data-component-nav="offline-page">Offline page</a>
+          <a class="subnav__link subnav__component" href="/components/empty-services-page.html" data-component-nav="empty-services-page">Empty services page</a>
+          <a class="subnav__link subnav__component" href="/components/skeleton-page.html" data-component-nav="skeleton-page">Skeleton page</a>
+          <a class="subnav__link subnav__component" href="/components/paywall-page.html" data-component-nav="paywall-page">Upgrade page</a>
+          <a class="subnav__link subnav__component" href="/components/privacy-page.html" data-component-nav="privacy-page">Privacy notice page</a>
+          <a class="subnav__link subnav__component" href="/components/accessibility-page.html" data-component-nav="accessibility-page">Accessibility statement page</a>
+          <a class="subnav__link subnav__component" href="/components/cookies-page.html" data-component-nav="cookies-page">Cookies page</a>
+          <a class="subnav__link subnav__component" href="/components/stress-page.html" data-component-nav="stress-page">Localization stress page</a>
+          </details>
+          </details>
+          </nav>
+          <a class="nav" href="/jurisdictions.html">Compliance</a>
+      </nav>
+      <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
+      <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
+    </aside>
+    <div class="nav-backdrop" data-nav-backdrop hidden></div>
+    <main class="main" id="main" tabindex="-1">
+
+      <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><a href="/components-molecules.html">Molecules</a></li><li><span aria-current="page">Details</span></li></ol></nav>
+      <header>
+        <p class="eyebrow">molecule · Disclosure</p>
+        <h1>Details</h1>
+        <p class="lede">A single reveal for optional help text.</p>
+      </header>
+      <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="details details molecule stable a single reveal for optional help text. disclosure closed, open disclosure disclosure" id="details">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
+    <h4><a href="/components/details.html">Details</a> <span class="pill-count mono">details</span></h4>
+    <p class="hint">A single reveal for optional help text.</p>
+    <p class="hint mono">states: closed, open · tags: disclosure</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><details class="k-details">
+<summary>How we use your documents</summary>
+<p>Planning staff use uploaded drawings only to review this permit. We keep them with the application record.</p>
+</details></div>
+</div>
+</article>
+
+    </main>
+  </div>
+  <script src="/js/explorer.js" defer></script>
+</body>
+</html>

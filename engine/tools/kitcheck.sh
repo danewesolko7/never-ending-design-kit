@@ -34,6 +34,7 @@ for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-ag
          explorer/index.html explorer/controls.html explorer/components.html \
          explorer/components-atoms.html explorer/components-molecules.html explorer/components-organisms.html \
          explorer/components-templates.html explorer/components-pages.html \
+         explorer/components/button.html explorer/components/data-table.html \
          explorer/jurisdictions.html explorer/consent.html \
          explorer/css/explorer.css explorer/css/primitives.css explorer/css/components.css \
          explorer/js/explorer.js explorer/js/controls.js explorer/js/components.js explorer/js/components-live.js \
