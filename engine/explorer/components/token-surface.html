@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Surface roles</h1>
         <p class="lede">Surface colors for the page, cards, and raised panels.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-surface surface roles atom stable surface colors for the page, cards, and raised panels. token default tokens tokens use surface roles for the page, cards, dialogs, and overlays. in either theme, text on a surface still has to pass the contrast gate. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-surface">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-surface surface roles atom stable surface colors for the page, cards, and raised panels. token default tokens tokens use surface roles for the page, cards, dialogs, and overlays. in either theme, text on a surface still has to pass the contrast gate. the demo shows body text on the page surface for a residential permit. the surface samples and the permit body text are read in document order. there is no separate control. wrong component for the task: dialog text sits on a surface that fails the contrast gate in the dark theme. the page should keep text on the card or modal surface readable in both themes. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-surface">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-surface.html">Surface roles</a> <span class="pill-count mono">token-surface</span></h4>
@@ -568,13 +571,18 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-token-guide">
 <p class="k-helper">Use surface roles for the page, cards, dialogs, and overlays. A light theme and a dark theme both have to keep text on each surface above the contrast gate.</p>
 <div class="k-token-row"><span class="k-token-chip">Canvas</span><span class="k-token-chip">Card</span><span class="k-token-chip">Modal</span><span class="k-token-chip">Overlay</span><span class="k-token-chip">Sunken</span><span class="k-token-chip">Elevated</span></div>
+<div class="k-token-example" style="background:var(--kc-paper);padding:0.85rem;border:1px solid color-mix(in srgb, var(--kc-ink-2) 25%, transparent)">
+<p>Submit a residential permit for 14 Oak Street. Body text sits on the page surface.</p>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use surface roles for the page, cards, dialogs, and overlays. In either theme, text on a surface still has to pass the contrast gate.</p>
+    <p>Use surface roles for the page, cards, dialogs, and overlays. In either theme, text on a surface still has to pass the contrast gate. The demo shows body text on the page surface for a residential permit.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The surface samples and the permit body text are read in document order. There is no separate control.</p>
+    <h2>Pattern</h2>
+    <p>Wrong component for the task: dialog text sits on a surface that fails the contrast gate in the dark theme. The page should keep text on the card or modal surface readable in both themes.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

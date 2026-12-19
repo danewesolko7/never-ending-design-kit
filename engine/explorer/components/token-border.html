@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Border roles</h1>
         <p class="lede">Border colors that separate fields, cards, and sections.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-border border roles atom stable border colors that separate fields, cards, and sections. token default tokens tokens use border roles to mark fields, cards, and the current control. use the default role for inputs, and keep the focus ring for the control that has keyboard focus. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-border">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-border border roles atom stable border colors that separate fields, cards, and sections. token default tokens tokens use border roles to mark fields, cards, and the current control. use the default role for inputs, and keep the focus ring for the control that has keyboard focus. the demo shows a street address field with the default border. the border samples are read first. tab moves to street address. the focus ring appears on that field. selected: the current field uses only a faint subtle border. the page should use the default border for inputs and the focus ring on the control that has keyboard focus. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-border">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-border.html">Border roles</a> <span class="pill-count mono">token-border</span></h4>
@@ -568,13 +571,20 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-token-guide">
 <p class="k-helper">Border roles mark fields, cards, and the current control. Use the default role for inputs, and keep the focus ring for the control that has keyboard focus.</p>
 <div class="k-token-row"><span class="k-token-chip">Subtle</span><span class="k-token-chip" style="border-width:2px">Default</span><span class="k-token-chip" style="border-color:#16191d">Strong</span><span class="k-token-chip" style="outline:3px solid #16191d">Focus ring</span></div>
+<div class="k-token-example">
+<label class="k-label" for="token-border-street">Street address</label>
+<input class="k-input" id="token-border-street" value="14 Oak Street">
+<p class="k-helper">The permit field uses the default border. The focus ring belongs on the field that has keyboard focus.</p>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use border roles to mark fields, cards, and the current control. Use the default role for inputs, and keep the focus ring for the control that has keyboard focus.</p>
+    <p>Use border roles to mark fields, cards, and the current control. Use the default role for inputs, and keep the focus ring for the control that has keyboard focus. The demo shows a street address field with the default border.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The border samples are read first. Tab moves to Street address. The focus ring appears on that field.</p>
+    <h2>Pattern</h2>
+    <p>Selected: the current field uses only a faint subtle border. The page should use the default border for inputs and the focus ring on the control that has keyboard focus.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Backdrop blur</h1>
         <p class="lede">Backdrop blur behind a dialog, with the task kept readable.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-blur backdrop blur atom stable backdrop blur behind a dialog, with the task kept readable. token default tokens tokens use backdrop blur to soften the page behind a dialog or overlay. keep the task readable in front of the blur, and do not blur the form itself. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-blur">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-blur backdrop blur atom stable backdrop blur behind a dialog, with the task kept readable. token default tokens tokens use backdrop blur to soften the page behind a dialog or overlay. keep the task readable in front of the blur, and do not blur the form itself. the demo shows a collect this permit dialog that is not blurred. the blur samples are read first. tab moves to continue in the dialog. wrong component for the task: the permit form itself is blurred behind a dialog. the page should blur only the page behind the dialog and keep the task readable. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-blur">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-blur.html">Backdrop blur</a> <span class="pill-count mono">token-blur</span></h4>
@@ -568,13 +571,23 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-token-guide">
 <p class="k-helper">Backdrop blur softens the page behind a dialog or overlay. Keep the task readable in front of the blur, and do not blur the form itself.</p>
 <p class="k-scrim" style="backdrop-filter:blur(4px)">4px</p><p class="k-scrim" style="backdrop-filter:blur(8px)">8px</p><p class="k-scrim" style="backdrop-filter:blur(12px)">12px</p><p class="k-scrim" style="backdrop-filter:blur(16px)">16px</p>
+<div class="k-token-blur-stage">
+<p>Permit PER-20418 is listed on this page.</p>
+<div class="k-modal__dialog" role="dialog" aria-labelledby="token-blur-title">
+<p class="k-heading k-heading--h3" id="token-blur-title">Collect this permit</p>
+<p>This dialog is not blurred. Bring a photo ID to the counter.</p>
+<button type="button" class="k-btn">Continue</button>
+</div>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use backdrop blur to soften the page behind a dialog or overlay. Keep the task readable in front of the blur, and do not blur the form itself.</p>
+    <p>Use backdrop blur to soften the page behind a dialog or overlay. Keep the task readable in front of the blur, and do not blur the form itself. The demo shows a Collect this permit dialog that is not blurred.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The blur samples are read first. Tab moves to Continue in the dialog.</p>
+    <h2>Pattern</h2>
+    <p>Wrong component for the task: the permit form itself is blurred behind a dialog. The page should blur only the page behind the dialog and keep the task readable.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

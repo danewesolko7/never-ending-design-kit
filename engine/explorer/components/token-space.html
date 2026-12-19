@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Spacing scale</h1>
         <p class="lede">The spacing scale for gaps between labels, fields, and sections.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-space spacing scale atom stable the spacing scale for gaps between labels, fields, and sections. token default tokens tokens use the spacing scale for gaps on every screen. use 8 or 12 between a label and its field, 16 or 24 between fields, and 32 or more between page sections. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-space">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-space spacing scale atom stable the spacing scale for gaps between labels, fields, and sections. token default tokens tokens use the spacing scale for gaps on every screen. use 8 or 12 between a label and its field, 16 or 24 between fields, and 32 or more between page sections. the demo shows 16px between the street address label and its field. the spacing samples are read first. tab moves to street address. wrong component for the task: the label sits against the field with no gap. the page should use 8 or 12 between a label and its field, and 16 or 24 between fields. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-space">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-space.html">Spacing scale</a> <span class="pill-count mono">token-space</span></h4>
@@ -569,13 +572,22 @@
 <p class="k-helper">The spacing scale is in pixels. Use 8 or 12 between a label and its field, 16 or 24 between fields, and 32 or more between page sections.</p>
 <div class="k-token-ramp"><span class="k-token-chip">0</span><span class="k-token-chip">2</span><span class="k-token-chip">4</span><span class="k-token-chip">6</span><span class="k-token-chip">8</span><span class="k-token-chip">12</span><span class="k-token-chip">16</span><span class="k-token-chip">20</span><span class="k-token-chip">24</span><span class="k-token-chip">32</span><span class="k-token-chip">40</span><span class="k-token-chip">48</span><span class="k-token-chip">64</span><span class="k-token-chip">80</span><span class="k-token-chip">96</span><span class="k-token-chip">128</span></div>
 <p class="k-helper">Keep one step for the same kind of gap. Do not invent a new gap for a single page.</p>
+<div class="k-token-example">
+<div class="k-token-example__field">
+<label class="k-label" for="token-space-street">Street address</label>
+<input class="k-input" id="token-space-street" value="14 Oak Street">
+</div>
+<p class="k-helper">This civic form uses 16px between the label and its field.</p>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use the spacing scale for gaps on every screen. Use 8 or 12 between a label and its field, 16 or 24 between fields, and 32 or more between page sections.</p>
+    <p>Use the spacing scale for gaps on every screen. Use 8 or 12 between a label and its field, 16 or 24 between fields, and 32 or more between page sections. The demo shows 16px between the Street address label and its field.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The spacing samples are read first. Tab moves to Street address.</p>
+    <h2>Pattern</h2>
+    <p>Wrong component for the task: the label sits against the field with no gap. The page should use 8 or 12 between a label and its field, and 16 or 24 between fields.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

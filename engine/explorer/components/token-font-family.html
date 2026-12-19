@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Font families</h1>
         <p class="lede">Font families for headings, body text, and code.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-font-family font families atom stable font families for headings, body text, and code. token default tokens tokens use the font families for body and interface text, display titles, and codes. set body copy in the sans family, and keep monospace for reference numbers. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-font-family">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-font-family font families atom stable font families for headings, body text, and code. token default tokens tokens use the font families for body and interface text, display titles, and codes. set body copy in the sans family, and keep monospace for reference numbers. the demo shows permit instructions in the sans family and per-20418 in monospace. the family samples and the permit example are read in document order. there is no separate control. wrong component for the task: per-20418 is set in the display serif. the page should keep body copy in the sans family and monospace for the reference number. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-font-family">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-font-family.html">Font families</a> <span class="pill-count mono">token-font-family</span></h4>
@@ -572,13 +575,19 @@
 <p style="font-family:var(--f-display, var(--font-display, 'Source Serif 4', Georgia, serif))">Display · Source Serif 4</p>
 <p style="font-family:var(--mono, 'IBM Plex Mono', monospace)">Monospace · IBM Plex Mono</p>
 </div>
+<div class="k-token-example">
+<p style="font-family:var(--f-body, var(--font, 'Source Sans 3', sans-serif))">Bring a photo ID to the permit counter.</p>
+<p>Application reference <span style="font-family:var(--mono, 'IBM Plex Mono', monospace)">PER-20418</span></p>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use the font families for body and interface text, display titles, and codes. Set body copy in the sans family, and keep monospace for reference numbers.</p>
+    <p>Use the font families for body and interface text, display titles, and codes. Set body copy in the sans family, and keep monospace for reference numbers. The demo shows permit instructions in the sans family and PER-20418 in monospace.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The family samples and the permit example are read in document order. There is no separate control.</p>
+    <h2>Pattern</h2>
+    <p>Wrong component for the task: PER-20418 is set in the display serif. The page should keep body copy in the sans family and monospace for the reference number.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

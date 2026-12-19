@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Error roles</h1>
         <p class="lede">Error colors for a field or notice that must be corrected.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-error error roles atom stable error colors for a field or notice that must be corrected. token default tokens tokens use error roles for a blocked task the person can fix, such as a missing permit field. pair the color with the error message so the problem is not color alone. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-error">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-error error roles atom stable error colors for a field or notice that must be corrected. token default tokens tokens use error roles for a blocked task the person can fix, such as a missing permit field. pair the color with the error message so the problem is not color alone. the demo shows an empty street address with the message error: enter the street address for this permit. the token samples are read first. tab moves to street address. the error message is read with the field. error: a missing permit field is marked only with a red border. the page should pair the error colour with the error message beside the field. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-error">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-error.html">Error roles</a> <span class="pill-count mono">token-error</span></h4>
@@ -568,13 +571,20 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-token-guide">
 <p class="k-helper">Error roles mark a blocked task the person can fix, such as a missing permit field. Pair the color with the error message so the problem is not color alone.</p>
 <p class="k-token-chip" style="background:#fdecec;border-color:#8a1f1f;color:#8a1f1f">Error background, border, text, icon</p>
+<div class="k-token-example">
+<label class="k-label" for="token-error-street">Street address</label>
+<input class="k-input k-input--error" id="token-error-street" aria-invalid="true" aria-describedby="token-error-msg">
+<p class="k-helper k-helper--error" id="token-error-msg">Error: Enter the street address for this permit.</p>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use error roles for a blocked task the person can fix, such as a missing permit field. Pair the color with the error message so the problem is not color alone.</p>
+    <p>Use error roles for a blocked task the person can fix, such as a missing permit field. Pair the color with the error message so the problem is not color alone. The demo shows an empty street address with the message Error: Enter the street address for this permit.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The token samples are read first. Tab moves to Street address. The error message is read with the field.</p>
+    <h2>Pattern</h2>
+    <p>Error: a missing permit field is marked only with a red border. The page should pair the error colour with the error message beside the field.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

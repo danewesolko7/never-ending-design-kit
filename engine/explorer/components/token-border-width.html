@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Border widths</h1>
         <p class="lede">Border widths for fields, cards, and focus.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-border-width border widths atom stable border widths for fields, cards, and focus. token default tokens tokens use border widths to mark fields, selected states, and emphasis. use 1px for most controls, and 2px when a control is selected or needs a stronger edge. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-border-width">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-border-width border widths atom stable border widths for fields, cards, and focus. token default tokens tokens use border widths to mark fields, selected states, and emphasis. use 1px for most controls, and 2px when a control is selected or needs a stronger edge. the demo shows a 1px street address field and a 2px selected residential permit. the width samples are read first. tab moves to street address. selected: the chosen permit tile uses a 1px border like every other tile. the page should use 2px when the control is selected. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-border-width">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-border-width.html">Border widths</a> <span class="pill-count mono">token-border-width</span></h4>
@@ -568,13 +571,20 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-token-guide">
 <p class="k-helper">Border widths mark fields, selected states, and emphasis. Use 1px for most controls, and 2px when a control is selected or needs a stronger edge.</p>
 <span class="k-token-chip" style="border-width:0">0</span> <span class="k-token-chip">1px</span> <span class="k-token-chip" style="border-width:2px">2px</span> <span class="k-token-chip" style="border-width:4px">4px</span>
+<div class="k-token-example">
+<label class="k-label" for="token-bw-street">Street address</label>
+<input class="k-input" id="token-bw-street" value="14 Oak Street" style="border-width:1px">
+<p class="k-token-chip" style="border-width:2px">Selected: Residential permit</p>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use border widths to mark fields, selected states, and emphasis. Use 1px for most controls, and 2px when a control is selected or needs a stronger edge.</p>
+    <p>Use border widths to mark fields, selected states, and emphasis. Use 1px for most controls, and 2px when a control is selected or needs a stronger edge. The demo shows a 1px street address field and a 2px selected Residential permit.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The width samples are read first. Tab moves to Street address.</p>
+    <h2>Pattern</h2>
+    <p>Selected: the chosen permit tile uses a 1px border like every other tile. The page should use 2px when the control is selected.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

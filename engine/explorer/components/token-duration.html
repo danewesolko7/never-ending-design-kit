@@ -392,6 +392,9 @@
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
           <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
+          <a class="subnav__link subnav__component" href="/components/flow-chart.html" data-component-nav="flow-chart">Flow chart</a>
+          <a class="subnav__link subnav__component" href="/components/map-chart.html" data-component-nav="map-chart">Map chart</a>
+          <a class="subnav__link subnav__component" href="/components/gantt-chart.html" data-component-nav="gantt-chart">Gantt chart</a>
           </details>
           <details class="subnav-group">
           <summary>Sections</summary>
@@ -557,7 +560,7 @@
         <h1>Motion durations</h1>
         <p class="lede">Motion durations for short interface changes.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-duration motion durations atom stable motion durations for short interface changes. token default tokens tokens use motion durations to time a menu, a dialog, or a toast as it opens. keep most transitions at the fast or normal step, and use instant when the person asks for reduced motion. the token samples are read in document order. there is no separate control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-duration">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="tokens" data-filter-row="token-duration motion durations atom stable motion durations for short interface changes. token default tokens tokens use motion durations to time a menu, a dialog, or a toast as it opens. keep most transitions at the fast or normal step, and use instant when the person asks for reduced motion. the demo says the permit menu opens in 150ms. the duration samples are read first. tab moves to open the permit menu. enter or space runs it. wrong component for the task: a menu opens with a slow 450-millisecond fade after the person asked for reduced motion. the page should use instant when reduced motion is requested. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="token-duration">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Tokens · <span class="mono">stable</span></p>
     <h4><a href="/components/token-duration.html">Motion durations</a> <span class="pill-count mono">token-duration</span></h4>
@@ -568,13 +571,19 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-token-guide">
 <p class="k-helper">Motion durations time a menu, a dialog, or a toast as it opens. Keep most transitions at the fast or normal step, and use instant when the person asks for reduced motion.</p>
 <p>Instant 0 · Fast 150ms · Normal 300ms · Slow 450ms · Slower 700ms</p>
+<div class="k-token-example">
+<button type="button" class="k-btn k-btn--secondary">Open the permit menu</button>
+<p class="k-helper">The permit menu opens in 150ms. If the person asks for reduced motion, the menu appears at once.</p>
+</div>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use motion durations to time a menu, a dialog, or a toast as it opens. Keep most transitions at the fast or normal step, and use instant when the person asks for reduced motion.</p>
+    <p>Use motion durations to time a menu, a dialog, or a toast as it opens. Keep most transitions at the fast or normal step, and use instant when the person asks for reduced motion. The demo says the permit menu opens in 150ms.</p>
     <h2>Keyboard and reading</h2>
-    <p>The token samples are read in document order. There is no separate control.</p>
+    <p>The duration samples are read first. Tab moves to Open the permit menu. Enter or Space runs it.</p>
+    <h2>Pattern</h2>
+    <p>Wrong component for the task: a menu opens with a slow 450-millisecond fade after the person asked for reduced motion. The page should use instant when reduced motion is requested.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>
