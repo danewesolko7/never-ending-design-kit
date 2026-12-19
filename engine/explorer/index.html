@@ -11,7 +11,11 @@
 <body>
   <a class="explorer-skip" href="#main">Skip to main content</a>
   <div class="shell">
-    <aside class="rail">
+    <div class="mobile-bar">
+      <a class="brand" href="/">Never-ending design kit</a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="explorer-rail">Menu</button>
+    </div>
+    <aside class="rail" id="explorer-rail">
       <a class="brand" href="/">Never-ending design kit</a>
       <p class="rail-label">Explorer</p>
       <nav aria-label="Explorer">
@@ -23,6 +27,7 @@
       <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
       <p class="meta rail-theme"><button type="button" class="linkish" data-clear-theme>Clear session theme</button></p>
     </aside>
+    <div class="nav-backdrop" data-nav-backdrop hidden></div>
     <main class="main" id="main" tabindex="-1">
 
       <section class="overview-hero" aria-labelledby="kit-brand">
