@@ -375,10 +375,7 @@ p.hint {
   border-radius: 0.25rem;
   max-width: 100%;
   overflow-x: auto;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    var(--panel);
+  background: var(--panel-2);
 }
 
 .demo .swatch {
