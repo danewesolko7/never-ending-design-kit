@@ -1,11 +1,25 @@
-<div class="k-comp-demo"><div class="k-field">
+<div class="k-comp-demo" style="display:grid;gap:1rem">
+<div class="k-field">
 <label class="k-label" for="demo-ward">Council ward</label>
 <p class="k-helper" id="demo-ward-hint">Choose the ward where the work will take place.</p>
 <select class="k-select" id="demo-ward" name="ward" aria-describedby="demo-ward-hint">
 <option value="">Select a ward</option>
 <option>Ward 1 — Harbor</option>
+<option selected>Ward 2 — Oak Street</option>
+<option>Ward 3 — Mill Road</option>
+<option>Ward 4 — River Street</option>
+</select>
+</div>
+<div class="k-field">
+<label class="k-label" for="demo-ward-required">Council ward for a new application</label>
+<p class="k-helper" id="demo-ward-required-hint">This field is required before the application can continue.</p>
+<p class="k-helper k-helper--error" id="demo-ward-required-err">Select a council ward.</p>
+<select class="k-select" id="demo-ward-required" name="ward-required" required aria-invalid="true" aria-describedby="demo-ward-required-hint demo-ward-required-err">
+<option value="" selected>Select a ward</option>
+<option>Ward 1 — Harbor</option>
 <option>Ward 2 — Oak Street</option>
 <option>Ward 3 — Mill Road</option>
 <option>Ward 4 — River Street</option>
 </select>
-</div></div>
+</div>
+</div>
