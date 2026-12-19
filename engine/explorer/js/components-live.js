@@ -52,6 +52,13 @@
       wrap.querySelectorAll("[data-popover-close],[data-overflow-close]").forEach((c) => {
         c.addEventListener("click", () => setOpen(false));
       });
+      wrap.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !panel.hidden) {
+          e.preventDefault();
+          setOpen(false);
+          trigger.focus();
+        }
+      });
       document.addEventListener("click", (e) => {
         if (!wrap.contains(e.target)) setOpen(false);
       });
@@ -799,6 +806,9 @@
         else return;
         event.preventDefault();
         days[next].focus();
+      });
+      btn.addEventListener("focus", () => {
+        btn.scrollIntoView({ block: "nearest", inline: "nearest" });
       });
     });
   };

@@ -2127,3 +2127,16 @@ a.tile:hover {
   .landing-hero { grid-template-columns: 1fr; }
   .landing-hero h1 { max-width: none; }
 }
+
+/* Calendar day targets stay 44px. At 320px the usual demo padding cannot hold
+   seven of those targets, so this page tightens only the calendar demo inset. */
+@media (max-width: 20rem) {
+  .main:has(.k-calendar) {
+    padding-inline: 2px;
+  }
+
+  .demo.k-comp-root:has(.k-calendar) {
+    padding: 4px 2px;
+    overflow-x: visible;
+  }
+}
