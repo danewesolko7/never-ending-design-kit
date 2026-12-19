@@ -555,23 +555,38 @@
         <h1>Button</h1>
         <p class="lede">Primary actions with secondary, tertiary, ghost and danger variants.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="button button atom stable primary actions with secondary, tertiary, ghost and danger variants. action, form primary, secondary, tertiary, ghost, danger, disabled actions actions use a button to start an action on the page, such as sending a form or saving a draft. use a link when the person is going to another page. tab moves to the button. enter or space activates it. a disabled button does not run the action, and the page should say why it is unavailable. disabled state: the disabled button stays visible and does not run the action. the page should say why it is unavailable. checked on 19 december 2026. needs review: color-contrast-enhanced." id="button">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="button button atom stable primary actions with secondary, tertiary, ghost and danger variants. action, form primary, secondary, tertiary, ghost, danger, disabled, loading actions actions use a button to complete a staff or resident action on the page, such as issuing permit per-20418, saving a draft, or denying a request. use a link when the person is leaving for another page, such as the hearing notice. tab moves to each action. enter or space runs it. a disabled issue permit button does not run, and the page says the inspection is still unrecorded. a loading button keeps its name, such as issuing permit. disabled state: issue permit stays visible and does not run until the inspection is recorded. the helper text says why. checked on 19 december 2026. needs review: color-contrast-enhanced." id="button">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
     <h4><a href="/components/button.html">Button</a> <span class="pill-count mono">button</span></h4>
     <p class="hint">Primary actions with secondary, tertiary, ghost and danger variants.</p>
-    <p class="hint mono">states: primary, secondary, tertiary, ghost, danger, disabled · tags: action, form</p>
+    <p class="hint mono">states: primary, secondary, tertiary, ghost, danger, disabled, loading · tags: action, form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-btn-group"><button type="button" class="k-btn">Primary</button><button type="button" class="k-btn k-btn--secondary">Secondary</button><button type="button" class="k-btn k-btn--tertiary">Tertiary</button><button type="button" class="k-btn k-btn--ghost">Ghost</button><button type="button" class="k-btn k-btn--danger">Danger</button><button type="button" class="k-btn k-btn--link">Link style</button><button type="button" class="k-btn" disabled>Disabled</button></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:1rem">
+<p class="k-helper">Staff review of permit PER-20418. Choose the action that matches the decision.</p>
+<div class="k-btn-group">
+<button type="button" class="k-btn">Issue permit</button>
+<button type="button" class="k-btn k-btn--secondary">Save draft</button>
+<button type="button" class="k-btn k-btn--tertiary">Return to queue</button>
+<button type="button" class="k-btn k-btn--ghost">Cancel review</button>
+<button type="button" class="k-btn k-btn--danger">Deny permit</button>
+<button type="button" class="k-btn k-btn--link">Skip this step</button>
+</div>
+<div>
+<button type="button" class="k-btn" disabled>Issue permit</button>
+<p class="k-helper">Issue permit is unavailable until the inspection is recorded.</p>
+</div>
+<button type="button" class="k-btn" disabled aria-busy="true"><span class="k-spinner" aria-hidden="true"></span> Issuing permit</button>
+</div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use a button to start an action on the page, such as sending a form or saving a draft. Use a link when the person is going to another page.</p>
+    <p>Use a button to complete a staff or resident action on the page, such as issuing permit PER-20418, saving a draft, or denying a request. Use a link when the person is leaving for another page, such as the hearing notice.</p>
     <h2>Keyboard and reading</h2>
-    <p>Tab moves to the button. Enter or Space activates it. A disabled button does not run the action, and the page should say why it is unavailable.</p>
+    <p>Tab moves to each action. Enter or Space runs it. A disabled Issue permit button does not run, and the page says the inspection is still unrecorded. A loading button keeps its name, such as Issuing permit.</p>
     <h2>Pattern</h2>
-    <p>Disabled state: the Disabled button stays visible and does not run the action. The page should say why it is unavailable.</p>
+    <p>Disabled state: Issue permit stays visible and does not run until the inspection is recorded. The helper text says why.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. Needs review: color-contrast-enhanced.</p>
   </div>
