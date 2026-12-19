@@ -14,7 +14,7 @@ You review the never-ending design kit explorer and keep catalog demos visually 
 ## Review
 
 1. Read `agents/visual-designer.md`.
-2. Open or read the Components layer pages under `engine/explorer/`.
+2. Open or read the component pages under `engine/explorer/components/`.
 3. Compare new specimens with the older civic demos on the same page.
 4. Report visible differences only. Name the component id, the page, and the source file under `engine/components/`.
 

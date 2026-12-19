@@ -8,6 +8,9 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 
 [changes]
+2026-12-19 (CD): Component pages load one shared menu, so the catalog can grow
+  without copying every component link into every page. Kit, explorer, and
+  release engineer roles cover cleanup and open-source readiness.
 2026-12-19 (CD): Find a component stays visible while the component menu scrolls.
 2026-12-19 (CD): Layer pages no longer list every component. Each component
   opens from the side navigation on its own page.

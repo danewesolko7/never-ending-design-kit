@@ -154,31 +154,42 @@
 
   function syncCatalogChrome() {
     const mobileBar = document.querySelector(".mobile-bar");
-    const layerBar = document.querySelector(".layer-bar");
-    const groupBar = document.querySelector(".ia-toc");
     const mobileVisible = mobileBar && getComputedStyle(mobileBar).display !== "none";
     const mobileH = mobileVisible ? mobileBar.offsetHeight : 0;
-    const layerVisible = layerBar && getComputedStyle(layerBar).display !== "none";
-    const layerH = layerVisible ? layerBar.offsetHeight : 0;
-    const groupH = groupBar ? groupBar.offsetHeight : 0;
     const root = document.documentElement;
-    root.style.setProperty("--layer-bar-top", mobileH + "px");
-    root.style.setProperty("--group-bar-top", mobileH + layerH + "px");
-    root.style.setProperty("--scroll-pad", mobileH + layerH + groupH + 12 + "px");
-    root.style.scrollPaddingTop = mobileH + layerH + groupH + 12 + "px";
+    root.style.setProperty("--scroll-pad", mobileH + 12 + "px");
+    root.style.scrollPaddingTop = mobileH + 12 + "px";
   }
 
   syncCatalogChrome();
   window.addEventListener("resize", syncCatalogChrome);
   window.addEventListener("load", syncCatalogChrome);
 
-  const currentComponent = document.querySelector(".rail .subnav [aria-current='page']");
-  if (currentComponent) currentComponent.scrollIntoView({ block: "nearest" });
+  function markComponentNav() {
+    const path = location.pathname;
+    const links = Array.from(document.querySelectorAll(".rail .subnav a[href]"));
+    for (const link of links) {
+      const href = link.getAttribute("href") || "";
+      if (href === path) {
+        link.setAttribute("aria-current", "page");
+        let node = link.parentElement;
+        while (node && node !== rail) {
+          if (node.tagName === "DETAILS") node.open = true;
+          node = node.parentElement;
+        }
+        link.scrollIntoView({ block: "nearest" });
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  }
 
-  const navFilter = document.querySelector("[data-component-nav-filter]");
-  if (navFilter) {
-    const links = Array.from(document.querySelectorAll("[data-component-nav]"));
+  function bindComponentNav() {
+    const navFilter = document.querySelector("[data-component-nav-filter]");
+    if (!navFilter || navFilter.dataset.bound === "1") return;
+    navFilter.dataset.bound = "1";
     const applyNavFilter = () => {
+      const links = Array.from(document.querySelectorAll("[data-component-nav]"));
       const q = navFilter.value.trim().toLowerCase();
       for (const link of links) {
         const hay = (link.textContent || "").toLowerCase() + " " + (link.getAttribute("data-component-nav") || "");
@@ -193,6 +204,20 @@
     navFilter.addEventListener("input", applyNavFilter);
   }
 
+  const navSlot = document.querySelector("[data-component-nav-slot]");
+  if (navSlot) {
+    fetch("/component-nav.html")
+      .then((res) => (res.ok ? res.text() : Promise.reject()))
+      .then((html) => {
+        navSlot.innerHTML = html;
+        markComponentNav();
+        bindComponentNav();
+      })
+      .catch(() => {
+        navSlot.innerHTML = '<p class="meta"><a href="/components.html">Browse every component</a></p>';
+      });
+  }
+
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
     if (!link || event.defaultPrevented || event.button !== 0) return;
@@ -202,7 +227,7 @@
       event.preventDefault();
       return;
     }
-    if (!href.startsWith("#") || link.classList.contains("explorer-skip") || link.closest(".ia-toc")) return;
+    if (!href.startsWith("#") || link.classList.contains("explorer-skip")) return;
     const id = decodeURIComponent(href.slice(1));
     if (!id || !document.getElementById(id)) event.preventDefault();
   });

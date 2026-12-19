@@ -10,7 +10,9 @@ future project, so each one goes through the same path.
    on Ubuntu and a supply-chain job (dependency audits and an SBOM). For engine work, `bash engine/tools/selftest.sh`
    is the full studio suite.
 4. Add a dated line under `[changes]` in `engine/MANIFEST`, saying what changed and why.
-5. Open a pull request.
+5. Open a pull request. The pull request template asks for the smoke result.
+
+Issue templates cover bugs and feature requests. Report a vulnerability through `SECURITY.md`, not a public issue.
 
 ## House style
 - Stage prompts stay under 250 words; reference sections are short, named and listed in their topic's `INDEX.md`.

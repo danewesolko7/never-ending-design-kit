@@ -51,7 +51,8 @@ Static HTML/CSS catalog—open it in a browser. Rail:
    theme in-session, export `brief.json` / `tokens.json` / `tokens.css` / pages checklist
    (export stays locked until contrast and markets pass).
 2. **Components** — atomic design: atoms → molecules → organisms → templates → pages
-   (~140 catalog entries, token-driven `engine/components/`).
+   (406 components, token-driven `engine/components/`). Each component has its own page,
+   and the side navigation lists every component under Components.
 3. **Compliance** — 34 jurisdictions, consent modes, and laws as data for `policy.py` /
    `comply.py`.
 
@@ -80,7 +81,7 @@ save/publish for optional agent hosts; the product path is explorer + CLI on you
 | `bin/studio tool <name> …` | run an engine tool (`pass`, `build`, `comply`, …) |
 | `bin/studio explore [--port N]` | open the kit explorer |
 
-Roles in `agents/` document stage work (research, direction, systems, production, …), the explorer visual designer, and the explorer information architect. Choice
+Roles in `agents/` document stage work (research, direction, systems, production, …), the explorer visual designer, the explorer information architect, and the kit, explorer, and release engineers. Choice
 stages (concepts at S3, directions at S4) produce options for the CD to pick. Stage prompts live
 under `engine/prompts/` (S0–S10). Gates (`gate.py`) and optional `hook.py` keep structure, tokens,
 and packaging in order when an agent host is attached; the CLI and explorer stand alone.
