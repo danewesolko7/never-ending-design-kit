@@ -1053,6 +1053,7 @@
     });
   }
 
+  const downloaded = [];
   for (const btn of exportBtns) {
     btn.addEventListener("click", () => {
       if (btn.disabled) return;
@@ -1072,8 +1073,12 @@
         download(filename, buildChecklist(), "text/markdown");
       }
       if (filename && exportNote) {
+        if (!downloaded.includes(filename)) downloaded.push(filename);
         exportNote.hidden = false;
-        exportNote.textContent = `Downloaded ${filename}.`;
+        const saved = downloaded.join(", ");
+        exportNote.textContent = downloaded.includes("brief.json")
+          ? `Downloaded ${saved}. Put brief.json in projects/your-city/brief.json, then run bin/studio start your-city.`
+          : `Downloaded ${saved}.`;
       }
     });
   }

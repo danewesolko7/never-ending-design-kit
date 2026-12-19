@@ -147,8 +147,8 @@ def page_index(catalog: dict | None = None) -> str:
           <h1 id="kit-brand">Build civic services people can finish.</h1>
           <p class="landing-hero__support">A complete interface kit for local government: tokens, components, service frames, and the checks that keep a site usable. Set AA or AAA, choose markets, and export a brief the build can enforce.</p>
           <div class="landing-hero__cta">
-            <a class="cta-primary" href="/components.html">Browse components</a>
-            <a class="cta-secondary" href="/controls.html">Open Controls</a>
+            <a class="cta-primary" href="/controls.html">Open Controls</a>
+            <a class="cta-secondary" href="/components.html">Browse components</a>
             <a class="cta-secondary" href="/jurisdictions.html">View compliance</a>
           </div>
           <p class="landing-hero__meta mono">{len(primary)} components · atoms through pages<br>WCAG AA and AAA</p>
@@ -715,7 +715,7 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
             </label>
             <label class="studio-field studio-check" for="flag-ecommerce">
               <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
-              <span class="studio-field-label">E-commerce / payments</span>
+              <span class="studio-field-label">Fee payment or online sales</span>
             </label>
             <label class="studio-field studio-check" for="flag-tracking">
               <input id="flag-tracking" type="checkbox" data-flag="tracking">
@@ -832,6 +832,7 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
       <section class="section export-panel" id="export">
         <h2 class="section-title">Apply &amp; export</h2>
         <p class="hint">Download the brief first. The other files carry the same colors and required pages. Apply shows these colors in Components for this browser session.</p>
+        <p class="hint">After you download brief.json, put it in projects/your-city/brief.json. From the kit folder, run <code class="mono">bin/studio start your-city</code>.</p>
         <p class="export-status" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
         <p class="hint" data-export-note role="status" hidden></p>
         <div class="control-bar studio-actions" role="group" aria-label="Export files" aria-describedby="export-status">
@@ -893,9 +894,10 @@ def page_consent(copy: dict) -> str:
         )
     body = f"""
       <header>
-        <p class="eyebrow">Primitive</p>
+        <p class="eyebrow">Compliance</p>
         <h1>Consent banner</h1>
         <p class="lede">Live consent banner demo. Reject and accept stay equal. Open choices, save, or clear via the footer control. Sites with tracking bake this into the build.</p>
+        <p class="hint">This demo sits with <a href="/components/consent.html">Consent banner</a> in Components. <a href="/jurisdictions.html">Compliance</a> lists the consent mode for each market.</p>
       </header>
       <section class="section">
         <h2 class="section-title">Demo page</h2>
@@ -996,7 +998,7 @@ def page_jurisdictions(data: dict) -> str:
         <p class="eyebrow">Controls</p>
         <h1>Compliance</h1>
         <p class="lede">Markets, tracking consent modes, and named laws. Filter by code, market, parent, consent mode, or statute. Design-level coverage for civic briefs — not legal advice.</p>
-        <p class="hint">This catalog sits under <a href="/controls.html">Controls</a>. Set WCAG AA or AAA and pick markets there. The consent modes and laws here feed the required-pages preview and packaging checks.</p>
+        <p class="hint">This catalog sits under <a href="/controls.html">Controls</a>. Set WCAG AA or AAA and pick markets there. The consent modes and laws here feed the required-pages preview and packaging checks. See the <a href="/components/consent.html">consent banner</a> a resident uses before optional cookies run.</p>
         {about_bit}
       </header>
       <div class="toolbar">
