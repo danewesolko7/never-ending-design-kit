@@ -64,18 +64,22 @@ def component_href(cid: str) -> str:
     return f"/components/{cid}.html"
 
 
-def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str = "") -> str:
+def shell(title: str, current: str, body: str, extra_head: str = "") -> str:
     links = []
     for href, label in NAV:
-        # Components parent is current when any components-* page is open
+        # Components parent is current when any components page is open
         if href == "/components.html" and components_section(current):
-            # Leaf (Overview or layer) owns aria-current="page"; parent stays "true".
+            # The open component owns aria-current="page"; parent stays "true".
             cur = ' aria-current="true"'
         else:
             cur = ' aria-current="page"' if href == current else ""
         links.append(f'<a class="nav" href="{esc(href)}"{cur}>{esc(label)}</a>')
-        if href == "/components.html" and components_section(current) and subnav:
-            links.append(subnav)
+        if href == "/components.html" and components_section(current):
+            links.append(
+                '<div data-component-nav-slot>'
+                '<noscript><p class="meta"><a href="/components.html">Browse every component</a></p></noscript>'
+                "</div>"
+            )
     nav = "\n          ".join(links)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -314,15 +318,12 @@ def components_extra_head() -> str:
     )
 
 
-def components_subnav(current: str, catalog: dict) -> str:
-    """Side navigation: Components overview, then every component under its layer and group."""
+def components_subnav(catalog: dict) -> str:
+    """Shared side navigation fragment. Current-page state is applied in the browser."""
     layers = (catalog.get("ia") or {}).get("layers") or []
     groups_meta = catalog.get("groups") or {}
     layer_groups = catalog.get("layer_groups") or {}
     primary = [c for c in (catalog.get("components") or []) if not c.get("alias_of")]
-    current_id = ""
-    if current.startswith("/components/") and current.endswith(".html"):
-        current_id = current[len("/components/") : -len(".html")]
     bits = [
         '<nav class="subnav" aria-label="Components">',
         '<div class="subnav-find">',
@@ -330,13 +331,11 @@ def components_subnav(current: str, catalog: dict) -> str:
         '<input id="component-nav-q" type="search" data-component-nav-filter placeholder="button, table, card…" autocomplete="off">',
         "</div>",
     ]
-    overview_cur = ' aria-current="page"' if current == "/components.html" else ""
-    bits.append(f'<a class="subnav__link" href="/components.html"{overview_cur}>Overview</a>')
+    bits.append('<a class="subnav__link" href="/components.html">Overview</a>')
     for layer in layers:
         lid = layer.get("id") or ""
         layer_label = layer.get("label") or lid
-        layer_open = any(c.get("id") == current_id and c.get("layer") == lid for c in primary)
-        bits.append(f'<details class="subnav-layer"{" open" if layer_open else ""}>')
+        bits.append('<details class="subnav-layer">')
         bits.append(f"<summary>{esc(layer_label)}</summary>")
         for gid in layer_groups.get(lid) or []:
             items = [
@@ -348,15 +347,13 @@ def components_subnav(current: str, catalog: dict) -> str:
             if not items:
                 continue
             meta = groups_meta.get(gid) or {}
-            group_open = any(c.get("id") == current_id for c in items)
-            bits.append(f'<details class="subnav-group"{" open" if group_open else ""}>')
+            bits.append('<details class="subnav-group">')
             bits.append(f'<summary>{esc(meta.get("label") or gid)}</summary>')
             for c in items:
                 cid = c.get("id") or ""
                 href = component_href(cid)
-                cur = ' aria-current="page"' if cid == current_id else ""
                 bits.append(
-                    f'<a class="subnav__link subnav__component" href="{esc(href)}"{cur} data-component-nav="{esc(cid)}">{esc(c.get("name") or cid)}</a>'
+                    f'<a class="subnav__link subnav__component" href="{esc(href)}" data-component-nav="{esc(cid)}">{esc(c.get("name") or cid)}</a>'
                 )
             bits.append("</details>")
         bits.append("</details>")
@@ -535,7 +532,6 @@ def page_components(catalog: dict) -> str:
         "/components.html",
         body,
         extra_head=components_extra_head(),
-        subnav=components_subnav("/components.html", catalog),
     )
 
 
@@ -565,7 +561,6 @@ def page_component(catalog: dict, component: dict) -> str:
         component_href(cid),
         body,
         extra_head=components_extra_head(),
-        subnav=components_subnav(component_href(cid), catalog),
     )
 
 
@@ -1068,6 +1063,9 @@ def build() -> None:
     }
     for name, content in pages.items():
         (EXP / name).write_text(content, encoding="utf-8")
+    (EXP / "component-nav.html").write_text(
+        components_subnav(components_catalog) + "\n", encoding="utf-8"
+    )
     component_dir = EXP / "components"
     component_dir.mkdir(parents=True, exist_ok=True)
     keep = set()

@@ -9,7 +9,9 @@ S1–S2 (`research-content`), S3–S4 (`structure-direction`), S5–S6
 specimen in `out/site/`, `DESIGN.md` via `designmd`), and S8
 (`production`). Explorer catalog changes load `visual-design` and the
 `visual-designer` subagent, and `information-architecture` and the
-`information-architect` subagent. `brief.json` `"wcag": "AA"|"AAA"` (default AAA) is read by
+`information-architect` subagent. Kit cleanup, explorer implementation, and
+open-source readiness load `kit-engineering`, `explorer-engineering`, and
+`release-readiness`. `brief.json` `"wcag": "AA"|"AAA"` (default AAA) is read by
 `pass` / `comply`.
 
 ## Local

@@ -6,7 +6,10 @@ Living catalog for the never-ending design kit (static HTML, no React/Storybook)
 
 Layout primitives stay in `engine/primitives/` (not on the rail).
 
-- **Components** subnav: Overview / Atoms / Molecules / Organisms / Templates / Pages (`engine/components/`)
+- **Components** — overview plus one page per component under `components/`.
+- The component menu is the shared fragment `component-nav.html`. Each Components page loads it, then marks the current component.
+- Without JavaScript, a Components page links back to the Components overview, which lists every component.
+- Find a component stays visible while that menu scrolls.
 
 ```bash
 python3 engine/tools/explorer.py --build

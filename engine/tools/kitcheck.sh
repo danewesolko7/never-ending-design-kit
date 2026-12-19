@@ -35,6 +35,7 @@ for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-ag
          explorer/components-atoms.html explorer/components-molecules.html explorer/components-organisms.html \
          explorer/components-templates.html explorer/components-pages.html \
          explorer/components/button.html explorer/components/data-table.html \
+         explorer/component-nav.html \
          explorer/jurisdictions.html explorer/consent.html \
          explorer/css/explorer.css explorer/css/primitives.css explorer/css/components.css \
          explorer/js/explorer.js explorer/js/controls.js explorer/js/components.js explorer/js/components-live.js \
@@ -43,7 +44,8 @@ for f in adapters/claude-code.md adapters/claude-ai-project.md adapters/other-ag
 python3 tools/explorer.py --build >/dev/null 2>&1 || say BROKEN "tools/explorer.py --build"
 # roles + launcher: every stage agent exists and is named for its file; bin/studio is executable
 for a in inspiration-scout researcher content-strategist layout-designer art-director copywriter comp-designer \
-         systems-designer production-designer studio-director visual-designer information-architect; do
+         systems-designer production-designer studio-director visual-designer information-architect \
+         kit-engineer explorer-engineer release-engineer; do
   grep -q "^name: $a$" "../agents/$a.md" 2>/dev/null || say MISSING "agents/$a.md (or its name line)"; done
 [ -x ../bin/studio ] || say MISSING "bin/studio (executable)"
 NM="$(cat "$H/.node" 2>/dev/null)"; [ -n "$NM" ] && [ -d "$NM/axe-core" ] || say MISSING "setup cache (axe-core): run bash tools/setup.sh"

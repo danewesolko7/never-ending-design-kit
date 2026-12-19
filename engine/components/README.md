@@ -16,7 +16,7 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 Controls → Components → Compliance
 ```
 
-Layout primitives stay in `engine/primitives/` (not on the rail). Components subnav: **Overview / Atoms / Molecules / Organisms / Templates / Pages**. See [`ia.md`](ia.md).
+Layout primitives stay in `engine/primitives/` (not on the rail). Each component has its own explorer page. The side navigation lists every component under Components, grouped by layer and group. See [`ia.md`](ia.md).
 
 ## Build order
 

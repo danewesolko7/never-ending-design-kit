@@ -23,6 +23,10 @@ system and package through gated stages. Humans stay creative director (CD).
   `information-architecture` and delegate organization to the
   `information-architect` subagent. Those passes are kit-dev, not a
   studio stage.
+- When the kit codebase needs cleanup, load `kit-engineering` and the
+  `kit-engineer` subagent. Explorer implementation belongs to
+  `explorer-engineering` and the `explorer-engineer` subagent. Open-source
+  readiness belongs to `release-readiness` and the `release-engineer` subagent.
 - At **S7**, skill `design-system-specimen` owns the specimen under
   `out/site/`, `DESIGN.md` via `designmd`, checked with `pass --system`.
   Twin role doc: `agents/systems-designer.md`.
