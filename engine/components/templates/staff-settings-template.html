@@ -1,9 +1,11 @@
 <div class="k-comp-demo"><div class="k-tpl" aria-label="Staff settings template">
-<div class="k-tpl__bar"><a href="#">Staff settings</a></div>
+<div class="k-tpl__bar"><a href="/components/staff-settings-page.html">Staff settings</a></div>
 <div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side"><a href="#" aria-current="page">Profile</a><a href="#">Notifications</a><a href="#">Access</a></aside>
-<div class="k-tpl__main">
+<aside class="k-tpl__side"><a href="#settings-profile" aria-current="page">Profile</a><a href="#settings-notifications">Notifications</a><a href="#settings-access">Access</a></aside>
+<div class="k-tpl__main" id="settings-profile">
 <p class="k-heading k-heading--h3" style="margin:0">Section title</p>
 <div class="k-field"><label class="k-label" for="st-a">Field</label><input class="k-input" id="st-a" type="text" placeholder="Placeholder"></div>
 <div class="k-tpl__ph">Additional settings slot</div>
+<section id="settings-notifications"><p class="k-helper">Notification preferences slot</p></section>
+<section id="settings-access"><p class="k-helper">Access settings slot</p></section>
 </div></div></div></div>
