@@ -661,8 +661,8 @@
       "order": 16,
       "group": "form-controls",
       "group_label": "Form controls",
-      "use": "Use day, month, and year fields for a date the person already knows, such as a date of birth. Use a date field and a time field when the person is booking an appointment.",
-      "keyboard": "Each part of a known date has its own label. The hint gives an example before the fields. Tab moves through day, month, year, then the appointment fields.",
+      "use": "Use day, month, and year fields for a date the person already knows, such as a date of birth. Keep the example hint with those fields. Use a date field and a time field when the person is booking an appointment, and give each of those fields a hint.",
+      "keyboard": "Each part of a known date has its own label. The hint gives an example before the fields. Tab moves through day, month, year, then the appointment date and time. The appointment time hint stays with the time field.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {

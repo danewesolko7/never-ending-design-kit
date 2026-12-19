@@ -716,19 +716,158 @@
     if (inc) inc.addEventListener("click", () => step(1));
   });
 
-  // Calendar day select
-  root.querySelectorAll("[data-calendar]").forEach((cal) => {
+  // Calendar day select, month change, and arrow keys
+  const CAL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const CAL_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const calLabel = (year, month, day, selected) => {
+    const date = new Date(year, month, day);
+    const name = CAL_WEEKDAYS[date.getDay()] + " " + day + " " + CAL_MONTHS[month] + " " + year;
+    return selected ? name + ", selected" : name;
+  };
+
+  const paintCalendar = (cal, year, month, selectedDay) => {
+    const title = cal.querySelector(".k-calendar__title");
+    const caption = cal.querySelector("caption");
+    const tbody = cal.querySelector("tbody");
+    if (!title || !tbody) return;
+    const monthName = CAL_MONTHS[month] + " " + year;
+    title.textContent = monthName;
+    if (caption) caption.textContent = "Inspection dates in " + monthName;
+    const first = new Date(year, month, 1).getDay();
+    const last = new Date(year, month + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < first; i += 1) cells.push(null);
+    for (let day = 1; day <= last; day += 1) cells.push(day);
+    while (cells.length % 7) cells.push(null);
+    let html = "";
+    for (let i = 0; i < cells.length; i += 7) {
+      html += '<tr role="row">';
+      for (let j = 0; j < 7; j += 1) {
+        const day = cells[i + j];
+        if (!day) {
+          html += '<td role="gridcell"></td>';
+          continue;
+        }
+        const selected = day === selectedDay;
+        html += '<td role="gridcell"' + (selected ? ' aria-selected="true"' : "") + ">";
+        html += '<button type="button" class="k-calendar__day' + (selected ? " is-selected" : "") + '"';
+        if (selected) html += ' aria-current="date"';
+        html += ' aria-label="' + calLabel(year, month, day, selected) + '">' + day + "</button></td>";
+      }
+      html += "</tr>";
+    }
+    tbody.innerHTML = html;
+    bindCalendarDays(cal);
+  };
+
+  const selectCalendarDay = (cal, btn) => {
+    cal.querySelectorAll("[role='gridcell']").forEach((cell) => cell.removeAttribute("aria-selected"));
+    cal.querySelectorAll(".k-calendar__day").forEach((day) => {
+      day.classList.remove("is-selected");
+      day.removeAttribute("aria-current");
+      const label = day.getAttribute("aria-label") || "";
+      day.setAttribute("aria-label", label.replace(/, selected$/, ""));
+    });
+    const cell = btn.closest("[role='gridcell']");
+    if (cell) cell.setAttribute("aria-selected", "true");
+    btn.classList.add("is-selected");
+    btn.setAttribute("aria-current", "date");
+    const label = btn.getAttribute("aria-label") || "";
+    if (label && !/, selected$/.test(label)) btn.setAttribute("aria-label", label + ", selected");
+    cal.dataset.calSelected = btn.textContent.trim();
+  };
+
+  const bindCalendarDays = (cal) => {
     const days = Array.from(cal.querySelectorAll(".k-calendar__day"));
-    days.forEach((d) => {
-      d.addEventListener("click", () => {
-        days.forEach((x) => {
-          x.classList.remove("is-selected");
-          x.removeAttribute("aria-selected");
-        });
-        d.classList.add("is-selected");
-        d.setAttribute("aria-selected", "true");
+    days.forEach((btn, index) => {
+      btn.addEventListener("click", () => selectCalendarDay(cal, btn));
+      btn.addEventListener("keydown", (event) => {
+        const key = event.key;
+        let next = index;
+        if (key === "ArrowRight") next = Math.min(days.length - 1, index + 1);
+        else if (key === "ArrowLeft") next = Math.max(0, index - 1);
+        else if (key === "ArrowDown") next = Math.min(days.length - 1, index + 7);
+        else if (key === "ArrowUp") next = Math.max(0, index - 7);
+        else if (key === "Home" || key === "End") {
+          const row = btn.closest("tr");
+          const rowDays = row ? Array.from(row.querySelectorAll(".k-calendar__day")) : [];
+          if (!rowDays.length) return;
+          event.preventDefault();
+          (key === "Home" ? rowDays[0] : rowDays[rowDays.length - 1]).focus();
+          return;
+        }
+        else return;
+        event.preventDefault();
+        days[next].focus();
       });
     });
+  };
+
+  root.querySelectorAll("[data-calendar]").forEach((cal) => {
+    const title = cal.querySelector(".k-calendar__title");
+    const prev = cal.querySelector("[data-cal-prev]");
+    const next = cal.querySelector("[data-cal-next]");
+    let year = 2026;
+    let month = 11;
+    const selected = cal.querySelector(".k-calendar__day.is-selected");
+    cal.dataset.calSelected = selected ? selected.textContent.trim() : "1";
+    bindCalendarDays(cal);
+    const shift = (delta) => {
+      month += delta;
+      if (month < 0) {
+        month = 11;
+        year -= 1;
+      } else if (month > 11) {
+        month = 0;
+        year += 1;
+      }
+      const last = new Date(year, month + 1, 0).getDate();
+      const keep = Math.min(Number(cal.dataset.calSelected || 1), last);
+      paintCalendar(cal, year, month, keep);
+      const focusDay = cal.querySelector(".k-calendar__day.is-selected") || cal.querySelector(".k-calendar__day");
+      if (focusDay) focusDay.focus();
+    };
+    if (prev) prev.addEventListener("click", () => shift(-1));
+    if (next) next.addEventListener("click", () => shift(1));
+    if (title && !title.id) title.id = "demo-cal-title";
+  });
+
+  // Date range: show an error when the end is before the start
+  root.querySelectorAll("[data-date-range]").forEach((wrap) => {
+    const start = wrap.querySelector("[data-range-start]");
+    const end = wrap.querySelector("[data-range-end]");
+    const err = wrap.querySelector("#dr-err") || wrap.querySelector(".k-helper--error");
+    if (!start || !end || !err) return;
+    const check = () => {
+      const startVal = start.value;
+      const endVal = end.value;
+      const invalid = Boolean(startVal && endVal && endVal < startVal);
+      err.hidden = !invalid;
+      if (invalid) {
+        end.setAttribute("aria-invalid", "true");
+        end.classList.add("k-input--error");
+        const described = (end.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (err.id && described.indexOf(err.id) === -1) described.push(err.id);
+        end.setAttribute("aria-describedby", described.join(" "));
+      } else {
+        end.removeAttribute("aria-invalid");
+        end.classList.remove("k-input--error");
+        if (err.id) {
+          const described = (end.getAttribute("aria-describedby") || "").split(/\s+/).filter((id) => id && id !== err.id);
+          if (described.length) end.setAttribute("aria-describedby", described.join(" "));
+          else end.removeAttribute("aria-describedby");
+        }
+      }
+    };
+    start.addEventListener("input", check);
+    start.addEventListener("change", check);
+    end.addEventListener("input", check);
+    end.addEventListener("change", check);
+    wrap.addEventListener("submit", (event) => {
+      check();
+      if (!err.hidden) event.preventDefault();
+    });
+    check();
   });
 
   // Context menu
