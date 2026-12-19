@@ -73,6 +73,15 @@ out="$(KIT_PROJECT=civic python3 tools/build.py --all 2>&1)" || fail "civic buil
 [ -f ../projects/civic/out/site/home.html ] || fail "civic build" "home.html missing"
 [ -f ../projects/civic/out/site/permit-confirmation.html ] || fail "civic build" "permit confirmation missing"
 [ -f ../projects/civic/out/site/records-status.html ] || fail "civic build" "records status missing"
+grep -q 'type="radio"' ../projects/civic/out/site/permit-question.html || fail "civic journeys" "permit question has no radio"
+grep -q '<form' ../projects/civic/out/site/permit-question.html || fail "civic journeys" "permit question has no form"
+grep -q 'privacy.html' ../projects/civic/out/site/permit-question.html || fail "civic journeys" "permit question form has no privacy link"
+grep -q 'k-summary-list' ../projects/civic/out/site/permit-check.html || fail "civic journeys" "check answers has no summary list"
+grep -q '\$40.00' ../projects/civic/out/site/fees.html || fail "civic journeys" "fees page has no amount"
+grep -q 'type="radio"' ../projects/civic/out/site/permiso-pregunta.html || fail "civic journeys" "Spanish permit question has no radio"
 pass "civic_site.py builds a first site"
+
+out="$(KIT_PROJECT=civic python3 tools/comply.py 2>&1)" || fail "civic comply" "$out"
+pass "civic site passes comply"
 
 echo "smoke: all steps pass"

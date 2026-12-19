@@ -53,7 +53,7 @@ python3 engine/tools/explorer.py --build   # regenerate pages only
 | Command | Does |
 |---|---|
 | `bin/studio start <project>` | start or resume a project; prints stage and status |
-| `bin/studio tool civic_site` | write the first civic pages from the project brief, when `pages/` is empty |
+| `bin/studio tool civic_site` | write the first civic pages from the project brief, when `pages/` is empty. Journeys include the question, check-answers, services, and fee patterns |
 | `bin/studio paths` | print engine, studio, and current project paths |
 | `bin/studio gate …` | gate ready, decide, status, checklist, reopen, or retro |
 | `bin/studio tool <name> …` | run an engine tool (`pass`, `build`, `comply`, and others) |

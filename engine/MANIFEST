@@ -8,6 +8,10 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py civic_site.py smoke.sh
 
 [changes]
+2026-12-19 (CD): The first civic site uses the catalog journey patterns. Question
+  pages have unchecked radios, check-answers pages list the answers, services
+  use tiles, and fee pages show the amount. English and Spanish journeys both
+  run from the start page to a confirmation.
 2026-12-19 (CD): An exported brief can become a first civic site: civic_site.py
   writes the service journeys and required legal drafts, then build.py assembles
   the pages. Controls records language, site address, and security contact.

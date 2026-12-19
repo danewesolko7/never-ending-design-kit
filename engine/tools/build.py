@@ -227,10 +227,29 @@ def site_name(brief):
     return brief.get('site_name') or (brief.get('client') or {}).get('name') or brief.get('project') or current_project()
 
 
-def nav_html(pages, current):
-    lis = ''.join(f'<li><a href="{p["id"]}.html"' + (' aria-current="page"' if p['id'] == current else '') + f'>{E(p.get("nav") or p["title"])}</a></li>'
-                  for p in pages)
-    return f'<nav class="k-nav" aria-label="Main"><ul class="k-navlist">{lis}</ul></nav>'
+# Spanish civic drafts keep the same main destinations, with Spanish labels and page ids when those pages exist.
+ES_NAV = {
+    'home': ('inicio', 'Inicio'),
+    'services': ('servicios', 'Servicios'),
+    'fees': ('tarifas', 'Tarifas'),
+    'help': ('ayuda', 'Ayuda'),
+    'language': ('language', 'Idioma'),
+}
+
+
+def nav_html(pages, current, lang='en', ids=()):
+    spanish = str(lang or '').lower().startswith('es')
+    known = set(ids or ())
+    items = []
+    for p in pages:
+        href, label = p['id'], (p['nav'] if isinstance(p.get('nav'), str) and p.get('nav') else p['title'])
+        if spanish and p['id'] in ES_NAV:
+            alt, es_label = ES_NAV[p['id']]
+            if alt in known:
+                href, label = alt, es_label
+        current_attr = ' aria-current="page"' if current in (p['id'], href) else ''
+        items.append(f'<li><a href="{href}.html"{current_attr}>{E(label)}</a></li>')
+    return f'<nav class="k-nav" aria-label="Main"><ul class="k-navlist">{"".join(items)}</ul></nav>'
 
 
 def own_scripts(pj, site):
@@ -328,15 +347,17 @@ def site_files(site, brief, ids):
         os.remove(os.path.join(site, 'consent.js'))
 
 
-def build_page(pj, pages, brief, briefs, site, legal=()):
+def build_page(pj, pages, brief, briefs, site, legal=(), ids=()):
     IMG_N['n'] = 0
     pid = pj.get('id') or err('page JSON has no id') or 'page'
     for k in ('title', 'sections'):
         if k not in pj:
             err(f'pages/{pid}.json: missing "{k}"')
     meta = pj.get('meta') or {}
-    ctx = {'site': E(site_name(brief)), 'site_raw': site_name(brief), 'nav': nav_html(pages, pid), 'year': '2026',
-           'home': (pages[0]['id'] if pages else pid) + '.html', 'legal': legal_html(legal, pid, brief)}
+    lang = pj.get('lang') or brief.get('lang', 'en')
+    home = 'inicio' if str(lang).lower().startswith('es') and 'inicio' in set(ids or ()) else (pages[0]['id'] if pages else pid)
+    ctx = {'site': E(site_name(brief)), 'site_raw': site_name(brief), 'nav': nav_html(pages, pid, lang, ids), 'year': '2026',
+           'home': home + '.html', 'legal': legal_html(legal, pid, brief)}
     body = []
     for sec in pj.get('sections', []):
         sid = sec.get('id') or err(f'pages/{pid}.json: a section has no id') or 'x'
@@ -356,7 +377,6 @@ def build_page(pj, pages, brief, briefs, site, legal=()):
         var = f' k-{prim}-{sec["variant"]}' if sec.get('variant') else ''
         label = next((v for k, v in (sec.get('text') or {}).items() if re.match(r'h[1-4]', k)), sid)
         body.append(tpl.replace('{{id}}', E(sid)).replace('{{variant}}', var).replace('{{label}}', E(label)).replace('{{content}}', inner))
-    lang = pj.get('lang') or brief.get('lang', 'en')
     title = meta.get('title') or f'{pj.get("title")} | {site_name(brief)}'
     og = meta.get('og_image') or 'images/og.png'
     if os.path.exists(P(og)) and not os.path.exists(os.path.join(site, og)):   # the sharing image ships with the site
@@ -429,7 +449,7 @@ def main(a):
     for pj in pjs:
         if pj.get('id') not in want:
             continue
-        pid, page = build_page(pj, pages, brief, briefs, site, legal)
+        pid, page = build_page(pj, pages, brief, briefs, site, legal, [p.get('id') for p in pjs])
         built.append((pid, page))
     if a[0] != '--all' and not built:
         die(f'build: no pages/{a[0]}.json')
