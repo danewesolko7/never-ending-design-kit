@@ -1,10 +1,12 @@
 <div class="k-comp-demo"><div class="k-tpl" aria-label="Staff settings page">
-<div class="k-tpl__bar"><a href="#">Staff settings</a></div>
+<div class="k-tpl__bar"><a href="/components/staff-settings-page.html">Staff settings</a></div>
 <div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side"><a href="#" aria-current="page">Profile</a><a href="#">Notifications</a><a href="#">Access</a></aside>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3" style="margin:0">Profile</p>
+<aside class="k-tpl__side"><a href="#settings-profile" aria-current="page">Profile</a><a href="#settings-notifications">Notifications</a><a href="#settings-access">Access</a></aside>
+<div class="k-tpl__main" id="settings-profile">
+<p class="k-heading k-heading--h3" id="settings-profile-heading" style="margin:0">Profile</p>
 <div class="k-field"><label class="k-label" for="sp-name">Display name</label><input class="k-input" id="sp-name" type="text" value="Jordan Hale"></div>
 <div class="k-field"><label class="k-label" for="sp-email">Work email</label><input class="k-input" id="sp-email" type="email" value="jordan.hale@example.gov"></div>
 <button type="button" class="k-btn">Save changes</button>
+<section id="settings-notifications"><p class="k-heading k-heading--h4">Notifications</p><p class="k-helper">Permit desk alerts go to your work email.</p></section>
+<section id="settings-access"><p class="k-heading k-heading--h4">Access</p><p class="k-helper">Ask an administrator if you need another staff role.</p></section>
 </div></div></div></div>
