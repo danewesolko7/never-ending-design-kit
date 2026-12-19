@@ -42,6 +42,15 @@
 
   const POLICY = readPolicyData();
 
+  const COLOR_LABELS = {
+    paper: "Paper",
+    ink: "Ink",
+    "ink-2": "Ink muted",
+    tint: "Tint",
+    accent: "Accent",
+    focus: "Focus",
+  };
+
   const PAIRS = [
     { id: "ink-paper", fg: "ink", bg: "paper", role: "Body text", kind: "text" },
     { id: "ink2-paper", fg: "ink-2", bg: "paper", role: "Secondary text", kind: "text" },
@@ -61,14 +70,25 @@
   const banner = document.querySelector("[data-studio-banner]");
   const bannerTitle = document.querySelector("[data-studio-banner-title]");
   const bannerDetail = document.querySelector("[data-studio-banner-detail]");
+  const bannerJump = document.querySelector("[data-studio-banner-jump]");
+  const briefMemory = document.querySelector("[data-brief-memory]");
   const preview = document.querySelector("[data-studio-preview]");
   const exportStatus = document.querySelector("[data-export-status]");
+  const exportNote = document.querySelector("[data-export-note]");
+  const applyStatus = document.querySelector("[data-apply-status]");
   const exportPreview = document.querySelector("[data-export-preview]");
   const exportBtns = Array.from(document.querySelectorAll("[data-export]"));
   const policyPagesBody = document.querySelector("[data-policy-pages]");
   const policyStatus = document.querySelector("[data-policy-status]");
+  const policyLive = document.querySelector("[data-policy-live]");
+  const marketCount = document.querySelector("[data-market-count]");
+  const moreMarkets = document.querySelector("[data-more-markets]");
   const mandateNote = document.querySelector("[data-mandate-note]");
+  const wcagGate = document.querySelector("[data-wcag-gate]");
+  const appearanceStatus = document.querySelector("[data-appearance-status]");
 
+  let hadStoredBrief = false;
+  let resetArmed = false;
   let state = loadState();
 
   function clone(obj) {
@@ -92,6 +112,7 @@
       stored = null;
     }
     const next = clone(DEFAULTS);
+    hadStoredBrief = !!(stored && typeof stored === "object");
     if (stored && typeof stored === "object") {
       if (stored.wcag === "AA" || stored.wcag === "AAA") next.wcag = stored.wcag;
       if (stored.color && typeof stored.color === "object") {
@@ -428,7 +449,12 @@
       const picker = document.querySelector(`[data-color="${key}"]`);
       const hex = document.querySelector(`[data-color-hex="${key}"]`);
       if (picker) picker.value = state.color[key];
-      if (hex) hex.value = state.color[key];
+      if (hex) {
+        hex.value = state.color[key];
+        hex.setAttribute("aria-invalid", "false");
+      }
+      const err = document.querySelector(`[data-hex-error="${key}"]`);
+      if (err) err.hidden = true;
     }
     const site = document.querySelector('[data-pref="site_name"]');
     const lean = document.querySelector('[data-pref="lean_mode"]');
@@ -472,26 +498,42 @@
           .map((p) => {
             const pill =
               p.severity === "fail"
-                ? '<span class="contrast-pill contrast-fail">Required</span>'
-                : '<span class="contrast-pill contrast-pass">Recommended</span>';
+                ? '<span class="need-pill need-required">Required</span>'
+                : '<span class="need-pill need-recommended">Recommended</span>';
             return (
-              `<tr><td><strong>${p.title}</strong> <code class="mono">${p.page}</code></td>` +
-              `<td>${pill}</td><td class="hint">${p.why || "—"}</td></tr>`
+              `<tr><td data-label="Page"><strong>${p.title}</strong> <code class="mono">${p.page}</code></td>` +
+              `<td data-label="Need">${pill}</td><td class="hint" data-label="Why">${p.why || "—"}</td></tr>`
             );
           })
           .join("");
       }
     }
-    if (policyStatus) {
-      const fails = pages.filter((p) => p.severity === "fail").length;
-      const warns = pages.filter((p) => p.severity !== "fail").length;
-      policyStatus.textContent = `Markets: ${markets} · sector: ${state.sector} · ${fails} required, ${warns} recommended`;
+    const fails = pages.filter((p) => p.severity === "fail").length;
+    const warns = pages.filter((p) => p.severity !== "fail").length;
+    const summary = (state.jurisdictions || []).length
+      ? `Markets: ${markets} · sector: ${state.sector} · ${fails} required, ${warns} recommended`
+      : "Select a market to preview required pages.";
+    if (policyStatus) policyStatus.textContent = summary;
+    if (policyLive) {
+      policyLive.textContent = (state.jurisdictions || []).length
+        ? `Required pages updated: ${fails} required, ${warns} recommended.`
+        : "No markets selected. Required pages stay empty until you choose one.";
+    }
+    if (marketCount) {
+      const n = (state.jurisdictions || []).length;
+      marketCount.textContent = n === 1 ? "1 market selected." : `${n} markets selected.`;
+    }
+    if (moreMarkets) {
+      const extra = Array.from(document.querySelectorAll("[data-market-more] [data-market]")).filter(
+        (el) => el.checked
+      ).length;
+      moreMarkets.textContent = extra ? `More markets · ${extra} selected` : "More markets";
     }
     if (mandateNote) {
       const preset = (POLICY.presets || []).find((p) => p.id === state.preset);
       mandateNote.textContent = preset && preset.deadline
         ? preset.deadline
-        : "Choose a civic preset for mandate context. Timelines are guidance only—not legal advice.";
+        : "Custom brief. Markets, sector, or site duties no longer match a civic preset. Timelines are guidance only—not legal advice.";
     }
   }
 
@@ -513,8 +555,8 @@
     if (status) {
       status.textContent =
         level === "AAA"
-          ? 'Target: AAA · brief stores "wcag": "AAA"'
-          : 'Target: AA (civic default) · brief stores "wcag": "AA"';
+          ? "Target: AAA. The brief stores this level."
+          : "Target: AA, the civic default. The brief stores this level.";
     }
     if (countEl) countEl.textContent = String(shown);
     for (const btn of buttons) {
@@ -524,7 +566,26 @@
     }
   }
 
+  function paintColorStatus(results) {
+    for (const key of Object.keys(state.color)) {
+      const el = document.querySelector(`[data-color-status="${key}"]`);
+      if (!el) continue;
+      const fails = results.filter((r) => {
+        if (r.pass) return false;
+        const pair = PAIRS.find((p) => p.id === r.id);
+        if (!pair) return false;
+        const adjust = pair.id === "paper-accent" ? pair.bg : pair.fg;
+        return adjust === key;
+      });
+      el.hidden = fails.length === 0;
+      el.textContent = fails.length
+        ? `Fails ${state.wcag}: ${fails.map((r) => r.role).join(", ")}.`
+        : "";
+    }
+  }
+
   function paintContrast(results) {
+    paintColorStatus(results);
     if (!contrastBody) return;
     contrastBody.innerHTML = results
       .map((r) => {
@@ -534,12 +595,12 @@
         const cls = r.pass ? "pass" : "fail";
         return (
           `<tr data-contrast-row="${r.id}">` +
-          `<td><span class="swatch-pair" style="--sw-fg:${r.fg};--sw-bg:${r.bg}" title="${r.fg} on ${r.bg}"></span> ` +
+          `<td data-label="Pair"><span class="swatch-pair" style="--sw-fg:${r.fg};--sw-bg:${r.bg}" title="${r.fg} on ${r.bg}"></span> ` +
           `<code class="mono">${r.fg}</code> / <code class="mono">${r.bg}</code></td>` +
-          `<td>${r.role}</td>` +
-          `<td class="mono">${ratio}</td>` +
-          `<td class="mono">${need}</td>` +
-          `<td><span class="contrast-pill contrast-${cls}">${ok}</span></td>` +
+          `<td data-label="Role">${r.role}</td>` +
+          `<td class="mono" data-label="Ratio">${ratio}</td>` +
+          `<td class="mono" data-label="Need">${need}</td>` +
+          `<td data-label="Status"><span class="contrast-pill contrast-${cls}">${ok}</span></td>` +
           `</tr>`
         );
       })
@@ -663,12 +724,29 @@
     }
     if (exportStatus) {
       if (!marketsOk) {
-        exportStatus.textContent = "Export locked · select a civic preset or at least one market";
+        exportStatus.textContent = "Export locked. Choose a civic preset or at least one market.";
       } else if (!ok) {
-        exportStatus.textContent = `Export locked · failing: ${fails.join(", ") || "contrast"}`;
+        exportStatus.textContent = `Export locked. Fix ${fails.join(", ") || "contrast"} for ${state.wcag}, or use Fix colors for target.`;
       } else {
-        exportStatus.textContent = `Export unlocked · ${state.wcag} · ${state.sector} · ${(state.jurisdictions || []).join(", ")} · ${results.length} contrast pairs`;
+        exportStatus.textContent = `Export ready. ${state.wcag} · ${state.sector} · ${(state.jurisdictions || []).join(", ")} · ${results.length} contrast pairs pass.`;
       }
+    }
+    if (bannerJump) {
+      if (!marketsOk) {
+        bannerJump.href = "#civic";
+        bannerJump.textContent = "Choose markets";
+      } else if (!ok) {
+        bannerJump.href = "#appearance";
+        bannerJump.textContent = "Fix colors";
+      } else {
+        bannerJump.href = "#export";
+        bannerJump.textContent = "Go to export";
+      }
+    }
+    if (wcagGate) {
+      wcagGate.textContent = ok
+        ? `Colors meet ${state.wcag}.`
+        : `Colors do not meet ${state.wcag}. Failing pairs: ${fails.join(", ")}.`;
     }
     if (exportPreview) {
       exportPreview.textContent = JSON.stringify(
@@ -706,6 +784,7 @@
   function paint() {
     const results = evaluate();
     const ok = allPass(results);
+    syncInputs();
     paintWcagTable();
     paintContrast(results);
     paintPolicy();
@@ -727,7 +806,15 @@
     if (preset.site_name) state.site_name = preset.site_name;
   }
 
+  function disarmReset() {
+    if (!resetArmed) return;
+    resetArmed = false;
+    const resetBtn = document.querySelector("[data-studio-reset]");
+    if (resetBtn) resetBtn.textContent = "Reset defaults";
+  }
+
   function commit() {
+    disarmReset();
     saveState();
     paint();
   }
@@ -796,18 +883,29 @@
   }
 
   for (const hex of document.querySelectorAll("[data-color-hex]")) {
+    const showHexError = (on) => {
+      const key = hex.getAttribute("data-color-hex");
+      const err = document.querySelector(`[data-hex-error="${key}"]`);
+      hex.setAttribute("aria-invalid", on ? "true" : "false");
+      if (err) err.hidden = !on;
+    };
     const applyHex = () => {
       const key = hex.getAttribute("data-color-hex");
       const hx = normHex(hex.value);
       if (!key || !hx) {
-        hex.value = state.color[key] || "";
+        showHexError(true);
         return;
       }
+      showHexError(false);
       state.color[key] = hx;
+      hex.value = hx;
       const picker = document.querySelector(`[data-color="${key}"]`);
       if (picker) picker.value = hx;
       commit();
     };
+    hex.addEventListener("input", () => {
+      if (normHex(hex.value)) showHexError(false);
+    });
     hex.addEventListener("change", applyHex);
     hex.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
@@ -828,7 +926,7 @@
       const n = Number(el.value);
       state.reading_level = Number.isFinite(n)
         ? Math.min(16, Math.max(1, Math.round(n)))
-        : 9;
+        : 8;
       el.value = String(state.reading_level);
     },
     page_weight_mb: (el) => {
@@ -854,9 +952,18 @@
   const fixBtn = document.querySelector("[data-studio-fix]");
   if (fixBtn) {
     fixBtn.addEventListener("click", () => {
+      const before = { ...state.color };
       fixColors();
+      const changed = Object.keys(state.color).filter((key) => state.color[key] !== before[key]);
       syncInputs();
       commit();
+      if (appearanceStatus) {
+        appearanceStatus.textContent = changed.length
+          ? `Adjusted ${changed
+              .map((key) => `${COLOR_LABELS[key] || key} from ${before[key]} to ${state.color[key]}`)
+              .join("; ")} so the pairs meet ${state.wcag}.`
+          : `Colors already meet ${state.wcag}.`;
+      }
     });
   }
 
@@ -888,19 +995,36 @@
   const resetBtn = document.querySelector("[data-studio-reset]");
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      const ok = window.confirm(
-        "Reset colors, markets, and WCAG to US local government defaults?"
-      );
-      if (!ok) return;
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.textContent = "Confirm reset";
+        if (appearanceStatus) {
+          appearanceStatus.textContent =
+            "Reset returns colors, markets, site duties, and WCAG to US local government defaults. Choose Confirm reset to continue.";
+        }
+        return;
+      }
+      resetArmed = false;
+      resetBtn.textContent = "Reset defaults";
       state = clone(DEFAULTS);
       state.themeApplied = false;
+      hadStoredBrief = false;
       syncInputs();
-      commit();
+      saveState();
+      paint();
       clearAppliedThemeVars();
       document.documentElement.setAttribute("data-kit-wcag", state.wcag);
       if (applyBtn) {
         applyBtn.classList.remove("is-active");
         applyBtn.setAttribute("aria-pressed", "false");
+      }
+      if (appearanceStatus) {
+        appearanceStatus.textContent = "Restored US local government defaults.";
+      }
+      if (briefMemory) briefMemory.hidden = true;
+      if (applyStatus) {
+        applyStatus.textContent =
+          "Apply stays available after contrast passes, and carries the colors into Components.";
       }
     });
   }
@@ -910,10 +1034,9 @@
       const results = evaluate();
       const ok = allPass(results);
       if (!ok) {
-        if (exportStatus) {
-          exportStatus.textContent =
-            "Apply blocked · fix contrast pairs for the selected WCAG level first (or use Fix colors for target).";
-        }
+        const message =
+          "Apply blocked. Fix contrast pairs for the selected WCAG level first, or use Fix colors for target.";
+        if (applyStatus) applyStatus.textContent = message;
         applyBtn.classList.remove("is-active");
         applyBtn.setAttribute("aria-pressed", "false");
         return;
@@ -924,10 +1047,9 @@
       document.documentElement.setAttribute("data-kit-theme-applied", "1");
       applyBtn.classList.add("is-active");
       applyBtn.setAttribute("aria-pressed", "true");
-      if (exportStatus) {
-        exportStatus.textContent =
-          "Theme applied to this browser session. Open Components to browse with your tokens. Use Clear session theme in the rail to undo.";
-      }
+      const applied =
+        "Theme applied to this browser session. Open Components to browse with your tokens. Use Clear session theme in the rail to undo.";
+      if (applyStatus) applyStatus.textContent = applied;
     });
   }
 
@@ -935,22 +1057,49 @@
     btn.addEventListener("click", () => {
       if (btn.disabled) return;
       const kind = btn.getAttribute("data-export");
+      let filename = "";
       if (kind === "brief") {
-        download("brief.json", JSON.stringify(buildBrief(), null, 2) + "\n");
+        filename = "brief.json";
+        download(filename, JSON.stringify(buildBrief(), null, 2) + "\n");
       } else if (kind === "tokens") {
-        download("tokens.json", JSON.stringify(buildTokens(), null, 2) + "\n");
+        filename = "tokens.json";
+        download(filename, JSON.stringify(buildTokens(), null, 2) + "\n");
       } else if (kind === "css") {
-        download("tokens.css", buildCss(), "text/css");
+        filename = "tokens.css";
+        download(filename, buildCss(), "text/css");
       } else if (kind === "checklist") {
-        download("pages-checklist.md", buildChecklist(), "text/markdown");
+        filename = "pages-checklist.md";
+        download(filename, buildChecklist(), "text/markdown");
+      }
+      if (filename && exportNote) {
+        exportNote.hidden = false;
+        exportNote.textContent = `Downloaded ${filename}.`;
       }
     });
   }
 
   if (input) input.addEventListener("input", paintWcagTable);
 
+  function focusHashTarget(hash) {
+    const id = (hash || "").replace(/^#/, "");
+    const section = id && document.getElementById(id);
+    if (!section) return;
+    const heading = section.querySelector("h2");
+    const target = heading || section;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  }
+
+  for (const link of document.querySelectorAll('.studio-steps a, [data-studio-banner-jump]')) {
+    link.addEventListener("click", () => {
+      const hash = link.getAttribute("href") || "";
+      window.setTimeout(() => focusHashTarget(hash), 0);
+    });
+  }
+
   syncInputs();
   paint();
+  if (briefMemory) briefMemory.hidden = !hadStoredBrief;
   // Restore previously applied session theme on Controls itself
   try {
     const applied = localStorage.getItem(STUDIO_KEY);
