@@ -2,7 +2,7 @@
 
 Living catalog for the never-ending design kit (static HTML, no React/Storybook).
 
-**Primary rail:** Controls → Components → Compliance
+**Primary rail:** Controls, with Compliance under it, then Components
 
 Layout primitives stay in `engine/primitives/` (not on the rail).
 

@@ -13,7 +13,7 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 ## Explorer path (end goal)
 
 ```
-Controls → Components → Compliance
+Controls, with Compliance under it, then Components
 ```
 
 Layout primitives stay in `engine/primitives/` (not on the rail). Each component has its own explorer page. The side navigation lists every component under Components, grouped by layer and group. See [`ia.md`](ia.md).

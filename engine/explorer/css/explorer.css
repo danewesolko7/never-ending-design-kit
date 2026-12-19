@@ -198,11 +198,24 @@ code,
   color: var(--ink);
 }
 
-.rail a.nav[aria-current="page"],
-.rail a.nav[aria-current="true"] {
+.rail a.nav[aria-current="page"] {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent-ink);
   font-weight: 600;
+}
+
+.rail a.nav[aria-current="true"] {
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent-ink);
+}
+
+.rail a.nav--child {
+  margin-left: var(--s-2);
+  padding-left: var(--s-3);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 0 0.25rem 0.25rem 0;
+  font-size: 0.88rem;
 }
 
 .rail .meta {

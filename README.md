@@ -32,11 +32,11 @@ mkdir -p projects
 
 ### Kit explorer
 
-Static HTML and CSS. Open it in a browser. The rail is Controls, then Components, then Compliance.
+Static HTML and CSS. Open it in a browser. The rail is Controls, then Components. Compliance sits under Controls.
 
-1. **Controls** — civic presets (US local, California, EU public, UK public), WCAG 2.2 AA or AAA, token colors with contrast gates, a required-pages preview, and export of `brief.json`, `tokens.json`, `tokens.css`, and a pages checklist. Export stays locked until contrast and markets pass.
-2. **Components** — a landing page that introduces the catalog, then one page per component. There are 406 components in `engine/components/`, ordered as atoms, molecules, organisms, templates, and pages. The side navigation lists every component under Components, grouped by layer and group. Atoms, Molecules, Organisms, Templates, and Pages start open. The current component is marked, and its group starts open. Layer, group, and component names are visually distinct. With JavaScript, Find a component stays visible while that menu scrolls. Without JavaScript, the menu still lists every component, and Find stays hidden because filtering needs the browser.
-3. **Compliance** — 34 jurisdictions, consent modes, and laws as data for `policy.py` and `comply.py`.
+1. **Controls** — civic presets (US local, California, EU public, UK public), WCAG 2.2 AA or AAA, token colors with contrast gates, markets, a required-pages preview, and export of `brief.json`, `tokens.json`, `tokens.css`, and a pages checklist. Export stays locked until contrast and markets pass.
+2. **Compliance** — under Controls. 34 jurisdictions, consent modes, and laws as data for `policy.py` and `comply.py`.
+3. **Components** — a landing page that introduces the catalog, then one page per component. There are 406 components in `engine/components/`, ordered as atoms, molecules, organisms, templates, and pages. The side navigation lists every component under Components, grouped by layer and group. Atoms, Molecules, Organisms, Templates, and Pages start open. The current component is marked, and its group starts open. Layer, group, and component names are visually distinct. With JavaScript, Find a component stays visible while that menu scrolls. Without JavaScript, the menu still lists every component, and Find stays hidden because filtering needs the browser.
 
 Layout primitives stay in `engine/primitives/`. Studio stages and per-project specimens stay in the engine.
 

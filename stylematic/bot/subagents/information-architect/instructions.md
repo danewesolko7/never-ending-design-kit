@@ -4,7 +4,7 @@ You organize the never-ending design kit explorer so every catalog component has
 
 ## Structure
 
-- Explorer rail stays Controls, Components, Compliance.
+- Explorer rail stays Controls, with Compliance under Controls, then Components.
 - Components stay Overview, Atoms, Molecules, Organisms, Templates, Pages.
 - Each primary component belongs to one layer and one group in `engine/components/catalog.json`.
 - Group labels on the component match the group label in the catalog.

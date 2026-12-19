@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and optionally serve the kit explorer: Controls → Components → Compliance
+"""Build and optionally serve the kit explorer: Controls, with Compliance under it, then Components
 (static catalog; layout primitives stay in engine/primitives/, not on the rail).
 
 Usage:
@@ -42,7 +42,6 @@ NAV = [
     ("/", "Overview"),
     ("/controls.html", "Controls"),
     ("/components.html", "Components"),
-    ("/jurisdictions.html", "Compliance"),
 ]
 
 
@@ -67,13 +66,21 @@ def component_href(cid: str) -> str:
 def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str = "") -> str:
     links = []
     for href, label in NAV:
-        # Components parent is current when any components page is open
+        # Components parent is current when any components page is open.
+        # Controls stays the parent while the Compliance catalog is open.
         if href == "/components.html" and components_section(current):
             # The open component owns aria-current="page"; parent stays "true".
+            cur = ' aria-current="true"'
+        elif href == "/controls.html" and current == "/jurisdictions.html":
             cur = ' aria-current="true"'
         else:
             cur = ' aria-current="page"' if href == current else ""
         links.append(f'<a class="nav" href="{esc(href)}"{cur}>{esc(label)}</a>')
+        if href == "/controls.html":
+            comp_cur = ' aria-current="page"' if current == "/jurisdictions.html" else ""
+            links.append(
+                f'<a class="nav nav--child" href="/jurisdictions.html"{comp_cur}>Compliance</a>'
+            )
         if href == "/components.html" and components_section(current) and subnav:
             links.append(subnav)
     nav = "\n          ".join(links)
@@ -170,9 +177,9 @@ def page_index(catalog: dict | None = None) -> str:
         <p class="eyebrow">Start here</p>
         <h2 id="start-title" class="section-title">Three steps from brief to a public page</h2>
         <div class="landing-grid">
-          <a class="landing-card" href="/controls.html"><span class="landing-card__count mono">01</span><strong>Controls</strong><span>Civic presets, AA and AAA contrast gates, and a downloadable project brief.</span></a>
-          <a class="landing-card" href="/components.html"><span class="landing-card__count mono">02</span><strong>Components</strong><span>Atoms, molecules, organisms, templates, and pages for civic sites.</span></a>
-          <a class="landing-card" href="/jurisdictions.html"><span class="landing-card__count mono">03</span><strong>Compliance</strong><span>Markets, consent modes, and the laws that decide required pages.</span></a>
+          <a class="landing-card" href="/controls.html"><span class="landing-card__count mono">01</span><strong>Controls</strong><span>Civic presets, AA and AAA contrast gates, markets, and a downloadable project brief.</span></a>
+          <a class="landing-card" href="/jurisdictions.html"><span class="landing-card__count mono">02</span><strong>Compliance</strong><span>The market catalog under Controls: consent modes and the laws that decide required pages.</span></a>
+          <a class="landing-card" href="/components.html"><span class="landing-card__count mono">03</span><strong>Components</strong><span>Atoms, molecules, organisms, templates, and pages for civic sites.</span></a>
         </div>
       </section>
       <section class="landing-section" aria-labelledby="foundations-title">
@@ -685,7 +692,7 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
         </div>
         <fieldset class="studio-fieldset markets-fieldset">
           <legend class="studio-subhead">Markets</legend>
-          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States).</p>
+          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States). Look up consent modes and laws in <a href="/jurisdictions.html">Compliance</a>.</p>
           <div class="market-grid" data-market-priority>
             {''.join(market_priority)}
           </div>
@@ -941,10 +948,10 @@ def page_jurisdictions(data: dict) -> str:
         )
     body = f"""
       <header>
-        <p class="eyebrow">Compliance</p>
+        <p class="eyebrow">Controls</p>
         <h1>Compliance</h1>
         <p class="lede">Markets, tracking consent modes, and named laws. Filter by code, market, parent, consent mode, or statute. Design-level coverage for civic briefs — not legal advice.</p>
-        <p class="hint">Set WCAG AA or AAA on <a href="/controls.html">Controls</a>. Markets and consent modes here feed the required-pages preview and packaging checks.</p>
+        <p class="hint">This catalog sits under <a href="/controls.html">Controls</a>. Set WCAG AA or AAA and pick markets there. The consent modes and laws here feed the required-pages preview and packaging checks.</p>
         {about_bit}
       </header>
       <div class="toolbar">
