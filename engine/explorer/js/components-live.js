@@ -276,23 +276,57 @@
     });
   });
 
-  // Data table selection + expand
+  // Data table selection, search, sort, and expand
   root.querySelectorAll("[data-table]").forEach((wrap) => {
     const rows = Array.from(wrap.querySelectorAll("[data-table-row]"));
     const all = wrap.querySelector("[data-table-all]");
     const count = wrap.querySelector("[data-table-count]");
+    const search = wrap.querySelector("[data-table-search]");
+    const status = wrap.querySelector("[data-table-status]");
+    const empty = wrap.querySelector("[data-table-empty]");
+    const visibleRows = () => rows.filter((r) => {
+      const line = r.closest("[data-table-row-wrap]");
+      return line && !line.hidden;
+    });
     const paint = () => {
-      const n = rows.filter((r) => r.checked).length;
+      const shown = visibleRows();
+      const n = shown.filter((r) => r.checked).length;
       if (n) wrap.setAttribute("data-selected", "");
       else wrap.removeAttribute("data-selected");
       if (count) count.textContent = n + " selected";
-      if (all) all.checked = n > 0 && n === rows.length;
-      if (all) all.indeterminate = n > 0 && n < rows.length;
+      if (all) all.checked = shown.length > 0 && n === shown.length;
+      if (all) all.indeterminate = n > 0 && n < shown.length;
+    };
+    const filter = () => {
+      const q = ((search && search.value) || "").trim().toLowerCase();
+      let shown = 0;
+      wrap.querySelectorAll("[data-table-row-wrap]").forEach((line) => {
+        const detail = line.nextElementSibling && line.nextElementSibling.classList.contains("k-table__detail")
+          ? line.nextElementSibling
+          : null;
+        const text = ((line.textContent || "") + " " + ((detail && detail.textContent) || "")).toLowerCase();
+        const match = !q || text.includes(q);
+        line.hidden = !match;
+        if (!match) {
+          const box = line.querySelector("[data-table-row]");
+          if (box) box.checked = false;
+        }
+        if (detail) {
+          const expand = line.querySelector("[data-table-expand]");
+          const open = expand && expand.getAttribute("aria-expanded") === "true";
+          detail.hidden = !match || !open;
+        }
+        if (match) shown += 1;
+      });
+      if (empty) empty.hidden = shown !== 0;
+      if (status) status.textContent = shown === 1 ? "1 permit" : shown + " permits";
+      paint();
     };
     rows.forEach((r) => r.addEventListener("change", paint));
+    if (search) search.addEventListener("input", filter);
     if (all) {
       all.addEventListener("change", () => {
-        rows.forEach((r) => {
+        visibleRows().forEach((r) => {
           r.checked = all.checked;
         });
         paint();
@@ -337,6 +371,8 @@
           tbody.appendChild(pack.row);
           if (pack.detail) tbody.appendChild(pack.detail);
         });
+        const emptyRow = tbody.querySelector("[data-table-empty]");
+        if (emptyRow) tbody.appendChild(emptyRow);
       });
     });
     wrap.querySelectorAll("[data-table-expand]").forEach((btn) => {
@@ -349,7 +385,16 @@
         if (detail) detail.hidden = open;
       });
     });
-    paint();
+    filter();
+  });
+
+  root.querySelectorAll("[data-ai-explain]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls") || "");
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      if (panel) panel.hidden = open;
+    });
   });
 
   // Toast dismiss

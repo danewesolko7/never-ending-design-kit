@@ -8,6 +8,10 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 
 [changes]
+2026-12-19 (CD): Core civic demos now search tables, ask for dates in day,
+  month, and year fields, explain AI labels, and show chart values in a table.
+  Component pages that staff open first also say when to use the piece and
+  how to read or operate it.
 2026-12-19 (CD): Explorer chrome keeps the same screens and centers labels,
   chips, checks, and table rows on a shared vertical line.
 2026-12-19 (CD): Controls keeps readiness, required pages, and color failures

@@ -385,7 +385,7 @@
           <a class="subnav__link subnav__component" href="/components/kanban-column.html" data-component-nav="kanban-column">Kanban column</a>
           <a class="subnav__link subnav__component" href="/components/scheduler.html" data-component-nav="scheduler">Scheduler</a>
           <a class="subnav__link subnav__component" href="/components/line-chart.html" data-component-nav="line-chart">Line chart</a>
-          <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Donut chart</a>
+          <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Share chart</a>
           <a class="subnav__link subnav__component" href="/components/heatmap.html" data-component-nav="heatmap">Heatmap</a>
           <a class="subnav__link subnav__component" href="/components/pricing-matrix.html" data-component-nav="pricing-matrix">Pricing matrix</a>
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
@@ -553,22 +553,28 @@
       <header>
         <p class="eyebrow">molecule · Feedback</p>
         <h1>Notification</h1>
-        <p class="lede">Inline status messages (info/success/warning/error).</p>
+        <p class="lede">Inline messages for information, success, warning, and error.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline status messages (info/success/warning/error). feedback info, success, warning, error feedback-molecules feedback" id="notification">
+      <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline messages for information, success, warning, and error. feedback info, success, warning, error feedback-molecules feedback use an inline notification to tell the person what happened after an action, on the same page. use an error notification when the task cannot continue. information, success, and warning messages use a status role. an error uses an alert role so it is announced. the message names the result in text." id="notification">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
     <h4><a href="/components/notification.html">Notification</a> <span class="pill-count mono">notification</span></h4>
-    <p class="hint">Inline status messages (info/success/warning/error).</p>
+    <p class="hint">Inline messages for information, success, warning, and error.</p>
     <p class="hint mono">states: info, success, warning, error · tags: feedback</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:0.75rem">
-<div class="k-notification" role="status"><p class="k-notification__title">Info</p><p class="k-notification__body">Token sync finished.</p></div>
-<div class="k-notification k-notification--success" role="status"><p class="k-notification__title">Success</p><p class="k-notification__body">Specimen published.</p></div>
-<div class="k-notification k-notification--warning" role="status"><p class="k-notification__title">Warning</p><p class="k-notification__body">Contrast is AA-only for this pair.</p></div>
-<div class="k-notification k-notification--error" role="alert"><p class="k-notification__title">Error</p><p class="k-notification__body">Build failed schema check.</p></div></div>
+<div class="k-notification" role="status"><p class="k-notification__title">Info</p><p class="k-notification__body">Your application was received. We will email you when review starts.</p></div>
+<div class="k-notification k-notification--success" role="status"><p class="k-notification__title">Success</p><p class="k-notification__body">Payment of the permit fee is complete.</p></div>
+<div class="k-notification k-notification--warning" role="status"><p class="k-notification__title">Warning</p><p class="k-notification__body">The inspection window closes on Friday.</p></div>
+<div class="k-notification k-notification--error" role="alert"><p class="k-notification__title">Error</p><p class="k-notification__body">The form could not be sent. Check the highlighted fields and try again.</p></div></div>
 </div>
+  <div class="comp-guide">
+    <h2>When to use</h2>
+    <p>Use an inline notification to tell the person what happened after an action, on the same page. Use an error notification when the task cannot continue.</p>
+    <h2>Keyboard and reading</h2>
+    <p>Information, success, and warning messages use a status role. An error uses an alert role so it is announced. The message names the result in text.</p>
+  </div>
 </article>
 
     </main>

@@ -396,6 +396,22 @@ p.hint {
   color: var(--mute);
 }
 
+.comp-guide {
+  display: grid;
+  gap: var(--s-1);
+  max-width: 42rem;
+  margin-top: var(--s-3);
+}
+
+.comp-guide h2 {
+  margin: var(--s-1) 0 0;
+  font-size: 1.05rem;
+}
+
+.comp-guide p {
+  margin: 0;
+}
+
 .demo {
   padding: var(--s-3);
   border: 1px dashed color-mix(in srgb, var(--line) 70%, var(--ink));

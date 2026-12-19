@@ -421,9 +421,19 @@ def component_card(c: dict) -> str:
             + esc(c["explorer"])
             + '">Open full demo →</a>'
         )
+    use = c.get("use") or ""
+    keyboard = c.get("keyboard") or ""
     hay = esc(
-        f"{cid} {name} {layer} {status} {summary} {tags} {states} {group} {group_label}".lower()
+        f"{cid} {name} {layer} {status} {summary} {tags} {states} {group} {group_label} {use} {keyboard}".lower()
     )
+    guide = []
+    if use or keyboard:
+        guide.append('  <div class="comp-guide">')
+        if use:
+            guide.extend(['    <h2>When to use</h2>', f"    <p>{esc(use)}</p>"])
+        if keyboard:
+            guide.extend(['    <h2>Keyboard and reading</h2>', f"    <p>{esc(keyboard)}</p>"])
+        guide.append("  </div>")
     return "\n".join(
         [
             f'<article class="comp-card" data-comp-card data-layer="{esc(layer)}" data-group="{esc(group)}" data-filter-row="{hay}" id="{esc(cid)}">',
@@ -435,6 +445,7 @@ def component_card(c: dict) -> str:
             "  </header>",
             '  <p class="demo-label">demo</p>',
             f'  <div class="demo k-comp-root">{demo_html}</div>',
+            *guide,
             "</article>",
         ]
     )

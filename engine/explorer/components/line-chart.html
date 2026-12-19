@@ -385,7 +385,7 @@
           <a class="subnav__link subnav__component" href="/components/kanban-column.html" data-component-nav="kanban-column">Kanban column</a>
           <a class="subnav__link subnav__component" href="/components/scheduler.html" data-component-nav="scheduler">Scheduler</a>
           <a class="subnav__link subnav__component" href="/components/line-chart.html" aria-current="page" data-component-nav="line-chart">Line chart</a>
-          <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Donut chart</a>
+          <a class="subnav__link subnav__component" href="/components/donut-chart.html" data-component-nav="donut-chart">Share chart</a>
           <a class="subnav__link subnav__component" href="/components/heatmap.html" data-component-nav="heatmap">Heatmap</a>
           <a class="subnav__link subnav__component" href="/components/pricing-matrix.html" data-component-nav="pricing-matrix">Pricing matrix</a>
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
@@ -553,18 +553,53 @@
       <header>
         <p class="eyebrow">organism · Data</p>
         <h1>Line chart</h1>
-        <p class="lede">Line chart card.</p>
+        <p class="lede">Line chart of a civic series, with month labels and a table of the same values.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="line-chart line chart organism stable line chart card. inventory default data-organisms data" id="line-chart">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="line-chart line chart organism stable line chart of a civic series, with month labels and a table of the same values. data default data-organisms data use a line chart to show how one civic count changes over time. name the series, label the ends of the scale, and repeat the values in a table. the chart has a text summary. the table lists each month and its value, so the trend is available without reading the drawing." id="line-chart">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
     <h4><a href="/components/line-chart.html">Line chart</a> <span class="pill-count mono">line-chart</span></h4>
-    <p class="hint">Line chart card.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
+    <p class="hint">Line chart of a civic series, with month labels and a table of the same values.</p>
+    <p class="hint mono">states: default · tags: data</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz"><figcaption>Requests</figcaption><svg class="k-chart-line" viewBox="0 0 200 80" role="img" aria-label="Requests rising"><polyline fill="none" stroke="var(--kc-accent)" stroke-width="3" points="0,60 50,40 100,48 150,20 200,28"/></svg></figure></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz k-viz--wide">
+<figcaption>Service requests, January to May</figcaption>
+<p class="k-helper" id="line-chart-note">Requests rose from 42 in January to 71 in May.</p>
+<svg class="k-chart-line" viewBox="0 0 320 160" role="img" aria-labelledby="line-chart-note" color="currentColor">
+<line x1="36" y1="16" x2="36" y2="124" stroke="currentColor" stroke-width="1"/>
+<line x1="36" y1="124" x2="304" y2="124" stroke="currentColor" stroke-width="1"/>
+<polyline fill="none" stroke="var(--kc-accent)" stroke-width="3" points="52,96 112,78 172,84 232,48 292,40"/>
+<circle cx="52" cy="96" r="4" fill="var(--kc-accent)"/>
+<circle cx="112" cy="78" r="4" fill="var(--kc-accent)"/>
+<circle cx="172" cy="84" r="4" fill="var(--kc-accent)"/>
+<circle cx="232" cy="48" r="4" fill="var(--kc-accent)"/>
+<circle cx="292" cy="40" r="4" fill="var(--kc-accent)"/>
+<text x="52" y="142" text-anchor="middle" font-size="11">Jan</text>
+<text x="112" y="142" text-anchor="middle" font-size="11">Feb</text>
+<text x="172" y="142" text-anchor="middle" font-size="11">Mar</text>
+<text x="232" y="142" text-anchor="middle" font-size="11">Apr</text>
+<text x="292" y="142" text-anchor="middle" font-size="11">May</text>
+<text x="28" y="128" text-anchor="end" font-size="11">0</text>
+<text x="28" y="48" text-anchor="end" font-size="11">80</text>
+</svg>
+<table class="k-structured"><caption>Service requests by month</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">Requests</th></tr></thead>
+<tbody>
+<tr><th scope="row">January</th><td>42</td></tr>
+<tr><th scope="row">February</th><td>54</td></tr>
+<tr><th scope="row">March</th><td>50</td></tr>
+<tr><th scope="row">April</th><td>66</td></tr>
+<tr><th scope="row">May</th><td>71</td></tr>
+</tbody></table>
+</figure></div>
 </div>
+  <div class="comp-guide">
+    <h2>When to use</h2>
+    <p>Use a line chart to show how one civic count changes over time. Name the series, label the ends of the scale, and repeat the values in a table.</p>
+    <h2>Keyboard and reading</h2>
+    <p>The chart has a text summary. The table lists each month and its value, so the trend is available without reading the drawing.</p>
+  </div>
 </article>
 
     </main>
