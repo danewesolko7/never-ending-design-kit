@@ -37,23 +37,38 @@
         <p class="eyebrow">Civic kit studio</p>
         <h1>Controls</h1>
         <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then download a project brief your build tools can enforce.</p>
+        <noscript>
+          <p class="callout">Controls needs JavaScript to check contrast, preview required pages, and download the brief. The choices below stay visible, and Compliance still lists markets and laws.</p>
+        </noscript>
       </header>
 
       <section class="section studio-status-wrap" id="studio-status">
         <div class="studio-banner" data-studio-banner data-state="warn">
           <p class="studio-banner-title" data-studio-banner-title role="status" aria-live="polite">Contrast gates · AA</p>
           <p class="hint" data-studio-banner-detail>Not a full WCAG audit. Contrast pairs and markets unlock export; craft checks still run in the studio build.</p>
-          <p class="studio-banner-jump"><a href="#export">Jump to apply &amp; export</a></p>
+          <p class="studio-banner-jump"><a href="#export" data-studio-banner-jump>Go to export</a></p>
         </div>
+        <p class="hint" data-brief-memory hidden>This browser restored your last brief. Reset returns to US local government.</p>
+        <nav class="studio-steps" aria-label="Brief steps">
+          <a href="#civic">1. Civic brief</a>
+          <a href="#wcag">2. WCAG target</a>
+          <a href="#appearance">3. Colors</a>
+          <a href="#export">4. Export</a>
+        </nav>
       </section>
 
       <section class="section" id="civic">
         <h2 class="section-title">Civic starting point</h2>
-        <p class="hint">Presets set sector, markets, and a WCAG floor common to public bodies. Not legal advice—confirm timelines with counsel.</p>
+        <p class="hint">A preset sets the site name, sector, markets, and forms. Other site duties stay as you set them. Not legal advice—confirm timelines with counsel.</p>
         <div class="control-bar studio-actions" role="group" aria-label="Civic presets">
           <button type="button" class="control-btn preset-btn" data-preset="us-local">US local government</button><button type="button" class="control-btn preset-btn" data-preset="us-ca">California city / county</button><button type="button" class="control-btn preset-btn" data-preset="eu-public">EU public body</button><button type="button" class="control-btn preset-btn" data-preset="uk-public">UK public sector</button>
         </div>
         <p class="callout mandate-note" data-mandate-note>Choose a preset to see mandate context for your markets.</p>
+        <label class="studio-field studio-site-name" for="site-name">
+          <span class="studio-field-label">Site name</span>
+          <span class="studio-field-hint">Written into the exported brief. A preset fills this in.</span>
+          <input id="site-name" type="text" data-pref="site_name" value="City services" autocomplete="organization">
+        </label>
         <div class="studio-grid studio-grid--prefs">
           <fieldset class="studio-fieldset">
             <legend class="studio-field-label">Sector</legend>
@@ -63,57 +78,65 @@
               <button type="button" class="control-btn" data-sector-set="commercial" aria-pressed="false">Commercial</button>
             </div>
           </fieldset>
-          <label class="studio-field studio-check" for="flag-forms">
-            <input id="flag-forms" type="checkbox" data-flag="forms_personal_data" checked>
-            <span class="studio-field-label">Contact / personal-data forms</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-newsletter">
-            <input id="flag-newsletter" type="checkbox" data-flag="newsletter">
-            <span class="studio-field-label">Newsletter signup</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-accounts">
-            <input id="flag-accounts" type="checkbox" data-flag="accounts">
-            <span class="studio-field-label">User accounts</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-ecommerce">
-            <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
-            <span class="studio-field-label">E-commerce / payments</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-tracking">
-            <input id="flag-tracking" type="checkbox" data-flag="tracking">
-            <span class="studio-field-label">Analytics / non-essential cookies</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-marketing">
-            <input id="flag-marketing" type="checkbox" data-flag="sells_or_shares">
-            <span class="studio-field-label">Sale, sharing, or targeted ads</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-children">
-            <input id="flag-children" type="checkbox" data-flag="children">
-            <span class="studio-field-label">Services directed to children</span>
-          </label>
         </div>
+        <fieldset class="studio-fieldset duties-fieldset">
+          <legend class="studio-subhead">What this site does</legend>
+          <p class="hint">These duties change the required-pages list for the brief.</p>
+          <div class="studio-grid studio-grid--prefs">
+            <label class="studio-field studio-check" for="flag-forms">
+              <input id="flag-forms" type="checkbox" data-flag="forms_personal_data" checked>
+              <span class="studio-field-label">Contact / personal-data forms</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-newsletter">
+              <input id="flag-newsletter" type="checkbox" data-flag="newsletter">
+              <span class="studio-field-label">Newsletter signup</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-accounts">
+              <input id="flag-accounts" type="checkbox" data-flag="accounts">
+              <span class="studio-field-label">User accounts</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-ecommerce">
+              <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
+              <span class="studio-field-label">E-commerce / payments</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-tracking">
+              <input id="flag-tracking" type="checkbox" data-flag="tracking">
+              <span class="studio-field-label">Analytics / non-essential cookies</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-marketing">
+              <input id="flag-marketing" type="checkbox" data-flag="sells_or_shares">
+              <span class="studio-field-label">Sale, sharing, or targeted ads</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-children">
+              <input id="flag-children" type="checkbox" data-flag="children">
+              <span class="studio-field-label">Services directed to children</span>
+            </label>
+          </div>
+          <p class="hint" data-policy-live role="status">Required pages update when markets or site duties change.</p>
+        </fieldset>
         <fieldset class="studio-fieldset markets-fieldset">
           <legend class="studio-subhead">Markets</legend>
-          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States). Look up consent modes and laws in <a href="/jurisdictions.html">Compliance</a>.</p>
+          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States). Look up consent modes and laws in <a class="studio-inline-link" href="/jurisdictions.html">Compliance</a>.</p>
+          <p class="hint" data-market-count>1 market selected.</p>
           <div class="market-grid" data-market-priority>
             <label class="studio-check market-chip" for="market-US"><input id="market-US" type="checkbox" data-market="US"><span class="studio-field-label"><code class="mono">US</code> United States (federal)</span></label><label class="studio-check market-chip" for="market-US-CA"><input id="market-US-CA" type="checkbox" data-market="US-CA"><span class="studio-field-label"><code class="mono">US-CA</code> California</span></label><label class="studio-check market-chip" for="market-US-states"><input id="market-US-states" type="checkbox" data-market="US-states"><span class="studio-field-label"><code class="mono">US-states</code> US states with comprehensive privacy laws (Colorado, Connecticut, Virginia, Texas, Oregon and others)</span></label><label class="studio-check market-chip" for="market-EU"><input id="market-EU" type="checkbox" data-market="EU"><span class="studio-field-label"><code class="mono">EU</code> European Union and EEA</span></label><label class="studio-check market-chip" for="market-DE"><input id="market-DE" type="checkbox" data-market="DE"><span class="studio-field-label"><code class="mono">DE</code> Germany</span></label><label class="studio-check market-chip" for="market-UK"><input id="market-UK" type="checkbox" data-market="UK"><span class="studio-field-label"><code class="mono">UK</code> United Kingdom</span></label><label class="studio-check market-chip" for="market-CA"><input id="market-CA" type="checkbox" data-market="CA"><span class="studio-field-label"><code class="mono">CA</code> Canada (federal)</span></label><label class="studio-check market-chip" for="market-CA-ON"><input id="market-CA-ON" type="checkbox" data-market="CA-ON"><span class="studio-field-label"><code class="mono">CA-ON</code> Ontario</span></label><label class="studio-check market-chip" for="market-AU"><input id="market-AU" type="checkbox" data-market="AU"><span class="studio-field-label"><code class="mono">AU</code> Australia</span></label><label class="studio-check market-chip" for="market-NZ"><input id="market-NZ" type="checkbox" data-market="NZ"><span class="studio-field-label"><code class="mono">NZ</code> New Zealand</span></label>
           </div>
           <details class="studio-details">
-            <summary>More markets</summary>
+            <summary data-more-markets>More markets</summary>
             <div class="market-grid" data-market-more>
               <label class="studio-check market-chip" for="market-AE"><input id="market-AE" type="checkbox" data-market="AE"><span class="studio-field-label"><code class="mono">AE</code> United Arab Emirates</span></label><label class="studio-check market-chip" for="market-AR"><input id="market-AR" type="checkbox" data-market="AR"><span class="studio-field-label"><code class="mono">AR</code> Argentina</span></label><label class="studio-check market-chip" for="market-AT"><input id="market-AT" type="checkbox" data-market="AT"><span class="studio-field-label"><code class="mono">AT</code> Austria</span></label><label class="studio-check market-chip" for="market-BR"><input id="market-BR" type="checkbox" data-market="BR"><span class="studio-field-label"><code class="mono">BR</code> Brazil</span></label><label class="studio-check market-chip" for="market-CA-QC"><input id="market-CA-QC" type="checkbox" data-market="CA-QC"><span class="studio-field-label"><code class="mono">CA-QC</code> Quebec</span></label><label class="studio-check market-chip" for="market-CH"><input id="market-CH" type="checkbox" data-market="CH"><span class="studio-field-label"><code class="mono">CH</code> Switzerland</span></label><label class="studio-check market-chip" for="market-CN"><input id="market-CN" type="checkbox" data-market="CN"><span class="studio-field-label"><code class="mono">CN</code> China (mainland)</span></label><label class="studio-check market-chip" for="market-CO"><input id="market-CO" type="checkbox" data-market="CO"><span class="studio-field-label"><code class="mono">CO</code> Colombia</span></label><label class="studio-check market-chip" for="market-ES"><input id="market-ES" type="checkbox" data-market="ES"><span class="studio-field-label"><code class="mono">ES</code> Spain</span></label><label class="studio-check market-chip" for="market-FR"><input id="market-FR" type="checkbox" data-market="FR"><span class="studio-field-label"><code class="mono">FR</code> France</span></label><label class="studio-check market-chip" for="market-ID"><input id="market-ID" type="checkbox" data-market="ID"><span class="studio-field-label"><code class="mono">ID</code> Indonesia</span></label><label class="studio-check market-chip" for="market-IL"><input id="market-IL" type="checkbox" data-market="IL"><span class="studio-field-label"><code class="mono">IL</code> Israel</span></label><label class="studio-check market-chip" for="market-IN"><input id="market-IN" type="checkbox" data-market="IN"><span class="studio-field-label"><code class="mono">IN</code> India</span></label><label class="studio-check market-chip" for="market-IT"><input id="market-IT" type="checkbox" data-market="IT"><span class="studio-field-label"><code class="mono">IT</code> Italy</span></label><label class="studio-check market-chip" for="market-JP"><input id="market-JP" type="checkbox" data-market="JP"><span class="studio-field-label"><code class="mono">JP</code> Japan</span></label><label class="studio-check market-chip" for="market-KR"><input id="market-KR" type="checkbox" data-market="KR"><span class="studio-field-label"><code class="mono">KR</code> South Korea</span></label><label class="studio-check market-chip" for="market-MX"><input id="market-MX" type="checkbox" data-market="MX"><span class="studio-field-label"><code class="mono">MX</code> Mexico</span></label><label class="studio-check market-chip" for="market-PH"><input id="market-PH" type="checkbox" data-market="PH"><span class="studio-field-label"><code class="mono">PH</code> Philippines</span></label><label class="studio-check market-chip" for="market-SA"><input id="market-SA" type="checkbox" data-market="SA"><span class="studio-field-label"><code class="mono">SA</code> Saudi Arabia</span></label><label class="studio-check market-chip" for="market-SG"><input id="market-SG" type="checkbox" data-market="SG"><span class="studio-field-label"><code class="mono">SG</code> Singapore</span></label><label class="studio-check market-chip" for="market-TH"><input id="market-TH" type="checkbox" data-market="TH"><span class="studio-field-label"><code class="mono">TH</code> Thailand</span></label><label class="studio-check market-chip" for="market-TR"><input id="market-TR" type="checkbox" data-market="TR"><span class="studio-field-label"><code class="mono">TR</code> Türkiye</span></label><label class="studio-check market-chip" for="market-VN"><input id="market-VN" type="checkbox" data-market="VN"><span class="studio-field-label"><code class="mono">VN</code> Vietnam</span></label><label class="studio-check market-chip" for="market-ZA"><input id="market-ZA" type="checkbox" data-market="ZA"><span class="studio-field-label"><code class="mono">ZA</code> South Africa</span></label>
             </div>
           </details>
         </fieldset>
         <h3 class="studio-subhead">Required pages for this brief</h3>
-        <p class="hint">Live preview of pages your markets will require. Fail items block packaging; warn items are recommended.</p>
+        <p class="hint">Required pages must ship with the site. Recommended pages are optional. This preview follows the same rules the build uses.</p>
         <div class="table-wrap">
           <table class="spec" id="policy-pages">
             <thead><tr><th>Page</th><th>Need</th><th>Why</th></tr></thead>
             <tbody data-policy-pages></tbody>
           </table>
         </div>
-        <p class="hint mono" data-policy-status role="status">Select markets to preview required pages.</p>
+        <p class="hint" data-policy-status role="status">Select markets to preview required pages.</p>
       </section>
 
       <section class="section" id="wcag">
@@ -122,8 +145,9 @@
         <div class="control-bar" role="group" aria-label="WCAG level">
           <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="true">AA</button>
           <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="false">AAA</button>
-          <p class="control-status mono" data-wcag-status>Target: AA (civic default)</p>
+          <p class="control-status" data-wcag-status>Target: AA (civic default)</p>
         </div>
+        <p class="hint" data-wcag-gate role="status">Colors meet AA.</p>
         <div class="callout">
           <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11). Typical public-sector floor.</p>
           <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Opt in when your agency can meet the higher bar.</p>
@@ -134,12 +158,13 @@
         <h2 class="section-title">Appearance</h2>
         <p class="hint">These colors become your project tokens. Failing contrast pairs block export until fixed or auto-corrected.</p>
         <div class="studio-grid">
-          <label class="studio-field" for="color-paper"><span class="studio-field-label">Paper</span><span class="studio-field-hint">Page background</span><span class="studio-color"><input id="color-paper" type="color" data-color="paper" value="#ffffff" aria-label="Paper color"><input type="text" class="mono studio-hex" data-color-hex="paper" value="#ffffff" maxlength="7" spellcheck="false" aria-label="Paper hex"></span></label><label class="studio-field" for="color-ink"><span class="studio-field-label">Ink</span><span class="studio-field-hint">Body text</span><span class="studio-color"><input id="color-ink" type="color" data-color="ink" value="#16191d" aria-label="Ink color"><input type="text" class="mono studio-hex" data-color-hex="ink" value="#16191d" maxlength="7" spellcheck="false" aria-label="Ink hex"></span></label><label class="studio-field" for="color-ink-2"><span class="studio-field-label">Ink muted</span><span class="studio-field-hint">Secondary text</span><span class="studio-color"><input id="color-ink-2" type="color" data-color="ink-2" value="#454b52" aria-label="Ink muted color"><input type="text" class="mono studio-hex" data-color-hex="ink-2" value="#454b52" maxlength="7" spellcheck="false" aria-label="Ink muted hex"></span></label><label class="studio-field" for="color-tint"><span class="studio-field-label">Tint</span><span class="studio-field-hint">Panels / surfaces</span><span class="studio-color"><input id="color-tint" type="color" data-color="tint" value="#eef1ee" aria-label="Tint color"><input type="text" class="mono studio-hex" data-color-hex="tint" value="#eef1ee" maxlength="7" spellcheck="false" aria-label="Tint hex"></span></label><label class="studio-field" for="color-accent"><span class="studio-field-label">Accent</span><span class="studio-field-hint">Primary actions / links</span><span class="studio-color"><input id="color-accent" type="color" data-color="accent" value="#1f4d3a" aria-label="Accent color"><input type="text" class="mono studio-hex" data-color-hex="accent" value="#1f4d3a" maxlength="7" spellcheck="false" aria-label="Accent hex"></span></label><label class="studio-field" for="color-focus"><span class="studio-field-label">Focus</span><span class="studio-field-hint">Focus ring</span><span class="studio-color"><input id="color-focus" type="color" data-color="focus" value="#16191d" aria-label="Focus color"><input type="text" class="mono studio-hex" data-color-hex="focus" value="#16191d" maxlength="7" spellcheck="false" aria-label="Focus hex"></span></label>
+          <label class="studio-field" for="color-paper"><span class="studio-field-label">Paper</span><span class="studio-field-hint">Page background</span><span class="studio-color"><input id="color-paper" type="color" data-color="paper" value="#ffffff" aria-label="Paper color"><input type="text" class="mono studio-hex" data-color-hex="paper" value="#ffffff" maxlength="7" spellcheck="false" aria-label="Paper hex" aria-describedby="hex-error-paper color-status-paper"></span><span class="studio-field-status" id="color-status-paper" data-color-status="paper" role="status" hidden></span><span class="studio-hex-error" id="hex-error-paper" data-hex-error="paper" role="status" hidden>Enter a color as #RGB or #RRGGBB.</span></label><label class="studio-field" for="color-ink"><span class="studio-field-label">Ink</span><span class="studio-field-hint">Body text</span><span class="studio-color"><input id="color-ink" type="color" data-color="ink" value="#16191d" aria-label="Ink color"><input type="text" class="mono studio-hex" data-color-hex="ink" value="#16191d" maxlength="7" spellcheck="false" aria-label="Ink hex" aria-describedby="hex-error-ink color-status-ink"></span><span class="studio-field-status" id="color-status-ink" data-color-status="ink" role="status" hidden></span><span class="studio-hex-error" id="hex-error-ink" data-hex-error="ink" role="status" hidden>Enter a color as #RGB or #RRGGBB.</span></label><label class="studio-field" for="color-ink-2"><span class="studio-field-label">Ink muted</span><span class="studio-field-hint">Secondary text</span><span class="studio-color"><input id="color-ink-2" type="color" data-color="ink-2" value="#454b52" aria-label="Ink muted color"><input type="text" class="mono studio-hex" data-color-hex="ink-2" value="#454b52" maxlength="7" spellcheck="false" aria-label="Ink muted hex" aria-describedby="hex-error-ink-2 color-status-ink-2"></span><span class="studio-field-status" id="color-status-ink-2" data-color-status="ink-2" role="status" hidden></span><span class="studio-hex-error" id="hex-error-ink-2" data-hex-error="ink-2" role="status" hidden>Enter a color as #RGB or #RRGGBB.</span></label><label class="studio-field" for="color-tint"><span class="studio-field-label">Tint</span><span class="studio-field-hint">Panels / surfaces</span><span class="studio-color"><input id="color-tint" type="color" data-color="tint" value="#eef1ee" aria-label="Tint color"><input type="text" class="mono studio-hex" data-color-hex="tint" value="#eef1ee" maxlength="7" spellcheck="false" aria-label="Tint hex" aria-describedby="hex-error-tint color-status-tint"></span><span class="studio-field-status" id="color-status-tint" data-color-status="tint" role="status" hidden></span><span class="studio-hex-error" id="hex-error-tint" data-hex-error="tint" role="status" hidden>Enter a color as #RGB or #RRGGBB.</span></label><label class="studio-field" for="color-accent"><span class="studio-field-label">Accent</span><span class="studio-field-hint">Primary actions / links</span><span class="studio-color"><input id="color-accent" type="color" data-color="accent" value="#1f4d3a" aria-label="Accent color"><input type="text" class="mono studio-hex" data-color-hex="accent" value="#1f4d3a" maxlength="7" spellcheck="false" aria-label="Accent hex" aria-describedby="hex-error-accent color-status-accent"></span><span class="studio-field-status" id="color-status-accent" data-color-status="accent" role="status" hidden></span><span class="studio-hex-error" id="hex-error-accent" data-hex-error="accent" role="status" hidden>Enter a color as #RGB or #RRGGBB.</span></label><label class="studio-field" for="color-focus"><span class="studio-field-label">Focus</span><span class="studio-field-hint">Focus ring</span><span class="studio-color"><input id="color-focus" type="color" data-color="focus" value="#16191d" aria-label="Focus color"><input type="text" class="mono studio-hex" data-color-hex="focus" value="#16191d" maxlength="7" spellcheck="false" aria-label="Focus hex" aria-describedby="hex-error-focus color-status-focus"></span><span class="studio-field-status" id="color-status-focus" data-color-status="focus" role="status" hidden></span><span class="studio-hex-error" id="hex-error-focus" data-hex-error="focus" role="status" hidden>Enter a color as #RGB or #RRGGBB.</span></label>
         </div>
         <div class="control-bar studio-actions">
           <button type="button" class="control-btn" data-studio-fix>Fix colors for target</button>
           <button type="button" class="control-btn" data-studio-reset>Reset defaults</button>
         </div>
+        <p class="hint" data-appearance-status role="status">Failing pairs are named under the color that causes them.</p>
         <div class="table-wrap">
           <table class="spec" id="contrast-table">
             <thead><tr><th>Pair</th><th>Role</th><th>Ratio</th><th>Need</th><th>Status</th></tr></thead>
@@ -152,10 +177,6 @@
         <h2 class="section-title">Studio preferences</h2>
         <p class="hint">Written into the exported brief for craft checks in the studio build.</p>
         <div class="studio-grid studio-grid--prefs">
-          <label class="studio-field" for="site-name">
-            <span class="studio-field-label">Site name</span>
-            <input id="site-name" type="text" data-pref="site_name" value="City services" autocomplete="organization">
-          </label>
           <label class="studio-field studio-check" for="lean-mode">
             <input id="lean-mode" type="checkbox" data-pref="lean_mode" checked>
             <span class="studio-field-label">Lean mode</span>
@@ -192,15 +213,19 @@
 
       <section class="section export-panel" id="export">
         <h2 class="section-title">Apply &amp; export</h2>
-        <p class="hint">Downloads are project-ready files. Session apply carries tokens into Components only when contrast gates pass.</p>
-        <div class="control-bar studio-actions" role="group" aria-label="Apply and export" aria-describedby="export-status">
-          <button type="button" class="control-btn" data-studio-apply>Apply to explorer</button>
-          <button type="button" class="control-btn" data-export="brief" disabled>Download brief.json</button>
+        <p class="hint">Download the brief first. The other files carry the same colors and required pages. Apply shows these colors in Components for this browser session.</p>
+        <p class="export-status" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
+        <p class="hint" data-export-note role="status" hidden></p>
+        <div class="control-bar studio-actions" role="group" aria-label="Export files" aria-describedby="export-status">
+          <button type="button" class="control-btn control-btn--primary" data-export="brief" disabled>Download brief.json</button>
           <button type="button" class="control-btn" data-export="tokens" disabled>Download tokens.json</button>
           <button type="button" class="control-btn" data-export="css" disabled>Download tokens.css</button>
           <button type="button" class="control-btn" data-export="checklist" disabled>Download pages checklist</button>
         </div>
-        <p class="hint mono" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
+        <div class="control-bar studio-actions">
+          <button type="button" class="control-btn" data-studio-apply aria-describedby="apply-status">Apply to explorer</button>
+        </div>
+        <p class="hint" id="apply-status" data-apply-status role="status">Apply stays available after contrast passes, and carries the colors into Components.</p>
         <details class="studio-details">
           <summary>Export preview</summary>
           <pre class="mono studio-code" data-export-preview></pre>

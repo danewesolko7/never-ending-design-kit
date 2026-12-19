@@ -627,31 +627,49 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
             f'<span class="studio-field-hint">{esc(hint)}</span>'
             f'<span class="studio-color">'
             f'<input id="color-{esc(key)}" type="color" data-color="{esc(key)}" value="{esc(default)}" aria-label="{esc(label)} color">'
-            f'<input type="text" class="mono studio-hex" data-color-hex="{esc(key)}" value="{esc(default)}" maxlength="7" spellcheck="false" aria-label="{esc(label)} hex">'
-            f"</span></label>"
+            f'<input type="text" class="mono studio-hex" data-color-hex="{esc(key)}" value="{esc(default)}" maxlength="7" spellcheck="false" aria-label="{esc(label)} hex" aria-describedby="hex-error-{esc(key)} color-status-{esc(key)}">'
+            f"</span>"
+            f'<span class="studio-field-status" id="color-status-{esc(key)}" data-color-status="{esc(key)}" role="status" hidden></span>'
+            f'<span class="studio-hex-error" id="hex-error-{esc(key)}" data-hex-error="{esc(key)}" role="status" hidden>Enter a color as #RGB or #RRGGBB.</span>'
+            f"</label>"
         )
     body = f"""
       <header>
         <p class="eyebrow">Civic kit studio</p>
         <h1>Controls</h1>
         <p class="lede">Built for local government and civic agencies racing toward public-sector accessibility deadlines through 2028. Pick a civic preset, set WCAG AA or AAA, tune contrast-safe colors, then download a project brief your build tools can enforce.</p>
+        <noscript>
+          <p class="callout">Controls needs JavaScript to check contrast, preview required pages, and download the brief. The choices below stay visible, and Compliance still lists markets and laws.</p>
+        </noscript>
       </header>
 
       <section class="section studio-status-wrap" id="studio-status">
         <div class="studio-banner" data-studio-banner data-state="warn">
           <p class="studio-banner-title" data-studio-banner-title role="status" aria-live="polite">Contrast gates · AA</p>
           <p class="hint" data-studio-banner-detail>Not a full WCAG audit. Contrast pairs and markets unlock export; craft checks still run in the studio build.</p>
-          <p class="studio-banner-jump"><a href="#export">Jump to apply &amp; export</a></p>
+          <p class="studio-banner-jump"><a href="#export" data-studio-banner-jump>Go to export</a></p>
         </div>
+        <p class="hint" data-brief-memory hidden>This browser restored your last brief. Reset returns to US local government.</p>
+        <nav class="studio-steps" aria-label="Brief steps">
+          <a href="#civic">1. Civic brief</a>
+          <a href="#wcag">2. WCAG target</a>
+          <a href="#appearance">3. Colors</a>
+          <a href="#export">4. Export</a>
+        </nav>
       </section>
 
       <section class="section" id="civic">
         <h2 class="section-title">Civic starting point</h2>
-        <p class="hint">Presets set sector, markets, and a WCAG floor common to public bodies. Not legal advice—confirm timelines with counsel.</p>
+        <p class="hint">A preset sets the site name, sector, markets, and forms. Other site duties stay as you set them. Not legal advice—confirm timelines with counsel.</p>
         <div class="control-bar studio-actions" role="group" aria-label="Civic presets">
           {''.join(presets_html)}
         </div>
         <p class="callout mandate-note" data-mandate-note>Choose a preset to see mandate context for your markets.</p>
+        <label class="studio-field studio-site-name" for="site-name">
+          <span class="studio-field-label">Site name</span>
+          <span class="studio-field-hint">Written into the exported brief. A preset fills this in.</span>
+          <input id="site-name" type="text" data-pref="site_name" value="City services" autocomplete="organization">
+        </label>
         <div class="studio-grid studio-grid--prefs">
           <fieldset class="studio-fieldset">
             <legend class="studio-field-label">Sector</legend>
@@ -661,57 +679,65 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
               <button type="button" class="control-btn" data-sector-set="commercial" aria-pressed="false">Commercial</button>
             </div>
           </fieldset>
-          <label class="studio-field studio-check" for="flag-forms">
-            <input id="flag-forms" type="checkbox" data-flag="forms_personal_data" checked>
-            <span class="studio-field-label">Contact / personal-data forms</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-newsletter">
-            <input id="flag-newsletter" type="checkbox" data-flag="newsletter">
-            <span class="studio-field-label">Newsletter signup</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-accounts">
-            <input id="flag-accounts" type="checkbox" data-flag="accounts">
-            <span class="studio-field-label">User accounts</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-ecommerce">
-            <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
-            <span class="studio-field-label">E-commerce / payments</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-tracking">
-            <input id="flag-tracking" type="checkbox" data-flag="tracking">
-            <span class="studio-field-label">Analytics / non-essential cookies</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-marketing">
-            <input id="flag-marketing" type="checkbox" data-flag="sells_or_shares">
-            <span class="studio-field-label">Sale, sharing, or targeted ads</span>
-          </label>
-          <label class="studio-field studio-check" for="flag-children">
-            <input id="flag-children" type="checkbox" data-flag="children">
-            <span class="studio-field-label">Services directed to children</span>
-          </label>
         </div>
+        <fieldset class="studio-fieldset duties-fieldset">
+          <legend class="studio-subhead">What this site does</legend>
+          <p class="hint">These duties change the required-pages list for the brief.</p>
+          <div class="studio-grid studio-grid--prefs">
+            <label class="studio-field studio-check" for="flag-forms">
+              <input id="flag-forms" type="checkbox" data-flag="forms_personal_data" checked>
+              <span class="studio-field-label">Contact / personal-data forms</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-newsletter">
+              <input id="flag-newsletter" type="checkbox" data-flag="newsletter">
+              <span class="studio-field-label">Newsletter signup</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-accounts">
+              <input id="flag-accounts" type="checkbox" data-flag="accounts">
+              <span class="studio-field-label">User accounts</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-ecommerce">
+              <input id="flag-ecommerce" type="checkbox" data-flag="ecommerce">
+              <span class="studio-field-label">E-commerce / payments</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-tracking">
+              <input id="flag-tracking" type="checkbox" data-flag="tracking">
+              <span class="studio-field-label">Analytics / non-essential cookies</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-marketing">
+              <input id="flag-marketing" type="checkbox" data-flag="sells_or_shares">
+              <span class="studio-field-label">Sale, sharing, or targeted ads</span>
+            </label>
+            <label class="studio-field studio-check" for="flag-children">
+              <input id="flag-children" type="checkbox" data-flag="children">
+              <span class="studio-field-label">Services directed to children</span>
+            </label>
+          </div>
+          <p class="hint" data-policy-live role="status">Required pages update when markets or site duties change.</p>
+        </fieldset>
         <fieldset class="studio-fieldset markets-fieldset">
           <legend class="studio-subhead">Markets</legend>
-          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States). Look up consent modes and laws in <a href="/jurisdictions.html">Compliance</a>.</p>
+          <p class="hint">Selected markets expand to parent regions when the brief is enforced (for example California also brings United States). Look up consent modes and laws in <a class="studio-inline-link" href="/jurisdictions.html">Compliance</a>.</p>
+          <p class="hint" data-market-count>1 market selected.</p>
           <div class="market-grid" data-market-priority>
             {''.join(market_priority)}
           </div>
           <details class="studio-details">
-            <summary>More markets</summary>
+            <summary data-more-markets>More markets</summary>
             <div class="market-grid" data-market-more>
               {''.join(market_more)}
             </div>
           </details>
         </fieldset>
         <h3 class="studio-subhead">Required pages for this brief</h3>
-        <p class="hint">Live preview of pages your markets will require. Fail items block packaging; warn items are recommended.</p>
+        <p class="hint">Required pages must ship with the site. Recommended pages are optional. This preview follows the same rules the build uses.</p>
         <div class="table-wrap">
           <table class="spec" id="policy-pages">
             <thead><tr><th>Page</th><th>Need</th><th>Why</th></tr></thead>
             <tbody data-policy-pages></tbody>
           </table>
         </div>
-        <p class="hint mono" data-policy-status role="status">Select markets to preview required pages.</p>
+        <p class="hint" data-policy-status role="status">Select markets to preview required pages.</p>
       </section>
 
       <section class="section" id="wcag">
@@ -720,8 +746,9 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
         <div class="control-bar" role="group" aria-label="WCAG level">
           <button type="button" class="control-btn" data-wcag-set="AA" aria-pressed="true">AA</button>
           <button type="button" class="control-btn" data-wcag-set="AAA" aria-pressed="false">AAA</button>
-          <p class="control-status mono" data-wcag-status>Target: AA (civic default)</p>
+          <p class="control-status" data-wcag-status>Target: AA (civic default)</p>
         </div>
+        <p class="hint" data-wcag-gate role="status">Colors meet AA.</p>
         <div class="callout">
           <p><strong>AA</strong> — contrast minimum 4.5:1 for text (1.4.3), 3:1 non-text (1.4.11). Typical public-sector floor.</p>
           <p><strong>AAA</strong> — enhanced contrast 7:1 for text (1.4.6), plus every AA duty. Opt in when your agency can meet the higher bar.</p>
@@ -738,6 +765,7 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
           <button type="button" class="control-btn" data-studio-fix>Fix colors for target</button>
           <button type="button" class="control-btn" data-studio-reset>Reset defaults</button>
         </div>
+        <p class="hint" data-appearance-status role="status">Failing pairs are named under the color that causes them.</p>
         <div class="table-wrap">
           <table class="spec" id="contrast-table">
             <thead><tr><th>Pair</th><th>Role</th><th>Ratio</th><th>Need</th><th>Status</th></tr></thead>
@@ -750,10 +778,6 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
         <h2 class="section-title">Studio preferences</h2>
         <p class="hint">Written into the exported brief for craft checks in the studio build.</p>
         <div class="studio-grid studio-grid--prefs">
-          <label class="studio-field" for="site-name">
-            <span class="studio-field-label">Site name</span>
-            <input id="site-name" type="text" data-pref="site_name" value="City services" autocomplete="organization">
-          </label>
           <label class="studio-field studio-check" for="lean-mode">
             <input id="lean-mode" type="checkbox" data-pref="lean_mode" checked>
             <span class="studio-field-label">Lean mode</span>
@@ -790,15 +814,19 @@ def page_controls(wcag_doc: dict, jurisdictions: dict) -> str:
 
       <section class="section export-panel" id="export">
         <h2 class="section-title">Apply &amp; export</h2>
-        <p class="hint">Downloads are project-ready files. Session apply carries tokens into Components only when contrast gates pass.</p>
-        <div class="control-bar studio-actions" role="group" aria-label="Apply and export" aria-describedby="export-status">
-          <button type="button" class="control-btn" data-studio-apply>Apply to explorer</button>
-          <button type="button" class="control-btn" data-export="brief" disabled>Download brief.json</button>
+        <p class="hint">Download the brief first. The other files carry the same colors and required pages. Apply shows these colors in Components for this browser session.</p>
+        <p class="export-status" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
+        <p class="hint" data-export-note role="status" hidden></p>
+        <div class="control-bar studio-actions" role="group" aria-label="Export files" aria-describedby="export-status">
+          <button type="button" class="control-btn control-btn--primary" data-export="brief" disabled>Download brief.json</button>
           <button type="button" class="control-btn" data-export="tokens" disabled>Download tokens.json</button>
           <button type="button" class="control-btn" data-export="css" disabled>Download tokens.css</button>
           <button type="button" class="control-btn" data-export="checklist" disabled>Download pages checklist</button>
         </div>
-        <p class="hint mono" id="export-status" data-export-status role="status">Export locked until contrast pairs pass the selected WCAG level and at least one market is selected.</p>
+        <div class="control-bar studio-actions">
+          <button type="button" class="control-btn" data-studio-apply aria-describedby="apply-status">Apply to explorer</button>
+        </div>
+        <p class="hint" id="apply-status" data-apply-status role="status">Apply stays available after contrast passes, and carries the colors into Components.</p>
         <details class="studio-details">
           <summary>Export preview</summary>
           <pre class="mono studio-code" data-export-preview></pre>
