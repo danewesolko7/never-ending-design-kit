@@ -152,6 +152,42 @@
     /* private mode / bad JSON */
   }
 
+  function syncCatalogChrome() {
+    const mobileBar = document.querySelector(".mobile-bar");
+    const layerBar = document.querySelector(".layer-bar");
+    const groupBar = document.querySelector(".ia-toc");
+    const mobileVisible = mobileBar && getComputedStyle(mobileBar).display !== "none";
+    const mobileH = mobileVisible ? mobileBar.offsetHeight : 0;
+    const layerH = layerBar ? layerBar.offsetHeight : 0;
+    const groupH = groupBar ? groupBar.offsetHeight : 0;
+    const root = document.documentElement;
+    root.style.setProperty("--layer-bar-top", mobileH + "px");
+    root.style.setProperty("--group-bar-top", mobileH + layerH + "px");
+    root.style.setProperty("--scroll-pad", mobileH + layerH + groupH + 12 + "px");
+    root.style.scrollPaddingTop = mobileH + layerH + groupH + 12 + "px";
+  }
+
+  syncCatalogChrome();
+  window.addEventListener("resize", syncCatalogChrome);
+  window.addEventListener("load", syncCatalogChrome);
+
+  const currentLayer = document.querySelector(".layer-bar [aria-current='page']");
+  if (currentLayer) currentLayer.scrollIntoView({ inline: "nearest", block: "nearest" });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const href = link.getAttribute("href") || "";
+    if (href === "#" || href === "" || link.hasAttribute("data-specimen-link")) {
+      event.preventDefault();
+      return;
+    }
+    if (!href.startsWith("#") || link.classList.contains("explorer-skip") || link.closest(".ia-toc")) return;
+    const id = decodeURIComponent(href.slice(1));
+    if (!id || !document.getElementById(id)) event.preventDefault();
+  });
+
   const clearBtn = document.querySelector("[data-clear-theme]");
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {

@@ -8,7 +8,8 @@ S1–S2 (`research-content`), S3–S4 (`structure-direction`), S5–S6
 (`copy-comps`), S7 living style guide (`design-system-specimen` —
 specimen in `out/site/`, `DESIGN.md` via `designmd`), and S8
 (`production`). Explorer catalog changes load `visual-design` and the
-`visual-designer` subagent. `brief.json` `"wcag": "AA"|"AAA"` (default AAA) is read by
+`visual-designer` subagent, and `information-architecture` and the
+`information-architect` subagent. `brief.json` `"wcag": "AA"|"AAA"` (default AAA) is read by
 `pass` / `comply`.
 
 ## Local

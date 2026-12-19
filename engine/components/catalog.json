@@ -159,7 +159,7 @@
         "css": "components.css",
         "demo": "atoms/tag.html"
       },
-      "order": 3,
+      "order": 1,
       "group": "status",
       "group_label": "Status & labels"
     },
@@ -185,7 +185,7 @@
       },
       "order": 4,
       "group": "status",
-      "group_label": "Status"
+      "group_label": "Status & labels"
     },
     {
       "id": "ai-label",
@@ -204,7 +204,7 @@
         "css": "components.css",
         "demo": "atoms/ai-label.html"
       },
-      "order": 5,
+      "order": 7,
       "group": "status",
       "group_label": "Status & labels"
     },
@@ -226,9 +226,9 @@
         "css": "components.css",
         "demo": "atoms/heading.html"
       },
-      "order": 6,
-      "group": "content",
-      "group_label": "Content"
+      "order": 1,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "divider",
@@ -246,9 +246,9 @@
         "css": "components.css",
         "demo": "atoms/divider.html"
       },
-      "order": 7,
-      "group": "content",
-      "group_label": "Content"
+      "order": 16,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "list",
@@ -267,9 +267,9 @@
         "css": "components.css",
         "demo": "atoms/list.html"
       },
-      "order": 8,
-      "group": "content",
-      "group_label": "Content"
+      "order": 15,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "code-snippet",
@@ -289,9 +289,9 @@
         "css": "components.css",
         "demo": "atoms/code-snippet.html"
       },
-      "order": 9,
-      "group": "content",
-      "group_label": "Content"
+      "order": 18,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "loading",
@@ -310,7 +310,7 @@
         "css": "components.css",
         "demo": "atoms/loading.html"
       },
-      "order": 10,
+      "order": 1,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -331,7 +331,7 @@
         "css": "components.css",
         "demo": "atoms/inline-loading.html"
       },
-      "order": 11,
+      "order": 2,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -352,7 +352,7 @@
         "css": "components.css",
         "demo": "atoms/skeleton.html"
       },
-      "order": 12,
+      "order": 4,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -372,7 +372,7 @@
         "css": "components.css",
         "demo": "atoms/label.html"
       },
-      "order": 13,
+      "order": 1,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -393,7 +393,7 @@
         "css": "components.css",
         "demo": "atoms/helper-text.html"
       },
-      "order": 14,
+      "order": 2,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -415,7 +415,7 @@
         "css": "components.css",
         "demo": "atoms/text-input.html"
       },
-      "order": 15,
+      "order": 3,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -436,7 +436,7 @@
         "css": "components.css",
         "demo": "atoms/textarea.html"
       },
-      "order": 16,
+      "order": 9,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -457,7 +457,7 @@
         "css": "components.css",
         "demo": "atoms/number-input.html"
       },
-      "order": 17,
+      "order": 8,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -478,7 +478,7 @@
         "css": "components.css",
         "demo": "atoms/checkbox.html"
       },
-      "order": 18,
+      "order": 12,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -499,7 +499,7 @@
         "css": "components.css",
         "demo": "atoms/radio.html"
       },
-      "order": 19,
+      "order": 13,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -521,7 +521,7 @@
         "css": "components.css",
         "demo": "atoms/toggle.html"
       },
-      "order": 20,
+      "order": 14,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -542,7 +542,7 @@
         "css": "components.css",
         "demo": "atoms/select.html"
       },
-      "order": 21,
+      "order": 11,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -562,7 +562,7 @@
         "css": "components.css",
         "demo": "atoms/slider.html"
       },
-      "order": 22,
+      "order": 15,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -582,7 +582,7 @@
         "css": "components.css",
         "demo": "atoms/date-picker.html"
       },
-      "order": 23,
+      "order": 16,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -603,7 +603,7 @@
         "css": "components.css",
         "demo": "molecules/dropdown.html"
       },
-      "order": 24,
+      "order": 9,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -624,7 +624,7 @@
         "css": "components.css",
         "demo": "molecules/multiselect.html"
       },
-      "order": 25,
+      "order": 10,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -645,7 +645,7 @@
         "css": "components.css",
         "demo": "molecules/file-uploader.html"
       },
-      "order": 26,
+      "order": 15,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -665,7 +665,7 @@
         "css": "components.css",
         "demo": "molecules/form-field.html"
       },
-      "order": 27,
+      "order": 1,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -686,7 +686,7 @@
         "css": "components.css",
         "demo": "molecules/search.html"
       },
-      "order": 28,
+      "order": 13,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -728,9 +728,9 @@
         "css": "components.css",
         "demo": "molecules/button-group.html"
       },
-      "order": 30,
-      "group": "form-patterns",
-      "group_label": "Form patterns"
+      "order": 1,
+      "group": "action-patterns",
+      "group_label": "Action patterns"
     },
     {
       "id": "choice-group",
@@ -748,7 +748,7 @@
         "css": "components.css",
         "demo": "molecules/choice-group.html"
       },
-      "order": 31,
+      "order": 3,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -768,7 +768,7 @@
         "css": "components.css",
         "demo": "organisms/form.html"
       },
-      "order": 32,
+      "order": 1,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -791,7 +791,7 @@
         "css": "components.css",
         "demo": "molecules/notification.html"
       },
-      "order": 33,
+      "order": 2,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -811,7 +811,7 @@
         "css": "components.css",
         "demo": "atoms/tooltip.html"
       },
-      "order": 34,
+      "order": 9,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -832,7 +832,7 @@
         "css": "components.css",
         "demo": "molecules/toggletip.html"
       },
-      "order": 35,
+      "order": 4,
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -854,7 +854,7 @@
         "css": "components.css",
         "demo": "molecules/popover.html"
       },
-      "order": 36,
+      "order": 5,
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -876,7 +876,7 @@
         "css": "components.css",
         "demo": "organisms/modal.html"
       },
-      "order": 37,
+      "order": 1,
       "group": "overlays",
       "group_label": "Overlays"
     },
@@ -896,7 +896,7 @@
         "css": "components.css",
         "demo": "atoms/progress-bar.html"
       },
-      "order": 38,
+      "order": 5,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -919,7 +919,7 @@
         "css": "components.css",
         "demo": "molecules/progress-indicator.html"
       },
-      "order": 39,
+      "order": 13,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -939,7 +939,7 @@
         "css": "components.css",
         "demo": "molecules/breadcrumb.html"
       },
-      "order": 40,
+      "order": 1,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -959,7 +959,7 @@
         "css": "components.css",
         "demo": "molecules/tabs.html"
       },
-      "order": 41,
+      "order": 3,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -979,7 +979,7 @@
         "css": "components.css",
         "demo": "molecules/content-switcher.html"
       },
-      "order": 42,
+      "order": 6,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -1000,7 +1000,7 @@
         "css": "components.css",
         "demo": "molecules/accordion.html"
       },
-      "order": 43,
+      "order": 2,
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -1022,7 +1022,7 @@
         "css": "components.css",
         "demo": "molecules/pagination.html"
       },
-      "order": 44,
+      "order": 7,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -1044,7 +1044,7 @@
         "css": "components.css",
         "demo": "molecules/overflow-menu.html"
       },
-      "order": 45,
+      "order": 11,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -1065,7 +1065,7 @@
         "css": "components.css",
         "demo": "molecules/menu.html"
       },
-      "order": 46,
+      "order": 10,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -1087,7 +1087,7 @@
         "css": "components.css",
         "demo": "molecules/tile.html"
       },
-      "order": 47,
+      "order": 1,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -1108,7 +1108,7 @@
         "css": "components.css",
         "demo": "molecules/contained-list.html"
       },
-      "order": 48,
+      "order": 1,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -1129,7 +1129,7 @@
         "css": "components.css",
         "demo": "molecules/structured-list.html"
       },
-      "order": 49,
+      "order": 2,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -1151,7 +1151,7 @@
         "css": "components.css",
         "demo": "organisms/data-table.html"
       },
-      "order": 50,
+      "order": 6,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -1173,7 +1173,7 @@
         "css": "components.css",
         "demo": "molecules/tree-view.html"
       },
-      "order": 51,
+      "order": 5,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -1194,9 +1194,9 @@
         "css": "components.css",
         "demo": "organisms/page-header.html"
       },
-      "order": 52,
-      "group": "chrome",
-      "group_label": "Chrome & shell"
+      "order": 1,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "site-nav",
@@ -1215,7 +1215,7 @@
         "css": "components.css",
         "demo": "organisms/site-nav.html"
       },
-      "order": 53,
+      "order": 4,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1236,7 +1236,7 @@
         "css": "components.css",
         "demo": "organisms/ui-shell-header.html"
       },
-      "order": 54,
+      "order": 9,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1257,7 +1257,7 @@
         "css": "components.css",
         "demo": "organisms/ui-shell-left-panel.html"
       },
-      "order": 55,
+      "order": 10,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1278,7 +1278,7 @@
         "css": "components.css",
         "demo": "organisms/ui-shell-right-panel.html"
       },
-      "order": 56,
+      "order": 11,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1299,7 +1299,7 @@
         "css": "components.css",
         "demo": "organisms/ui-shell.html"
       },
-      "order": 57,
+      "order": 12,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -1323,7 +1323,7 @@
         "json": "../primitives/consent.json",
         "demo": "organisms/consent.html"
       },
-      "order": 58,
+      "order": 18,
       "explorer": "/consent.html",
       "group": "chrome",
       "group_label": "Chrome & shell"
@@ -1347,7 +1347,7 @@
         "css": "components.css",
         "demo": "atoms/password-input.html"
       },
-      "order": 59
+      "order": 6
     },
     {
       "id": "combo-button",
@@ -1362,13 +1362,13 @@
         "default",
         "open"
       ],
-      "group": "form-patterns",
-      "group_label": "Form patterns",
+      "group": "action-patterns",
+      "group_label": "Action patterns",
       "files": {
         "css": "components.css",
         "demo": "molecules/combo-button.html"
       },
-      "order": 60
+      "order": 2
     },
     {
       "id": "status-indicator",
@@ -1388,7 +1388,7 @@
       ],
       "group": "feedback-atoms",
       "group_label": "Feedback",
-      "order": 61,
+      "order": 8,
       "files": {
         "css": "components.css",
         "demo": "atoms/status-indicator.html"
@@ -1410,7 +1410,7 @@
       ],
       "group": "feedback-molecules",
       "group_label": "Feedback",
-      "order": 62,
+      "order": 4,
       "files": {
         "css": "components.css",
         "demo": "molecules/toast.html"
@@ -1431,7 +1431,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 63,
+      "order": 4,
       "files": {
         "css": "components.css",
         "demo": "molecules/empty-state.html"
@@ -1452,7 +1452,7 @@
       ],
       "group": "feedback-molecules",
       "group_label": "Feedback",
-      "order": 64,
+      "order": 8,
       "files": {
         "css": "components.css",
         "demo": "molecules/callout.html"
@@ -1474,7 +1474,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 65,
+      "order": 14,
       "files": {
         "css": "components.css",
         "demo": "molecules/search-clearable.html"
@@ -1497,7 +1497,7 @@
       ],
       "group": "status",
       "group_label": "Status & labels",
-      "order": 66,
+      "order": 8,
       "files": {
         "css": "components.css",
         "demo": "atoms/avatar.html"
@@ -1518,7 +1518,7 @@
       ],
       "group": "status",
       "group_label": "Status & labels",
-      "order": 67,
+      "order": 9,
       "files": {
         "css": "components.css",
         "demo": "atoms/avatar-group.html"
@@ -1539,7 +1539,7 @@
       ],
       "group": "actions",
       "group_label": "Actions",
-      "order": 68,
+      "order": 4,
       "files": {
         "css": "components.css",
         "demo": "atoms/icon-button.html"
@@ -1558,9 +1558,9 @@
       "states": [
         "default"
       ],
-      "group": "content",
-      "group_label": "Content",
-      "order": 69,
+      "group": "type",
+      "group_label": "Type & text",
+      "order": 19,
       "files": {
         "css": "components.css",
         "demo": "atoms/kbd.html"
@@ -1578,9 +1578,9 @@
       "states": [
         "default"
       ],
-      "group": "content",
-      "group_label": "Content",
-      "order": 70,
+      "group": "type",
+      "group_label": "Type & text",
+      "order": 17,
       "files": {
         "css": "components.css",
         "demo": "atoms/vertical-divider.html"
@@ -1600,7 +1600,7 @@
       ],
       "group": "status",
       "group_label": "Status & labels",
-      "order": 71,
+      "order": 5,
       "files": {
         "css": "components.css",
         "demo": "atoms/badge-count.html"
@@ -1620,7 +1620,7 @@
       ],
       "group": "feedback-atoms",
       "group_label": "Feedback",
-      "order": 72,
+      "order": 7,
       "files": {
         "css": "components.css",
         "demo": "atoms/meter.html"
@@ -1645,7 +1645,7 @@
       ],
       "group": "form-controls",
       "group_label": "Form controls",
-      "order": 73,
+      "order": 17,
       "files": {
         "css": "components.css",
         "demo": "atoms/rating.html"
@@ -1665,7 +1665,7 @@
       ],
       "group": "form-controls",
       "group_label": "Form controls",
-      "order": 74,
+      "order": 18,
       "files": {
         "css": "components.css",
         "demo": "atoms/color-swatch.html"
@@ -1687,7 +1687,7 @@
       ],
       "group": "actions",
       "group_label": "Actions",
-      "order": 75,
+      "order": 7,
       "files": {
         "css": "components.css",
         "demo": "atoms/skip-link.html"
@@ -1706,9 +1706,9 @@
       "states": [
         "16:9"
       ],
-      "group": "content",
-      "group_label": "Content",
-      "order": 76,
+      "group": "media",
+      "group_label": "Media & identity",
+      "order": 3,
       "files": {
         "css": "components.css",
         "demo": "atoms/aspect-ratio.html"
@@ -1730,7 +1730,7 @@
       ],
       "group": "feedback-molecules",
       "group_label": "Feedback",
-      "order": 77,
+      "order": 6,
       "files": {
         "css": "components.css",
         "demo": "molecules/banner.html"
@@ -1752,7 +1752,7 @@
       ],
       "group": "disclosure",
       "group_label": "Disclosure",
-      "order": 78,
+      "order": 6,
       "files": {
         "css": "components.css",
         "demo": "molecules/drawer.html"
@@ -1773,7 +1773,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 79,
+      "order": 11,
       "files": {
         "css": "components.css",
         "demo": "molecules/autocomplete.html"
@@ -1795,7 +1795,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 80,
+      "order": 8,
       "files": {
         "css": "components.css",
         "demo": "molecules/selectable-tile.html"
@@ -1816,7 +1816,7 @@
       ],
       "group": "navigation",
       "group_label": "Navigation",
-      "order": 81,
+      "order": 14,
       "files": {
         "css": "components.css",
         "demo": "molecules/toolbar.html"
@@ -1837,7 +1837,7 @@
       ],
       "group": "navigation",
       "group_label": "Navigation",
-      "order": 82,
+      "order": 15,
       "files": {
         "css": "components.css",
         "demo": "molecules/filter-bar.html"
@@ -1858,7 +1858,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 83,
+      "order": 6,
       "files": {
         "css": "components.css",
         "demo": "molecules/timeline.html"
@@ -1878,7 +1878,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 84,
+      "order": 7,
       "files": {
         "css": "components.css",
         "demo": "molecules/media-object.html"
@@ -1898,7 +1898,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 85,
+      "order": 8,
       "files": {
         "css": "components.css",
         "demo": "molecules/figure.html"
@@ -1919,7 +1919,7 @@
       ],
       "group": "navigation",
       "group_label": "Navigation",
-      "order": 86,
+      "order": 16,
       "files": {
         "css": "components.css",
         "demo": "molecules/bottom-nav.html"
@@ -1940,7 +1940,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 87,
+      "order": 14,
       "files": {
         "css": "components.css",
         "demo": "molecules/chat-bubble.html"
@@ -1960,7 +1960,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 88,
+      "order": 15,
       "files": {
         "css": "components.css",
         "demo": "molecules/comment.html"
@@ -1980,7 +1980,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 89,
+      "order": 31,
       "files": {
         "css": "components.css",
         "demo": "molecules/range-slider.html"
@@ -2000,7 +2000,7 @@
       ],
       "group": "navigation",
       "group_label": "Navigation",
-      "order": 90,
+      "order": 18,
       "files": {
         "css": "components.css",
         "demo": "molecules/table-of-contents.html"
@@ -2021,7 +2021,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 91,
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "molecules/stat.html"
@@ -2042,7 +2042,7 @@
       ],
       "group": "navigation",
       "group_label": "Navigation",
-      "order": 92,
+      "order": 19,
       "files": {
         "css": "components.css",
         "demo": "molecules/language-selector.html"
@@ -2062,9 +2062,9 @@
         "light",
         "dark"
       ],
-      "group": "form-patterns",
-      "group_label": "Form patterns",
-      "order": 93,
+      "group": "action-patterns",
+      "group_label": "Action patterns",
+      "order": 5,
       "files": {
         "css": "components.css",
         "demo": "molecules/theme-toggle.html"
@@ -2085,7 +2085,7 @@
       ],
       "group": "chrome",
       "group_label": "Chrome & shell",
-      "order": 94,
+      "order": 20,
       "files": {
         "css": "components.css",
         "demo": "organisms/site-footer.html"
@@ -2106,7 +2106,7 @@
       ],
       "group": "overlays",
       "group_label": "Overlays",
-      "order": 95,
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "organisms/alert-dialog.html"
@@ -2127,7 +2127,7 @@
       ],
       "group": "form-controls",
       "group_label": "Form controls",
-      "order": 96,
+      "order": 19,
       "files": {
         "css": "components.css",
         "demo": "atoms/inline-error.html"
@@ -2147,7 +2147,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 97,
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "molecules/fieldset.html"
@@ -2168,7 +2168,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 98,
+      "order": 18,
       "files": {
         "css": "components.css",
         "demo": "molecules/time-picker.html"
@@ -2188,7 +2188,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 99,
+      "order": 32,
       "files": {
         "css": "components.css",
         "demo": "molecules/color-picker.html"
@@ -2207,9 +2207,9 @@
       "states": [
         "default"
       ],
-      "group": "content",
-      "group_label": "Content",
-      "order": 100,
+      "group": "media",
+      "group_label": "Media & identity",
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "atoms/image.html"
@@ -2231,7 +2231,7 @@
       ],
       "group": "actions",
       "group_label": "Actions",
-      "order": 101,
+      "order": 6,
       "files": {
         "css": "components.css",
         "demo": "atoms/copy-button.html"
@@ -2251,7 +2251,7 @@
       ],
       "group": "actions",
       "group_label": "Actions",
-      "order": 102,
+      "order": 9,
       "files": {
         "css": "components.css",
         "demo": "atoms/fab.html"
@@ -2271,7 +2271,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 103,
+      "order": 30,
       "files": {
         "css": "components.css",
         "demo": "molecules/stepper.html"
@@ -2294,7 +2294,7 @@
       ],
       "group": "forms",
       "group_label": "Forms",
-      "order": 104,
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "organisms/wizard.html"
@@ -2315,7 +2315,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 105,
+      "order": 19,
       "files": {
         "css": "components.css",
         "demo": "molecules/calendar.html"
@@ -2336,7 +2336,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 106,
+      "order": 16,
       "files": {
         "css": "components.css",
         "demo": "molecules/date-range.html"
@@ -2356,9 +2356,9 @@
         "closed",
         "open"
       ],
-      "group": "disclosure",
-      "group_label": "Disclosure",
-      "order": 107,
+      "group": "navigation",
+      "group_label": "Navigation",
+      "order": 13,
       "files": {
         "css": "components.css",
         "demo": "molecules/context-menu.html"
@@ -2379,7 +2379,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 108,
+      "order": 12,
       "files": {
         "css": "components.css",
         "demo": "molecules/carousel.html"
@@ -2401,7 +2401,7 @@
       ],
       "group": "overlays",
       "group_label": "Overlays",
-      "order": 109,
+      "order": 3,
       "files": {
         "css": "components.css",
         "demo": "organisms/command-palette.html"
@@ -2422,7 +2422,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 110,
+      "order": 21,
       "files": {
         "css": "components.css",
         "demo": "molecules/pin-input.html"
@@ -2443,7 +2443,7 @@
       ],
       "group": "forms",
       "group_label": "Forms",
-      "order": 111,
+      "order": 6,
       "files": {
         "css": "components.css",
         "demo": "organisms/transfer-list.html"
@@ -2464,7 +2464,7 @@
       ],
       "group": "data-molecules",
       "group_label": "Data display",
-      "order": 112,
+      "order": 13,
       "files": {
         "css": "components.css",
         "demo": "molecules/splitter.html"
@@ -2484,7 +2484,7 @@
       ],
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "order": 113,
+      "order": 22,
       "files": {
         "css": "components.css",
         "demo": "molecules/phone-input.html"
@@ -2509,9 +2509,9 @@
         "css": "components.css",
         "demo": "atoms/chip.html"
       },
-      "order": 3,
+      "order": 2,
       "group": "status",
-      "group_label": "Status"
+      "group_label": "Status & labels"
     },
     {
       "id": "spinner",
@@ -2552,7 +2552,7 @@
         "css": "components.css",
         "demo": "organisms/card.html"
       },
-      "order": 47,
+      "order": 1,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -2639,8 +2639,8 @@
         "demo": "atoms/divider.html"
       },
       "order": 7,
-      "group": "content",
-      "group_label": "Content",
+      "group": "type",
+      "group_label": "Type & text",
       "alias_of": "divider"
     },
     {
@@ -2705,7 +2705,7 @@
         "css": "components.css",
         "demo": "molecules/snackbar.html"
       },
-      "order": 62,
+      "order": 5,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -2744,8 +2744,8 @@
         "default"
       ],
       "group": "layout-templates",
-      "group_label": "Layout templates",
-      "order": 114,
+      "group_label": "Site frames",
+      "order": 1,
       "files": {
         "css": "components.css",
         "demo": "templates/site-shell-template.html"
@@ -2765,8 +2765,8 @@
         "default"
       ],
       "group": "layout-templates",
-      "group_label": "Layout templates",
-      "order": 115,
+      "group_label": "Site frames",
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "templates/department-hub-template.html"
@@ -2785,9 +2785,9 @@
       "states": [
         "default"
       ],
-      "group": "layout-templates",
-      "group_label": "Layout templates",
-      "order": 116,
+      "group": "staff-templates",
+      "group_label": "Staff frames",
+      "order": 1,
       "files": {
         "css": "components.css",
         "demo": "templates/staff-settings-template.html"
@@ -2807,8 +2807,8 @@
         "default"
       ],
       "group": "layout-templates",
-      "group_label": "Layout templates",
-      "order": 117,
+      "group_label": "Site frames",
+      "order": 3,
       "files": {
         "css": "components.css",
         "demo": "templates/services-listing-template.html"
@@ -2828,8 +2828,8 @@
         "default"
       ],
       "group": "layout-templates",
-      "group_label": "Layout templates",
-      "order": 118,
+      "group_label": "Site frames",
+      "order": 4,
       "files": {
         "css": "components.css",
         "demo": "templates/service-detail-template.html"
@@ -2850,7 +2850,7 @@
       ],
       "group": "service-flows",
       "group_label": "Service flows",
-      "order": 119,
+      "order": 13,
       "files": {
         "css": "components.css",
         "demo": "templates/staff-signin-template.html"
@@ -2871,7 +2871,7 @@
       ],
       "group": "service-flows",
       "group_label": "Service flows",
-      "order": 120,
+      "order": 6,
       "files": {
         "css": "components.css",
         "demo": "templates/civic-form-template.html"
@@ -2892,7 +2892,7 @@
       ],
       "group": "service-flows",
       "group_label": "Service flows",
-      "order": 121,
+      "order": 9,
       "files": {
         "css": "components.css",
         "demo": "templates/fee-payment-template.html"
@@ -2913,7 +2913,7 @@
       ],
       "group": "civic-content",
       "group_label": "Civic content",
-      "order": 122,
+      "order": 1,
       "files": {
         "css": "components.css",
         "demo": "templates/civic-home-template.html"
@@ -2934,7 +2934,7 @@
       ],
       "group": "civic-content",
       "group_label": "Civic content",
-      "order": 123,
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "templates/notice-template.html"
@@ -2954,7 +2954,7 @@
       ],
       "group": "civic-pages",
       "group_label": "Civic pages",
-      "order": 124,
+      "order": 1,
       "files": {
         "css": "components.css",
         "demo": "pages/civic-home-page.html"
@@ -2974,7 +2974,7 @@
       ],
       "group": "civic-pages",
       "group_label": "Civic pages",
-      "order": 125,
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "pages/services-page.html"
@@ -2994,7 +2994,7 @@
       ],
       "group": "civic-pages",
       "group_label": "Civic pages",
-      "order": 126,
+      "order": 4,
       "files": {
         "css": "components.css",
         "demo": "pages/notice-page.html"
@@ -3015,7 +3015,7 @@
       ],
       "group": "service-pages",
       "group_label": "Service pages",
-      "order": 127,
+      "order": 1,
       "files": {
         "css": "components.css",
         "demo": "pages/department-hub-page.html"
@@ -3034,9 +3034,9 @@
       "states": [
         "default"
       ],
-      "group": "service-pages",
-      "group_label": "Service pages",
-      "order": 128,
+      "group": "staff-pages",
+      "group_label": "Staff pages",
+      "order": 1,
       "files": {
         "css": "components.css",
         "demo": "pages/staff-settings-page.html"
@@ -3057,7 +3057,7 @@
       ],
       "group": "service-pages",
       "group_label": "Service pages",
-      "order": 129,
+      "order": 2,
       "files": {
         "css": "components.css",
         "demo": "pages/service-detail-page.html"
@@ -3078,7 +3078,7 @@
       ],
       "group": "service-pages",
       "group_label": "Service pages",
-      "order": 130,
+      "order": 3,
       "files": {
         "css": "components.css",
         "demo": "pages/service-search-page.html"
@@ -3098,7 +3098,7 @@
       ],
       "group": "utility-pages",
       "group_label": "Utility pages",
-      "order": 131,
+      "order": 1,
       "files": {
         "css": "components.css",
         "demo": "pages/staff-signin-page.html"
@@ -3118,7 +3118,7 @@
       ],
       "group": "utility-pages",
       "group_label": "Utility pages",
-      "order": 132,
+      "order": 4,
       "files": {
         "css": "components.css",
         "demo": "pages/error-404-page.html"
@@ -3139,7 +3139,7 @@
       ],
       "group": "utility-pages",
       "group_label": "Utility pages",
-      "order": 133,
+      "order": 9,
       "files": {
         "css": "components.css",
         "demo": "pages/empty-services-page.html"
@@ -3162,7 +3162,7 @@
         "css": "components.css",
         "demo": "atoms/back-link.html"
       },
-      "order": 134,
+      "order": 3,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -3182,9 +3182,9 @@
         "css": "components.css",
         "demo": "atoms/icon.html"
       },
-      "order": 135,
-      "group": "content",
-      "group_label": "Content"
+      "order": 1,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "typography",
@@ -3205,9 +3205,9 @@
         "css": "components.css",
         "demo": "atoms/typography.html"
       },
-      "order": 136,
-      "group": "content",
-      "group_label": "Content"
+      "order": 3,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "character-count",
@@ -3226,7 +3226,7 @@
         "css": "components.css",
         "demo": "molecules/character-count.html"
       },
-      "order": 137,
+      "order": 28,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -3247,7 +3247,7 @@
         "css": "components.css",
         "demo": "molecules/memorable-date.html"
       },
-      "order": 138,
+      "order": 20,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -3267,7 +3267,7 @@
         "css": "components.css",
         "demo": "molecules/input-mask.html"
       },
-      "order": 139,
+      "order": 23,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -3288,7 +3288,7 @@
         "css": "components.css",
         "demo": "molecules/input-affix.html"
       },
-      "order": 140,
+      "order": 24,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -3309,7 +3309,7 @@
         "css": "components.css",
         "demo": "molecules/details.html"
       },
-      "order": 141,
+      "order": 1,
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -3329,7 +3329,7 @@
         "css": "components.css",
         "demo": "molecules/inset-text.html"
       },
-      "order": 142,
+      "order": 9,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -3349,7 +3349,7 @@
         "css": "components.css",
         "demo": "molecules/warning-text.html"
       },
-      "order": 143,
+      "order": 10,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -3369,7 +3369,7 @@
         "css": "components.css",
         "demo": "molecules/icon-list.html"
       },
-      "order": 144,
+      "order": 5,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -3389,7 +3389,7 @@
         "css": "components.css",
         "demo": "molecules/process-list.html"
       },
-      "order": 145,
+      "order": 6,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -3409,7 +3409,7 @@
         "css": "components.css",
         "demo": "molecules/summary-box.html"
       },
-      "order": 146,
+      "order": 10,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -3429,7 +3429,7 @@
         "css": "components.css",
         "demo": "molecules/collection.html"
       },
-      "order": 147,
+      "order": 10,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -3449,7 +3449,7 @@
         "css": "components.css",
         "demo": "molecules/prose.html"
       },
-      "order": 148,
+      "order": 9,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -3469,7 +3469,7 @@
         "css": "components.css",
         "demo": "molecules/panel.html"
       },
-      "order": 149,
+      "order": 11,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -3489,7 +3489,7 @@
         "css": "components.css",
         "demo": "molecules/phase-banner.html"
       },
-      "order": 150,
+      "order": 7,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -3509,7 +3509,7 @@
         "css": "components.css",
         "demo": "molecules/feedback.html"
       },
-      "order": 151,
+      "order": 12,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -3530,7 +3530,7 @@
         "css": "components.css",
         "demo": "molecules/summary-list.html"
       },
-      "order": 152,
+      "order": 4,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -3550,7 +3550,7 @@
         "css": "components.css",
         "demo": "molecules/data-viz.html"
       },
-      "order": 153,
+      "order": 11,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -3572,7 +3572,7 @@
         "css": "components.css",
         "demo": "molecules/alert.html"
       },
-      "order": 154,
+      "order": 1,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -3593,7 +3593,7 @@
         "css": "components.css",
         "demo": "organisms/error-summary.html"
       },
-      "order": 155,
+      "order": 4,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -3614,7 +3614,7 @@
         "css": "components.css",
         "demo": "organisms/site-alert.html"
       },
-      "order": 156,
+      "order": 2,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -3634,7 +3634,7 @@
         "css": "components.css",
         "demo": "organisms/official-banner.html"
       },
-      "order": 157,
+      "order": 1,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -3654,7 +3654,7 @@
         "css": "components.css",
         "demo": "organisms/identifier.html"
       },
-      "order": 158,
+      "order": 3,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -3674,7 +3674,7 @@
         "css": "components.css",
         "demo": "organisms/exit-page.html"
       },
-      "order": 159,
+      "order": 19,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -3696,7 +3696,7 @@
         "css": "components.css",
         "demo": "organisms/task-list.html"
       },
-      "order": 160,
+      "order": 5,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -3716,7 +3716,7 @@
         "css": "components.css",
         "demo": "organisms/validation.html"
       },
-      "order": 161,
+      "order": 3,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -3737,7 +3737,7 @@
         "css": "components.css",
         "demo": "templates/name-form-template.html"
       },
-      "order": 162,
+      "order": 3,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -3758,7 +3758,7 @@
         "css": "components.css",
         "demo": "templates/address-form-template.html"
       },
-      "order": 163,
+      "order": 4,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -3779,7 +3779,7 @@
         "css": "components.css",
         "demo": "templates/profile-form-template.html"
       },
-      "order": 164,
+      "order": 5,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -3800,7 +3800,7 @@
         "css": "components.css",
         "demo": "templates/question-template.html"
       },
-      "order": 165,
+      "order": 2,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -3821,7 +3821,7 @@
         "css": "components.css",
         "demo": "templates/check-answers-template.html"
       },
-      "order": 166,
+      "order": 7,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -3841,7 +3841,7 @@
         "css": "components.css",
         "demo": "templates/confirmation-template.html"
       },
-      "order": 167,
+      "order": 8,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -3861,7 +3861,7 @@
         "css": "components.css",
         "demo": "templates/start-service-template.html"
       },
-      "order": 168,
+      "order": 1,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -3881,7 +3881,7 @@
         "css": "components.css",
         "demo": "templates/contact-template.html"
       },
-      "order": 169,
+      "order": 4,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -3901,7 +3901,7 @@
         "css": "components.css",
         "demo": "templates/legal-page-template.html"
       },
-      "order": 170,
+      "order": 7,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -3921,7 +3921,7 @@
         "css": "components.css",
         "demo": "pages/start-service-page.html"
       },
-      "order": 171,
+      "order": 4,
       "group": "service-pages",
       "group_label": "Service pages"
     },
@@ -3941,7 +3941,7 @@
         "css": "components.css",
         "demo": "pages/question-page.html"
       },
-      "order": 172,
+      "order": 5,
       "group": "service-pages",
       "group_label": "Service pages"
     },
@@ -3961,7 +3961,7 @@
         "css": "components.css",
         "demo": "pages/check-answers-page.html"
       },
-      "order": 173,
+      "order": 6,
       "group": "service-pages",
       "group_label": "Service pages"
     },
@@ -3981,7 +3981,7 @@
         "css": "components.css",
         "demo": "pages/confirmation-page.html"
       },
-      "order": 174,
+      "order": 7,
       "group": "service-pages",
       "group_label": "Service pages"
     },
@@ -4001,7 +4001,7 @@
         "css": "components.css",
         "demo": "pages/contact-page.html"
       },
-      "order": 175,
+      "order": 6,
       "group": "civic-pages",
       "group_label": "Civic pages"
     },
@@ -4022,7 +4022,7 @@
         "css": "components.css",
         "demo": "pages/privacy-page.html"
       },
-      "order": 176,
+      "order": 12,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -4043,7 +4043,7 @@
         "css": "components.css",
         "demo": "pages/accessibility-page.html"
       },
-      "order": 177,
+      "order": 13,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -4064,7 +4064,7 @@
         "css": "components.css",
         "demo": "pages/cookies-page.html"
       },
-      "order": 178,
+      "order": 14,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -4084,7 +4084,7 @@
         "css": "components.css",
         "demo": "pages/error-500-page.html"
       },
-      "order": 179,
+      "order": 5,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -4104,7 +4104,7 @@
         "css": "components.css",
         "demo": "pages/error-503-page.html"
       },
-      "order": 180,
+      "order": 6,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -4126,8 +4126,8 @@
         "demo": "molecules/combo-button.html"
       },
       "order": 181,
-      "group": "form-patterns",
-      "group_label": "Form patterns"
+      "group": "action-patterns",
+      "group_label": "Action patterns"
     },
     {
       "id": "token-primary",
@@ -4145,7 +4145,7 @@
         "css": "components.css",
         "demo": "atoms/token-primary.html"
       },
-      "order": 182,
+      "order": 1,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4165,7 +4165,7 @@
         "css": "components.css",
         "demo": "atoms/token-secondary.html"
       },
-      "order": 183,
+      "order": 2,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4185,7 +4185,7 @@
         "css": "components.css",
         "demo": "atoms/token-accent-scale.html"
       },
-      "order": 184,
+      "order": 3,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4205,7 +4205,7 @@
         "css": "components.css",
         "demo": "atoms/token-neutral.html"
       },
-      "order": 185,
+      "order": 4,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4225,7 +4225,7 @@
         "css": "components.css",
         "demo": "atoms/token-success.html"
       },
-      "order": 186,
+      "order": 5,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4245,7 +4245,7 @@
         "css": "components.css",
         "demo": "atoms/token-warning.html"
       },
-      "order": 187,
+      "order": 6,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4265,7 +4265,7 @@
         "css": "components.css",
         "demo": "atoms/token-error.html"
       },
-      "order": 188,
+      "order": 7,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4285,7 +4285,7 @@
         "css": "components.css",
         "demo": "atoms/token-info.html"
       },
-      "order": 189,
+      "order": 8,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4305,7 +4305,7 @@
         "css": "components.css",
         "demo": "atoms/token-surface.html"
       },
-      "order": 190,
+      "order": 9,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4325,7 +4325,7 @@
         "css": "components.css",
         "demo": "atoms/token-text.html"
       },
-      "order": 191,
+      "order": 10,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4345,7 +4345,7 @@
         "css": "components.css",
         "demo": "atoms/token-border.html"
       },
-      "order": 192,
+      "order": 11,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4365,7 +4365,7 @@
         "css": "components.css",
         "demo": "atoms/token-font-family.html"
       },
-      "order": 193,
+      "order": 12,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4385,7 +4385,7 @@
         "css": "components.css",
         "demo": "atoms/token-font-size.html"
       },
-      "order": 194,
+      "order": 13,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4405,7 +4405,7 @@
         "css": "components.css",
         "demo": "atoms/token-font-weight.html"
       },
-      "order": 195,
+      "order": 14,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4425,7 +4425,7 @@
         "css": "components.css",
         "demo": "atoms/token-line-height.html"
       },
-      "order": 196,
+      "order": 15,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4445,7 +4445,7 @@
         "css": "components.css",
         "demo": "atoms/token-tracking.html"
       },
-      "order": 197,
+      "order": 16,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4465,7 +4465,7 @@
         "css": "components.css",
         "demo": "atoms/token-space.html"
       },
-      "order": 198,
+      "order": 17,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4485,7 +4485,7 @@
         "css": "components.css",
         "demo": "atoms/token-icon-size.html"
       },
-      "order": 199,
+      "order": 18,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4505,7 +4505,7 @@
         "css": "components.css",
         "demo": "atoms/token-container.html"
       },
-      "order": 200,
+      "order": 19,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4525,7 +4525,7 @@
         "css": "components.css",
         "demo": "atoms/token-breakpoint.html"
       },
-      "order": 201,
+      "order": 20,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4545,7 +4545,7 @@
         "css": "components.css",
         "demo": "atoms/token-grid.html"
       },
-      "order": 202,
+      "order": 21,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4565,7 +4565,7 @@
         "css": "components.css",
         "demo": "atoms/token-shadow.html"
       },
-      "order": 203,
+      "order": 22,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4585,7 +4585,7 @@
         "css": "components.css",
         "demo": "atoms/token-blur.html"
       },
-      "order": 204,
+      "order": 23,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4605,7 +4605,7 @@
         "css": "components.css",
         "demo": "atoms/token-z.html"
       },
-      "order": 205,
+      "order": 24,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4625,7 +4625,7 @@
         "css": "components.css",
         "demo": "atoms/token-border-width.html"
       },
-      "order": 206,
+      "order": 25,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4645,7 +4645,7 @@
         "css": "components.css",
         "demo": "atoms/token-border-style.html"
       },
-      "order": 207,
+      "order": 26,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4665,7 +4665,7 @@
         "css": "components.css",
         "demo": "atoms/token-radius.html"
       },
-      "order": 208,
+      "order": 27,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4685,7 +4685,7 @@
         "css": "components.css",
         "demo": "atoms/token-duration.html"
       },
-      "order": 209,
+      "order": 28,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4705,7 +4705,7 @@
         "css": "components.css",
         "demo": "atoms/token-easing.html"
       },
-      "order": 210,
+      "order": 29,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4725,7 +4725,7 @@
         "css": "components.css",
         "demo": "atoms/token-opacity.html"
       },
-      "order": 211,
+      "order": 30,
       "group": "tokens",
       "group_label": "Tokens"
     },
@@ -4745,9 +4745,9 @@
         "css": "components.css",
         "demo": "atoms/display-heading.html"
       },
-      "order": 212,
-      "group": "content",
-      "group_label": "Content"
+      "order": 2,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "blockquote",
@@ -4765,9 +4765,9 @@
         "css": "components.css",
         "demo": "atoms/blockquote.html"
       },
-      "order": 213,
-      "group": "content",
-      "group_label": "Content"
+      "order": 7,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "pull-quote",
@@ -4785,9 +4785,9 @@
         "css": "components.css",
         "demo": "atoms/pull-quote.html"
       },
-      "order": 214,
-      "group": "content",
-      "group_label": "Content"
+      "order": 8,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "overline",
@@ -4805,9 +4805,9 @@
         "css": "components.css",
         "demo": "atoms/overline.html"
       },
-      "order": 215,
-      "group": "content",
-      "group_label": "Content"
+      "order": 5,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "caption",
@@ -4825,9 +4825,9 @@
         "css": "components.css",
         "demo": "atoms/caption.html"
       },
-      "order": 216,
-      "group": "content",
-      "group_label": "Content"
+      "order": 6,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "lead-text",
@@ -4845,9 +4845,9 @@
         "css": "components.css",
         "demo": "atoms/lead-text.html"
       },
-      "order": 217,
-      "group": "content",
-      "group_label": "Content"
+      "order": 4,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "success-message",
@@ -4865,7 +4865,7 @@
         "css": "components.css",
         "demo": "atoms/success-message.html"
       },
-      "order": 218,
+      "order": 20,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -4885,9 +4885,9 @@
         "css": "components.css",
         "demo": "atoms/truncated-text.html"
       },
-      "order": 219,
-      "group": "content",
-      "group_label": "Content"
+      "order": 10,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "marked-text",
@@ -4905,9 +4905,9 @@
         "css": "components.css",
         "demo": "atoms/marked-text.html"
       },
-      "order": 220,
-      "group": "content",
-      "group_label": "Content"
+      "order": 9,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "strikethrough",
@@ -4925,9 +4925,9 @@
         "css": "components.css",
         "demo": "atoms/strikethrough.html"
       },
-      "order": 221,
-      "group": "content",
-      "group_label": "Content"
+      "order": 11,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "sup-sub",
@@ -4945,9 +4945,9 @@
         "css": "components.css",
         "demo": "atoms/sup-sub.html"
       },
-      "order": 222,
-      "group": "content",
-      "group_label": "Content"
+      "order": 12,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "timestamp",
@@ -4965,9 +4965,9 @@
         "css": "components.css",
         "demo": "atoms/timestamp.html"
       },
-      "order": 223,
-      "group": "content",
-      "group_label": "Content"
+      "order": 13,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "tabular-number",
@@ -4985,9 +4985,9 @@
         "css": "components.css",
         "demo": "atoms/tabular-number.html"
       },
-      "order": 224,
-      "group": "content",
-      "group_label": "Content"
+      "order": 14,
+      "group": "type",
+      "group_label": "Type & text"
     },
     {
       "id": "email-input",
@@ -5005,7 +5005,7 @@
         "css": "components.css",
         "demo": "atoms/email-input.html"
       },
-      "order": 225,
+      "order": 4,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -5025,7 +5025,7 @@
         "css": "components.css",
         "demo": "atoms/url-input.html"
       },
-      "order": 226,
+      "order": 5,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -5045,7 +5045,7 @@
         "css": "components.css",
         "demo": "atoms/search-input.html"
       },
-      "order": 227,
+      "order": 7,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -5065,7 +5065,7 @@
         "css": "components.css",
         "demo": "atoms/textarea-auto.html"
       },
-      "order": 228,
+      "order": 10,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -5085,7 +5085,7 @@
         "css": "components.css",
         "demo": "atoms/hidden-input.html"
       },
-      "order": 229,
+      "order": 21,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -5105,7 +5105,7 @@
         "css": "components.css",
         "demo": "atoms/placeholder-text.html"
       },
-      "order": 230,
+      "order": 22,
       "group": "form-controls",
       "group_label": "Form controls"
     },
@@ -5125,7 +5125,7 @@
         "css": "components.css",
         "demo": "atoms/close-button.html"
       },
-      "order": 231,
+      "order": 5,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5145,7 +5145,7 @@
         "css": "components.css",
         "demo": "atoms/menu-trigger.html"
       },
-      "order": 232,
+      "order": 8,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5165,7 +5165,7 @@
         "css": "components.css",
         "demo": "atoms/drag-handle.html"
       },
-      "order": 233,
+      "order": 15,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5185,7 +5185,7 @@
         "css": "components.css",
         "demo": "atoms/bookmark-toggle.html"
       },
-      "order": 234,
+      "order": 11,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5205,7 +5205,7 @@
         "css": "components.css",
         "demo": "atoms/like-toggle.html"
       },
-      "order": 235,
+      "order": 12,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5225,7 +5225,7 @@
         "css": "components.css",
         "demo": "atoms/vote-control.html"
       },
-      "order": 236,
+      "order": 13,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5245,7 +5245,7 @@
         "css": "components.css",
         "demo": "atoms/sort-indicator.html"
       },
-      "order": 237,
+      "order": 14,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5265,7 +5265,7 @@
         "css": "components.css",
         "demo": "atoms/scroll-top.html"
       },
-      "order": 238,
+      "order": 16,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -5285,9 +5285,9 @@
         "css": "components.css",
         "demo": "atoms/social-icons.html"
       },
-      "order": 239,
-      "group": "content",
-      "group_label": "Content"
+      "order": 8,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "payment-icons",
@@ -5305,9 +5305,9 @@
         "css": "components.css",
         "demo": "atoms/payment-icons.html"
       },
-      "order": 240,
-      "group": "content",
-      "group_label": "Content"
+      "order": 9,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "flag-icons",
@@ -5325,9 +5325,9 @@
         "css": "components.css",
         "demo": "atoms/flag-icons.html"
       },
-      "order": 241,
-      "group": "content",
-      "group_label": "Content"
+      "order": 10,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "wordmark",
@@ -5345,9 +5345,9 @@
         "css": "components.css",
         "demo": "atoms/wordmark.html"
       },
-      "order": 242,
-      "group": "content",
-      "group_label": "Content"
+      "order": 11,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "logomark",
@@ -5365,9 +5365,9 @@
         "css": "components.css",
         "demo": "atoms/logomark.html"
       },
-      "order": 243,
-      "group": "content",
-      "group_label": "Content"
+      "order": 12,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "video-player",
@@ -5385,9 +5385,9 @@
         "css": "components.css",
         "demo": "atoms/video-player.html"
       },
-      "order": 244,
-      "group": "content",
-      "group_label": "Content"
+      "order": 4,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "audio-wave",
@@ -5405,9 +5405,9 @@
         "css": "components.css",
         "demo": "atoms/audio-wave.html"
       },
-      "order": 245,
-      "group": "content",
-      "group_label": "Content"
+      "order": 5,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "map-pin",
@@ -5425,9 +5425,9 @@
         "css": "components.css",
         "demo": "atoms/map-pin.html"
       },
-      "order": 246,
-      "group": "content",
-      "group_label": "Content"
+      "order": 6,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "dots-loader",
@@ -5445,7 +5445,7 @@
         "css": "components.css",
         "demo": "atoms/dots-loader.html"
       },
-      "order": 247,
+      "order": 3,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -5465,7 +5465,7 @@
         "css": "components.css",
         "demo": "atoms/progress-ring.html"
       },
-      "order": 248,
+      "order": 6,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -5485,7 +5485,7 @@
         "css": "components.css",
         "demo": "atoms/unread-dot.html"
       },
-      "order": 249,
+      "order": 6,
       "group": "status",
       "group_label": "Status & labels"
     },
@@ -5505,9 +5505,9 @@
         "css": "components.css",
         "demo": "atoms/qr-code.html"
       },
-      "order": 250,
-      "group": "content",
-      "group_label": "Content"
+      "order": 7,
+      "group": "media",
+      "group_label": "Media & identity"
     },
     {
       "id": "scrim",
@@ -5525,7 +5525,7 @@
         "css": "components.css",
         "demo": "atoms/scrim.html"
       },
-      "order": 251,
+      "order": 10,
       "group": "feedback-atoms",
       "group_label": "Feedback"
     },
@@ -5545,7 +5545,7 @@
         "css": "components.css",
         "demo": "molecules/password-strength.html"
       },
-      "order": 252,
+      "order": 29,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5565,7 +5565,7 @@
         "css": "components.css",
         "demo": "molecules/input-icon-left.html"
       },
-      "order": 253,
+      "order": 25,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5585,7 +5585,7 @@
         "css": "components.css",
         "demo": "molecules/input-icon-right.html"
       },
-      "order": 254,
+      "order": 26,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5605,7 +5605,7 @@
         "css": "components.css",
         "demo": "molecules/attached-action.html"
       },
-      "order": 255,
+      "order": 27,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5625,7 +5625,7 @@
         "css": "components.css",
         "demo": "molecules/checkbox-description.html"
       },
-      "order": 256,
+      "order": 4,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5645,7 +5645,7 @@
         "css": "components.css",
         "demo": "molecules/radio-card.html"
       },
-      "order": 257,
+      "order": 6,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5665,7 +5665,7 @@
         "css": "components.css",
         "demo": "molecules/toggle-row.html"
       },
-      "order": 258,
+      "order": 7,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5685,7 +5685,7 @@
         "css": "components.css",
         "demo": "molecules/inline-edit.html"
       },
-      "order": 259,
+      "order": 33,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -5705,7 +5705,7 @@
         "css": "components.css",
         "demo": "molecules/collapsed-breadcrumb.html"
       },
-      "order": 260,
+      "order": 2,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -5725,7 +5725,7 @@
         "css": "components.css",
         "demo": "molecules/compact-pagination.html"
       },
-      "order": 261,
+      "order": 8,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -5745,7 +5745,7 @@
         "css": "components.css",
         "demo": "molecules/load-more.html"
       },
-      "order": 262,
+      "order": 9,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -5765,7 +5765,7 @@
         "css": "components.css",
         "demo": "molecules/pill-tabs.html"
       },
-      "order": 263,
+      "order": 4,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -5785,7 +5785,7 @@
         "css": "components.css",
         "demo": "molecules/vertical-nav-item.html"
       },
-      "order": 264,
+      "order": 17,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -5805,7 +5805,7 @@
         "css": "components.css",
         "demo": "molecules/menu-item-rich.html"
       },
-      "order": 265,
+      "order": 12,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -5825,7 +5825,7 @@
         "css": "components.css",
         "demo": "molecules/user-menu-header.html"
       },
-      "order": 266,
+      "order": 20,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -5845,7 +5845,7 @@
         "css": "components.css",
         "demo": "molecules/sparkline.html"
       },
-      "order": 267,
+      "order": 3,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -5865,7 +5865,7 @@
         "css": "components.css",
         "demo": "molecules/rating-summary.html"
       },
-      "order": 268,
+      "order": 16,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -5885,7 +5885,7 @@
         "css": "components.css",
         "demo": "molecules/rating-breakdown.html"
       },
-      "order": 269,
+      "order": 17,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -5905,7 +5905,7 @@
         "css": "components.css",
         "demo": "molecules/error-state.html"
       },
-      "order": 270,
+      "order": 14,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -5925,7 +5925,7 @@
         "css": "components.css",
         "demo": "molecules/countdown.html"
       },
-      "order": 271,
+      "order": 15,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -5945,7 +5945,7 @@
         "css": "components.css",
         "demo": "molecules/audio-player.html"
       },
-      "order": 272,
+      "order": 18,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -5965,7 +5965,7 @@
         "css": "components.css",
         "demo": "molecules/video-thumb.html"
       },
-      "order": 273,
+      "order": 19,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -5985,7 +5985,7 @@
         "css": "components.css",
         "demo": "molecules/price-display.html"
       },
-      "order": 274,
+      "order": 20,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -6005,7 +6005,7 @@
         "css": "components.css",
         "demo": "molecules/installment-note.html"
       },
-      "order": 275,
+      "order": 21,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -6025,7 +6025,7 @@
         "css": "components.css",
         "demo": "molecules/size-selector.html"
       },
-      "order": 276,
+      "order": 34,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -6045,7 +6045,7 @@
         "css": "components.css",
         "demo": "molecules/stock-status.html"
       },
-      "order": 277,
+      "order": 22,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -6065,7 +6065,7 @@
         "css": "components.css",
         "demo": "molecules/reaction-bar.html"
       },
-      "order": 278,
+      "order": 23,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -6085,7 +6085,7 @@
         "css": "components.css",
         "demo": "molecules/share-group.html"
       },
-      "order": 279,
+      "order": 21,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -6105,7 +6105,7 @@
         "css": "components.css",
         "demo": "molecules/verified-badge.html"
       },
-      "order": 280,
+      "order": 24,
       "group": "data-molecules",
       "group_label": "Data display"
     },
@@ -6125,7 +6125,7 @@
         "css": "components.css",
         "demo": "molecules/promo-code.html"
       },
-      "order": 281,
+      "order": 35,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -6145,7 +6145,7 @@
         "css": "components.css",
         "demo": "organisms/app-header.html"
       },
-      "order": 282,
+      "order": 7,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6165,7 +6165,7 @@
         "css": "components.css",
         "demo": "organisms/commerce-header.html"
       },
-      "order": 283,
+      "order": 8,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6185,7 +6185,7 @@
         "css": "components.css",
         "demo": "organisms/mega-menu.html"
       },
-      "order": 284,
+      "order": 5,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6205,7 +6205,7 @@
         "css": "components.css",
         "demo": "organisms/collapsible-sidebar.html"
       },
-      "order": 285,
+      "order": 13,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6225,7 +6225,7 @@
         "css": "components.css",
         "demo": "organisms/dual-rail.html"
       },
-      "order": 286,
+      "order": 14,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6245,7 +6245,7 @@
         "css": "components.css",
         "demo": "organisms/mobile-menu.html"
       },
-      "order": 287,
+      "order": 6,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6265,7 +6265,7 @@
         "css": "components.css",
         "demo": "organisms/notification-center.html"
       },
-      "order": 288,
+      "order": 16,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6285,7 +6285,7 @@
         "css": "components.css",
         "demo": "organisms/footer-minimal.html"
       },
-      "order": 289,
+      "order": 21,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -6305,7 +6305,7 @@
         "css": "components.css",
         "demo": "organisms/tree-table.html"
       },
-      "order": 290,
+      "order": 7,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -6325,7 +6325,7 @@
         "css": "components.css",
         "demo": "organisms/card-table.html"
       },
-      "order": 291,
+      "order": 8,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -6345,7 +6345,7 @@
         "css": "components.css",
         "demo": "organisms/facet-sidebar.html"
       },
-      "order": 292,
+      "order": 2,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6365,7 +6365,7 @@
         "css": "components.css",
         "demo": "organisms/kanban-column.html"
       },
-      "order": 293,
+      "order": 5,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6385,7 +6385,7 @@
         "css": "components.css",
         "demo": "organisms/scheduler.html"
       },
-      "order": 294,
+      "order": 6,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6405,7 +6405,7 @@
         "css": "components.css",
         "demo": "organisms/activity-feed.html"
       },
-      "order": 295,
+      "order": 4,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6425,7 +6425,7 @@
         "css": "components.css",
         "demo": "organisms/line-chart.html"
       },
-      "order": 296,
+      "order": 7,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6445,7 +6445,7 @@
         "css": "components.css",
         "demo": "organisms/donut-chart.html"
       },
-      "order": 297,
+      "order": 8,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6465,7 +6465,7 @@
         "css": "components.css",
         "demo": "organisms/heatmap.html"
       },
-      "order": 298,
+      "order": 9,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6485,7 +6485,7 @@
         "css": "components.css",
         "demo": "organisms/rich-text.html"
       },
-      "order": 299,
+      "order": 7,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -6505,7 +6505,7 @@
         "css": "components.css",
         "demo": "organisms/code-viewer.html"
       },
-      "order": 300,
+      "order": 12,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6525,7 +6525,7 @@
         "css": "components.css",
         "demo": "organisms/product-card.html"
       },
-      "order": 301,
+      "order": 5,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6545,7 +6545,7 @@
         "css": "components.css",
         "demo": "organisms/cart-item.html"
       },
-      "order": 302,
+      "order": 11,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6565,7 +6565,7 @@
         "css": "components.css",
         "demo": "organisms/editorial-card.html"
       },
-      "order": 303,
+      "order": 3,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6585,7 +6585,7 @@
         "css": "components.css",
         "demo": "organisms/pricing-card.html"
       },
-      "order": 304,
+      "order": 6,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6605,7 +6605,7 @@
         "css": "components.css",
         "demo": "organisms/pricing-matrix.html"
       },
-      "order": 305,
+      "order": 10,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -6625,7 +6625,7 @@
         "css": "components.css",
         "demo": "organisms/profile-card.html"
       },
-      "order": 306,
+      "order": 4,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6645,7 +6645,7 @@
         "css": "components.css",
         "demo": "organisms/video-card.html"
       },
-      "order": 307,
+      "order": 9,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6665,7 +6665,7 @@
         "css": "components.css",
         "demo": "organisms/testimonial-card.html"
       },
-      "order": 308,
+      "order": 10,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6685,7 +6685,7 @@
         "css": "components.css",
         "demo": "organisms/feature-card.html"
       },
-      "order": 309,
+      "order": 2,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6705,7 +6705,7 @@
         "css": "components.css",
         "demo": "organisms/file-card.html"
       },
-      "order": 310,
+      "order": 8,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6725,7 +6725,7 @@
         "css": "components.css",
         "demo": "organisms/job-card.html"
       },
-      "order": 311,
+      "order": 7,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -6745,7 +6745,7 @@
         "css": "components.css",
         "demo": "organisms/signup-form.html"
       },
-      "order": 312,
+      "order": 8,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -6765,7 +6765,7 @@
         "css": "components.css",
         "demo": "organisms/cart-drawer.html"
       },
-      "order": 313,
+      "order": 4,
       "group": "overlays",
       "group_label": "Overlays"
     },
@@ -6785,7 +6785,7 @@
         "css": "components.css",
         "demo": "organisms/lightbox.html"
       },
-      "order": 314,
+      "order": 5,
       "group": "overlays",
       "group_label": "Overlays"
     },
@@ -6805,9 +6805,9 @@
         "css": "components.css",
         "demo": "organisms/buy-box.html"
       },
-      "order": 315,
-      "group": "forms",
-      "group_label": "Forms"
+      "order": 9,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "comment-thread",
@@ -6825,9 +6825,9 @@
         "css": "components.css",
         "demo": "organisms/comment-thread.html"
       },
-      "order": 316,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "order": 10,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "hero-centered",
@@ -6845,9 +6845,9 @@
         "css": "components.css",
         "demo": "organisms/hero-centered.html"
       },
-      "order": 317,
-      "group": "chrome",
-      "group_label": "Chrome & shell"
+      "order": 2,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "hero-split",
@@ -6865,9 +6865,9 @@
         "css": "components.css",
         "demo": "organisms/hero-split.html"
       },
-      "order": 318,
-      "group": "chrome",
-      "group_label": "Chrome & shell"
+      "order": 3,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "logo-cloud",
@@ -6885,9 +6885,9 @@
         "css": "components.css",
         "demo": "organisms/logo-cloud.html"
       },
-      "order": 319,
-      "group": "chrome",
-      "group_label": "Chrome & shell"
+      "order": 6,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "faq-section",
@@ -6905,9 +6905,9 @@
         "css": "components.css",
         "demo": "organisms/faq-section.html"
       },
-      "order": 320,
-      "group": "data-organisms",
-      "group_label": "Data"
+      "order": 7,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "newsletter-section",
@@ -6925,9 +6925,9 @@
         "css": "components.css",
         "demo": "organisms/newsletter-section.html"
       },
-      "order": 321,
-      "group": "forms",
-      "group_label": "Forms"
+      "order": 8,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "dashboard-template",
@@ -6945,9 +6945,9 @@
         "css": "components.css",
         "demo": "templates/dashboard-template.html"
       },
-      "order": 322,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 2,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "inbox-template",
@@ -6965,9 +6965,9 @@
         "css": "components.css",
         "demo": "templates/inbox-template.html"
       },
-      "order": 323,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 3,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "kanban-template",
@@ -6985,9 +6985,9 @@
         "css": "components.css",
         "demo": "templates/kanban-template.html"
       },
-      "order": 324,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 4,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "crud-template",
@@ -7005,9 +7005,9 @@
         "css": "components.css",
         "demo": "templates/crud-template.html"
       },
-      "order": 325,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 5,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "record-template",
@@ -7025,9 +7025,9 @@
         "css": "components.css",
         "demo": "templates/record-template.html"
       },
-      "order": 326,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 6,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "onboarding-template",
@@ -7045,7 +7045,7 @@
         "css": "components.css",
         "demo": "templates/onboarding-template.html"
       },
-      "order": 327,
+      "order": 15,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -7065,9 +7065,9 @@
         "css": "components.css",
         "demo": "templates/calendar-template.html"
       },
-      "order": 328,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 8,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "files-template",
@@ -7085,9 +7085,9 @@
         "css": "components.css",
         "demo": "templates/files-template.html"
       },
-      "order": 329,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 9,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "chat-template",
@@ -7105,9 +7105,9 @@
         "css": "components.css",
         "demo": "templates/chat-template.html"
       },
-      "order": 330,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 10,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "storefront-template",
@@ -7125,7 +7125,7 @@
         "css": "components.css",
         "demo": "templates/storefront-template.html"
       },
-      "order": 331,
+      "order": 11,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -7145,7 +7145,7 @@
         "css": "components.css",
         "demo": "templates/cart-template.html"
       },
-      "order": 332,
+      "order": 10,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -7165,7 +7165,7 @@
         "css": "components.css",
         "demo": "templates/checkout-template.html"
       },
-      "order": 333,
+      "order": 11,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -7185,7 +7185,7 @@
         "css": "components.css",
         "demo": "templates/orders-template.html"
       },
-      "order": 334,
+      "order": 12,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -7205,7 +7205,7 @@
         "css": "components.css",
         "demo": "templates/landing-template.html"
       },
-      "order": 335,
+      "order": 8,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -7225,7 +7225,7 @@
         "css": "components.css",
         "demo": "templates/pricing-template.html"
       },
-      "order": 336,
+      "order": 10,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -7245,7 +7245,7 @@
         "css": "components.css",
         "demo": "templates/blog-index-template.html"
       },
-      "order": 337,
+      "order": 3,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -7265,7 +7265,7 @@
         "css": "components.css",
         "demo": "templates/docs-template.html"
       },
-      "order": 338,
+      "order": 5,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -7285,7 +7285,7 @@
         "css": "components.css",
         "demo": "templates/map-template.html"
       },
-      "order": 339,
+      "order": 6,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -7305,7 +7305,7 @@
         "css": "components.css",
         "demo": "templates/changelog-template.html"
       },
-      "order": 340,
+      "order": 9,
       "group": "civic-content",
       "group_label": "Civic content"
     },
@@ -7325,7 +7325,7 @@
         "css": "components.css",
         "demo": "templates/split-auth-template.html"
       },
-      "order": 341,
+      "order": 14,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -7345,7 +7345,7 @@
         "css": "components.css",
         "demo": "templates/flow-template.html"
       },
-      "order": 342,
+      "order": 16,
       "group": "service-flows",
       "group_label": "Service flows"
     },
@@ -7365,7 +7365,7 @@
         "css": "components.css",
         "demo": "pages/pricing-page.html"
       },
-      "order": 343,
+      "order": 8,
       "group": "civic-pages",
       "group_label": "Civic pages"
     },
@@ -7385,7 +7385,7 @@
         "css": "components.css",
         "demo": "pages/signup-page.html"
       },
-      "order": 344,
+      "order": 2,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -7405,7 +7405,7 @@
         "css": "components.css",
         "demo": "pages/reset-page.html"
       },
-      "order": 345,
+      "order": 3,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -7425,9 +7425,9 @@
         "css": "components.css",
         "demo": "pages/dashboard-page.html"
       },
-      "order": 346,
-      "group": "service-pages",
-      "group_label": "Service pages"
+      "order": 2,
+      "group": "staff-pages",
+      "group_label": "Staff pages"
     },
     {
       "id": "team-page",
@@ -7445,9 +7445,9 @@
         "css": "components.css",
         "demo": "pages/team-page.html"
       },
-      "order": 347,
-      "group": "service-pages",
-      "group_label": "Service pages"
+      "order": 4,
+      "group": "staff-pages",
+      "group_label": "Staff pages"
     },
     {
       "id": "kanban-page",
@@ -7465,9 +7465,9 @@
         "css": "components.css",
         "demo": "pages/kanban-page.html"
       },
-      "order": 348,
-      "group": "service-pages",
-      "group_label": "Service pages"
+      "order": 5,
+      "group": "staff-pages",
+      "group_label": "Staff pages"
     },
     {
       "id": "inbox-page",
@@ -7485,9 +7485,9 @@
         "css": "components.css",
         "demo": "pages/inbox-page.html"
       },
-      "order": 349,
-      "group": "service-pages",
-      "group_label": "Service pages"
+      "order": 6,
+      "group": "staff-pages",
+      "group_label": "Staff pages"
     },
     {
       "id": "billing-page",
@@ -7505,9 +7505,9 @@
         "css": "components.css",
         "demo": "pages/billing-page.html"
       },
-      "order": 350,
-      "group": "service-pages",
-      "group_label": "Service pages"
+      "order": 7,
+      "group": "staff-pages",
+      "group_label": "Staff pages"
     },
     {
       "id": "storefront-page",
@@ -7525,7 +7525,7 @@
         "css": "components.css",
         "demo": "pages/storefront-page.html"
       },
-      "order": 351,
+      "order": 9,
       "group": "civic-pages",
       "group_label": "Civic pages"
     },
@@ -7545,7 +7545,7 @@
         "css": "components.css",
         "demo": "pages/blog-page.html"
       },
-      "order": 352,
+      "order": 5,
       "group": "civic-pages",
       "group_label": "Civic pages"
     },
@@ -7565,7 +7565,7 @@
         "css": "components.css",
         "demo": "pages/help-page.html"
       },
-      "order": 353,
+      "order": 7,
       "group": "civic-pages",
       "group_label": "Civic pages"
     },
@@ -7585,7 +7585,7 @@
         "css": "components.css",
         "demo": "pages/skeleton-page.html"
       },
-      "order": 354,
+      "order": 10,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -7605,7 +7605,7 @@
         "css": "components.css",
         "demo": "pages/denied-page.html"
       },
-      "order": 355,
+      "order": 7,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -7625,7 +7625,7 @@
         "css": "components.css",
         "demo": "pages/paywall-page.html"
       },
-      "order": 356,
+      "order": 11,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -7645,7 +7645,7 @@
         "css": "components.css",
         "demo": "pages/offline-page.html"
       },
-      "order": 357,
+      "order": 8,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -7665,7 +7665,7 @@
         "css": "components.css",
         "demo": "pages/stress-page.html"
       },
-      "order": 358,
+      "order": 15,
       "group": "utility-pages",
       "group_label": "Utility pages"
     },
@@ -7685,9 +7685,9 @@
         "css": "components.css",
         "demo": "pages/empty-dashboard-page.html"
       },
-      "order": 359,
-      "group": "service-pages",
-      "group_label": "Service pages"
+      "order": 3,
+      "group": "staff-pages",
+      "group_label": "Staff pages"
     },
     {
       "id": "description-list",
@@ -7706,7 +7706,7 @@
         "css": "components.css",
         "demo": "molecules/description-list.html"
       },
-      "order": 360,
+      "order": 3,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7727,7 +7727,7 @@
         "css": "components.css",
         "demo": "molecules/link-list.html"
       },
-      "order": 361,
+      "order": 8,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7748,7 +7748,7 @@
         "css": "components.css",
         "demo": "molecules/action-list.html"
       },
-      "order": 362,
+      "order": 9,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7770,7 +7770,7 @@
         "css": "components.css",
         "demo": "molecules/checklist.html"
       },
-      "order": 363,
+      "order": 7,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7791,7 +7791,7 @@
         "css": "components.css",
         "demo": "molecules/ranked-list.html"
       },
-      "order": 364,
+      "order": 11,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7812,7 +7812,7 @@
         "css": "components.css",
         "demo": "molecules/nested-list.html"
       },
-      "order": 365,
+      "order": 12,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7833,7 +7833,7 @@
         "css": "components.css",
         "demo": "molecules/media-list.html"
       },
-      "order": 366,
+      "order": 13,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7854,7 +7854,7 @@
         "css": "components.css",
         "demo": "molecules/directory-list.html"
       },
-      "order": 367,
+      "order": 14,
       "group": "lists",
       "group_label": "Lists"
     },
@@ -7875,7 +7875,7 @@
         "css": "components.css",
         "demo": "organisms/basic-table.html"
       },
-      "order": 368,
+      "order": 1,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -7896,7 +7896,7 @@
         "css": "components.css",
         "demo": "organisms/striped-table.html"
       },
-      "order": 369,
+      "order": 2,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -7917,7 +7917,7 @@
         "css": "components.css",
         "demo": "organisms/comparison-table.html"
       },
-      "order": 370,
+      "order": 3,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -7938,7 +7938,7 @@
         "css": "components.css",
         "demo": "organisms/responsive-table.html"
       },
-      "order": 371,
+      "order": 4,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -7959,7 +7959,7 @@
         "css": "components.css",
         "demo": "organisms/empty-table.html"
       },
-      "order": 372,
+      "order": 5,
       "group": "tables",
       "group_label": "Tables"
     },
@@ -7980,7 +7980,7 @@
         "css": "components.css",
         "demo": "organisms/card-list.html"
       },
-      "order": 373,
+      "order": 11,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -8001,7 +8001,7 @@
         "css": "components.css",
         "demo": "organisms/card-grid.html"
       },
-      "order": 374,
+      "order": 12,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -8022,7 +8022,7 @@
         "css": "components.css",
         "demo": "organisms/gallery.html"
       },
-      "order": 375,
+      "order": 13,
       "group": "cards",
       "group_label": "Cards"
     },
@@ -8043,9 +8043,9 @@
         "css": "components.css",
         "demo": "templates/records-table-template.html"
       },
-      "order": 376,
-      "group": "layout-templates",
-      "group_label": "Layout templates"
+      "order": 7,
+      "group": "staff-templates",
+      "group_label": "Staff frames"
     },
     {
       "id": "card-list-template",
@@ -8064,9 +8064,9 @@
         "css": "components.css",
         "demo": "templates/card-list-template.html"
       },
-      "order": 377,
-      "group": "civic-content",
-      "group_label": "Civic content"
+      "order": 5,
+      "group": "layout-templates",
+      "group_label": "Site frames"
     },
     {
       "id": "records-table-page",
@@ -8085,9 +8085,9 @@
         "css": "components.css",
         "demo": "pages/records-table-page.html"
       },
-      "order": 378,
-      "group": "service-pages",
-      "group_label": "Service pages"
+      "order": 8,
+      "group": "staff-pages",
+      "group_label": "Staff pages"
     },
     {
       "id": "card-list-page",
@@ -8106,7 +8106,7 @@
         "css": "components.css",
         "demo": "pages/card-list-page.html"
       },
-      "order": 379,
+      "order": 3,
       "group": "civic-pages",
       "group_label": "Civic pages"
     },
@@ -8127,9 +8127,9 @@
         "css": "components.css",
         "demo": "atoms/pill.html"
       },
-      "order": 380,
+      "order": 3,
       "group": "status",
-      "group_label": "Status"
+      "group_label": "Status & labels"
     },
     {
       "id": "extended-fab",
@@ -8148,7 +8148,7 @@
         "css": "components.css",
         "demo": "atoms/extended-fab.html"
       },
-      "order": 381,
+      "order": 10,
       "group": "actions",
       "group_label": "Actions"
     },
@@ -8169,9 +8169,9 @@
         "css": "components.css",
         "demo": "molecules/segmented-button.html"
       },
-      "order": 382,
-      "group": "form-patterns",
-      "group_label": "Form patterns"
+      "order": 3,
+      "group": "action-patterns",
+      "group_label": "Action patterns"
     },
     {
       "id": "fab-menu",
@@ -8190,9 +8190,9 @@
         "css": "components.css",
         "demo": "molecules/fab-menu.html"
       },
-      "order": 383,
-      "group": "form-patterns",
-      "group_label": "Form patterns"
+      "order": 4,
+      "group": "action-patterns",
+      "group_label": "Action patterns"
     },
     {
       "id": "path",
@@ -8213,7 +8213,7 @@
         "css": "components.css",
         "demo": "molecules/path.html"
       },
-      "order": 384,
+      "order": 22,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -8234,7 +8234,7 @@
         "css": "components.css",
         "demo": "molecules/datetime-picker.html"
       },
-      "order": 385,
+      "order": 17,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -8255,7 +8255,7 @@
         "css": "components.css",
         "demo": "molecules/lookup.html"
       },
-      "order": 386,
+      "order": 12,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -8276,7 +8276,7 @@
         "css": "components.css",
         "demo": "molecules/checkbox-button.html"
       },
-      "order": 387,
+      "order": 5,
       "group": "form-patterns",
       "group_label": "Form patterns"
     },
@@ -8297,9 +8297,9 @@
         "css": "components.css",
         "demo": "molecules/illustration.html"
       },
-      "order": 388,
-      "group": "feedback-molecules",
-      "group_label": "Feedback"
+      "order": 25,
+      "group": "data-molecules",
+      "group_label": "Data display"
     },
     {
       "id": "scoped-notification",
@@ -8318,7 +8318,7 @@
         "css": "components.css",
         "demo": "molecules/scoped-notification.html"
       },
-      "order": 389,
+      "order": 3,
       "group": "feedback-molecules",
       "group_label": "Feedback"
     },
@@ -8339,7 +8339,7 @@
         "css": "components.css",
         "demo": "molecules/vertical-tabs.html"
       },
-      "order": 390,
+      "order": 5,
       "group": "navigation",
       "group_label": "Navigation"
     },
@@ -8361,7 +8361,7 @@
         "css": "components.css",
         "demo": "molecules/expandable-section.html"
       },
-      "order": 391,
+      "order": 3,
       "group": "disclosure",
       "group_label": "Disclosure"
     },
@@ -8382,7 +8382,7 @@
         "css": "components.css",
         "demo": "organisms/bottom-sheet.html"
       },
-      "order": 392,
+      "order": 6,
       "group": "overlays",
       "group_label": "Overlays"
     },
@@ -8403,7 +8403,7 @@
         "css": "components.css",
         "demo": "organisms/side-sheet.html"
       },
-      "order": 393,
+      "order": 7,
       "group": "overlays",
       "group_label": "Overlays"
     },
@@ -8424,7 +8424,7 @@
         "css": "components.css",
         "demo": "organisms/navigation-rail.html"
       },
-      "order": 394,
+      "order": 15,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -8445,7 +8445,7 @@
         "css": "components.css",
         "demo": "organisms/docked-form-footer.html"
       },
-      "order": 395,
+      "order": 9,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -8466,7 +8466,7 @@
         "css": "components.css",
         "demo": "organisms/docked-utility-bar.html"
       },
-      "order": 396,
+      "order": 17,
       "group": "chrome",
       "group_label": "Chrome & shell"
     },
@@ -8487,9 +8487,9 @@
         "css": "components.css",
         "demo": "organisms/app-launcher.html"
       },
-      "order": 397,
-      "group": "chrome",
-      "group_label": "Chrome & shell"
+      "order": 11,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "welcome-mat",
@@ -8508,9 +8508,9 @@
         "css": "components.css",
         "demo": "organisms/welcome-mat.html"
       },
-      "order": 398,
-      "group": "chrome",
-      "group_label": "Chrome & shell"
+      "order": 5,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "drop-zone",
@@ -8529,7 +8529,7 @@
         "css": "components.css",
         "demo": "organisms/drop-zone.html"
       },
-      "order": 399,
+      "order": 10,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -8550,7 +8550,7 @@
         "css": "components.css",
         "demo": "organisms/publisher.html"
       },
-      "order": 400,
+      "order": 11,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -8573,7 +8573,7 @@
         "css": "components.css",
         "demo": "organisms/setup-assistant.html"
       },
-      "order": 401,
+      "order": 12,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -8594,7 +8594,7 @@
         "css": "components.css",
         "demo": "organisms/split-view.html"
       },
-      "order": 402,
+      "order": 3,
       "group": "data-organisms",
       "group_label": "Data"
     },
@@ -8615,9 +8615,9 @@
         "css": "components.css",
         "demo": "organisms/brand-band.html"
       },
-      "order": 403,
-      "group": "chrome",
-      "group_label": "Chrome & shell"
+      "order": 4,
+      "group": "sections",
+      "group_label": "Sections"
     },
     {
       "id": "list-builder",
@@ -8636,7 +8636,7 @@
         "css": "components.css",
         "demo": "organisms/list-builder.html"
       },
-      "order": 404,
+      "order": 13,
       "group": "forms",
       "group_label": "Forms"
     },
@@ -8657,7 +8657,7 @@
         "css": "components.css",
         "demo": "organisms/search-results.html"
       },
-      "order": 405,
+      "order": 1,
       "group": "data-organisms",
       "group_label": "Data"
     }
@@ -8670,46 +8670,70 @@
     "aliases": 10
   },
   "groups": {
+    "tokens": {
+      "id": "tokens",
+      "label": "Tokens",
+      "summary": "Color, type, space, layout, elevation, and motion scales",
+      "layer": "atom"
+    },
     "actions": {
       "id": "actions",
       "label": "Actions",
-      "summary": "Triggers and navigational text",
+      "summary": "Buttons, links, and other single triggers",
       "layer": "atom"
     },
     "form-controls": {
       "id": "form-controls",
       "label": "Form controls",
-      "summary": "Inputs and binary choices",
+      "summary": "Labels, inputs, and binary choices",
       "layer": "atom"
     },
     "status": {
       "id": "status",
       "label": "Status & labels",
-      "summary": "Tags, badges, AI markers",
+      "summary": "Tags, chips, badges, and identity marks",
       "layer": "atom"
     },
-    "content": {
-      "id": "content",
-      "label": "Content",
-      "summary": "Type, lists, code, dividers",
+    "type": {
+      "id": "type",
+      "label": "Type & text",
+      "summary": "Headings, body text, lists, and code",
+      "layer": "atom"
+    },
+    "media": {
+      "id": "media",
+      "label": "Media & identity",
+      "summary": "Icons, images, marks, and media frames",
       "layer": "atom"
     },
     "feedback-atoms": {
       "id": "feedback-atoms",
       "label": "Feedback",
-      "summary": "Loading, skeleton, tooltip, progress",
+      "summary": "Loading, progress, tooltip, and scrim",
       "layer": "atom"
     },
     "form-patterns": {
       "id": "form-patterns",
       "label": "Form patterns",
-      "summary": "Fields, search, pickers, groups",
+      "summary": "Fields, search, pickers, and grouped choices",
+      "layer": "molecule"
+    },
+    "action-patterns": {
+      "id": "action-patterns",
+      "label": "Action patterns",
+      "summary": "Button groups, split actions, and composed menus",
       "layer": "molecule"
     },
     "navigation": {
       "id": "navigation",
       "label": "Navigation",
       "summary": "Wayfinding across views",
+      "layer": "molecule"
+    },
+    "lists": {
+      "id": "lists",
+      "label": "Lists",
+      "summary": "Contained, structured, description, and directory lists",
       "layer": "molecule"
     },
     "disclosure": {
@@ -8721,86 +8745,26 @@
     "feedback-molecules": {
       "id": "feedback-molecules",
       "label": "Feedback",
-      "summary": "Notifications and step progress",
+      "summary": "Notifications, banners, and step progress",
       "layer": "molecule"
     },
     "data-molecules": {
       "id": "data-molecules",
       "label": "Data display",
-      "summary": "Tiles, trees, stats, and media",
+      "summary": "Tiles, trees, stats, media, and ratings",
       "layer": "molecule"
     },
     "forms": {
       "id": "forms",
       "label": "Forms",
-      "summary": "Complete form compositions",
+      "summary": "Complete form compositions and staff form tools",
       "layer": "organism"
     },
     "overlays": {
       "id": "overlays",
       "label": "Overlays",
-      "summary": "Modals and focus traps",
+      "summary": "Dialogs, sheets, and focus traps",
       "layer": "organism"
-    },
-    "data-organisms": {
-      "id": "data-organisms",
-      "label": "Data",
-      "summary": "Charts, feeds, and dense records",
-      "layer": "organism"
-    },
-    "chrome": {
-      "id": "chrome",
-      "label": "Chrome & shell",
-      "summary": "Headers, nav, UI shell, consent",
-      "layer": "organism"
-    },
-    "layout-templates": {
-      "id": "layout-templates",
-      "label": "Layout templates",
-      "summary": "Site shells, listings, and service detail frames",
-      "layer": "template"
-    },
-    "utility-pages": {
-      "id": "utility-pages",
-      "label": "Utility pages",
-      "summary": "Staff sign-in, not-found, and empty results",
-      "layer": "page"
-    },
-    "service-flows": {
-      "id": "service-flows",
-      "label": "Service flows",
-      "summary": "Staff sign-in, civic forms, and fee payment",
-      "layer": "template"
-    },
-    "civic-content": {
-      "id": "civic-content",
-      "label": "Civic content",
-      "summary": "City home and public notice frames",
-      "layer": "template"
-    },
-    "civic-pages": {
-      "id": "civic-pages",
-      "label": "Civic pages",
-      "summary": "Public home, services, and notices",
-      "layer": "page"
-    },
-    "service-pages": {
-      "id": "service-pages",
-      "label": "Service pages",
-      "summary": "Department, search, and staff screens",
-      "layer": "page"
-    },
-    "tokens": {
-      "id": "tokens",
-      "label": "Tokens",
-      "summary": "Color, type, space, layout, elevation, and motion scales",
-      "layer": "atom"
-    },
-    "lists": {
-      "id": "lists",
-      "label": "Lists",
-      "summary": "Contained, structured, collection, description, and directory lists",
-      "layer": "molecule"
     },
     "tables": {
       "id": "tables",
@@ -8813,6 +8777,72 @@
       "label": "Cards",
       "summary": "Card, card list, card grid, and gallery",
       "layer": "organism"
+    },
+    "data-organisms": {
+      "id": "data-organisms",
+      "label": "Data",
+      "summary": "Charts, feeds, search results, and dense records",
+      "layer": "organism"
+    },
+    "sections": {
+      "id": "sections",
+      "label": "Sections",
+      "summary": "Page headers, heroes, FAQs, and welcome panels",
+      "layer": "organism"
+    },
+    "chrome": {
+      "id": "chrome",
+      "label": "Chrome & shell",
+      "summary": "Headers, navigation, consent, and footers",
+      "layer": "organism"
+    },
+    "layout-templates": {
+      "id": "layout-templates",
+      "label": "Site frames",
+      "summary": "Civic shells, listings, and service detail frames",
+      "layer": "template"
+    },
+    "staff-templates": {
+      "id": "staff-templates",
+      "label": "Staff frames",
+      "summary": "Dashboard, inbox, records, and other staff layouts",
+      "layer": "template"
+    },
+    "service-flows": {
+      "id": "service-flows",
+      "label": "Service flows",
+      "summary": "Sign-in, civic forms, fee payment, and checkout",
+      "layer": "template"
+    },
+    "civic-content": {
+      "id": "civic-content",
+      "label": "Civic content",
+      "summary": "City home, notices, help, and public content frames",
+      "layer": "template"
+    },
+    "civic-pages": {
+      "id": "civic-pages",
+      "label": "Civic pages",
+      "summary": "Public home, services, notices, and help",
+      "layer": "page"
+    },
+    "service-pages": {
+      "id": "service-pages",
+      "label": "Service pages",
+      "summary": "Department, search, and permit flow screens",
+      "layer": "page"
+    },
+    "staff-pages": {
+      "id": "staff-pages",
+      "label": "Staff pages",
+      "summary": "Staff settings, queues, and record screens",
+      "layer": "page"
+    },
+    "utility-pages": {
+      "id": "utility-pages",
+      "label": "Utility pages",
+      "summary": "Sign-in, errors, legal notices, and empty states",
+      "layer": "page"
     }
   },
   "layer_groups": {
@@ -8821,11 +8851,13 @@
       "actions",
       "form-controls",
       "status",
-      "content",
+      "type",
+      "media",
       "feedback-atoms"
     ],
     "molecule": [
       "form-patterns",
+      "action-patterns",
       "navigation",
       "lists",
       "disclosure",
@@ -8838,16 +8870,19 @@
       "tables",
       "cards",
       "data-organisms",
+      "sections",
       "chrome"
     ],
     "template": [
       "layout-templates",
+      "staff-templates",
       "service-flows",
       "civic-content"
     ],
     "page": [
       "civic-pages",
       "service-pages",
+      "staff-pages",
       "utility-pages"
     ]
   },
@@ -8858,31 +8893,31 @@
         "id": "atom",
         "label": "Atoms",
         "href": "/components-atoms.html",
-        "summary": "Smallest UI units \u2014 buttons, inputs, tags, feedback atoms."
+        "summary": "Smallest UI units: tokens, actions, inputs, type, media, and feedback."
       },
       {
         "id": "molecule",
         "label": "Molecules",
         "href": "/components-molecules.html",
-        "summary": "Simple combinations \u2014 fields, tabs, accordions, notifications."
+        "summary": "Combinations of atoms: form patterns, navigation, lists, and messages."
       },
       {
         "id": "organism",
         "label": "Organisms",
         "href": "/components-organisms.html",
-        "summary": "Distinct sections \u2014 forms, modals, tables, UI shell."
+        "summary": "Interface sections: forms, overlays, tables, cards, data, and chrome."
       },
       {
         "id": "template",
         "label": "Templates",
         "href": "/components-templates.html",
-        "summary": "Page-level layouts composing organisms into structure."
+        "summary": "Page frames for civic sites, service flows, and staff work."
       },
       {
         "id": "page",
         "label": "Pages",
         "href": "/components-pages.html",
-        "summary": "Specific instances of templates with representative content."
+        "summary": "Populated civic, service, staff, and utility screens."
       }
     ],
     "nav": [

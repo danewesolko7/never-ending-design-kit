@@ -836,7 +836,10 @@
   });
 
   root.querySelectorAll("[data-scroll-top]").forEach((btn) => {
-    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    btn.addEventListener("click", () => {
+      const region = btn.closest("[data-scroll-region]");
+      if (region) region.scrollTo({ top: 0, behavior: "smooth" });
+    });
   });
 
   root.querySelectorAll("[data-strength]").forEach((field) => {

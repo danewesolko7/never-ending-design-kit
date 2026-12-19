@@ -321,13 +321,13 @@ def components_subnav(current: str, catalog: dict) -> str:
         {"href": "/components-molecules.html", "label": "Molecules"},
         {"href": "/components-organisms.html", "label": "Organisms"},
     ]
-    bits = ['<div class="subnav" role="group" aria-label="Atomic design">']
+    bits = ['<nav class="subnav" aria-label="Atomic design">']
     for it in items:
-        href = it.get("href") or "#"
+        href = it.get("href") or "/components.html"
         label = it.get("label") or href
         cur = ' aria-current="page"' if href == current else ""
         bits.append(f'<a class="subnav__link" href="{esc(href)}"{cur}>{esc(label)}</a>')
-    bits.append("</div>")
+    bits.append("</nav>")
     return "\n          ".join(bits)
 
 
@@ -343,6 +343,15 @@ def components_breadcrumb(parts: list[tuple[str, str]]) -> str:
         '<nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb">'
         + "".join(lis)
         + "</ol></nav>"
+    )
+
+
+def prepare_demo(demo_html: str) -> str:
+    """Placeholder specimen links stay on the page instead of jumping to the top."""
+    return re.sub(
+        r"""href=(["'])#\1""",
+        r'href=\1#\1 data-specimen-link',
+        demo_html,
     )
 
 
@@ -362,7 +371,7 @@ def component_card(c: dict) -> str:
     if demo_rel:
         demo_path = COMPONENTS / demo_rel
         if demo_path.is_file():
-            demo_html = demo_path.read_text(encoding="utf-8")
+            demo_html = prepare_demo(demo_path.read_text(encoding="utf-8"))
     more = ""
     if c.get("explorer"):
         more = (
@@ -405,16 +414,16 @@ def render_grouped_components(catalog: dict, layer: str) -> str:
     by_group: dict[str, list] = {}
     for c in comps:
         by_group.setdefault(c.get("group") or "_", []).append(c)
-    parts = ['<div class="ia-toc"><p class="eyebrow">On this layer</p><ul>']
+    parts = ['<nav class="ia-toc" aria-label="Groups on this layer"><p class="eyebrow">On this layer</p><ul>']
     for gid in order:
         meta = groups_meta.get(gid) or {}
         n = len(by_group.get(gid) or [])
         if not n:
             continue
         parts.append(
-            f'<li><a href="#{esc(gid)}">{esc(meta.get("label") or gid)}</a> <span class="mono">({n})</span></li>'
+            f'<li data-group-toc="{esc(gid)}"><a href="#{esc(gid)}">{esc(meta.get("label") or gid)}</a> <span class="mono">({n})</span></li>'
         )
-    parts.append("</ul></div>")
+    parts.append("</ul></nav>")
     for gid in order:
         items = by_group.get(gid) or []
         if not items:
@@ -463,7 +472,7 @@ def page_components(catalog: dict) -> str:
         n = counts.get(lid)
         n_html = f'<span class="pill-count">{n}</span>' if n is not None else ""
         cards.append(
-            f'<a class="tile" href="{esc(layer.get("href") or "#")}"><strong>{esc(layer.get("label") or lid)}{n_html}</strong>'
+            f'<a class="tile" href="{esc(layer.get("href") or "/components.html")}"><strong>{esc(layer.get("label") or lid)}{n_html}</strong>'
             f'<span>{esc(layer.get("summary") or "")}</span></a>'
         )
     # group index

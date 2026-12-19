@@ -25,14 +25,14 @@
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
           <a class="nav" href="/components.html" aria-current="true">Components</a>
-          <div class="subnav" role="group" aria-label="Atomic design">
+          <nav class="subnav" aria-label="Atomic design">
           <a class="subnav__link" href="/components.html">Overview</a>
           <a class="subnav__link" href="/components-atoms.html">Atoms</a>
           <a class="subnav__link" href="/components-molecules.html">Molecules</a>
           <a class="subnav__link" href="/components-organisms.html">Organisms</a>
           <a class="subnav__link" href="/components-templates.html">Templates</a>
           <a class="subnav__link" href="/components-pages.html" aria-current="page">Pages</a>
-          </div>
+          </nav>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
       <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
@@ -40,14 +40,14 @@
     </aside>
     <div class="nav-backdrop" data-nav-backdrop hidden></div>
     <main class="main" id="main" tabindex="-1">
-<div class="subnav layer-bar" role="group" aria-label="Component layers">
+<nav class="subnav layer-bar" aria-label="Component layers">
           <a class="subnav__link" href="/components.html">Overview</a>
           <a class="subnav__link" href="/components-atoms.html">Atoms</a>
           <a class="subnav__link" href="/components-molecules.html">Molecules</a>
           <a class="subnav__link" href="/components-organisms.html">Organisms</a>
           <a class="subnav__link" href="/components-templates.html">Templates</a>
           <a class="subnav__link" href="/components-pages.html" aria-current="page">Pages</a>
-          </div>
+          </nav>
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Pages</span></li></ol></nav>
       <header>
@@ -61,14 +61,15 @@
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
-      <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#civic-pages">Civic pages</a> <span class="mono">(9)</span></li>
-<li><a href="#service-pages">Service pages</a> <span class="mono">(15)</span></li>
-<li><a href="#utility-pages">Utility pages</a> <span class="mono">(15)</span></li>
-</ul></div>
+      <nav class="ia-toc" aria-label="Groups on this layer"><p class="eyebrow">On this layer</p><ul>
+<li data-group-toc="civic-pages"><a href="#civic-pages">Civic pages</a> <span class="mono">(9)</span></li>
+<li data-group-toc="service-pages"><a href="#service-pages">Service pages</a> <span class="mono">(7)</span></li>
+<li data-group-toc="staff-pages"><a href="#staff-pages">Staff pages</a> <span class="mono">(8)</span></li>
+<li data-group-toc="utility-pages"><a href="#utility-pages">Utility pages</a> <span class="mono">(15)</span></li>
+</ul></nav>
 <section class="section ia-group" id="civic-pages">
 <h3>Civic pages <span class="pill-count">9</span></h3>
-<p class="hint">Public home, services, and notices</p>
+<p class="hint">Public home, services, notices, and help</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="civic-home-page civic home page page stable city home instance of the civic home template. civic default civic-pages civic pages" id="civic-home-page">
   <header class="comp-card__head">
@@ -79,7 +80,7 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Civic home page">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav"><a href="#" aria-current="page">Home</a><a href="#">Services</a><a href="#">Meetings</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav"><a href="#" data-specimen-link aria-current="page">Home</a><a href="#" data-specimen-link>Services</a><a href="#" data-specimen-link>Meetings</a></nav></div>
 <div class="k-tpl__hero">
 <h3>City services, built to be used by everyone</h3>
 <p>Pay a bill, apply for a permit, or find a public meeting.</p>
@@ -90,7 +91,7 @@
 <div class="k-stat"><p class="k-stat__value">24/7</p><p class="k-stat__label">Online services</p></div>
 <div class="k-stat"><p class="k-stat__value">311</p><p class="k-stat__label">Help line</p></div>
 </div></section>
-<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><p class="k-helper" style="margin:0">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a> · <a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><p class="k-helper" style="margin:0">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a> · <a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
@@ -103,7 +104,7 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Services page">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav"><a href="#">Home</a><a href="#" aria-current="page">Services</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav"><a href="#" data-specimen-link>Home</a><a href="#" data-specimen-link aria-current="page">Services</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">City services</p>
 <p class="k-helper">Choose a service. Each card names the office and the next step.</p>
@@ -112,6 +113,24 @@
 <div class="k-tile"><p class="k-heading k-heading--h3" style="margin:0">Utilities</p><p class="k-helper">Start, stop, or pay a bill</p><button type="button" class="k-btn k-btn--secondary k-btn--sm">Open</button></div>
 <div class="k-tile"><p class="k-heading k-heading--h3" style="margin:0">Records</p><p class="k-helper">Request a public record</p><button type="button" class="k-btn k-btn--secondary k-btn--sm">Request</button></div>
 </div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="card-list-page card list page page stable public services page as a card grid. civic-pages, collection default civic-pages civic pages" id="card-list-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
+    <h4>Card list page <span class="pill-count mono">card-list-page</span></h4>
+    <p class="hint">Public services page as a card grid.</p>
+    <p class="hint mono">states: default · tags: civic-pages, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Card list page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link>Home</a><a href="#" data-specimen-link aria-current="page">Services</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">City services</p>
+<div class="k-card-grid"><article class="k-card"><h3 class="k-heading k-heading--h4">Permits</h3><p>Apply for building, event, or park permits.</p><a class="k-btn" href="#" data-specimen-link>Apply</a></article><article class="k-card"><h3 class="k-heading k-heading--h4">Parking</h3><p>Renew a residential parking permit.</p><a class="k-btn k-btn--secondary" href="#" data-specimen-link>Renew</a></article><article class="k-card"><h3 class="k-heading k-heading--h4">Records</h3><p>Ask for a public record.</p><a class="k-btn k-btn--secondary" href="#" data-specimen-link>Request</a></article></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="notice-page notice page page stable public notice or news item with a table of contents. content default civic-pages civic pages" id="notice-page">
@@ -123,6 +142,25 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main"><p class="k-overline">Public notice</p><p class="k-heading k-heading--h3">Water main work on Oak Street with an unusually long headline that wraps onto a second line</p><p>Crews will close one lane Tuesday through Thursday.</p><div class="k-thread"><article class="k-comment"><span class="k-avatar">CD</span><p class="k-comment__body">Please keep the sidewalk open.</p></article><div class="k-thread"><article class="k-comment"><span class="k-avatar">PW</span><p class="k-comment__body">Sidewalk stays open.</p></article></div></div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="blog-page notice index page page stable notice index page with representative content. inventory default civic-pages civic pages" id="blog-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
+    <h4>Notice index page <span class="pill-count mono">blog-page</span></h4>
+    <p class="hint">Notice index page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Notice index page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Notices</a><a href="#" data-specimen-link>Meetings</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Notices</p>
+<article class="k-product"><span class="k-tag">Public Works</span><h3 class="k-heading k-heading--h4">Water main work on Oak Street</h3><p>One lane closed through Friday.</p><a class="k-link" href="#" data-specimen-link>Read the notice</a></article>
+<article class="k-product"><span class="k-tag">Council</span><h3 class="k-heading k-heading--h4">Council agenda posted</h3><p>March meeting materials are available.</p><a class="k-link" href="#" data-specimen-link>Open the agenda</a></article>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="contact-page contact page page stable planning department contact instance. civic default civic-pages civic pages" id="contact-page">
@@ -140,6 +178,28 @@
 </div></div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="help-page help center page stable help center with representative content. inventory default civic-pages civic pages" id="help-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
+    <h4>Help center <span class="pill-count mono">help-page</span></h4>
+    <p class="hint">Help center with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Help center">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Help</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Guides</a><a href="#" data-specimen-link>Contact</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Help center</p>
+<label class="k-label" for="help-search">Search guides</label>
+<input class="k-input" id="help-search" type="search">
+<div class="k-alert" role="status"><p class="k-alert__title">Counter visits</p><p>Bring photo ID to the permit counter.</p></div>
+<a class="k-nav-item" href="#" data-specimen-link>Apply for a permit</a>
+<a class="k-nav-item" href="#" data-specimen-link>Pay a fee</a>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="pricing-page pricing page page stable pricing page with representative content. inventory default civic-pages civic pages" id="pricing-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
@@ -149,12 +209,12 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Pricing page">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Fees</a><a href="#">Help</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Fees</a><a href="#" data-specimen-link>Help</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Permit review fees</p>
 <div class="k-card-grid"><article class="k-product"><h3 class="k-heading k-heading--h4">Standard review</h3><p class="k-num">$120</p><button type="button" class="k-btn">Start</button></article><article class="k-product"><h3 class="k-heading k-heading--h4">Express review</h3><p class="k-num">$240</p><button type="button" class="k-btn k-btn--secondary">Start</button></article></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
@@ -167,78 +227,19 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Storefront page">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Fees</a><a href="#">Cart</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Fees</a><a href="#" data-specimen-link>Cart</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Parking permits</p>
 <article class="k-product"><div class="k-aspect" style="--k-aspect:4/3">Permit image</div><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Residential parking</h3><p class="k-num">$40.00</p><button type="button" class="k-btn">Start</button></article>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="blog-page notice index page page stable notice index page with representative content. inventory default civic-pages civic pages" id="blog-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
-    <h4>Notice index page <span class="pill-count mono">blog-page</span></h4>
-    <p class="hint">Notice index page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Notice index page">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Notices</a><a href="#">Meetings</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Notices</p>
-<article class="k-product"><span class="k-tag">Public Works</span><h3 class="k-heading k-heading--h4">Water main work on Oak Street</h3><p>One lane closed through Friday.</p><a class="k-link" href="#">Read the notice</a></article>
-<article class="k-product"><span class="k-tag">Council</span><h3 class="k-heading k-heading--h4">Council agenda posted</h3><p>March meeting materials are available.</p><a class="k-link" href="#">Open the agenda</a></article>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="help-page help center page stable help center with representative content. inventory default civic-pages civic pages" id="help-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
-    <h4>Help center <span class="pill-count mono">help-page</span></h4>
-    <p class="hint">Help center with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Help center">
-<div class="k-tpl__bar"><a href="#">Help</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Guides</a><a href="#">Contact</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Help center</p>
-<label class="k-label" for="help-search">Search guides</label>
-<input class="k-input" id="help-search" type="search">
-<div class="k-alert" role="status"><p class="k-alert__title">Counter visits</p><p>Bring photo ID to the permit counter.</p></div>
-<a class="k-nav-item" href="#">Apply for a permit</a>
-<a class="k-nav-item" href="#">Pay a fee</a>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="card-list-page card list page page stable public services page as a card grid. civic-pages, collection default civic-pages civic pages" id="card-list-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
-    <h4>Card list page <span class="pill-count mono">card-list-page</span></h4>
-    <p class="hint">Public services page as a card grid.</p>
-    <p class="hint mono">states: default · tags: civic-pages, collection</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Card list page">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#">Home</a><a href="#" aria-current="page">Services</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">City services</p>
-<div class="k-card-grid"><article class="k-card"><h3 class="k-heading k-heading--h4">Permits</h3><p>Apply for building, event, or park permits.</p><a class="k-btn" href="#">Apply</a></article><article class="k-card"><h3 class="k-heading k-heading--h4">Parking</h3><p>Renew a residential parking permit.</p><a class="k-btn k-btn--secondary" href="#">Renew</a></article><article class="k-card"><h3 class="k-heading k-heading--h4">Records</h3><p>Ask for a public record.</p><a class="k-btn k-btn--secondary" href="#">Request</a></article></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="service-pages">
-<h3>Service pages <span class="pill-count">15</span></h3>
-<p class="hint">Department, search, and staff screens</p>
+<h3>Service pages <span class="pill-count">7</span></h3>
+<p class="hint">Department, search, and permit flow screens</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="department-hub-page department hub page page stable department overview with programs, facilities, and notices. civic, data default service-pages service pages" id="department-hub-page">
   <header class="comp-card__head">
@@ -249,9 +250,9 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Department hub page">
-<div class="k-tpl__bar"><a href="#">Parks &amp; Recreation</a><button type="button" class="k-btn k-btn--sm">Report an issue</button></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Parks &amp; Recreation</a><button type="button" class="k-btn k-btn--sm">Report an issue</button></div>
 <div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side"><a href="#" aria-current="page">Overview</a><a href="#">Programs</a><a href="#">Facilities</a><a href="#">Meetings</a></aside>
+<aside class="k-tpl__side"><a href="#" data-specimen-link aria-current="page">Overview</a><a href="#" data-specimen-link>Programs</a><a href="#" data-specimen-link>Facilities</a><a href="#" data-specimen-link>Meetings</a></aside>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Parks this week</p>
 <div class="k-tpl__grid">
@@ -263,26 +264,6 @@
 </div></div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="staff-settings-page staff settings page page stable agency staff profile settings instance. civic, form default service-pages service pages" id="staff-settings-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
-    <h4>Staff settings page <span class="pill-count mono">staff-settings-page</span></h4>
-    <p class="hint">Agency staff profile settings instance.</p>
-    <p class="hint mono">states: default · tags: civic, form</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Staff settings page">
-<div class="k-tpl__bar"><a href="#">Staff settings</a></div>
-<div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side"><a href="#" aria-current="page">Profile</a><a href="#">Notifications</a><a href="#">Access</a></aside>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3" style="margin:0">Profile</p>
-<div class="k-field"><label class="k-label" for="sp-name">Display name</label><input class="k-input" id="sp-name" type="text" value="Jordan Hale"></div>
-<div class="k-field"><label class="k-label" for="sp-email">Work email</label><input class="k-input" id="sp-email" type="email" value="jordan.hale@example.gov"></div>
-<button type="button" class="k-btn">Save changes</button>
-</div></div></div></div>
-</div>
-</article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="service-detail-page service detail page page stable single city service with office aside and apply action. civic, content default service-pages service pages" id="service-detail-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
@@ -291,7 +272,7 @@
     <p class="hint mono">states: default · tags: civic, content</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-buy"><div><div class="k-aspect" style="--k-aspect:4/3">Permit photo</div><div class="k-lightbox__strip"><span></span><span></span><span></span></div></div><div><p class="k-heading k-heading--h3">Building permit</p><p>Apply online and track review.</p><p class="k-status k-status--ok"><span class="k-status__dot"></span> Accepting applications</p><a class="k-btn" href="#">Start application</a></div></div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-buy"><div><div class="k-aspect" style="--k-aspect:4/3">Permit photo</div><div class="k-lightbox__strip"><span></span><span></span><span></span></div></div><div><p class="k-heading k-heading--h3">Building permit</p><p>Apply online and track review.</p><p class="k-status k-status--ok"><span class="k-status__dot"></span> Accepting applications</p><a class="k-btn" href="#" data-specimen-link>Start application</a></div></div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="service-search-page service search page page stable filtered city service results with sample hits. civic, data default service-pages service pages" id="service-search-page">
@@ -303,7 +284,7 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Service search page">
-<div class="k-tpl__bar"><a href="#">City of Example</a></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a></div>
 <div class="k-tpl__main">
 <form class="k-toolbar" role="search" data-search-clear><input class="k-input" type="search" value="permit" data-search-input aria-label="Search city services"><button type="button" class="k-btn k-btn--ghost k-btn--sm" data-search-clear-btn>Clear</button></form>
 <p class="k-helper">3 results for “permit”</p>
@@ -328,7 +309,7 @@
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Apply for a building permit</p>
 <p>Apply online if the work is at a property in the city.</p>
-<a class="k-btn" href="#">Start now</a>
+<a class="k-btn" href="#" data-specimen-link>Start now</a>
 </div></div></div>
 </div>
 </article>
@@ -342,7 +323,7 @@
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Question page">
 <div class="k-tpl__main">
-<a class="k-back" href="#">Back</a>
+<a class="k-back" href="#" data-specimen-link>Back</a>
 <fieldset class="k-fieldset"><legend class="k-heading k-heading--h3">Is the property in Example City?</legend>
 <label class="k-radio"><input type="radio" name="in-city"> Yes</label>
 <label class="k-radio"><input type="radio" name="in-city"> No</label>
@@ -363,10 +344,10 @@
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Check your answers before you submit</p>
 <dl class="k-summary-list">
-<div class="k-summary-list__row"><dt>Name</dt><dd>Alex Rivera</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> name</span></a></dd></div>
-<div class="k-summary-list__row"><dt>Address</dt><dd>18 Oak Street</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> address</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Name</dt><dd>Alex Rivera</dd><dd class="k-summary-list__act"><a class="k-link" href="#" data-specimen-link>Change<span class="k-vh"> name</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Address</dt><dd>18 Oak Street</dd><dd class="k-summary-list__act"><a class="k-link" href="#" data-specimen-link>Change<span class="k-vh"> address</span></a></dd></div>
 </dl>
-<p class="k-helper">We use these details only to process this permit. <a class="k-link" href="#">Privacy notice</a>.</p>
+<p class="k-helper">We use these details only to process this permit. <a class="k-link" href="#" data-specimen-link>Privacy notice</a>.</p>
 <button type="button" class="k-btn">Accept and submit</button>
 </div></div></div>
 </div>
@@ -382,143 +363,168 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main"><div class="k-panel" role="status"><h3 class="k-panel__title">Payment complete</h3><p class="k-panel__body">Order PER-20418</p></div><p>Residential permit · $120.00<br>Tax · $0.00<br>18 Oak Street, Example City</p><p>Card ending 4242</p></div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="dashboard-page analytics dashboard page page stable analytics dashboard page with representative content. inventory default service-pages service pages" id="dashboard-page">
+</div></section>
+<section class="section ia-group" id="staff-pages">
+<h3>Staff pages <span class="pill-count">8</span></h3>
+<p class="hint">Staff settings, queues, and record screens</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="staff-settings-page staff settings page page stable agency staff profile settings instance. civic, form default staff-pages staff pages" id="staff-settings-page">
   <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
+    <h4>Staff settings page <span class="pill-count mono">staff-settings-page</span></h4>
+    <p class="hint">Agency staff profile settings instance.</p>
+    <p class="hint mono">states: default · tags: civic, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Staff settings page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff settings</a></div>
+<div class="k-tpl__body k-tpl__body--split">
+<aside class="k-tpl__side"><a href="#" data-specimen-link aria-current="page">Profile</a><a href="#" data-specimen-link>Notifications</a><a href="#" data-specimen-link>Access</a></aside>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Profile</p>
+<div class="k-field"><label class="k-label" for="sp-name">Display name</label><input class="k-input" id="sp-name" type="text" value="Jordan Hale"></div>
+<div class="k-field"><label class="k-label" for="sp-email">Work email</label><input class="k-input" id="sp-email" type="email" value="jordan.hale@example.gov"></div>
+<button type="button" class="k-btn">Save changes</button>
+</div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="dashboard-page analytics dashboard page page stable analytics dashboard page with representative content. inventory default staff-pages staff pages" id="dashboard-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
     <h4>Analytics dashboard page <span class="pill-count mono">dashboard-page</span></h4>
     <p class="hint">Analytics dashboard page with representative content.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Analytics dashboard page">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Dashboard</a><a href="#">Reports</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Dashboard</a><a href="#" data-specimen-link>Reports</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Fees this month</p>
 <div class="k-stat"><p class="k-stat__value">$18,420</p><p class="k-stat__label">Fees collected</p></div>
 <figure class="k-viz"><figcaption>Collections by week</figcaption><div class="k-viz__bars"><div class="k-viz__bar" style="--v:40%"><span>W1</span></div><div class="k-viz__bar" style="--v:70%"><span>W2</span></div><div class="k-viz__bar" style="--v:55%"><span>W3</span></div></div></figure>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="team-page team management page stable team management with representative content. inventory default service-pages service pages" id="team-page">
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="empty-dashboard-page empty dashboard page stable empty dashboard with representative content. inventory default staff-pages staff pages" id="empty-dashboard-page">
   <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
-    <h4>Team management <span class="pill-count mono">team-page</span></h4>
-    <p class="hint">Team management with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Team page">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Team</a><a href="#">Roles</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Permit desk</p>
-<table class="k-table"><thead><tr><th>Name</th><th>Role</th></tr></thead><tbody><tr><td>Jordan Hale</td><td><span class="k-tag">Clerk</span></td></tr><tr><td>Alex Rivera</td><td><span class="k-tag">Reviewer</span></td></tr></tbody></table>
-<button type="button" class="k-btn">Invite</button>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="kanban-page kanban page page stable kanban page with representative content. inventory default service-pages service pages" id="kanban-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
-    <h4>Kanban page <span class="pill-count mono">kanban-page</span></h4>
-    <p class="hint">Kanban page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Kanban page">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Board</a><a href="#">Requests</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Open permits</p>
-<div class="k-kanban"><section><p class="k-label">Review</p><article class="k-tile"><strong>Oak Street</strong><p class="k-helper">Plans received</p></article></section><section><p class="k-label">Inspection</p><article class="k-tile"><strong>Pine Avenue</strong><p class="k-helper">Site visit Friday</p></article></section><section><p class="k-label">Issued</p><article class="k-tile"><strong>Harbor lot</strong><p class="k-helper">Permit ready</p></article></section></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="inbox-page inbox page page stable inbox page with representative content. inventory default service-pages service pages" id="inbox-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
-    <h4>Inbox page <span class="pill-count mono">inbox-page</span></h4>
-    <p class="hint">Inbox page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Inbox page">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Inbox</a><a href="#">Archive</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Inbox</p>
-<p><span class="k-unread" aria-hidden="true"></span> Permit question</p>
-<div class="k-chat__bubble">Can I apply online?</div>
-<button type="button" class="k-btn">Reply</button>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="billing-page billing settings page stable billing settings with representative content. inventory default service-pages service pages" id="billing-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
-    <h4>Billing settings <span class="pill-count mono">billing-page</span></h4>
-    <p class="hint">Billing settings with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Billing settings">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Billing</a><a href="#">Receipts</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Billing</p>
-<p>Jordan Hale · Permit desk</p>
-<div class="k-file-row"><span>PDF</span><span>Invoice PER-20418</span><button type="button" class="k-btn k-btn--secondary">Download</button></div>
-<button type="button" class="k-btn">Update payment method</button>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="empty-dashboard-page empty dashboard page stable empty dashboard with representative content. inventory default service-pages service pages" id="empty-dashboard-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
     <h4>Empty dashboard <span class="pill-count mono">empty-dashboard-page</span></h4>
     <p class="hint">Empty dashboard with representative content.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Empty dashboard page">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Dashboard</a><a href="#">Requests</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Dashboard</a><a href="#" data-specimen-link>Requests</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">No requests yet</p>
 <ol><li>Create a request</li><li>Attach the site plan</li></ol>
 <button type="button" class="k-btn">Create request</button>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="records-table-page records table page page stable staff page of permit requests in a striped table. service-pages, collection default service-pages service pages" id="records-table-page">
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="team-page team management page stable team management with representative content. inventory default staff-pages staff pages" id="team-page">
   <header class="comp-card__head">
-    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
+    <h4>Team management <span class="pill-count mono">team-page</span></h4>
+    <p class="hint">Team management with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Team page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Team</a><a href="#" data-specimen-link>Roles</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Permit desk</p>
+<table class="k-table"><thead><tr><th>Name</th><th>Role</th></tr></thead><tbody><tr><td>Jordan Hale</td><td><span class="k-tag">Clerk</span></td></tr><tr><td>Alex Rivera</td><td><span class="k-tag">Reviewer</span></td></tr></tbody></table>
+<button type="button" class="k-btn">Invite</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="kanban-page kanban page page stable kanban page with representative content. inventory default staff-pages staff pages" id="kanban-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
+    <h4>Kanban page <span class="pill-count mono">kanban-page</span></h4>
+    <p class="hint">Kanban page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Kanban page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Board</a><a href="#" data-specimen-link>Requests</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Open permits</p>
+<div class="k-kanban"><section><p class="k-label">Review</p><article class="k-tile"><strong>Oak Street</strong><p class="k-helper">Plans received</p></article></section><section><p class="k-label">Inspection</p><article class="k-tile"><strong>Pine Avenue</strong><p class="k-helper">Site visit Friday</p></article></section><section><p class="k-label">Issued</p><article class="k-tile"><strong>Harbor lot</strong><p class="k-helper">Permit ready</p></article></section></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="inbox-page inbox page page stable inbox page with representative content. inventory default staff-pages staff pages" id="inbox-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
+    <h4>Inbox page <span class="pill-count mono">inbox-page</span></h4>
+    <p class="hint">Inbox page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Inbox page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Inbox</a><a href="#" data-specimen-link>Archive</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Inbox</p>
+<p><span class="k-unread" aria-hidden="true"></span> Permit question</p>
+<div class="k-chat__bubble">Can I apply online?</div>
+<button type="button" class="k-btn">Reply</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="billing-page billing settings page stable billing settings with representative content. inventory default staff-pages staff pages" id="billing-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
+    <h4>Billing settings <span class="pill-count mono">billing-page</span></h4>
+    <p class="hint">Billing settings with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Billing settings">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Billing</a><a href="#" data-specimen-link>Receipts</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Billing</p>
+<p>Jordan Hale · Permit desk</p>
+<div class="k-file-row"><span>PDF</span><span>Invoice PER-20418</span><button type="button" class="k-btn k-btn--secondary">Download</button></div>
+<button type="button" class="k-btn">Update payment method</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="staff-pages" data-filter-row="records-table-page records table page page stable staff page of permit requests in a striped table. service-pages, collection default staff-pages staff pages" id="records-table-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Staff pages · <span class="mono">stable</span></p>
     <h4>Records table page <span class="pill-count mono">records-table-page</span></h4>
     <p class="hint">Staff page of permit requests in a striped table.</p>
     <p class="hint mono">states: default · tags: service-pages, collection</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Records table page">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Requests</a><a href="#">Reports</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Requests</a><a href="#" data-specimen-link>Reports</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Open permit requests</p>
 <div class="k-table-wrap"><table class="k-table k-table--striped"><caption>Requests assigned to Planning</caption><thead><tr><th scope="col">Permit</th><th scope="col">Address</th><th scope="col">Status</th></tr></thead><tbody><tr><td>PER-20418</td><td>18 Oak Street</td><td>In review</td></tr><tr><td>PER-20421</td><td>42 Pine Avenue</td><td>Inspection</td></tr><tr><td>PER-20422</td><td>9 Harbor Way</td><td>Due</td></tr></tbody></table></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="utility-pages">
 <h3>Utility pages <span class="pill-count">15</span></h3>
-<p class="hint">Staff sign-in, not-found, and empty results</p>
+<p class="hint">Sign-in, errors, legal notices, and empty states</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="staff-signin-page staff sign-in page page stable agency staff sign-in instance of the staff sign-in template. auth default utility-pages utility pages" id="staff-signin-page">
   <header class="comp-card__head">
@@ -528,7 +534,29 @@
     <p class="hint mono">states: default · tags: auth</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><div class="k-tpl__card"><p class="k-heading k-heading--h3">Staff sign-in</p><button type="button" class="k-btn k-btn--secondary">Agency SSO</button><label class="k-label" for="si-email">Work email</label><input class="k-input" id="si-email" type="email" value="jordan.hale@example.gov"><label class="k-label" for="si-pass">Password</label><input class="k-input" id="si-pass" type="password"><label class="k-check"><input type="checkbox"> Remember me</label><button type="button" class="k-btn">Sign in</button><a class="k-link" href="#">Forgot password?</a></div></div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><div class="k-tpl__card"><p class="k-heading k-heading--h3">Staff sign-in</p><button type="button" class="k-btn k-btn--secondary">Agency SSO</button><label class="k-label" for="si-email">Work email</label><input class="k-input" id="si-email" type="email" value="jordan.hale@example.gov"><label class="k-label" for="si-pass">Password</label><input class="k-input" id="si-pass" type="password"><label class="k-check"><input type="checkbox"> Remember me</label><button type="button" class="k-btn">Sign in</button><a class="k-link" href="#" data-specimen-link>Forgot password?</a></div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="signup-page registration page page stable registration page with representative content. inventory default utility-pages utility pages" id="signup-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Registration page <span class="pill-count mono">signup-page</span></h4>
+    <p class="hint">Registration page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#" data-specimen-link>Create account</a></div><div class="k-tpl__main"><label class="k-label" for="pg-n">Name</label><input class="k-input" id="pg-n" value="Jordan Hale"><label class="k-check"><input type="checkbox"> I agree to the terms</label><button type="button" class="k-btn">Create account</button></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="reset-page password reset page stable password reset with representative content. inventory default utility-pages utility pages" id="reset-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Password reset <span class="pill-count mono">reset-page</span></h4>
+    <p class="hint">Password reset with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#" data-specimen-link>Reset password</a></div><div class="k-tpl__main"><p>Enter the code we sent to your email.</p><div class="k-pin"><input class="k-input k-pin__cell" maxlength="1" aria-label="Digit 1"></div><button type="button" class="k-btn">Resend code</button></div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-404-page 404 page page stable not-found city page with search and home recovery actions. utility default utility-pages utility pages" id="error-404-page">
@@ -542,6 +570,72 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><div class="k-map">404</div><p class="k-heading k-heading--h3">Page not found</p><form role="search"><label class="k-label" for="nf-q">Search services</label><input class="k-input" id="nf-q" type="search"></form><button type="button" class="k-btn">Return home</button></div></div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-500-page service error page page stable there is a problem with the service. civic error utility-pages utility pages" id="error-500-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Service error page <span class="pill-count mono">error-500-page</span></h4>
+    <p class="hint">There is a problem with the service.</p>
+    <p class="hint mono">states: error · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><p class="k-heading k-heading--h3">Sorry, there is a problem with the service</p><p class="k-helper">Incident ID EX-500-20418</p><button type="button" class="k-btn">Try again</button><a class="k-link" href="#" data-specimen-link>Contact support</a></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-503-page service unavailable page page stable service unavailable, with a way on. civic error utility-pages utility pages" id="error-503-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Service unavailable page <span class="pill-count mono">error-503-page</span></h4>
+    <p class="hint">Service unavailable, with a way on.</p>
+    <p class="hint mono">states: error · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Service unavailable page">
+<div class="k-tpl__main k-tpl__main--center">
+<p class="k-heading k-heading--h3" style="margin:0">This service is unavailable</p>
+<p class="k-helper">Permit applications reopen Tuesday at 8 a.m. Call 311 if you need help now.</p>
+<button type="button" class="k-btn">Go home</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="denied-page 403 page page stable 403 page with representative content. inventory default utility-pages utility pages" id="denied-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>403 page <span class="pill-count mono">denied-page</span></h4>
+    <p class="hint">403 page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Access denied page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Home</a><a href="#" data-specimen-link>Help</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Access denied</p>
+<p>You do not have access to this staff page.</p>
+<button type="button" class="k-btn">Request access</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="offline-page offline page page stable offline page with representative content. inventory default utility-pages utility pages" id="offline-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Offline page <span class="pill-count mono">offline-page</span></h4>
+    <p class="hint">Offline page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Offline page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">You are offline</p>
+<p>Connection lost. Saved answers stay on this device.</p>
+<p class="k-helper">Retrying…</p>
+<button type="button" class="k-btn">Try again</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="empty-services-page empty services page page stable no-results state for a city services search. civic, utility empty utility-pages utility pages" id="empty-services-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
@@ -551,6 +645,45 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><p class="k-heading k-heading--h3">No results for “permit desk”</p><p class="k-helper">Check the spelling, or reset filters.</p><button type="button" class="k-btn">Reset filters</button></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="skeleton-page skeleton page page stable skeleton page with representative content. inventory default utility-pages utility pages" id="skeleton-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Skeleton page <span class="pill-count mono">skeleton-page</span></h4>
+    <p class="hint">Skeleton page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Skeleton page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Services</a><a href="#" data-specimen-link>Help</a></nav></div>
+<div class="k-tpl__main" aria-busy="true">
+<p class="k-heading k-heading--h3">Loading services</p>
+<span class="k-skeleton" style="width:60%"></span>
+<span class="k-skeleton k-skeleton--block"></span>
+<span class="k-skeleton" style="width:40%"></span>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="paywall-page upgrade page page stable upgrade page with representative content. inventory default utility-pages utility pages" id="paywall-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Upgrade page <span class="pill-count mono">paywall-page</span></h4>
+    <p class="hint">Upgrade page with representative content.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Upgrade page">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Fees</a><a href="#" data-specimen-link>Help</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Express review</p>
+<p>Express review is available for this application.</p>
+<button type="button" class="k-btn">Compare options</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="privacy-page privacy notice page page stable privacy notice specimen required by kit policy. civic, legal default utility-pages utility pages" id="privacy-page">
@@ -601,133 +734,6 @@
 </div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-500-page service error page page stable there is a problem with the service. civic error utility-pages utility pages" id="error-500-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>Service error page <span class="pill-count mono">error-500-page</span></h4>
-    <p class="hint">There is a problem with the service.</p>
-    <p class="hint mono">states: error · tags: civic</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><p class="k-heading k-heading--h3">Sorry, there is a problem with the service</p><p class="k-helper">Incident ID EX-500-20418</p><button type="button" class="k-btn">Try again</button><a class="k-link" href="#">Contact support</a></div></div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-503-page service unavailable page page stable service unavailable, with a way on. civic error utility-pages utility pages" id="error-503-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>Service unavailable page <span class="pill-count mono">error-503-page</span></h4>
-    <p class="hint">Service unavailable, with a way on.</p>
-    <p class="hint mono">states: error · tags: civic</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Service unavailable page">
-<div class="k-tpl__main k-tpl__main--center">
-<p class="k-heading k-heading--h3" style="margin:0">This service is unavailable</p>
-<p class="k-helper">Permit applications reopen Tuesday at 8 a.m. Call 311 if you need help now.</p>
-<button type="button" class="k-btn">Go home</button>
-</div></div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="signup-page registration page page stable registration page with representative content. inventory default utility-pages utility pages" id="signup-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>Registration page <span class="pill-count mono">signup-page</span></h4>
-    <p class="hint">Registration page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#">Create account</a></div><div class="k-tpl__main"><label class="k-label" for="pg-n">Name</label><input class="k-input" id="pg-n" value="Jordan Hale"><label class="k-check"><input type="checkbox"> I agree to the terms</label><button type="button" class="k-btn">Create account</button></div></div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="reset-page password reset page stable password reset with representative content. inventory default utility-pages utility pages" id="reset-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>Password reset <span class="pill-count mono">reset-page</span></h4>
-    <p class="hint">Password reset with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#">Reset password</a></div><div class="k-tpl__main"><p>Enter the code we sent to your email.</p><div class="k-pin"><input class="k-input k-pin__cell" maxlength="1" aria-label="Digit 1"></div><button type="button" class="k-btn">Resend code</button></div></div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="skeleton-page skeleton page page stable skeleton page with representative content. inventory default utility-pages utility pages" id="skeleton-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>Skeleton page <span class="pill-count mono">skeleton-page</span></h4>
-    <p class="hint">Skeleton page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Skeleton page">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Services</a><a href="#">Help</a></nav></div>
-<div class="k-tpl__main" aria-busy="true">
-<p class="k-heading k-heading--h3">Loading services</p>
-<span class="k-skeleton" style="width:60%"></span>
-<span class="k-skeleton k-skeleton--block"></span>
-<span class="k-skeleton" style="width:40%"></span>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="denied-page 403 page page stable 403 page with representative content. inventory default utility-pages utility pages" id="denied-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>403 page <span class="pill-count mono">denied-page</span></h4>
-    <p class="hint">403 page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Access denied page">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Home</a><a href="#">Help</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Access denied</p>
-<p>You do not have access to this staff page.</p>
-<button type="button" class="k-btn">Request access</button>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="paywall-page upgrade page page stable upgrade page with representative content. inventory default utility-pages utility pages" id="paywall-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>Upgrade page <span class="pill-count mono">paywall-page</span></h4>
-    <p class="hint">Upgrade page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Upgrade page">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Fees</a><a href="#">Help</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Express review</p>
-<p>Express review is available for this application.</p>
-<button type="button" class="k-btn">Compare options</button>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="offline-page offline page page stable offline page with representative content. inventory default utility-pages utility pages" id="offline-page">
-  <header class="comp-card__head">
-    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
-    <h4>Offline page <span class="pill-count mono">offline-page</span></h4>
-    <p class="hint">Offline page with representative content.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Offline page">
-<div class="k-tpl__bar"><a href="#">City of Example</a></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">You are offline</p>
-<p>Connection lost. Saved answers stay on this device.</p>
-<p class="k-helper">Retrying…</p>
-<button type="button" class="k-btn">Try again</button>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="stress-page localization stress page page stable localization stress page with representative content. inventory default utility-pages utility pages" id="stress-page">
   <header class="comp-card__head">
     <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
@@ -736,7 +742,7 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#">Stress test</a></div><div class="k-tpl__main"><div class="k-stress"><p class="k-trunc">Supercalifragilisticexpialidociousunbrokentitlewithoutspaces</p><p class="k-rtl" dir="rtl" lang="ar">الخدمات البلدية</p><p class="k-num">9,999,999.00</p><div class="k-aspect" style="--k-aspect:16/9">Missing image</div></div></div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#" data-specimen-link>Stress test</a></div><div class="k-tpl__main"><div class="k-stress"><p class="k-trunc">Supercalifragilisticexpialidociousunbrokentitlewithoutspaces</p><p class="k-rtl" dir="rtl" lang="ar">الخدمات البلدية</p><p class="k-num">9,999,999.00</p><div class="k-aspect" style="--k-aspect:16/9">Missing image</div></div></div></div></div>
 </div>
 </article>
 </div></section>

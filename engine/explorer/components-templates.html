@@ -25,14 +25,14 @@
           <a class="nav" href="/">Overview</a>
           <a class="nav" href="/controls.html">Controls</a>
           <a class="nav" href="/components.html" aria-current="true">Components</a>
-          <div class="subnav" role="group" aria-label="Atomic design">
+          <nav class="subnav" aria-label="Atomic design">
           <a class="subnav__link" href="/components.html">Overview</a>
           <a class="subnav__link" href="/components-atoms.html">Atoms</a>
           <a class="subnav__link" href="/components-molecules.html">Molecules</a>
           <a class="subnav__link" href="/components-organisms.html">Organisms</a>
           <a class="subnav__link" href="/components-templates.html" aria-current="page">Templates</a>
           <a class="subnav__link" href="/components-pages.html">Pages</a>
-          </div>
+          </nav>
           <a class="nav" href="/jurisdictions.html">Compliance</a>
       </nav>
       <p class="meta">Set WCAG AA or AAA, pick markets, and export a contrast-safe project brief. Not a full accessibility audit.</p>
@@ -40,14 +40,14 @@
     </aside>
     <div class="nav-backdrop" data-nav-backdrop hidden></div>
     <main class="main" id="main" tabindex="-1">
-<div class="subnav layer-bar" role="group" aria-label="Component layers">
+<nav class="subnav layer-bar" aria-label="Component layers">
           <a class="subnav__link" href="/components.html">Overview</a>
           <a class="subnav__link" href="/components-atoms.html">Atoms</a>
           <a class="subnav__link" href="/components-molecules.html">Molecules</a>
           <a class="subnav__link" href="/components-organisms.html">Organisms</a>
           <a class="subnav__link" href="/components-templates.html" aria-current="page">Templates</a>
           <a class="subnav__link" href="/components-pages.html">Pages</a>
-          </div>
+          </nav>
 
       <nav class="crumb" aria-label="Breadcrumb"><ol class="k-breadcrumb"><li><a href="/">Explorer</a></li><li><a href="/components.html">Components</a></li><li><span aria-current="page">Templates</span></li></ol></nav>
       <header>
@@ -61,48 +61,49 @@
         <input id="comp-q" type="search" data-comp-filter placeholder="button, tabs, modal…" autocomplete="off">
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
-      <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#layout-templates">Layout templates</a> <span class="mono">(14)</span></li>
-<li><a href="#service-flows">Service flows</a> <span class="mono">(16)</span></li>
-<li><a href="#civic-content">Civic content</a> <span class="mono">(12)</span></li>
-</ul></div>
+      <nav class="ia-toc" aria-label="Groups on this layer"><p class="eyebrow">On this layer</p><ul>
+<li data-group-toc="layout-templates"><a href="#layout-templates">Site frames</a> <span class="mono">(5)</span></li>
+<li data-group-toc="staff-templates"><a href="#staff-templates">Staff frames</a> <span class="mono">(10)</span></li>
+<li data-group-toc="service-flows"><a href="#service-flows">Service flows</a> <span class="mono">(16)</span></li>
+<li data-group-toc="civic-content"><a href="#civic-content">Civic content</a> <span class="mono">(11)</span></li>
+</ul></nav>
 <section class="section ia-group" id="layout-templates">
-<h3>Layout templates <span class="pill-count">14</span></h3>
-<p class="hint">Site shells, listings, and service detail frames</p>
+<h3>Site frames <span class="pill-count">5</span></h3>
+<p class="hint">Civic shells, listings, and service detail frames</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="site-shell-template site shell template template stable official header, section nav, content column, and legal footer. layout, chrome default layout-templates layout templates" id="site-shell-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="site-shell-template site shell template template stable official header, section nav, content column, and legal footer. layout, chrome default layout-templates site frames" id="site-shell-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Site frames · <span class="mono">stable</span></p>
     <h4>Site shell template <span class="pill-count mono">site-shell-template</span></h4>
     <p class="hint">Official header, section nav, content column, and legal footer.</p>
     <p class="hint mono">states: default · tags: layout, chrome</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Site shell template">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Utility"><a href="#">Contact</a><a href="#">Accessibility</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Utility"><a href="#" data-specimen-link>Contact</a><a href="#" data-specimen-link>Accessibility</a></nav></div>
 <div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side" aria-label="Primary"><a href="#" aria-current="page">Services</a><a href="#">Permits</a><a href="#">Meetings</a></aside>
+<aside class="k-tpl__side" aria-label="Primary"><a href="#" data-specimen-link aria-current="page">Services</a><a href="#" data-specimen-link>Permits</a><a href="#" data-specimen-link>Meetings</a></aside>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Main region</p>
 <p class="k-helper" style="margin:0">Official header, section nav, and a content column for civic pages.</p>
 <div class="k-tpl__ph">Service content slot</div>
 </div></div>
-<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><p class="k-helper" style="margin:0">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a> · <a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><p class="k-helper" style="margin:0">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a> · <a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="department-hub-template department hub template template stable department header, side nav, and status/content grid. layout, data default layout-templates layout templates" id="department-hub-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="department-hub-template department hub template template stable department header, side nav, and status/content grid. layout, data default layout-templates site frames" id="department-hub-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Site frames · <span class="mono">stable</span></p>
     <h4>Department hub template <span class="pill-count mono">department-hub-template</span></h4>
     <p class="hint">Department header, side nav, and status/content grid.</p>
     <p class="hint mono">states: default · tags: layout, data</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Department hub template">
-<div class="k-tpl__bar"><a href="#">Parks &amp; Recreation</a><button type="button" class="k-btn k-btn--sm">Report an issue</button></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Parks &amp; Recreation</a><button type="button" class="k-btn k-btn--sm">Report an issue</button></div>
 <div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side"><a href="#" aria-current="page">Overview</a><a href="#">Programs</a><a href="#">Facilities</a></aside>
+<aside class="k-tpl__side"><a href="#" data-specimen-link aria-current="page">Overview</a><a href="#" data-specimen-link>Programs</a><a href="#" data-specimen-link>Facilities</a></aside>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Department hub</p>
 <div class="k-tpl__grid">
@@ -114,28 +115,9 @@
 </div></div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="staff-settings-template staff settings template template stable secondary nav plus a staff settings column. layout, form default layout-templates layout templates" id="staff-settings-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="services-listing-template services listing template template stable search and filters over a city services list. layout, data default layout-templates site frames" id="services-listing-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h4>Staff settings template <span class="pill-count mono">staff-settings-template</span></h4>
-    <p class="hint">Secondary nav plus a staff settings column.</p>
-    <p class="hint mono">states: default · tags: layout, form</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Staff settings template">
-<div class="k-tpl__bar"><a href="#">Staff settings</a></div>
-<div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side"><a href="#" aria-current="page">Profile</a><a href="#">Notifications</a><a href="#">Access</a></aside>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3" style="margin:0">Section title</p>
-<div class="k-field"><label class="k-label" for="st-a">Field</label><input class="k-input" id="st-a" type="text" placeholder="Placeholder"></div>
-<div class="k-tpl__ph">Additional settings slot</div>
-</div></div></div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="services-listing-template services listing template template stable search and filters over a city services list. layout, data default layout-templates layout templates" id="services-listing-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Site frames · <span class="mono">stable</span></p>
     <h4>Services listing template <span class="pill-count mono">services-listing-template</span></h4>
     <p class="hint">Search and filters over a city services list.</p>
     <p class="hint mono">states: default · tags: layout, data</p>
@@ -144,238 +126,276 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__body k-tpl__body--split"><aside class="k-tpl__side"><p class="k-label">Filters</p><label class="k-check"><input type="checkbox" checked> Permits</label><label class="k-check"><input type="checkbox"> Records</label></aside><div class="k-tpl__main"><div class="k-toolbar"><input class="k-input" type="search" aria-label="Find a service"><select class="k-select" aria-label="Sort"><option>Relevance</option></select></div><div class="k-tpl__grid"><div class="k-tile">Permits</div><div class="k-tile">Utilities</div></div><nav class="k-pagination" aria-label="Results"><span class="k-pagination__meta">Page 1 of 4</span></nav></div></div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="service-detail-template service detail template template stable service header, primary content, and contact aside. layout, content default layout-templates layout templates" id="service-detail-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="service-detail-template service detail template template stable service header, primary content, and contact aside. layout, content default layout-templates site frames" id="service-detail-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Site frames · <span class="mono">stable</span></p>
     <h4>Service detail template <span class="pill-count mono">service-detail-template</span></h4>
     <p class="hint">Service header, primary content, and contact aside.</p>
     <p class="hint mono">states: default · tags: layout, content</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Service detail template">
-<div class="k-tpl__bar"><nav class="k-tpl__nav" aria-label="Breadcrumb"><a href="#">Services</a><span aria-hidden="true">/</span><a href="#" aria-current="page">Service</a></nav></div>
+<div class="k-tpl__bar"><nav class="k-tpl__nav" aria-label="Breadcrumb"><a href="#" data-specimen-link>Services</a><span aria-hidden="true">/</span><a href="#" data-specimen-link aria-current="page">Service</a></nav></div>
 <div class="k-tpl__body k-tpl__body--aside">
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Service title</p>
 <p class="k-helper" style="margin:0">What residents need to know, with a clear next action.</p>
-<a class="k-btn" href="#">Start now</a>
+<a class="k-btn" href="#" data-specimen-link>Start now</a>
 </div>
 <aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Contact</p><p>Planning · 311<br>Weekdays 8 a.m. to 5 p.m.<br>100 Main Street</p></aside>
 </div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="dashboard-template analytics dashboard template stable analytics dashboard frame. inventory default layout-templates layout templates" id="dashboard-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="card-list-template card list layout template stable public frame with a list of notice cards. civic-content, collection default layout-templates site frames" id="card-list-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Site frames · <span class="mono">stable</span></p>
+    <h4>Card list layout <span class="pill-count mono">card-list-template</span></h4>
+    <p class="hint">Public frame with a list of notice cards.</p>
+    <p class="hint mono">states: default · tags: civic-content, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Card list layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Notices</a><a href="#" data-specimen-link>Meetings</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Latest notices</p>
+<ul class="k-card-list"><li><article class="k-card"><h3 class="k-heading k-heading--h4">Water main work</h3><p>Oak Street is one lane through Friday.</p></article></li><li><article class="k-card"><h3 class="k-heading k-heading--h4">Council agenda</h3><p>March materials are posted.</p></article></li></ul>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+</div></section>
+<section class="section ia-group" id="staff-templates">
+<h3>Staff frames <span class="pill-count">10</span></h3>
+<p class="hint">Dashboard, inbox, records, and other staff layouts</p>
+<div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="staff-settings-template staff settings template template stable secondary nav plus a staff settings column. layout, form default staff-templates staff frames" id="staff-settings-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
+    <h4>Staff settings template <span class="pill-count mono">staff-settings-template</span></h4>
+    <p class="hint">Secondary nav plus a staff settings column.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Staff settings template">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff settings</a></div>
+<div class="k-tpl__body k-tpl__body--split">
+<aside class="k-tpl__side"><a href="#" data-specimen-link aria-current="page">Profile</a><a href="#" data-specimen-link>Notifications</a><a href="#" data-specimen-link>Access</a></aside>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Section title</p>
+<div class="k-field"><label class="k-label" for="st-a">Field</label><input class="k-input" id="st-a" type="text" placeholder="Placeholder"></div>
+<div class="k-tpl__ph">Additional settings slot</div>
+</div></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="dashboard-template analytics dashboard template stable analytics dashboard frame. inventory default staff-templates staff frames" id="dashboard-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
     <h4>Analytics dashboard <span class="pill-count mono">dashboard-template</span></h4>
     <p class="hint">Analytics dashboard frame.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Analytics dashboard">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Dashboard</a><a href="#">Requests</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Dashboard</a><a href="#" data-specimen-link>Requests</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Permit desk</p>
 <div class="k-card-grid"><div class="k-stat"><p class="k-stat__value">128</p><p class="k-stat__label">Open</p></div><div class="k-stat"><p class="k-stat__value">14</p><p class="k-stat__label">Due</p></div><div class="k-stat"><p class="k-stat__value">6</p><p class="k-stat__label">Overdue</p></div></div>
 <figure class="k-viz"><figcaption>Requests by month</figcaption><div class="k-viz__bars"><div class="k-viz__bar" style="--v:46%"><span>Jan</span></div><div class="k-viz__bar" style="--v:62%"><span>Feb</span></div><div class="k-viz__bar" style="--v:78%"><span>Mar</span></div><div class="k-viz__bar" style="--v:54%"><span>Apr</span></div></div></figure>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="inbox-template inbox layout template stable inbox layout frame. inventory default layout-templates layout templates" id="inbox-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="inbox-template inbox layout template stable inbox layout frame. inventory default staff-templates staff frames" id="inbox-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
     <h4>Inbox layout <span class="pill-count mono">inbox-template</span></h4>
     <p class="hint">Inbox layout frame.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Inbox layout">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Inbox</a><a href="#">Assigned</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Inbox</a><a href="#" data-specimen-link>Assigned</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Inbox</p>
-<div class="k-inbox"><div class="k-collection"><a class="k-nav-item" href="#" aria-current="page">Permit question</a><a class="k-nav-item" href="#">Fee receipt</a></div><div><p class="k-chat__meta">Jordan Hale</p><div class="k-chat__bubble">Can I apply online?</div><label class="k-label" for="inbox-reply">Reply</label><input class="k-input" id="inbox-reply"></div></div>
+<div class="k-inbox"><div class="k-collection"><a class="k-nav-item" href="#" data-specimen-link aria-current="page">Permit question</a><a class="k-nav-item" href="#" data-specimen-link>Fee receipt</a></div><div><p class="k-chat__meta">Jordan Hale</p><div class="k-chat__bubble">Can I apply online?</div><label class="k-label" for="inbox-reply">Reply</label><input class="k-input" id="inbox-reply"></div></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="kanban-template kanban layout template stable kanban layout frame. inventory default layout-templates layout templates" id="kanban-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="kanban-template kanban layout template stable kanban layout frame. inventory default staff-templates staff frames" id="kanban-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
     <h4>Kanban layout <span class="pill-count mono">kanban-template</span></h4>
     <p class="hint">Kanban layout frame.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Kanban layout">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Board</a><a href="#">Requests</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Board</a><a href="#" data-specimen-link>Requests</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Permit board</p>
 <div class="k-kanban"><section><p class="k-label">Review</p><article class="k-tile">Oak Street plans</article></section><section><p class="k-label">Inspection</p><article class="k-tile">Pine Avenue addition</article></section><section><p class="k-label">Issued</p><article class="k-tile">Harbor lot renewal</article></section></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="crud-template record index template stable record index frame. inventory default layout-templates layout templates" id="crud-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="crud-template record index template stable record index frame. inventory default staff-templates staff frames" id="crud-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
     <h4>Record index <span class="pill-count mono">crud-template</span></h4>
     <p class="hint">Record index frame.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="CRUD layout">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Requests</a><a href="#">Archive</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Requests</a><a href="#" data-specimen-link>Archive</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Requests</p>
 <button type="button" class="k-btn">New request</button>
 <table class="k-table"><thead><tr><th>ID</th><th>Status</th></tr></thead><tbody><tr><td>PER-20418</td><td>In review</td></tr><tr><td>PER-20419</td><td>Issued</td></tr></tbody></table>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="record-template record detail template stable record detail frame. inventory default layout-templates layout templates" id="record-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="record-template record detail template stable record detail frame. inventory default staff-templates staff frames" id="record-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
     <h4>Record detail <span class="pill-count mono">record-template</span></h4>
     <p class="hint">Record detail frame.</p>
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Record layout">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Record</a><a href="#">Files</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Record</a><a href="#" data-specimen-link>Files</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-overline">PER-20418</p>
 <p class="k-heading k-heading--h3">Building permit</p>
 <div class="k-btn-group" role="tablist" aria-label="Record"><button type="button" class="k-btn" aria-selected="true">Details</button><button type="button" class="k-btn k-btn--secondary" aria-selected="false">History</button></div>
 <p>Oak Street addition. Submitted by Jordan Hale.</p>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="calendar-template calendar layout template stable calendar layout frame. inventory default layout-templates layout templates" id="calendar-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="records-table-template records table layout template stable staff frame with a records table. layout-templates, collection default staff-templates staff frames" id="records-table-template">
   <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h4>Calendar layout <span class="pill-count mono">calendar-template</span></h4>
-    <p class="hint">Calendar layout frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Calendar and events">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Meetings</a><a href="#">Calendar</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Public meetings</p>
-<div class="k-sched"><div></div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>9:00</div><div>Hearing</div><div></div><div></div><div>Inspection</div><div></div><div>2:00</div><div></div><div>Council</div><div></div><div></div><div>Workshop</div></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="files-template file manager template stable file manager frame. inventory default layout-templates layout templates" id="files-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h4>File manager <span class="pill-count mono">files-template</span></h4>
-    <p class="hint">File manager frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="File manager layout">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Files</a><a href="#">Uploads</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Plans / 2026</p>
-<div class="k-file-row"><span>PDF</span><span>site-plan.pdf · 1.2 MB</span><button type="button" class="k-btn k-btn--secondary">Open</button></div>
-<div class="k-file-row"><span>PDF</span><span>elevation.pdf · 840 KB</span><button type="button" class="k-btn k-btn--secondary">Open</button></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="chat-template chat layout template stable chat layout frame. inventory default layout-templates layout templates" id="chat-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
-    <h4>Chat layout <span class="pill-count mono">chat-template</span></h4>
-    <p class="hint">Chat layout frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Chat layout">
-<div class="k-tpl__bar"><a href="#">Help</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Messages</a><a href="#">Guides</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Ask the permit desk</p>
-<div class="k-chat"><p class="k-chat__meta">Permit desk</p><div class="k-chat__bubble">How can we help?</div><p class="k-chat__meta">You</p><div class="k-chat__bubble k-chat__bubble--self">I need a fence permit.</div><label class="k-label" for="chat-msg">Message</label><input class="k-input" id="chat-msg"><button type="button" class="k-btn">Send</button></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="layout-templates" data-filter-row="records-table-template records table layout template stable staff frame with a records table. layout-templates, collection default layout-templates layout templates" id="records-table-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Layout templates · <span class="mono">stable</span></p>
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
     <h4>Records table layout <span class="pill-count mono">records-table-template</span></h4>
     <p class="hint">Staff frame with a records table.</p>
     <p class="hint mono">states: default · tags: layout-templates, collection</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Records table layout">
-<div class="k-tpl__bar"><a href="#">Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Requests</a><a href="#">Archive</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Requests</a><a href="#" data-specimen-link>Archive</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Permit requests</p>
 <p class="k-helper">Sort, select, and open a request.</p>
 <div class="k-table-wrap"><table class="k-table"><caption class="k-vh">Permit requests</caption><thead><tr><th scope="col">Permit</th><th scope="col">Status</th><th scope="col">Office</th></tr></thead><tbody><tr><td>PER-20418</td><td>In review</td><td>Planning</td></tr><tr><td>PER-20419</td><td>Issued</td><td>Planning</td></tr><tr><td>PER-20420</td><td>Due</td><td>Transportation</td></tr></tbody></table></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="calendar-template calendar layout template stable calendar layout frame. inventory default staff-templates staff frames" id="calendar-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
+    <h4>Calendar layout <span class="pill-count mono">calendar-template</span></h4>
+    <p class="hint">Calendar layout frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Calendar and events">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Meetings</a><a href="#" data-specimen-link>Calendar</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Public meetings</p>
+<div class="k-sched"><div></div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>9:00</div><div>Hearing</div><div></div><div></div><div>Inspection</div><div></div><div>2:00</div><div></div><div>Council</div><div></div><div></div><div>Workshop</div></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="files-template file manager template stable file manager frame. inventory default staff-templates staff frames" id="files-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
+    <h4>File manager <span class="pill-count mono">files-template</span></h4>
+    <p class="hint">File manager frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="File manager layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Files</a><a href="#" data-specimen-link>Uploads</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Plans / 2026</p>
+<div class="k-file-row"><span>PDF</span><span>site-plan.pdf · 1.2 MB</span><button type="button" class="k-btn k-btn--secondary">Open</button></div>
+<div class="k-file-row"><span>PDF</span><span>elevation.pdf · 840 KB</span><button type="button" class="k-btn k-btn--secondary">Open</button></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="staff-templates" data-filter-row="chat-template chat layout template stable chat layout frame. inventory default staff-templates staff frames" id="chat-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Staff frames · <span class="mono">stable</span></p>
+    <h4>Chat layout <span class="pill-count mono">chat-template</span></h4>
+    <p class="hint">Chat layout frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Chat layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Help</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Messages</a><a href="#" data-specimen-link>Guides</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Ask the permit desk</p>
+<div class="k-chat"><p class="k-chat__meta">Permit desk</p><div class="k-chat__bubble">How can we help?</div><p class="k-chat__meta">You</p><div class="k-chat__bubble k-chat__bubble--self">I need a fence permit.</div><label class="k-label" for="chat-msg">Message</label><input class="k-input" id="chat-msg"><button type="button" class="k-btn">Send</button></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="service-flows">
 <h3>Service flows <span class="pill-count">16</span></h3>
-<p class="hint">Staff sign-in, civic forms, and fee payment</p>
+<p class="hint">Sign-in, civic forms, fee payment, and checkout</p>
 <div class="comp-grid">
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="staff-signin-template staff sign-in template template stable centered card for agency staff sign-in and recovery. layout, form default service-flows service flows" id="staff-signin-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="start-service-template start service template template stable start page with eligibility and a start now action. civic default service-flows service flows" id="start-service-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
-    <h4>Staff sign-in template <span class="pill-count mono">staff-signin-template</span></h4>
-    <p class="hint">Centered card for agency staff sign-in and recovery.</p>
-    <p class="hint mono">states: default · tags: layout, form</p>
+    <h4>Start service template <span class="pill-count mono">start-service-template</span></h4>
+    <p class="hint">Start page with eligibility and a Start now action.</p>
+    <p class="hint mono">states: default · tags: civic</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><div class="k-tpl__card"><span class="k-logo"><span class="k-logo__mark">CE</span> City of Example</span><p class="k-heading k-heading--h3">Staff sign-in</p><button type="button" class="k-btn k-btn--secondary">Continue with agency SSO</button><label class="k-label" for="auth-a">Email</label><input class="k-input" id="auth-a" type="email"><label class="k-label" for="auth-b">Password</label><input class="k-input" id="auth-b" type="password"><label class="k-check"><input type="checkbox"> Remember me</label><button type="button" class="k-btn">Continue</button><a class="k-link" href="#">Create an account</a></div></div></div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="civic-form-template civic form template template stable multi-step civic form with progress, a field, privacy line, and back. layout, form default service-flows service flows" id="civic-form-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
-    <h4>Civic form template <span class="pill-count mono">civic-form-template</span></h4>
-    <p class="hint">Multi-step civic form with progress, a field, privacy line, and Back.</p>
-    <p class="hint mono">states: default · tags: layout, form</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Civic form template">
-<div class="k-tpl__bar"><a href="#">Permit application</a><p class="k-tpl__meta">Step 2 of 3</p></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Start service template">
 <div class="k-tpl__main">
-<ol class="k-progress-steps"><li data-state="complete"><span class="k-progress-steps__dot" aria-hidden="true">✓</span> Applicant</li><li data-state="current"><span class="k-progress-steps__dot" aria-hidden="true">2</span> Request</li><li data-state="future"><span class="k-progress-steps__dot" aria-hidden="true">3</span> Review</li></ol>
-<label class="k-label" for="cf-desc">Describe the work</label>
-<textarea class="k-textarea" id="cf-desc"></textarea>
-<p class="k-helper">We use this only to review the permit. <a class="k-link" href="#">Privacy notice</a>.</p>
-<div class="k-wizard__actions"><a class="k-back" href="#">Back</a><button type="button" class="k-btn">Continue</button></div>
+<p class="k-heading k-heading--h3" style="margin:0">Apply for a building permit</p>
+<p>Use this service to apply for residential or commercial work.</p>
+<ol class="k-process"><li><h3 class="k-process__title">Check eligibility</h3><p>Most interior work needs a permit.</p></li>
+<li><h3 class="k-process__title">Prepare files</h3><p>Upload PDF plans and a site sketch.</p></li></ol>
+<a class="k-btn" href="#" data-specimen-link>Start now</a>
 </div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="fee-payment-template fee payment template template stable fee summary aside and card payment fields for city charges. layout, form default service-flows service flows" id="fee-payment-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="question-template question template template stable one civic question per page, with back and continue. form, civic default service-flows service flows" id="question-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
-    <h4>Fee payment template <span class="pill-count mono">fee-payment-template</span></h4>
-    <p class="hint">Fee summary aside and card payment fields for city charges.</p>
-    <p class="hint mono">states: default · tags: layout, form</p>
+    <h4>Question template <span class="pill-count mono">question-template</span></h4>
+    <p class="hint">One civic question per page, with Back and Continue.</p>
+    <p class="hint mono">states: default · tags: form, civic</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__body k-tpl__body--aside"><div class="k-tpl__main"><p class="k-heading k-heading--h3">Payment</p><p class="k-caption">Visa · Mastercard</p><label class="k-label" for="pay-name">Name on card</label><input class="k-input" id="pay-name"><label class="k-label" for="pay-card">Card number</label><input class="k-input" id="pay-card"><label class="k-label" for="pay-exp">Expiry</label><input class="k-input" id="pay-exp" placeholder="MM/YY"><label class="k-label" for="pay-cvc">Security code</label><input class="k-input" id="pay-cvc"><label class="k-label" for="pay-zip">Billing ZIP</label><input class="k-input" id="pay-zip"></div><aside class="k-tpl__side k-tpl__side--right"><p>Residential permit · $120.00</p><button type="button" class="k-btn">Pay fee</button></aside></div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Question page template">
+<div class="k-tpl__main">
+<a class="k-back" href="#" data-specimen-link>Back</a>
+<fieldset class="k-fieldset"><legend class="k-heading k-heading--h3">What type of permit do you need?</legend>
+<label class="k-radio"><input type="radio" name="permit"> Residential</label>
+<label class="k-radio"><input type="radio" name="permit"> Commercial</label>
+</fieldset>
+<button type="button" class="k-btn">Continue</button>
+</div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="name-form-template name form template template stable collects given and family name as separate fields. form, civic default service-flows service flows" id="name-form-template">
@@ -426,22 +446,22 @@
 </div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="question-template question template template stable one civic question per page, with back and continue. form, civic default service-flows service flows" id="question-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="civic-form-template civic form template template stable multi-step civic form with progress, a field, privacy line, and back. layout, form default service-flows service flows" id="civic-form-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
-    <h4>Question template <span class="pill-count mono">question-template</span></h4>
-    <p class="hint">One civic question per page, with Back and Continue.</p>
-    <p class="hint mono">states: default · tags: form, civic</p>
+    <h4>Civic form template <span class="pill-count mono">civic-form-template</span></h4>
+    <p class="hint">Multi-step civic form with progress, a field, privacy line, and Back.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Question page template">
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Civic form template">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Permit application</a><p class="k-tpl__meta">Step 2 of 3</p></div>
 <div class="k-tpl__main">
-<a class="k-back" href="#">Back</a>
-<fieldset class="k-fieldset"><legend class="k-heading k-heading--h3">What type of permit do you need?</legend>
-<label class="k-radio"><input type="radio" name="permit"> Residential</label>
-<label class="k-radio"><input type="radio" name="permit"> Commercial</label>
-</fieldset>
-<button type="button" class="k-btn">Continue</button>
+<ol class="k-progress-steps"><li data-state="complete"><span class="k-progress-steps__dot" aria-hidden="true">✓</span> Applicant</li><li data-state="current"><span class="k-progress-steps__dot" aria-hidden="true">2</span> Request</li><li data-state="future"><span class="k-progress-steps__dot" aria-hidden="true">3</span> Review</li></ol>
+<label class="k-label" for="cf-desc">Describe the work</label>
+<textarea class="k-textarea" id="cf-desc"></textarea>
+<p class="k-helper">We use this only to review the permit. <a class="k-link" href="#" data-specimen-link>Privacy notice</a>.</p>
+<div class="k-wizard__actions"><a class="k-back" href="#" data-specimen-link>Back</a><button type="button" class="k-btn">Continue</button></div>
 </div></div></div>
 </div>
 </article>
@@ -457,8 +477,8 @@
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Check your answers</p>
 <dl class="k-summary-list">
-<div class="k-summary-list__row"><dt>Name</dt><dd>Alex Rivera</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> name</span></a></dd></div>
-<div class="k-summary-list__row"><dt>Permit</dt><dd>Residential alteration</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> permit</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Name</dt><dd>Alex Rivera</dd><dd class="k-summary-list__act"><a class="k-link" href="#" data-specimen-link>Change<span class="k-vh"> name</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Permit</dt><dd>Residential alteration</dd><dd class="k-summary-list__act"><a class="k-link" href="#" data-specimen-link>Change<span class="k-vh"> permit</span></a></dd></div>
 </dl>
 <button type="button" class="k-btn">Submit application</button>
 </div></div></div>
@@ -480,42 +500,15 @@
 </div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="start-service-template start service template template stable start page with eligibility and a start now action. civic default service-flows service flows" id="start-service-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="fee-payment-template fee payment template template stable fee summary aside and card payment fields for city charges. layout, form default service-flows service flows" id="fee-payment-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
-    <h4>Start service template <span class="pill-count mono">start-service-template</span></h4>
-    <p class="hint">Start page with eligibility and a Start now action.</p>
-    <p class="hint mono">states: default · tags: civic</p>
+    <h4>Fee payment template <span class="pill-count mono">fee-payment-template</span></h4>
+    <p class="hint">Fee summary aside and card payment fields for city charges.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Start service template">
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3" style="margin:0">Apply for a building permit</p>
-<p>Use this service to apply for residential or commercial work.</p>
-<ol class="k-process"><li><h3 class="k-process__title">Check eligibility</h3><p>Most interior work needs a permit.</p></li>
-<li><h3 class="k-process__title">Prepare files</h3><p>Upload PDF plans and a site sketch.</p></li></ol>
-<a class="k-btn" href="#">Start now</a>
-</div></div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="onboarding-template onboarding wizard template stable onboarding wizard frame. inventory default service-flows service flows" id="onboarding-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
-    <h4>Onboarding wizard <span class="pill-count mono">onboarding-template</span></h4>
-    <p class="hint">Onboarding wizard frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Onboarding layout">
-<div class="k-tpl__bar"><a href="#">Staff</a></div>
-<div class="k-tpl__main">
-<p class="k-overline">Step 1 of 3</p>
-<p class="k-heading k-heading--h3">Set up your staff desk</p>
-<label class="k-label" for="onboard-name">Display name</label><input class="k-input" id="onboard-name">
-<button type="button" class="k-btn">Continue</button>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__body k-tpl__body--aside"><div class="k-tpl__main"><p class="k-heading k-heading--h3">Payment</p><p class="k-caption">Visa · Mastercard</p><label class="k-label" for="pay-name">Name on card</label><input class="k-input" id="pay-name"><label class="k-label" for="pay-card">Card number</label><input class="k-input" id="pay-card"><label class="k-label" for="pay-exp">Expiry</label><input class="k-input" id="pay-exp" placeholder="MM/YY"><label class="k-label" for="pay-cvc">Security code</label><input class="k-input" id="pay-cvc"><label class="k-label" for="pay-zip">Billing ZIP</label><input class="k-input" id="pay-zip"></div><aside class="k-tpl__side k-tpl__side--right"><p>Residential permit · $120.00</p><button type="button" class="k-btn">Pay fee</button></aside></div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="cart-template cart layout template stable cart layout frame. inventory default service-flows service flows" id="cart-template">
@@ -527,13 +520,13 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Cart layout">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Cart</a><a href="#">Checkout</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Cart</a><a href="#" data-specimen-link>Checkout</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Your fees</p>
 <p class="k-helper">Review each item before you pay.</p>
 <div class="k-checkout"><div><p><strong>Residential permit</strong></p><p class="k-helper">90 days</p><p class="k-num">$120.00</p></div><aside><p class="k-label">Total</p><p class="k-num">$120.00</p><button type="button" class="k-btn">Checkout</button></aside></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
@@ -546,12 +539,12 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Checkout layout">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Cart</a><a href="#">Checkout</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Cart</a><a href="#" data-specimen-link>Checkout</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Checkout</p>
 <div class="k-checkout"><div><label class="k-label" for="checkout-pay-name">Name on card</label><input class="k-input" id="checkout-pay-name" autocomplete="cc-name"><label class="k-label" for="checkout-pay-email">Receipt email</label><input class="k-input" id="checkout-pay-email" type="email"></div><aside><p class="k-label">Order summary</p><p>Residential permit</p><p class="k-num">$120.00</p><button type="button" class="k-btn">Pay $120.00</button></aside></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
@@ -564,13 +557,24 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Orders layout">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Orders</a><a href="#">Receipts</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Orders</a><a href="#" data-specimen-link>Receipts</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Your payments</p>
 <article class="k-product"><span class="k-tag">Paid</span><h3 class="k-heading k-heading--h4">PER-20418</h3><p class="k-helper">Residential permit</p><button type="button" class="k-btn k-btn--secondary">Receipt</button></article>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="staff-signin-template staff sign-in template template stable centered card for agency staff sign-in and recovery. layout, form default service-flows service flows" id="staff-signin-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Staff sign-in template <span class="pill-count mono">staff-signin-template</span></h4>
+    <p class="hint">Centered card for agency staff sign-in and recovery.</p>
+    <p class="hint mono">states: default · tags: layout, form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__main k-tpl__main--center"><div class="k-tpl__card"><span class="k-logo"><span class="k-logo__mark">CE</span> City of Example</span><p class="k-heading k-heading--h3">Staff sign-in</p><button type="button" class="k-btn k-btn--secondary">Continue with agency SSO</button><label class="k-label" for="auth-a">Email</label><input class="k-input" id="auth-a" type="email"><label class="k-label" for="auth-b">Password</label><input class="k-input" id="auth-b" type="password"><label class="k-check"><input type="checkbox"> Remember me</label><button type="button" class="k-btn">Continue</button><a class="k-link" href="#" data-specimen-link>Create an account</a></div></div></div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="split-auth-template split auth template stable split auth frame. inventory default service-flows service flows" id="split-auth-template">
@@ -582,12 +586,32 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Split auth layout">
-<div class="k-tpl__bar"><a href="#">Staff</a></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a></div>
 <div class="k-tpl__body k-tpl__body--split">
 <div class="k-tpl__main k-tpl__main--center"><div><p class="k-heading k-heading--h3">Staff sign in</p><p class="k-helper">Use your city account.</p></div></div>
 <div class="k-tpl__main"><label class="k-label" for="auth-email">Email</label><input class="k-input" id="auth-email" type="email"><label class="k-label" for="auth-pass">Password</label><input class="k-input" id="auth-pass" type="password"><button type="button" class="k-btn">Sign in</button></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="onboarding-template onboarding wizard template stable onboarding wizard frame. inventory default service-flows service flows" id="onboarding-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Onboarding wizard <span class="pill-count mono">onboarding-template</span></h4>
+    <p class="hint">Onboarding wizard frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Onboarding layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Staff</a></div>
+<div class="k-tpl__main">
+<p class="k-overline">Step 1 of 3</p>
+<p class="k-heading k-heading--h3">Set up your staff desk</p>
+<label class="k-label" for="onboard-name">Display name</label><input class="k-input" id="onboard-name">
+<button type="button" class="k-btn">Continue</button>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
@@ -600,21 +624,21 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Flow layout">
-<div class="k-tpl__bar"><a href="#">Application</a></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Application</a></div>
 <div class="k-tpl__main">
 <p class="k-overline">Step 2 of 4</p>
 <p class="k-heading k-heading--h3">Property address</p>
 <label class="k-label" for="flow-street">Street</label><input class="k-input" id="flow-street">
 <div class="k-btn-group"><button type="button" class="k-btn k-btn--secondary">Back</button><button type="button" class="k-btn">Continue</button></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="civic-content">
-<h3>Civic content <span class="pill-count">12</span></h3>
-<p class="hint">City home and public notice frames</p>
+<h3>Civic content <span class="pill-count">11</span></h3>
+<p class="hint">City home, notices, help, and public content frames</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="civic-home-template civic home template template stable city home hero with popular service slots below. layout, civic default civic-content civic content" id="civic-home-template">
   <header class="comp-card__head">
@@ -625,7 +649,7 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Civic home template">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav"><a href="#">Services</a><a href="#">Meetings</a><a href="#">Contact</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav"><a href="#" data-specimen-link>Services</a><a href="#" data-specimen-link>Meetings</a><a href="#" data-specimen-link>Contact</a></nav></div>
 <div class="k-tpl__hero">
 <h3>How can we help?</h3>
 <p>Find a service, apply for a permit, or report an issue.</p>
@@ -643,7 +667,26 @@
     <p class="hint mono">states: default · tags: layout, content</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#">Public notices</a></div><div class="k-tpl__body k-tpl__body--aside"><div class="k-tpl__main"><p class="k-overline">Notice</p><p class="k-heading k-heading--h3">Notice title</p><p class="k-helper">Planning · 12 March 2026</p><div class="k-aspect" style="--k-aspect:16/9">Hero image</div><p>Notice body.</p><div class="k-share"><button type="button" class="k-btn k-btn--sm">Copy link</button></div><div class="k-media"><span class="k-avatar">PL</span><div><p class="k-media__title">Planning office</p></div></div></div><aside class="k-tpl__side k-tpl__side--right"><p class="k-label">On this page</p><a class="k-link" href="#">Summary</a></aside></div></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl"><div class="k-tpl__bar"><a href="#" data-specimen-link>Public notices</a></div><div class="k-tpl__body k-tpl__body--aside"><div class="k-tpl__main"><p class="k-overline">Notice</p><p class="k-heading k-heading--h3">Notice title</p><p class="k-helper">Planning · 12 March 2026</p><div class="k-aspect" style="--k-aspect:16/9">Hero image</div><p>Notice body.</p><div class="k-share"><button type="button" class="k-btn k-btn--sm">Copy link</button></div><div class="k-media"><span class="k-avatar">PL</span><div><p class="k-media__title">Planning office</p></div></div></div><aside class="k-tpl__side k-tpl__side--right"><p class="k-label">On this page</p><a class="k-link" href="#" data-specimen-link>Summary</a></aside></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="blog-index-template notice index template stable notice index frame. inventory default civic-content civic content" id="blog-index-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
+    <h4>Notice index <span class="pill-count mono">blog-index-template</span></h4>
+    <p class="hint">Notice index frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Notice index layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Notices</a><a href="#" data-specimen-link>Meetings</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Public notices</p>
+<article class="k-product"><span class="k-tag">Notice</span><h3 class="k-heading k-heading--h4">Water main work on Oak Street</h3><p>Crews close one lane through Friday.</p></article>
+<article class="k-product"><span class="k-tag">Agenda</span><h3 class="k-heading k-heading--h4">Council agenda posted</h3><p>The March meeting agenda is available.</p></article>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="contact-template contact template template stable department hours, address, and phone. civic default civic-content civic content" id="contact-template">
@@ -658,8 +701,44 @@
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Contact Planning</p>
 <p>City Hall, 100 Main Street<br>Monday to Friday, 8 a.m. to 5 p.m.<br>Phone 311</p>
-<p><a class="k-link" href="#">Send a message</a></p>
+<p><a class="k-link" href="#" data-specimen-link>Send a message</a></p>
 </div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="docs-template documentation layout template stable documentation layout frame. inventory default civic-content civic content" id="docs-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
+    <h4>Documentation layout <span class="pill-count mono">docs-template</span></h4>
+    <p class="hint">Documentation layout frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Documentation layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>Help</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Guides</a><a href="#" data-specimen-link>Contact</a></nav></div>
+<div class="k-tpl__body k-tpl__body--split">
+<aside class="k-tpl__side"><a href="#" data-specimen-link aria-current="page">Apply</a><a href="#" data-specimen-link>Pay a fee</a><a href="#" data-specimen-link>Track a request</a></aside>
+<div class="k-tpl__main"><p class="k-heading k-heading--h3">Apply for a permit</p><p>Start with the property address and the work you plan to do.</p><a class="k-link" href="#" data-specimen-link>Next: required documents</a></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="map-template directory map template stable directory map frame. inventory default civic-content civic content" id="map-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
+    <h4>Directory map <span class="pill-count mono">map-template</span></h4>
+    <p class="hint">Directory map frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Map layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Facilities</a><a href="#" data-specimen-link>Parks</a></nav></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3">Facilities</p>
+<div class="k-map-split"><div class="k-product"><span class="k-tag">Open</span><h3 class="k-heading k-heading--h4">City Hall</h3><p class="k-helper">100 Main Street</p></div><div class="k-map">City Hall map</div></div>
+</div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="legal-page-template legal page template template stable plain legal document frame for privacy, cookies, and accessibility. civic default civic-content civic content" id="legal-page-template">
@@ -675,23 +754,7 @@
 <p class="k-heading k-heading--h3" style="margin:0">Legal page</p>
 <p>One column, scannable headings, and a last-updated date. Used for privacy, cookies, and the accessibility statement.</p>
 </div>
-<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a><a class="k-link" href="#">Cookies</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="storefront-template storefront layout template stable storefront layout frame. inventory default civic-content civic content" id="storefront-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
-    <h4>Storefront layout <span class="pill-count mono">storefront-template</span></h4>
-    <p class="hint">Storefront layout frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Storefront layout">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Fees</a><a href="#">Cart</a></nav></div>
-<div class="k-tpl__hero"><p class="k-heading k-heading--h3">City fees</p><p>Pay for permits, parking, and records.</p></div>
-<div class="k-tpl__main"><div class="k-card-grid"><article class="k-product"><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Parking permit</h3><p class="k-num">$40.00</p><button type="button" class="k-btn">Start</button></article><article class="k-product"><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Records request</h3><p class="k-num">$15.00</p><button type="button" class="k-btn k-btn--secondary">Start</button></article></div></div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a><a class="k-link" href="#" data-specimen-link>Cookies</a></nav></footer>
 </div></div>
 </div>
 </article>
@@ -704,83 +767,10 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Landing layout">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Home</a><a href="#">Services</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Home</a><a href="#" data-specimen-link>Services</a></nav></div>
 <div class="k-tpl__hero"><p class="k-overline">City services</p><p class="k-heading k-heading--h2">Start a city service</p><p>Pay a bill, apply for a permit, or find a public meeting.</p><button type="button" class="k-btn">Find a service</button></div>
 <div class="k-tpl__section"><h4>Also used by</h4><div class="k-logo-cloud"><span>County</span><span>Library</span><span>Transit</span></div></div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="pricing-template pricing layout template stable pricing layout frame. inventory default civic-content civic content" id="pricing-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
-    <h4>Pricing layout <span class="pill-count mono">pricing-template</span></h4>
-    <p class="hint">Pricing layout frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Pricing layout">
-<div class="k-tpl__bar"><a href="#">City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Fees</a><a href="#">Compare</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Review fees</p>
-<div class="k-card-grid"><article class="k-product"><h3 class="k-heading k-heading--h4">Standard</h3><p class="k-num">$120</p><p class="k-helper">Decision in 10 business days.</p><button type="button" class="k-btn">Choose standard</button></article><article class="k-product"><h3 class="k-heading k-heading--h4">Express</h3><p class="k-num">$240</p><p class="k-helper">Decision in 3 business days.</p><button type="button" class="k-btn k-btn--secondary">Choose express</button></article></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="blog-index-template notice index template stable notice index frame. inventory default civic-content civic content" id="blog-index-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
-    <h4>Notice index <span class="pill-count mono">blog-index-template</span></h4>
-    <p class="hint">Notice index frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Notice index layout">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Notices</a><a href="#">Meetings</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Public notices</p>
-<article class="k-product"><span class="k-tag">Notice</span><h3 class="k-heading k-heading--h4">Water main work on Oak Street</h3><p>Crews close one lane through Friday.</p></article>
-<article class="k-product"><span class="k-tag">Agenda</span><h3 class="k-heading k-heading--h4">Council agenda posted</h3><p>The March meeting agenda is available.</p></article>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="docs-template documentation layout template stable documentation layout frame. inventory default civic-content civic content" id="docs-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
-    <h4>Documentation layout <span class="pill-count mono">docs-template</span></h4>
-    <p class="hint">Documentation layout frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Documentation layout">
-<div class="k-tpl__bar"><a href="#">Help</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Guides</a><a href="#">Contact</a></nav></div>
-<div class="k-tpl__body k-tpl__body--split">
-<aside class="k-tpl__side"><a href="#" aria-current="page">Apply</a><a href="#">Pay a fee</a><a href="#">Track a request</a></aside>
-<div class="k-tpl__main"><p class="k-heading k-heading--h3">Apply for a permit</p><p>Start with the property address and the work you plan to do.</p><a class="k-link" href="#">Next: required documents</a></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
-</div></div>
-</div>
-</article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="map-template directory map template stable directory map frame. inventory default civic-content civic content" id="map-template">
-  <header class="comp-card__head">
-    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
-    <h4>Directory map <span class="pill-count mono">map-template</span></h4>
-    <p class="hint">Directory map frame.</p>
-    <p class="hint mono">states: default · tags: inventory</p>
-  </header>
-  <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Map layout">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Facilities</a><a href="#">Parks</a></nav></div>
-<div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Facilities</p>
-<div class="k-map-split"><div class="k-product"><span class="k-tag">Open</span><h3 class="k-heading k-heading--h4">City Hall</h3><p class="k-helper">100 Main Street</p></div><div class="k-map">City Hall map</div></div>
-</div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
@@ -793,30 +783,46 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Changelog layout">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Updates</a><a href="#">Notices</a></nav></div>
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Updates</a><a href="#" data-specimen-link>Notices</a></nav></div>
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3">Service updates</p>
 <ol class="k-timeline"><li><span class="k-tag">March</span> Online permits now accept site plans.</li><li><span class="k-tag">February</span> Fee assistance applications open.</li></ol>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="card-list-template card list layout template stable public frame with a list of notice cards. civic-content, collection default civic-content civic content" id="card-list-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="pricing-template pricing layout template stable pricing layout frame. inventory default civic-content civic content" id="pricing-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
-    <h4>Card list layout <span class="pill-count mono">card-list-template</span></h4>
-    <p class="hint">Public frame with a list of notice cards.</p>
-    <p class="hint mono">states: default · tags: civic-content, collection</p>
+    <h4>Pricing layout <span class="pill-count mono">pricing-template</span></h4>
+    <p class="hint">Pricing layout frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Card list layout">
-<div class="k-tpl__bar"><a href="#">City of Example</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" aria-current="page">Notices</a><a href="#">Meetings</a></nav></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Pricing layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Fees</a><a href="#" data-specimen-link>Compare</a></nav></div>
 <div class="k-tpl__main">
-<p class="k-heading k-heading--h3">Latest notices</p>
-<ul class="k-card-list"><li><article class="k-card"><h3 class="k-heading k-heading--h4">Water main work</h3><p>Oak Street is one lane through Friday.</p></article></li><li><article class="k-card"><h3 class="k-heading k-heading--h4">Council agenda</h3><p>March materials are posted.</p></article></li></ul>
+<p class="k-heading k-heading--h3">Review fees</p>
+<div class="k-card-grid"><article class="k-product"><h3 class="k-heading k-heading--h4">Standard</h3><p class="k-num">$120</p><p class="k-helper">Decision in 10 business days.</p><button type="button" class="k-btn">Choose standard</button></article><article class="k-product"><h3 class="k-heading k-heading--h4">Express</h3><p class="k-num">$240</p><p class="k-helper">Decision in 3 business days.</p><button type="button" class="k-btn k-btn--secondary">Choose express</button></article></div>
 </div>
-<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a></nav></footer>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="storefront-template storefront layout template stable storefront layout frame. inventory default civic-content civic content" id="storefront-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
+    <h4>Storefront layout <span class="pill-count mono">storefront-template</span></h4>
+    <p class="hint">Storefront layout frame.</p>
+    <p class="hint mono">states: default · tags: inventory</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Storefront layout">
+<div class="k-tpl__bar"><a href="#" data-specimen-link>City fees</a><nav class="k-tpl__nav" aria-label="Section"><a href="#" data-specimen-link aria-current="page">Fees</a><a href="#" data-specimen-link>Cart</a></nav></div>
+<div class="k-tpl__hero"><p class="k-heading k-heading--h3">City fees</p><p>Pay for permits, parking, and records.</p></div>
+<div class="k-tpl__main"><div class="k-card-grid"><article class="k-product"><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Parking permit</h3><p class="k-num">$40.00</p><button type="button" class="k-btn">Start</button></article><article class="k-product"><span class="k-tag">Fee</span><h3 class="k-heading k-heading--h4">Records request</h3><p class="k-num">$15.00</p><button type="button" class="k-btn k-btn--secondary">Start</button></article></div></div>
+<footer class="k-footer"><p class="k-helper">City of Example</p><nav aria-label="Legal"><a class="k-link" href="#" data-specimen-link>Privacy</a><a class="k-link" href="#" data-specimen-link>Accessibility</a></nav></footer>
 </div></div>
 </div>
 </article>
