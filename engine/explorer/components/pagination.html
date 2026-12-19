@@ -555,7 +555,7 @@
         <h1>Pagination</h1>
         <p class="lede">Move through a long list, with the current range and the total count.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="pagination pagination molecule stable move through a long list, with the current range and the total count. navigation, data default, active navigation navigation use pagination when a list is too long to show at once. say which items are on the page and how many there are in total. previous, next, and page buttons are in tab order. the current page is marked. the range text is available without opening another control.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="pagination">
+      <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="pagination pagination molecule stable move through a long list, with the current range and the total count. navigation, data default, active navigation navigation use pagination when a permit list is too long to show at once. say which permits are on the page, how many there are in total, and let the clerk choose how many items to show on each page. previous, next, and numbered page buttons are in tab order. the current page is marked. items per page is a labeled select, and update list applies a new page size without leaving the list.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="pagination">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
     <h4><a href="/components/pagination.html">Pagination</a> <span class="pill-count mono">pagination</span></h4>
@@ -563,13 +563,33 @@
     <p class="hint mono">states: default, active · tags: navigation, data</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><nav class="k-pagination" aria-label="Permit pages"><p class="k-pagination__meta">Showing 11 to 20 of 96 permits</p><div class="k-btn-group"><button type="button" class="k-btn k-btn--tertiary">Previous</button><button type="button" class="k-btn k-btn--tertiary">1</button><span aria-hidden="true">…</span><button type="button" class="k-btn k-btn--tertiary" aria-current="page">2</button><button type="button" class="k-btn k-btn--tertiary">3</button><button type="button" class="k-btn k-btn--tertiary">Next</button></div></nav></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-helper">Open permit requests</p>
+<nav class="k-pagination" aria-label="Permit request pages">
+<p class="k-pagination__meta">Showing 11 to 20 of 96 permits</p>
+<div class="k-btn-group">
+<button type="button" class="k-btn k-btn--tertiary">Previous</button>
+<button type="button" class="k-btn k-btn--tertiary" aria-label="Page 1">1</button>
+<span aria-hidden="true">…</span>
+<button type="button" class="k-btn k-btn--tertiary" aria-current="page" aria-label="Page 2, current page">2</button>
+<button type="button" class="k-btn k-btn--tertiary" aria-label="Page 3">3</button>
+<button type="button" class="k-btn k-btn--tertiary">Next</button>
+</div>
+<form class="k-pagination__size" action="#" method="get">
+<label class="k-label" for="demo-page-size">Items per page</label>
+<select class="k-select" id="demo-page-size" name="per_page">
+<option value="10" selected>10</option>
+<option value="20">20</option>
+<option value="50">50</option>
+</select>
+<button type="submit" class="k-btn k-btn--secondary">Update list</button>
+</form>
+</nav></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use pagination when a list is too long to show at once. Say which items are on the page and how many there are in total.</p>
+    <p>Use pagination when a permit list is too long to show at once. Say which permits are on the page, how many there are in total, and let the clerk choose how many items to show on each page.</p>
     <h2>Keyboard and reading</h2>
-    <p>Previous, next, and page buttons are in tab order. The current page is marked. The range text is available without opening another control.</p>
+    <p>Previous, next, and numbered page buttons are in tab order. The current page is marked. Items per page is a labeled select, and Update list applies a new page size without leaving the list.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

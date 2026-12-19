@@ -107,7 +107,8 @@
         "tertiary",
         "ghost",
         "danger",
-        "disabled"
+        "disabled",
+        "loading"
       ],
       "files": {
         "css": "components.css",
@@ -116,9 +117,9 @@
       "order": 1,
       "group": "actions",
       "group_label": "Actions",
-      "use": "Use a button to start an action on the page, such as sending a form or saving a draft. Use a link when the person is going to another page.",
-      "keyboard": "Tab moves to the button. Enter or Space activates it. A disabled button does not run the action, and the page should say why it is unavailable.",
-      "pattern": "Disabled state: the Disabled button stays visible and does not run the action. The page should say why it is unavailable.",
+      "use": "Use a button to complete a staff or resident action on the page, such as issuing permit PER-20418, saving a draft, or denying a request. Use a link when the person is leaving for another page, such as the hearing notice.",
+      "keyboard": "Tab moves to each action. Enter or Space runs it. A disabled Issue permit button does not run, and the page says the inspection is still unrecorded. A loading button keeps its name, such as Issuing permit.",
+      "pattern": "Disabled state: Issue permit stays visible and does not run until the inspection is recorded. The helper text says why.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced."
     },
     {
@@ -780,8 +781,8 @@
       "order": 13,
       "group": "form-patterns",
       "group_label": "Form patterns",
-      "use": "Use search when the person knows a word or a reference and should not have to browse every page to find it.",
-      "keyboard": "The field has a visible label. Enter submits the search. Results need a heading and a count.",
+      "use": "Use search when a resident or clerk knows a permit number, a street, or an applicant name and should not have to browse every permit page to find the record.",
+      "keyboard": "The field has the visible label Search permits. Tab moves from the field to Search permits. Enter in the field or on the button submits the search. Results still need a heading and a count.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced."
     },
     {
@@ -1163,8 +1164,8 @@
       "order": 7,
       "group": "navigation",
       "group_label": "Navigation",
-      "use": "Use pagination when a list is too long to show at once. Say which items are on the page and how many there are in total.",
-      "keyboard": "Previous, next, and page buttons are in tab order. The current page is marked. The range text is available without opening another control.",
+      "use": "Use pagination when a permit list is too long to show at once. Say which permits are on the page, how many there are in total, and let the clerk choose how many items to show on each page.",
+      "keyboard": "Previous, next, and numbered page buttons are in tab order. The current page is marked. Items per page is a labeled select, and Update list applies a new page size without leaving the list.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
