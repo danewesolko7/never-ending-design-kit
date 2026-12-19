@@ -5,10 +5,10 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 | Layer | Role | Examples |
 | --- | --- | --- |
 | **Atoms** | Smallest UI units | button, toggle, tag, text-input, tooltip |
-| **Molecules** | Combinations of atoms | form-field, tabs, accordion, notification |
+| **Molecules** | Combinations of atoms | form-field, tabs, accordion, lists, notification |
 | **Organisms** | Page sections / shell | form, modal, data-table, card list, UI shell |
-| **Templates** | Civic page frames | site shell, service detail, civic form, notice |
-| **Pages** | Template instances | civic home, services, staff sign-in, 404 |
+| **Templates** | Civic and staff frames | site shell, service detail, staff dashboard, notice |
+| **Pages** | Template instances | civic home, services, staff records, 404 |
 
 ## Explorer path (end goal)
 

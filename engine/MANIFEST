@@ -8,6 +8,17 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 
 [changes]
+2026-12-19 (CD): Find a component stays visible while the component menu scrolls.
+2026-12-19 (CD): Layer pages no longer list every component. Each component
+  opens from the side navigation on its own page.
+2026-12-19 (CD): Each catalog component has its own explorer page. The side
+  navigation lists every component under Components.
+2026-12-19 (CD): Component layer links stay in the rail on wide screens, so the
+  catalog does not repeat Overview through Pages above the content. The group
+  row spans the full content column.
+2026-12-19 (CD): Information architect role organizes catalog groups. Component
+  layer and group navigation stay visible while scrolling, and placeholder links
+  no longer jump the explorer to the top.
 2026-12-19 (CD): Explorer overview is a kit landing page, and the catalog adds
   chips, sheets, paths, lookups, and other working interface patterns.
 2026-12-19 (CD): Catalog adds list, table, and card collections, including card lists

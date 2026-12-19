@@ -46,6 +46,8 @@
     for (const section of groups) {
       const visible = Array.from(section.querySelectorAll("[data-comp-card]")).some((c) => !c.hidden);
       section.hidden = !visible;
+      const toc = document.querySelector('[data-group-toc="' + section.id + '"]');
+      if (toc) toc.hidden = !visible;
     }
     if (empty) empty.hidden = shown > 0;
     if (countEl) countEl.textContent = String(shown);
@@ -64,4 +66,51 @@
   }
   if (input) input.addEventListener("input", paint);
   paint();
+
+  const tocLinks = Array.from(document.querySelectorAll(".ia-toc a[href^='#']"));
+  if (tocLinks.length) {
+    let currentId = "";
+    const setCurrent = (id) => {
+      if (!id || id === currentId) return;
+      currentId = id;
+      for (const link of tocLinks) {
+        const on = link.getAttribute("href") === "#" + id;
+        if (on) {
+          link.setAttribute("aria-current", "true");
+          const list = link.closest("ul");
+          const item = link.parentElement;
+          if (list && item) {
+            const left = item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2;
+            list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+          }
+        } else link.removeAttribute("aria-current");
+      }
+    };
+    const syncCurrent = () => {
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      let active = "";
+      for (const section of groups) {
+        if (section.hidden) continue;
+        if (!active) active = section.id;
+        if (section.getBoundingClientRect().top - pad <= 12) active = section.id;
+      }
+      setCurrent(active);
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        syncCurrent();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", () => {
+      const id = decodeURIComponent((location.hash || "").slice(1));
+      if (groups.some((section) => section.id === id)) setCurrent(id);
+      else syncCurrent();
+    });
+    syncCurrent();
+  }
 })();

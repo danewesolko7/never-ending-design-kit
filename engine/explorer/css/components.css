@@ -1447,3 +1447,5 @@
 @media (max-width: 640px) {
   .k-vtabs, .k-split { grid-template-columns: 1fr; }
 }
+.k-scroll-region { max-height: 8rem; overflow: auto; padding: 0.75rem; border: 1px solid color-mix(in srgb, var(--kc-ink-2) 28%, transparent); border-radius: var(--kc-r2); background: var(--kc-paper); }
+.k-scroll-region p { margin: 0 0 0.75rem; }
