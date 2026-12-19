@@ -1,0 +1,124 @@
+{
+  "components": {
+    "token-primary": {
+      "use": "Use the brand primary scale for the city's main actions and identity. Use the darker steps for buttons and links, and change the token instead of inventing a one-off shade. The demo shows a residential permit button on the darker primary step.",
+      "keyboard": "The scale is read in document order. Tab moves to Start a residential permit. Enter or Space runs it."
+    },
+    "token-secondary": {
+      "use": "Use the brand secondary scale for quieter fills and secondary actions. Do not use secondary as the only color on a required civic action. The demo shows Save this draft on the secondary step, with Submit application kept on primary.",
+      "keyboard": "The scale is read in document order. Tab moves to Save this draft. Enter or Space runs it."
+    },
+    "token-accent-scale": {
+      "use": "Use the brand accent scale for highlights, tags, and a selected state. Use it sparingly, and keep most of the page on primary and neutral. The demo shows a selected parking filter marked with one accent step.",
+      "keyboard": "The scale and the selected filter text are read in document order. There is no separate control."
+    },
+    "token-neutral": {
+      "use": "Use the neutral scale for ink, muted text, quiet borders, and page surfaces. Use darker steps for text and lighter steps for backgrounds. The demo shows permit instructions in dark ink on a light page surface.",
+      "keyboard": "The scale and the permit instructions are read in document order. There is no separate control."
+    },
+    "token-success": {
+      "use": "Use success roles for a completed civic task, such as a paid fee or a submitted form. Pair the color with the word Success so the status is not color alone. The demo shows a Success notice that the residential permit fee is paid.",
+      "keyboard": "The token samples and the Success notice are read in document order. There is no separate control."
+    },
+    "token-warning": {
+      "use": "Use warning roles for something that needs attention soon, such as a closing comment period. Pair the color with the word Warning so the status is not color alone. The demo shows a Warning notice that the Oak Street comment period closes Friday.",
+      "keyboard": "The token samples and the Warning notice are read in document order. There is no separate control."
+    },
+    "token-error": {
+      "use": "Use error roles for a blocked task the person can fix, such as a missing permit field. Pair the color with the error message so the problem is not color alone. The demo shows an empty street address with the message Error: Enter the street address for this permit.",
+      "keyboard": "The token samples are read first. Tab moves to Street address. The error message is read with the field."
+    },
+    "token-info": {
+      "use": "Use info roles for extra context that does not stop the task, such as office hours or a processing time. Pair the color with the information text. The demo shows Information that the permit counter is open Monday to Friday.",
+      "keyboard": "The token samples and the Information notice are read in document order. There is no separate control."
+    },
+    "token-surface": {
+      "use": "Use surface roles for the page, cards, dialogs, and overlays. In either theme, text on a surface still has to pass the contrast gate. The demo shows body text on the page surface for a residential permit.",
+      "keyboard": "The surface samples and the permit body text are read in document order. There is no separate control."
+    },
+    "token-text": {
+      "use": "Use text roles for primary, secondary, muted, disabled, inverse, and link text. In either theme, each role still has to pass the contrast gate. The demo shows permit instructions, office hours, and a link to the decision for 14 Oak Street.",
+      "keyboard": "The text samples are read in document order. Tab moves to the sample link, then to Read the permit decision for 14 Oak Street. Enter follows the focused link."
+    },
+    "token-border": {
+      "use": "Use border roles to mark fields, cards, and the current control. Use the default role for inputs, and keep the focus ring for the control that has keyboard focus. The demo shows a street address field with the default border.",
+      "keyboard": "The border samples are read first. Tab moves to Street address. The focus ring appears on that field."
+    },
+    "token-font-family": {
+      "use": "Use the font families for body and interface text, display titles, and codes. Set body copy in the sans family, and keep monospace for reference numbers. The demo shows permit instructions in the sans family and PER-20418 in monospace.",
+      "keyboard": "The family samples and the permit example are read in document order. There is no separate control."
+    },
+    "token-font-size": {
+      "use": "Use the middle size for body text, the smaller sizes for helper text and labels, and the larger sizes for section titles and the page title. The demo shows Residential permit as a title, body instructions, and smaller helper text.",
+      "keyboard": "The size samples and the permit copy are read in document order. There is no separate control."
+    },
+    "token-font-weight": {
+      "use": "Use font weights to separate body text from headings and labels. Use regular for instructions, and keep bold for headings and short labels. The demo shows Permit application in bold and the instructions in regular weight.",
+      "keyboard": "The weight samples and the permit example are read in document order. There is no separate control."
+    },
+    "token-line-height": {
+      "use": "Use line height to set how tightly lines sit in a heading or a paragraph. Use the tighter step for short headings, and the looser step for service instructions. The demo shows Residential permit on the tighter step and the service instructions on the looser step.",
+      "keyboard": "The line-height samples and the permit instructions are read in document order. There is no separate control."
+    },
+    "token-tracking": {
+      "use": "Use letter spacing to adjust how open a line of type feels. Keep body text at normal tracking, and widen only short labels. The demo shows a short Permit label and body instructions at normal tracking.",
+      "keyboard": "The tracking samples and the permit copy are read in document order. There is no separate control."
+    },
+    "token-space": {
+      "use": "Use the spacing scale for gaps on every screen. Use 8 or 12 between a label and its field, 16 or 24 between fields, and 32 or more between page sections. The demo shows 16px between the Street address label and its field.",
+      "keyboard": "The spacing samples are read first. Tab moves to Street address."
+    },
+    "token-icon-size": {
+      "use": "Use icon sizes that match the text beside them. Use 16 to 24 beside body text and labels, and keep visible text next to every icon. The demo shows a 24px clock beside Permit counter hours.",
+      "keyboard": "The size samples and Permit counter hours are read in document order. There is no separate control."
+    },
+    "token-container": {
+      "use": "Use container widths to cap how wide civic content reads. Use a narrower width for a form, and do not stretch instructions across the full screen. The demo shows a permit form capped at the medium container.",
+      "keyboard": "The container widths are read first. Tab moves to Work description."
+    },
+    "token-breakpoint": {
+      "use": "Use breakpoints to change the layout at phone, tablet, laptop, and desktop widths. Design the narrow layout first, and keep to these widths instead of a one-off breakpoint. The demo shows a phone layout that stacks Street address above Continue.",
+      "keyboard": "The breakpoint list is read first. Tab moves to Street address, then Continue."
+    },
+    "token-grid": {
+      "use": "Use grid columns to arrange cards, forms, and page regions. Use fewer columns on a phone, and keep gutters even across the page. The demo shows Permits, Utilities, and Records on the grid.",
+      "keyboard": "The grid samples and the three service cards are read in document order. There is no separate control."
+    },
+    "token-shadow": {
+      "use": "Use the shadow scale to lift cards, menus, and dialogs off the page. Use a small shadow for a card, and keep the larger steps for overlays. The demo shows a pickup card for PER-20418 on the small shadow step.",
+      "keyboard": "The shadow samples and the pickup card are read in document order. There is no separate control."
+    },
+    "token-blur": {
+      "use": "Use backdrop blur to soften the page behind a dialog or overlay. Keep the task readable in front of the blur, and do not blur the form itself. The demo shows a Collect this permit dialog that is not blurred.",
+      "keyboard": "The blur samples are read first. Tab moves to Continue in the dialog."
+    },
+    "token-z": {
+      "use": "Use z-index layers to stack sticky bars, menus, drawers, dialogs, and tooltips. Use the named layer for each overlay, and do not invent a higher number for one page. The demo shows a publish dialog on the Modal layer above the permit page.",
+      "keyboard": "The layer names and the publish dialog are read in document order. There is no separate control."
+    },
+    "token-border-width": {
+      "use": "Use border widths to mark fields, selected states, and emphasis. Use 1px for most controls, and 2px when a control is selected or needs a stronger edge. The demo shows a 1px street address field and a 2px selected Residential permit.",
+      "keyboard": "The width samples are read first. Tab moves to Street address."
+    },
+    "token-border-style": {
+      "use": "Use border styles to tell a field from a drop zone or an unfinished step. Use solid for fields and cards, and keep dashed for a drop zone or a draft. The demo shows a solid street address field and a dashed site-plan drop zone.",
+      "keyboard": "The style samples are read first. Tab moves to Street address."
+    },
+    "token-radius": {
+      "use": "Use the radius scale to round buttons, inputs, cards, and pills. Use the small steps for controls, and keep to one or two radii on a page. The demo shows a Start a permit button on the small radius step.",
+      "keyboard": "The radius samples are read first. Tab moves to Start a permit. Enter or Space runs it."
+    },
+    "token-duration": {
+      "use": "Use motion durations to time a menu, a dialog, or a toast as it opens. Keep most transitions at the fast or normal step, and use instant when the person asks for reduced motion. The demo says the permit menu opens in 150ms.",
+      "keyboard": "The duration samples are read first. Tab moves to Open the permit menu. Enter or Space runs it."
+    },
+    "token-easing": {
+      "use": "Use easing curves to shape how a panel starts and stops. Use ease-out when something appears, and keep civic form steps on a simple curve. The demo says the permit confirmation uses ease-out as it appears.",
+      "keyboard": "The easing samples and the permit confirmation sentence are read in document order. There is no separate control."
+    },
+    "token-opacity": {
+      "use": "Use the opacity scale to hide, fade, or quiet a layer. Do not lower opacity on body text; use a text role instead. The demo shows a disabled Issue permit button and body text that stays at full opacity.",
+      "keyboard": "The opacity samples are read first. A disabled Issue permit button does not run. The page says the inspection is still unrecorded."
+    }
+  }
+}
