@@ -565,7 +565,26 @@
     <p class="hint mono">states: default · tags: inventory</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-inventory-example"><p class="k-heading k-heading--h4">Radio card</p><p class="k-helper">Choose a residential permit type and see the fee.</p><label class="k-radio-card"><span><input type="radio" name="rc"> Residential</span><span class="k-helper">Interior work</span><span class="k-tag">$120</span></label></div></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo">
+<fieldset class="k-choice-group">
+<legend>Which permit are you applying for?</legend>
+<label class="k-radio-card">
+<span><input type="radio" name="permit-type" value="residential" checked> Residential interior work</span>
+<span class="k-helper">Kitchen, bath, or other work inside the house</span>
+<span class="k-tag">$120</span>
+</label>
+<label class="k-radio-card">
+<span><input type="radio" name="permit-type" value="deck"> Residential deck</span>
+<span class="k-helper">A new or rebuilt deck at the same address</span>
+<span class="k-tag">$180</span>
+</label>
+<label class="k-radio-card">
+<span><input type="radio" name="permit-type" value="fence"> Fence over 6 feet</span>
+<span class="k-helper">A new fence that needs Planning review</span>
+<span class="k-tag">$75</span>
+</label>
+</fieldset>
+</div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>

@@ -585,7 +585,7 @@
 }
 .k-table-pager { margin-top: var(--kc-s2); }
 .k-table-pager[hidden], .k-comp-demo [hidden] { display: none; }
-.k-inventory-example, .k-token-guide { display: grid; gap: 0.65rem; }
+.k-token-guide { display: grid; gap: 0.65rem; }
 .k-shell__menu { display: none; }
 .k-shell__header .k-btn {
   flex: 0 0 auto; width: auto;
