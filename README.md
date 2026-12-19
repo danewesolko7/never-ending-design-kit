@@ -32,7 +32,7 @@ mkdir -p projects
 
 ### Kit explorer
 
-Static HTML and CSS. Open it in a browser. The rail is Controls, then Components. Compliance sits under Controls.
+Static HTML and CSS. Open it in a browser. The rail is Controls, with Compliance under Controls, then Components.
 
 1. **Controls** — civic presets (US local, California, EU public, UK public), WCAG 2.2 AA or AAA, token colors with contrast gates, markets, a required-pages preview, and export of `brief.json`, `tokens.json`, `tokens.css`, and a pages checklist. The page shows whether the brief is ready, names failing colors beside the field, and keeps export locked until contrast and markets pass.
 2. **Compliance** — under Controls. 34 jurisdictions, consent modes, and laws as data for `policy.py` and `comply.py`.

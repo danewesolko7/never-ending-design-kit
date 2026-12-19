@@ -153,7 +153,7 @@ def page_index(catalog: dict | None = None) -> str:
           </div>
           <p class="landing-hero__meta mono">{len(primary)} components · atoms through pages<br>WCAG AA and AAA</p>
         </div>
-        <div class="landing-stage k-comp-root" aria-label="Kit specimen">
+        <div class="landing-stage k-comp-root" aria-label="Building permit preview">
           <div class="landing-stage__bar">
             <span>City of Example</span>
             <span class="k-badge k-badge--accent">In review</span>
