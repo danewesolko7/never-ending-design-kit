@@ -7,8 +7,8 @@ Layout lives in `engine/primitives/`. **UI components** live here.
 | **Atoms** | Smallest UI units | button, toggle, tag, text-input, tooltip |
 | **Molecules** | Combinations of atoms | form-field, tabs, accordion, notification |
 | **Organisms** | Page sections / shell | form, modal, data-table, UI shell |
-| **Templates** | Page-level layouts | app shell, dashboard, auth, marketing hero |
-| **Pages** | Template instances | home, sign-in, settings, 404 |
+| **Templates** | Civic page frames | site shell, service detail, civic form, notice |
+| **Pages** | Template instances | civic home, services, staff sign-in, 404 |
 
 ## Explorer path (end goal)
 
