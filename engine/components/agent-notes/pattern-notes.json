@@ -1,0 +1,1120 @@
+{
+  "components": {
+    "link": {
+      "pattern": "Wrong component for the task: the Oak Street notice uses a button labeled Read the permit decision for 14 Oak Street. The page should show a link whose text names the decision or the public hearing schedule."
+    },
+    "tag": {
+      "pattern": "Selected: the permit list is filtered to Planning, In review, and Due this week. Each removable tag stays named, and the remove control says which filter it clears."
+    },
+    "badge": {
+      "pattern": "Error: PER-20418 is marked only with a red mark and no word. The permit row should show Issued, Due, or Overdue in text beside the colour."
+    },
+    "ai-label": {
+      "pattern": "Wrong component for the task: the Planning notice was drafted with a model and shows no AI label. The page should name that the notice was AI generated or AI assisted, and keep What this means available from a button."
+    },
+    "heading": {
+      "pattern": "Wrong component for the task: the services page starts with Heading 3 and skips the page title. The page should open with one Heading 1, then section headings in order."
+    },
+    "divider": {
+      "pattern": "Wrong component for the task: every paragraph on the permit decision page is split by a horizontal rule. The page should keep one divider only where two blocks of content need a clear break."
+    },
+    "list": {
+      "pattern": "Wrong component for the task: Start the request, Upload documents, and Pay the fee appear as one sentence. The page should show a numbered list because that order matters."
+    },
+    "code-snippet": {
+      "pattern": "Read-only: PER-20418 can be read and copied, and cannot be typed over. The page should keep the identifier in a copyable snippet with a named Copy control."
+    },
+    "label": {
+      "pattern": "Error: the Email field shows only a placeholder and no visible label. The page should keep the Email label visible while the person types."
+    },
+    "textarea": {
+      "pattern": "Empty: Describe the work is blank and the hint is gone. The page should show the visible label and the hint about rooms, materials, and whether anyone still lives at the property."
+    },
+    "number-input": {
+      "pattern": "Disabled: Quantity stays visible with Decrease and Increase, and the field cannot be changed because the fee is already paid. The page should say why the quantity is locked."
+    },
+    "checkbox": {
+      "pattern": "Selected: I agree to the terms is checked before submit. The page should show the checked state in the label, and leave the box unchecked until the person chooses it."
+    },
+    "radio": {
+      "pattern": "Error: no hearing-notice method is chosen. The page should keep Email, Paper mail, and Collect from the clerk's office, and name that one method is required."
+    },
+    "toggle": {
+      "pattern": "Selected: Dark preview is on. The page should name the setting and show whether it is on or off in text, not only by the switch position."
+    },
+    "select": {
+      "pattern": "Empty: Council ward still shows Select a ward after Continue. The page should keep the four wards named and ask the person to choose Harbor, Oak Street, Mill Road, or River Street."
+    },
+    "slider": {
+      "pattern": "Wrong component for the task: the permit fee is chosen with Opacity at 40 percent. The page should ask for a typed dollar amount when a precise fee is required."
+    },
+    "date-picker": {
+      "pattern": "Wrong component for the task: Date of birth is a calendar the person must click through. The page should show day, month, and year fields with the example 27 3 1984."
+    },
+    "dropdown": {
+      "pattern": "Selected: Sort by shows Newest while the menu is closed. The page should keep the current sort on the control and list Newest, Oldest, and Name A\u2013Z when the menu opens."
+    },
+    "multiselect": {
+      "pattern": "Empty: Offices shows no chosen office after a filter is required. The page should show Planning and Public Works as named tags once they are chosen, and say when none are selected."
+    },
+    "file-uploader": {
+      "pattern": "Empty: Plans has no file chosen before submit. The page should say PDF plans are accepted and show site-plan.pdf once it is chosen, with Delete beside the file."
+    },
+    "search": {
+      "pattern": "Empty: Search permits has no query and lists nothing. The page should keep the search field and ask the clerk for a permit number, a street, or an applicant name."
+    },
+    "button-group": {
+      "pattern": "Disabled: Save stays visible and does not run while Preview and Cancel still work. The page should say the draft cannot be saved until the inspection is recorded."
+    },
+    "choice-group": {
+      "pattern": "Error: Notify me about has no legend and no box checked. The page should ask the question in a legend and list Product updates and Security alerts as named choices."
+    },
+    "form": {
+      "pattern": "Error: Contact was sent with Name and Email blank. The page should list the missing answers at the top and repeat each error beside the field."
+    },
+    "tooltip": {
+      "pattern": "Wrong component for the task: the only name of Copy is hidden in a tooltip. The page should keep Copies permit number PER-20418 visible or on focus, not only on hover."
+    },
+    "toggletip": {
+      "pattern": "Empty: the fee explanation opens with no text. The page should show that the residential permit fee is due before Planning starts the review, with a link to the fee schedule."
+    },
+    "popover": {
+      "pattern": "Empty: Open popover reveals an empty Quick actions list. The page should show Export and Close, and return focus to the button that opened it."
+    },
+    "modal": {
+      "pattern": "Wrong component for the task: the full permit application opens in a dialog over the home page. The page should keep a short confirm to publish the Oak Street closure notice, with Cancel and Publish."
+    },
+    "progress-indicator": {
+      "pattern": "Selected: step 2 Staff review is the current step. The page should mark Submitted as done and Issued as still ahead, in words as well as position."
+    },
+    "breadcrumb": {
+      "pattern": "Wrong component for the task: the Permits page shows only Home. The page should show Home, Services, and Permits, with the current page named and not linked."
+    },
+    "tabs": {
+      "pattern": "Selected: Overview is the current tab and Fees is not. The page should mark the selected tab and show Service overview until Fees is chosen."
+    },
+    "content-switcher": {
+      "pattern": "Selected: List is the current view of the same services. The page should mark List and leave Grid and Table unselected until chosen."
+    },
+    "accordion": {
+      "pattern": "Empty: the building-permit section expands and shows no answer. The page should show that you apply when you plan to alter a house, garage, or fence."
+    },
+    "pagination": {
+      "pattern": "Empty: Open permit requests shows 11 to 20 of 0 after a filter. The page should say which permits are on the page, how many remain, and offer Previous and Next."
+    },
+    "overflow-menu": {
+      "pattern": "Disabled: Delete stays in the overflow menu and does not run on an issued permit. The page should keep Edit and Duplicate available and say why Delete is locked."
+    },
+    "menu": {
+      "pattern": "Empty: Actions opens with no items. The page should list Open, Rename, Share, and Delete, each named after the action it runs."
+    },
+    "tile": {
+      "pattern": "Wrong component for the task: the clickable inspection tile has no destination in its name. The page should name Continue to the inspection step on the whole tile."
+    },
+    "contained-list": {
+      "pattern": "Empty: the contained list of permits has no rows. The page should say that no permits are in review and keep Building permit, Fence permit, and Parking renewal when they exist."
+    },
+    "structured-list": {
+      "pattern": "Read-only: Name, Address, and Permit on the review step can be read and cannot be edited. The page should show Alex Rivera, 18 Oak Street, and Residential alteration as named rows."
+    },
+    "tree-view": {
+      "pattern": "Selected: Building is the open branch under Permits. The page should say whether each branch is expanded and keep Parking, Residential, Visitor, and Events named."
+    },
+    "page-header": {
+      "pattern": "Loading: Permit requests is visible while the applications are still arriving. The page should keep the title and description, and show Export and New only when the list is ready."
+    },
+    "site-nav": {
+      "pattern": "Selected: Services is the current section on the City of Example header. The page should mark Services and keep Meetings and Sign in available."
+    },
+    "ui-shell-header": {
+      "pattern": "Selected: Notices is the current section in the top bar. The page should mark Notices and keep Services, Contact, Help, and Account named."
+    },
+    "ui-shell-left-panel": {
+      "pattern": "Selected: Permit queue is the current staff section. The page should mark Permit queue and let a narrow screen open Dashboard and Settings from Menu."
+    },
+    "ui-shell-right-panel": {
+      "pattern": "Empty: Details is open and no record is selected. The page should say that no permit is selected, or show PER-20418 and the Planning office when a row is chosen."
+    },
+    "ui-shell": {
+      "pattern": "Empty: the main region shows no permits while the shell is loaded. The page should keep the header and side list, and say that no permits match in the main column."
+    },
+    "consent": {
+      "pattern": "Empty: the resident has not accepted or rejected optional cookies. The page should ask before analytics run, and keep Reject, Accept, and Customize available."
+    },
+    "password-input": {
+      "pattern": "Error: the staff password is shorter than 12 characters. The page should keep the hidden field, the Show control, and the hint At least 12 characters beside the error."
+    },
+    "combo-button": {
+      "pattern": "Disabled: Save stays visible and does not run until the notice is complete. The page should keep Save as draft and Save and publish in the menu, and say why Save is locked."
+    },
+    "status-indicator": {
+      "pattern": "Wrong component for the task: the clerk's desk shows only a green mark for Online. The page should write Online, Away, Busy, Do not disturb, or Offline beside the mark."
+    },
+    "search-clearable": {
+      "pattern": "Empty: Search notices was cleared and still shows the old query. The page should empty the field with Clear and wait for a new search."
+    },
+    "avatar": {
+      "pattern": "Wrong component for the task: the permit clerk is shown only as AR with no name. The page should show the initials beside Alex Rivera or the office name."
+    },
+    "avatar-group": {
+      "pattern": "Empty: the case shows +2 and no names. The page should name the people on the case in text nearby, and show the collapsed count beside the initials."
+    },
+    "icon-button": {
+      "pattern": "Wrong component for the task: the staff header uses an unnamed gear and a bell with only 3. The page should give Settings, Notifications, and Saved a name, and include the count in the name."
+    },
+    "kbd": {
+      "pattern": "Wrong component for the task: Save is shown only as \u2318 S with no action name. The page should keep Save visible and show the shortcut beside it."
+    },
+    "vertical-divider": {
+      "pattern": "Wrong component for the task: Cut and Copy have no names, only a vertical rule between them. The page should name each action on either side of the divider."
+    },
+    "badge-count": {
+      "pattern": "Empty: the inbox envelope shows 0 and no word. The page should name how many unread messages wait, such as 12 unread messages."
+    },
+    "meter": {
+      "pattern": "Wrong component for the task: Storage shows only a bar at 70 percent. The page should write Storage 70 percent in text beside the meter."
+    },
+    "rating": {
+      "pattern": "Empty: the score is unset and no stars are chosen. The page should show empty, half, and full states, and name the chosen score once it is set."
+    },
+    "color-swatch": {
+      "pattern": "Selected: one brand colour is chosen and none is named. The page should name each swatch and mark the selected colour in text as well as the outline."
+    },
+    "skip-link": {
+      "pattern": "Disabled: Skip to main content never appears when it receives focus. The page should show the skip link on focus and jump to the main content."
+    },
+    "aspect-ratio": {
+      "pattern": "Wrong component for the task: the Oak Street closure photo stretches as the page narrows. The page should keep the photo in a set ratio such as 16:9."
+    },
+    "drawer": {
+      "pattern": "Empty: Filters opens with no choices. The page should show Open requests and Due this week, with Apply and Cancel to return to the list."
+    },
+    "autocomplete": {
+      "pattern": "Empty: Service has no typed query and shows no suggestions. The page should list Building permit, Parking renewal, Records request, and Meeting notice as the person types."
+    },
+    "selectable-tile": {
+      "pattern": "Selected: Residential is the chosen permit type. The page should mark Residential and leave Commercial unmarked, with Alter a house, garage, or fence still readable."
+    },
+    "toolbar": {
+      "pattern": "Wrong component for the task: the notice editor shows only B, I, U, and a link icon. The page should name Bold, Italic, Underline, and Insert link."
+    },
+    "filter-bar": {
+      "pattern": "Empty: Office: Planning and Status: In review were cleared and the chips remain. The page should remove the chips and show the unfiltered permit list."
+    },
+    "timeline": {
+      "pattern": "Loading: review stages are still arriving. The page should keep Application submitted, Staff review started, and Inspection scheduled in time order once they load."
+    },
+    "media-object": {
+      "pattern": "Wrong component for the task: Jordan Hale is shown only as a JH thumbnail. The page should keep the thumbnail beside Permit clerk who reviews residential applications at the Planning desk."
+    },
+    "figure": {
+      "pattern": "Empty: the Oak Street closure photo has no caption. The page should show Public notice photo \u00b7 12 March 2026 under the image."
+    },
+    "bottom-nav": {
+      "pattern": "Selected: Permits is the current place on a narrow screen. The page should mark Permits and keep Home and Settings named."
+    },
+    "chat-bubble": {
+      "pattern": "Empty: the Planning desk thread shows no sender. The page should name Planning desk and You, and keep Your site plan is missing the fence height in time order."
+    },
+    "comment": {
+      "pattern": "Empty: the review note has no author. The page should show Jordan Hale, Add the fence height to the site plan, and Reply and Resolve."
+    },
+    "range-slider": {
+      "pattern": "Error: Budget has a minimum above the maximum. The page should keep the 20\u201380 range and say that the end must be the same as or after the start."
+    },
+    "table-of-contents": {
+      "pattern": "Wrong component for the task: the long notice has no in-page links. The page should list Overview, Fees, Amounts, Due dates, and How to apply."
+    },
+    "stat": {
+      "pattern": "Loading: Permits this month is still arriving. The page should hold the label and show 128 and the change only when the count is ready."
+    },
+    "language-selector": {
+      "pattern": "Selected: English is the current language. The page should name English and keep Espa\u00f1ol and Fran\u00e7ais available."
+    },
+    "theme-toggle": {
+      "pattern": "Selected: Light theme is chosen. The page should name the current theme and keep text readable after a switch to the dark page."
+    },
+    "site-footer": {
+      "pattern": "Wrong component for the task: the public page ends with no agency name. The page should show City of Example, 100 Main Street, Permits, Utilities, Privacy, and Accessibility."
+    },
+    "alert-dialog": {
+      "pattern": "Wrong component for the task: Delete this draft runs with no confirm. The page should ask the person to type DELETE, and keep Cancel available."
+    },
+    "fieldset": {
+      "pattern": "Error: Shipping City and Postal code are blank and the group has no legend. The page should name the group and repeat the missing answers beside each field."
+    },
+    "time-picker": {
+      "pattern": "Empty: Start time has no hour or minute for the appointment. The page should label Start time and keep the chosen hour and minute visible."
+    },
+    "color-picker": {
+      "pattern": "Read-only: Brand accent can be read as a hex value and cannot be changed on the published theme. The page should show the colour as text as well as the swatch."
+    },
+    "image": {
+      "pattern": "Empty: the permit photo has no alternative text. The page should name what the photo shows, and add a caption when the image needs explanation."
+    },
+    "copy-button": {
+      "pattern": "Disabled: Copy stays visible and does not run while the reference is still loading. The page should confirm that PER-20418 was copied once the value is ready."
+    },
+    "fab": {
+      "pattern": "Wrong component for the task: the permit list shows only a plus sign. The page should name the action, such as Create permit."
+    },
+    "stepper": {
+      "pattern": "Disabled: Decrease and Increase stay visible and do not run after the quantity is paid. The page should keep the typed number readable and say why the count is locked."
+    },
+    "calendar": {
+      "pattern": "Selected: 18 December 2026 is the chosen inspection date. The page should name December 2026, the weekdays, and mark the selected day."
+    },
+    "date-range": {
+      "pattern": "Error: Inspection end is before Inspection start. The page should keep both labels and say that the last day must be the same as or after the first day."
+    },
+    "context-menu": {
+      "pattern": "Wrong component for the task: Edit, Duplicate, and Delete open only on right-click. The page should provide a visible Open menu button for the same actions."
+    },
+    "carousel": {
+      "pattern": "Selected: slide 1 of 3 is showing. The page should say which slide is current and keep Previous and Next available."
+    },
+    "command-palette": {
+      "pattern": "Empty: the staff palette opens with no query and no commands. The page should list Open permit queue, Print this notice, and Copy case number as the person types."
+    },
+    "pin-input": {
+      "pattern": "Error: the one-time code has a blank digit. The page should name each digit, keep the digits in order, and ask for the missing number."
+    },
+    "transfer-list": {
+      "pattern": "Empty: Selected has no items after the person was asked to choose. The page should keep Available and Selected named, and say when nothing has been moved."
+    },
+    "splitter": {
+      "pattern": "Wrong component for the task: the permit list and the record are locked to one width. The page should let staff change how much space Primary pane and Secondary pane get."
+    },
+    "phone-input": {
+      "pattern": "Error: Phone has no number after Continue. The page should keep the country code, label the number, and ask for a telephone number."
+    },
+    "chip": {
+      "pattern": "Selected: Planning is a chosen filter that can be removed. The page should name the remove control after Planning, and keep Open and Due this week as named chips."
+    },
+    "card": {
+      "pattern": "Empty: the Building permit card has a title and no next action. The page should show Apply online and track the review, with Start and Requirements."
+    },
+    "site-shell-template": {
+      "pattern": "Empty: the content column has no service copy. The page should keep the official header, Services, Permits, Meetings, and the legal footer, and say that no service is loaded."
+    },
+    "department-hub-template": {
+      "pattern": "Loading: Parks and Recreation is named while programs and facilities are still arriving. The page should keep the department header and side nav, and show 18 open programs and 6 facilities when they load."
+    },
+    "staff-settings-template": {
+      "pattern": "Selected: Profile is the current settings section. The page should mark Profile and keep Notifications and Access in the secondary nav."
+    },
+    "services-listing-template": {
+      "pattern": "Empty: Filters and the service list show no permits or utilities. The page should say that no services match, and keep Search, Filters, and page 1 of the list available."
+    },
+    "service-detail-template": {
+      "pattern": "Error: Start now is missing because the service record failed to load. The page should keep the service header and Contact Planning \u00b7 311, and say the service could not be shown."
+    },
+    "staff-signin-template": {
+      "pattern": "Error: Staff sign-in failed because the password is wrong. The page should keep Email, Password, and Continue with agency SSO, and name the failed sign-in."
+    },
+    "civic-form-template": {
+      "pattern": "Error: Step 2 of 3 cannot continue because Describe the work is blank. The page should keep Applicant, Request, and Review, and show the missing answer beside the field."
+    },
+    "fee-payment-template": {
+      "pattern": "Error: Pay fee was sent with a blank card number. The page should keep the Residential permit \u00b7 $120.00 summary and name the card field that needs a correction."
+    },
+    "civic-home-template": {
+      "pattern": "Empty: the city home hero has no popular services. The page should keep Find a service and list Permits, Utilities, and Records when they are available."
+    },
+    "notice-template": {
+      "pattern": "Empty: the public notice has a title and no body. The page should keep the notice date, the Planning office, and On this page, and say that the notice text is missing."
+    },
+    "civic-home-page": {
+      "pattern": "Empty: Find a service has no results yet. The page should keep Pay a bill, apply for a permit, or find a public meeting, and offer 311 when online services are quiet."
+    },
+    "services-page": {
+      "pattern": "Empty: City services has no cards after a filter. The page should say that no services match, and keep Permits, Utilities, and Records when they exist."
+    },
+    "notice-page": {
+      "pattern": "Error: the Water main work notice body failed to load. The page should keep the headline and the date, and say that the notice text could not be shown."
+    },
+    "department-hub-page": {
+      "pattern": "Empty: Parks this week lists no programs or facility holds. The page should say that nothing is scheduled, and keep Overview, Programs, Facilities, and Meetings."
+    },
+    "staff-settings-page": {
+      "pattern": "Read-only: Work email can be read and cannot be changed on this staff profile. The page should keep Display name editable and show the work email as a read-only value."
+    },
+    "service-detail-page": {
+      "pattern": "Disabled: Start application stays visible and does not run because applications are closed. The page should say Building permit is not accepting applications and keep the review tracking copy."
+    },
+    "service-search-page": {
+      "pattern": "Empty: the search for permit found no services. The page should say that the search found no services and let the person change the query, or list the three matching permits."
+    },
+    "staff-signin-page": {
+      "pattern": "Error: Sign in failed because the work email or password is wrong. The page should keep Agency SSO, Work email, Password, and Forgot password, and name the failed attempt."
+    },
+    "error-404-page": {
+      "pattern": "Error: the requested city page was not found. The page should say Page not found, keep Search services, and offer Return home."
+    },
+    "back-link": {
+      "pattern": "Wrong component for the task: the permit question uses a button labeled Previous. The page should show a Back link above the question that returns to the previous answer."
+    },
+    "icon": {
+      "pattern": "Wrong component for the task: Pay and Apply are shown as icons with no words. The page should keep Hours, Office, Search, and the other labels visible beside each icon."
+    },
+    "typography": {
+      "pattern": "Wrong component for the task: the home-page lead is set as helper text. The page should use one page title, then section headings, and keep body text for the instructions."
+    },
+    "character-count": {
+      "pattern": "Error: Describe the issue is over 200 characters. The page should say how many characters remain, or how many over the limit, as the person types."
+    },
+    "memorable-date": {
+      "pattern": "Error: Date of birth has month 13. The page should keep Day, Month, and Year, and the example 27 3 1984, and name the field that is wrong."
+    },
+    "input-mask": {
+      "pattern": "Error: ZIP code is four digits. The page should keep 5 digits, for example 94103, and ask for a five-digit ZIP code."
+    },
+    "input-affix": {
+      "pattern": "Error: Permit fee has no amount. The page should keep the dollar prefix and USD suffix, and ask for the amount shown on the invoice."
+    },
+    "details": {
+      "pattern": "Empty: How we use your documents opens and shows no explanation. The page should say that Planning staff use uploaded drawings only to review this permit."
+    },
+    "inset-text": {
+      "pattern": "Wrong component for the task: the voter registration time is buried in the main paragraph. The page should set It can take up to 10 business days to register a new voter as a resident of this city as inset text."
+    },
+    "warning-text": {
+      "pattern": "Wrong component for the task: the submit step has no warning. The page should show You cannot change answers after you submit this application before the irreversible action."
+    },
+    "icon-list": {
+      "pattern": "Wrong component for the task: Photo identification, Proof of address, and Site plan in PDF are icons only. The page should keep the words beside each icon."
+    },
+    "process-list": {
+      "pattern": "Empty: the civic process shows numbered stages with no explanation. The page should keep Check you can apply, Gather documents, and Submit and pay, each with a short sentence."
+    },
+    "summary-box": {
+      "pattern": "Empty: Before you start lists nothing the resident needs. The page should show You need the property address and Have PDF plans ready to upload, with Start now."
+    },
+    "collection": {
+      "pattern": "Empty: the dated notices list has no items. The page should say that no notices are posted, or show 12 March 2026 Council agenda posted with a link to the full item."
+    },
+    "prose": {
+      "pattern": "Error: the Oak Street rezoning notice lost its hearing date. The page should keep the heading, the 18 March 2026 hearing, and the 16 March comment deadline in reading order."
+    },
+    "phase-banner": {
+      "pattern": "Wrong component for the task: a trial permit service has no phase mark. The page should say This is a new service and ask for feedback."
+    },
+    "feedback": {
+      "pattern": "Empty: the helpfulness question has no Yes or No chosen. The page should keep both answers and Send feedback, and wait until the person chooses."
+    },
+    "summary-list": {
+      "pattern": "Read-only: Check your answers can be read and cannot be edited in place. The page should show Alex Rivera, 18 Oak Street, and Residential alteration, each with a Change link."
+    },
+    "data-viz": {
+      "pattern": "Empty: Permits issued, last 3 months has no counts. The page should say that no permits were issued, or print 62, 78, and 54 and repeat those values in a table."
+    },
+    "official-banner": {
+      "pattern": "Wrong component for the task: the public page has no official mark. The page should show Official website of the City of Example and how a resident knows the site is official."
+    },
+    "identifier": {
+      "pattern": "Wrong component for the task: the Planning Department page has no parent agency links. The page should show cityofexample.gov, About the city, Accessibility, and FOIA requests."
+    },
+    "exit-page": {
+      "pattern": "Wrong component for the task: a sensitive benefits page has no quick leave control. The page should keep Exit this page so the resident can open a neutral public page."
+    },
+    "task-list": {
+      "pattern": "Disabled: Review and submit stays visible and cannot start yet. The page should show Applicant details as Completed, Property and plans as Incomplete, and say why review is blocked."
+    },
+    "name-form-template": {
+      "pattern": "Error: First or given name is blank on Continue. The page should keep both name fields labeled and ask for the missing given name."
+    },
+    "address-form-template": {
+      "pattern": "Error: Property address is missing a street. The page should keep Country, Street address, City, State, and ZIP, and name the empty street field."
+    },
+    "profile-form-template": {
+      "pattern": "Error: Applicant profile is missing a date of birth the service needs. The page should ask only for the identity details required and name the missing field."
+    },
+    "question-template": {
+      "pattern": "Error: the permit-type question has no choice. The page should keep Residential and Commercial, and ask the person to choose one before Continue."
+    },
+    "check-answers-template": {
+      "pattern": "Read-only: Check your answers can be read and cannot be edited on this page. The page should show Alex Rivera and Residential alteration, each with Change, then Submit application."
+    },
+    "start-service-template": {
+      "pattern": "Disabled: Start now stays visible and does not run because the resident is not eligible. The page should keep Check eligibility and Prepare files, and say why the application cannot start."
+    },
+    "contact-template": {
+      "pattern": "Error: Contact Planning failed to load the phone number. The page should keep City Hall, 100 Main Street and Monday to Friday, 8 a.m. to 5 p.m., and say the phone line could not be shown."
+    },
+    "legal-page-template": {
+      "pattern": "Empty: the legal page has headings and no last-updated date. The page should keep one column of scannable headings and show when Privacy, Accessibility, or Cookies was last updated."
+    },
+    "start-service-page": {
+      "pattern": "Disabled: Start now stays visible and does not run because the work is outside the city. The page should say Apply online if the work is at a property in the city, and keep Start now locked."
+    },
+    "question-page": {
+      "pattern": "Error: the eligibility question has no Yes or No. The page should keep Back and Continue, and ask the person to choose one answer."
+    },
+    "check-answers-page": {
+      "pattern": "Read-only: the permit review can be read and cannot be edited in place. The page should show Alex Rivera and 18 Oak Street with Change, then Accept and submit."
+    },
+    "contact-page": {
+      "pattern": "Empty: Contact Planning shows no hours. The page should show 100 Main Street, weekdays from 8 a.m. to 5 p.m., and 311 or planning@examplecity.gov."
+    },
+    "privacy-page": {
+      "pattern": "Read-only: the privacy notice can be read and cannot be edited by the resident. The page should say who holds the data and how to ask for a copy, a correction, or a deletion."
+    },
+    "accessibility-page": {
+      "pattern": "Error: a resident cannot use a PDF on the site. The page should keep the WCAG 2.1 Level AA target and say to call 311 or use the contact form to ask for another format."
+    },
+    "cookies-page": {
+      "pattern": "Selected: analytics cookies are off until the resident allows them. The page should show the current choice and keep Change cookie settings available."
+    },
+    "error-500-page": {
+      "pattern": "Error: the service failed and cannot finish the request. The page should say Sorry, there is a problem with the service, show Incident ID EX-500-20418, and offer Try again and Contact support."
+    },
+    "error-503-page": {
+      "pattern": "Error: permit applications are paused. The page should say This service is unavailable, that applications reopen Tuesday at 8 a.m., and offer Call 311 and Go home."
+    },
+    "token-primary": {
+      "pattern": "Wrong component for the task: Issue permit uses a pale primary-50 fill. The page should use a darker primary step for the button and link so the action stays readable."
+    },
+    "token-secondary": {
+      "pattern": "Wrong component for the task: Submit application is coloured only with the secondary scale. The page should keep the required civic action on the primary scale and use secondary for quieter fills."
+    },
+    "token-accent-scale": {
+      "pattern": "Selected: a filter tag uses the accent scale while the rest of the page is painted accent. The page should keep accent for the selected tag and leave most of the page on primary and neutral."
+    },
+    "token-neutral": {
+      "pattern": "Wrong component for the task: body text on the permit form uses a light neutral step. The page should use darker neutral steps for ink and lighter steps for the page surface."
+    },
+    "token-success": {
+      "pattern": "Wrong component for the task: a paid fee is marked only with a green fill. The page should pair the success colour with the word Success."
+    },
+    "token-warning": {
+      "pattern": "Wrong component for the task: a closing comment period is marked only with amber. The page should pair the warning colour with the word Warning."
+    },
+    "token-error": {
+      "pattern": "Error: a missing permit field is marked only with a red border. The page should pair the error colour with the error message beside the field."
+    },
+    "token-info": {
+      "pattern": "Wrong component for the task: office hours are styled as an error. The page should use info roles and keep the information text beside the colour."
+    },
+    "token-surface": {
+      "pattern": "Wrong component for the task: dialog text sits on a surface that fails the contrast gate in the dark theme. The page should keep text on the card or modal surface readable in both themes."
+    },
+    "token-text": {
+      "pattern": "Disabled: helper text uses the disabled text role and cannot be read. The page should keep disabled text only on a locked control, and use primary or secondary text for instructions."
+    },
+    "token-border": {
+      "pattern": "Selected: the current field uses only a faint subtle border. The page should use the default border for inputs and the focus ring on the control that has keyboard focus."
+    },
+    "token-font-family": {
+      "pattern": "Wrong component for the task: PER-20418 is set in the display serif. The page should keep body copy in the sans family and monospace for the reference number."
+    },
+    "token-font-size": {
+      "pattern": "Wrong component for the task: service instructions are set below the small body step. The page should use the middle size for body text and smaller sizes only for helper text and labels."
+    },
+    "token-font-weight": {
+      "pattern": "Wrong component for the task: every instruction on the permit form is bold. The page should use regular for instructions and bold for headings and short labels."
+    },
+    "token-line-height": {
+      "pattern": "Wrong component for the task: a long service instruction uses the tight heading line height. The page should use the looser step for those instructions."
+    },
+    "token-tracking": {
+      "pattern": "Wrong component for the task: body text on the notice is widely tracked. The page should keep body text at normal tracking and widen only short labels."
+    },
+    "token-space": {
+      "pattern": "Wrong component for the task: the label sits against the field with no gap. The page should use 8 or 12 between a label and its field, and 16 or 24 between fields."
+    },
+    "token-icon-size": {
+      "pattern": "Wrong component for the task: a 32-pixel icon sits beside body text with no label. The page should use 16 to 24 beside the text and keep the words visible."
+    },
+    "token-container": {
+      "pattern": "Wrong component for the task: permit instructions stretch across the full screen. The page should cap the form to a narrower container width."
+    },
+    "token-breakpoint": {
+      "pattern": "Wrong component for the task: the services layout changes at a one-off 900-pixel width. The page should change at the named phone, tablet, laptop, and desktop widths."
+    },
+    "token-grid": {
+      "pattern": "Wrong component for the task: service cards stay in 12 columns on a phone. The page should use fewer columns on a narrow screen and keep gutters even."
+    },
+    "token-shadow": {
+      "pattern": "Wrong component for the task: a quiet fee card uses the largest dialog shadow. The page should use a small shadow for the card and keep larger steps for overlays."
+    },
+    "token-blur": {
+      "pattern": "Wrong component for the task: the permit form itself is blurred behind a dialog. The page should blur only the page behind the dialog and keep the task readable."
+    },
+    "token-z": {
+      "pattern": "Wrong component for the task: a one-off notice uses a higher stack number than the dialog. The page should use the named layer for menus, drawers, dialogs, and tooltips."
+    },
+    "token-border-width": {
+      "pattern": "Selected: the chosen permit tile uses a 1px border like every other tile. The page should use 2px when the control is selected."
+    },
+    "token-border-style": {
+      "pattern": "Wrong component for the task: the site-plan drop area uses a solid field border. The page should keep solid borders for fields and dashed borders for the drop zone."
+    },
+    "token-radius": {
+      "pattern": "Wrong component for the task: the permit form mixes pill corners, square cards, and sharp buttons. The page should keep one or two radii from the scale."
+    },
+    "token-duration": {
+      "pattern": "Wrong component for the task: a menu opens with a slow 450-millisecond fade after the person asked for reduced motion. The page should use instant when reduced motion is requested."
+    },
+    "token-easing": {
+      "pattern": "Wrong component for the task: a form step springs in with a bounce. The page should keep civic form steps on a simple curve and use ease-out when a panel appears."
+    },
+    "token-opacity": {
+      "pattern": "Disabled: body text on the closed counter notice is faded to 40 percent. The page should keep body text at full opacity and use a text role instead."
+    },
+    "display-heading": {
+      "pattern": "Wrong component for the task: City services, built to be used is set as body text. The page should use the display heading for the home page title above the first paragraph."
+    },
+    "blockquote": {
+      "pattern": "Empty: the public notice quote has no source line. The page should show that council chambers open at 6 p.m. as a quoted line from the notice."
+    },
+    "pull-quote": {
+      "pattern": "Wrong component for the task: Report a missed pickup is removed from the story and shown only as a pull quote. The page should keep the comment in the main text as well."
+    },
+    "overline": {
+      "pattern": "Empty: the service heading has no office label. The page should show Public works above the heading."
+    },
+    "caption": {
+      "pattern": "Empty: the permit page has no last-updated line. The page should show Updated 12 March 2026 under the title."
+    },
+    "lead-text": {
+      "pattern": "Empty: the application page starts with a field and no first sentence. The page should show Start a residential permit application before the first question."
+    },
+    "truncated-text": {
+      "pattern": "Wrong component for the task: a long service title is cut off and cannot be opened. The page should keep the title to one line in the list and show the full title on the item page."
+    },
+    "marked-text": {
+      "pattern": "Selected: the search word permit is the match in the result. The page should mark permit inside the result so the person can see why it matched."
+    },
+    "strikethrough": {
+      "pattern": "Wrong component for the task: the old fee $140.00 is gone and only $120.00 remains. The page should strike the previous fee and keep the current fee beside it."
+    },
+    "sup-sub": {
+      "pattern": "Wrong component for the task: a floor area is written as 120 m2 with no raised 2. The page should raise the 2 in 120 m\u00b2 and lower the 2 in H\u2082O."
+    },
+    "timestamp": {
+      "pattern": "Loading: the permit record time is still arriving. The page should show 12 March 2026 and 2 days ago once the update time is known."
+    },
+    "tabular-number": {
+      "pattern": "Wrong component for the task: fee amounts in a column use proportional figures and do not line up. The page should set $1,204.00 in tabular numbers."
+    },
+    "email-input": {
+      "pattern": "Error: Email is not a valid address for application updates. The page should keep the Email label and ask for a complete address."
+    },
+    "url-input": {
+      "pattern": "Error: Website is missing a full address for the community organization. The page should keep the Website label and accept a full URL."
+    },
+    "search-input": {
+      "pattern": "Empty: Search has no query for city services. The page should keep the visible Search label and wait for a service name."
+    },
+    "textarea-auto": {
+      "pattern": "Empty: Details of the planned work is blank. The page should keep the label and let the longer answer grow with the text."
+    },
+    "hidden-input": {
+      "pattern": "Read-only: the application id PER-20418 is sent with the form and cannot be edited by the resident. Staff should still be able to check the printed value."
+    },
+    "placeholder-text": {
+      "pattern": "Empty: Case number shows only an example and no visible label. The page should keep the Case number label after the example disappears while typing."
+    },
+    "close-button": {
+      "pattern": "Wrong component for the task: the saved-draft notice can close only by clicking the dimmed page. The page should name the button Close notice about a saved draft."
+    },
+    "menu-trigger": {
+      "pattern": "Selected: Menu is expanded and the service sections are open. The page should say whether the menu is expanded and keep Menu as the control name."
+    },
+    "drag-handle": {
+      "pattern": "Wrong component for the task: staff checklist steps can move only by drag. The page should keep the handle and a keyboard way to move the step."
+    },
+    "bookmark-toggle": {
+      "pattern": "Selected: Save is on for the building permit service. The page should say whether the service is saved."
+    },
+    "like-toggle": {
+      "pattern": "Selected: Like is on for the public notice. The page should say whether the notice is marked helpful."
+    },
+    "vote-control": {
+      "pattern": "Selected: Upvote is chosen on a public comment. The page should name Upvote and Downvote and show which one is selected."
+    },
+    "sort-indicator": {
+      "pattern": "Selected: Date is sorted down on the staff list. The page should write the sort in text, such as Date, newest first."
+    },
+    "scroll-top": {
+      "pattern": "Wrong component for the task: the long permit notice has no way back to the start. The page should offer Back to top after the person scrolls."
+    },
+    "social-icons": {
+      "pattern": "Wrong component for the task: official accounts are linked as unnamed marks. The page should give each link the network name."
+    },
+    "payment-icons": {
+      "pattern": "Wrong component for the task: a fee shows only Visa and Mastercard marks. The page should keep Visa, Mastercard, and Pay as visible words beside the marks."
+    },
+    "flag-icons": {
+      "pattern": "Wrong component for the task: an address choice shows only US, MX, and CA flags. The page should keep the country name visible beside each flag."
+    },
+    "wordmark": {
+      "pattern": "Wrong component for the task: the site header shows only a monogram. The page should show City of Example and link the wordmark to the home page."
+    },
+    "logomark": {
+      "pattern": "Wrong component for the task: the logomark is the only name of the site. The page should keep CE only when City of Example is already nearby."
+    },
+    "video-player": {
+      "pattern": "Loading: Council meeting is still buffering. The page should keep Play council meeting and the progress control, and say 48:12 when the recording is ready."
+    },
+    "audio-wave": {
+      "pattern": "Wrong component for the task: a hearing recording is shown only as a waveform. The page should pair the waveform with a player and a text name for the recording."
+    },
+    "map-pin": {
+      "pattern": "Wrong component for the task: City Hall is marked only with a pin. The page should name City Hall in text beside the pin."
+    },
+    "unread-dot": {
+      "pattern": "Selected: Public meeting notice is unread. The page should say Unread in text as well as the dot."
+    },
+    "qr-code": {
+      "pattern": "Wrong component for the task: a printed notice shows only a QR code. The page should also print the address in text."
+    },
+    "scrim": {
+      "pattern": "Wrong component for the task: a dialog opens with no dimmed page behind it. The page should dim the page and still give the dialog a way to close."
+    },
+    "password-strength": {
+      "pattern": "Error: the new password does not meet the rule. The page should say Use 12 characters, a number, and a symbol, and show whether the password meets it."
+    },
+    "input-icon-left": {
+      "pattern": "Wrong component for the task: Search services is named only by the icon. The page should keep the visible Search label and hide the decorative icon from assistive technology."
+    },
+    "input-icon-right": {
+      "pattern": "Error: Amount shows only a check icon. The page should write the valid-amount status in text as well as the icon."
+    },
+    "attached-action": {
+      "pattern": "Empty: Email is blank and Subscribe still runs. The page should keep Email and Subscribe together and ask for an address before sending."
+    },
+    "checkbox-description": {
+      "pattern": "Selected: Text alerts is checked. The page should keep We send meeting changes only beside the choice and name whether it is on."
+    },
+    "radio-card": {
+      "pattern": "Selected: Residential Interior work $120 is the chosen permit type. The page should mark that card and leave the other types unmarked."
+    },
+    "toggle-row": {
+      "pattern": "Selected: Email notices is on. The page should name Send status changes and show whether the setting is on or off."
+    },
+    "inline-edit": {
+      "pattern": "Read-only: Alex Rivera is shown until Edit is chosen. The page should keep Edit and Save, and return the name to read-only after save."
+    },
+    "collapsed-breadcrumb": {
+      "pattern": "Wrong component for the task: a long path hides Home and Permit. The page should keep the first and current steps visible and let the person open the hidden middle."
+    },
+    "compact-pagination": {
+      "pattern": "Selected: Page 2 of 10 is showing. The page should say which page is current and keep previous and next available."
+    },
+    "load-more": {
+      "pattern": "Loading: more services are still arriving. The page should say Showing 2 of 4 and keep Load more until Building permit, Parking permit, Special event permit, and Records request are listed."
+    },
+    "pill-tabs": {
+      "pattern": "Selected: Open is the current view. The page should mark Open and leave Closed unselected until chosen."
+    },
+    "vertical-nav-item": {
+      "pattern": "Selected: Permits is the current staff section, with 3 open items. The page should mark Permits and name the count."
+    },
+    "menu-item-rich": {
+      "pattern": "Wrong component for the task: Rename is shown only as a pencil and \u2318R. The page should keep Rename visible beside the icon and shortcut."
+    },
+    "user-menu-header": {
+      "pattern": "Empty: the account menu opens with no signed-in name. The page should show Jordan Hale and jordan.hale@example.gov at the top of the menu."
+    },
+    "sparkline": {
+      "pattern": "Empty: Permit requests this week has no weekly values. The page should say that no requests were counted, or state that requests rose from 40 in week 1 to 86 in week 6 and keep the table."
+    },
+    "rating-summary": {
+      "pattern": "Empty: Permit counter has no reviews yet. The page should say that there are no reviews, or write 4.9 out of 5 from 320 reviews."
+    },
+    "rating-breakdown": {
+      "pattern": "Wrong component for the task: the score spread is shown only as bars. The page should write 5 stars 78 percent, 4 stars 14 percent, and 3 stars 8 percent beside the bars."
+    },
+    "error-state": {
+      "pattern": "Error: the service list could not load. The page should say Could not load services, name Error 503, and offer Retry."
+    },
+    "countdown": {
+      "pattern": "Empty: public comment has closed and the countdown still shows time. The page should say that comment has closed, or write the remaining days, hours, minutes, and seconds."
+    },
+    "audio-player": {
+      "pattern": "Disabled: Play stays visible and does not run while the recording is missing. The page should keep Play, progress, and Mute named, and say the recording could not load."
+    },
+    "video-thumb": {
+      "pattern": "Loading: the council meeting thumbnail is still arriving. The page should keep Play and 12:04 once the recording is ready."
+    },
+    "price-display": {
+      "pattern": "Wrong component for the task: the permit fee shows only $120.00 with no note that it changed. The page should strike $140.00 and say Fee reduced beside the current fee."
+    },
+    "installment-note": {
+      "pattern": "Wrong component for the task: a $120 fee that can be paid in parts shows only the full amount. The page should say Pay in 4 installments and offer a way to open the details."
+    },
+    "size-selector": {
+      "pattern": "Selected: Permit duration 30 is chosen. The page should mark 30 and leave 90 unmarked, and keep Duration guide available."
+    },
+    "stock-status": {
+      "pattern": "Empty: Appointments available is shown when none remain today. The page should say that no inspection appointments are left, or Only 3 left today."
+    },
+    "reaction-bar": {
+      "pattern": "Empty: Like, Comment, and Share show no counts on a new notice. The page should name each action and show 0 until someone likes, comments, or shares."
+    },
+    "share-group": {
+      "pattern": "Wrong component for the task: a public notice can be shared only by copying the browser address. The page should offer Copy link and Email."
+    },
+    "verified-badge": {
+      "pattern": "Wrong component for the task: a checked resident account shows only a tick. The page should keep Verified resident visible."
+    },
+    "promo-code": {
+      "pattern": "Error: Assistance code is not recognized. The page should keep Apply and say the code was not accepted, or show Fee waived after a valid code."
+    },
+    "app-header": {
+      "pattern": "Selected: Alerts shows 2 unread items on the staff desk. The page should name Create, Alerts, and the signed-in person, and include the alert count."
+    },
+    "commerce-header": {
+      "pattern": "Selected: Cart 1 is showing on city fees. The page should keep the search field, the cart count, and Fee assistance ends Friday while that promo is running."
+    },
+    "mega-menu": {
+      "pattern": "Empty: Permits opens with no services. The page should list Building, Apply and track review, Records, and the water shutoff map."
+    },
+    "collapsible-sidebar": {
+      "pattern": "Selected: Permits is the current workspace section. The page should mark Permits and keep search, grouped sections, and Jordan Hale named when the sidebar collapses."
+    },
+    "dual-rail": {
+      "pattern": "Selected: Open requests is the current area, with 12 permits waiting. The page should mark Open requests and keep Assigned in the second list."
+    },
+    "mobile-menu": {
+      "pattern": "Empty: Menu opens with no service links. The page should list Services, Permits, and Report an issue, with search and a clear way to close."
+    },
+    "footer-minimal": {
+      "pattern": "Wrong component for the task: a short page ends with no city name. The page should show City of Example, Privacy, and Language English."
+    },
+    "tree-table": {
+      "pattern": "Selected: Planning is expanded and shows Building permit PER-20418. The page should say whether each office group is expanded."
+    },
+    "card-table": {
+      "pattern": "Empty: the card list of permits has no rows. The page should say that no requests match, or show PER-20418 In review with Open."
+    },
+    "facet-sidebar": {
+      "pattern": "Selected: Office Planning is an active filter. The page should show the chosen office and fee filters and keep Clear all."
+    },
+    "kanban-column": {
+      "pattern": "Empty: Review has no cards. The page should say that no plans are in review and keep Add card, or show Oak Street plans."
+    },
+    "scheduler": {
+      "pattern": "Empty: the week grid has no hearings or inspections. The page should say that nothing is booked, or name Hearing and Inspection with their times."
+    },
+    "activity-feed": {
+      "pattern": "Empty: PER-20418 has no recent changes. The page should say that no activity is recorded, or list Jordan Hale updated PER-20418 with the time."
+    },
+    "line-chart": {
+      "pattern": "Empty: Service requests, January to May has no values. The page should say that no requests were counted, or name this year and last year and repeat the values in a table."
+    },
+    "donut-chart": {
+      "pattern": "Empty: Open cases by office has no cases. The page should say that no cases are open, or name Planning, Housing, and Transport with their shares and a table."
+    },
+    "heatmap": {
+      "pattern": "Empty: Counter visits by weekday has no visits. The page should print 0 in each cell, or print the day and count and pair the grid with a table."
+    },
+    "grouped-bar": {
+      "pattern": "Empty: Inspections completed by office has no counts. The page should say that no inspections were completed, or print Planning and Housing values and repeat them in a table."
+    },
+    "stacked-bar": {
+      "pattern": "Empty: case status by office has no cases. The page should say that no cases are open, or name open, in review, and closed and repeat the counts in a table."
+    },
+    "rich-text": {
+      "pattern": "Empty: Notice text is blank before publish. The page should keep Bold and Link, and ask staff to write the notice."
+    },
+    "code-viewer": {
+      "pattern": "Read-only: permit.json can be read and copied, and cannot be edited. The page should keep the line numbers and Copy."
+    },
+    "product-card": {
+      "pattern": "Disabled: Start stays visible and does not run because the parking permit is closed. The page should keep Parking permit and $40.00, and say why Start is locked."
+    },
+    "cart-item": {
+      "pattern": "Empty: the checkout list has no fees. The page should say that the cart is empty, or show Residential permit, 90 days, $120.00, and Remove."
+    },
+    "editorial-card": {
+      "pattern": "Empty: the notice card has a photo and no summary. The page should show Water main work, Crews close one lane, and Public Works."
+    },
+    "pricing-card": {
+      "pattern": "Selected: Standard review $120 is the chosen option. The page should mark Standard review and keep 10 business days and Choose."
+    },
+    "pricing-matrix": {
+      "pattern": "Wrong component for the task: standard and express review are listed on separate pages. The page should compare Review time and Fee side by side."
+    },
+    "profile-card": {
+      "pattern": "Empty: the staff card has initials and no name. The page should show Jordan Hale, Permit clerk, and Message."
+    },
+    "video-card": {
+      "pattern": "Loading: Council meeting is still arriving. The page should show 48:12 and Public Works once the recording is ready."
+    },
+    "testimonial-card": {
+      "pattern": "Empty: the resident comment is blank. The page should show The permit steps were clear and Alex Rivera, resident."
+    },
+    "feature-card": {
+      "pattern": "Wrong component for the task: Track a request is a heading with no next step. The page should keep See status without calling and Learn more."
+    },
+    "file-card": {
+      "pattern": "Error: site-plan.pdf failed to upload. The page should keep the file name and date, and say the document could not be attached."
+    },
+    "job-card": {
+      "pattern": "Disabled: Apply stays visible and does not run because the Permit technician posting has closed. The page should keep Example City and $28/hr, and say the job is closed."
+    },
+    "signup-form": {
+      "pattern": "Error: Create account was sent with no agreement. The page should keep Name, Work email, and I agree to the terms, and name the missing agreement."
+    },
+    "cart-drawer": {
+      "pattern": "Empty: Fees opens with no items. The page should say that no fees are in the cart, or show Residential permit \u00b7 $120.00 and Checkout."
+    },
+    "lightbox": {
+      "pattern": "Selected: Oak Street closure is the photo on view. The page should name the photo and keep Previous and Next."
+    },
+    "buy-box": {
+      "pattern": "Disabled: Pay now stays visible and does not run because the parking permit is closed. The page should keep Parking permit $40.00 and say why payment is locked."
+    },
+    "comment-thread": {
+      "pattern": "Empty: the notice has no public comments. The page should say that no comments are posted, or show Please keep the sidewalk open and Load more replies."
+    },
+    "hero-centered": {
+      "pattern": "Empty: the home hero has no main actions. The page should keep Browse services and Contact."
+    },
+    "hero-split": {
+      "pattern": "Wrong component for the task: Pay a city fee has a start action and no service title. The page should keep the title, Start, and the service image together."
+    },
+    "logo-cloud": {
+      "pattern": "Wrong component for the task: partner agencies are shown only as marks. The page should name County, Transit, and Library in text."
+    },
+    "faq-section": {
+      "pattern": "Empty: the City Hall hours question opens with no answer. The page should show weekdays from 8 to 5."
+    },
+    "newsletter-section": {
+      "pattern": "Error: Subscribe was sent with a blank email. The page should keep Email, Subscribe, and the privacy notice link, and ask for an address."
+    },
+    "dashboard-template": {
+      "pattern": "Loading: Requests by month is still arriving. The page should keep Permit desk, Open, Due, and Overdue, and show 128 requests when the counts load."
+    },
+    "inbox-template": {
+      "pattern": "Empty: Inbox has no assigned messages. The page should say that no messages are waiting, or show Permit question and Fee receipt with Reply."
+    },
+    "kanban-template": {
+      "pattern": "Empty: Permit board has no cards. The page should say that no permits are on the board, or show Review, Inspection, and Issued with their cards."
+    },
+    "crud-template": {
+      "pattern": "Empty: Requests has no rows. The page should say that no requests match, and keep New request, Archive, PER-20418, and PER-20419 when they exist."
+    },
+    "record-template": {
+      "pattern": "Read-only: PER-20418 details can be read and cannot be edited on History. The page should keep Details, History, and Files, and show Oak Street addition."
+    },
+    "onboarding-template": {
+      "pattern": "Error: Step 1 of 3 cannot continue because Display name is blank. The page should keep Set up your staff desk and ask for the display name."
+    },
+    "calendar-template": {
+      "pattern": "Empty: Public meetings has no hearings this week. The page should say that no meetings are booked, or show Hearing, Inspection, and Council Workshop with times."
+    },
+    "files-template": {
+      "pattern": "Empty: Plans / 2026 has no uploads. The page should say that no files are in this folder, or list site-plan.pdf and elevation.pdf with Open."
+    },
+    "chat-template": {
+      "pattern": "Empty: the permit-desk thread has no messages yet. The page should keep the composer and a greeting until the resident writes."
+    },
+    "storefront-template": {
+      "pattern": "Empty: City fees lists no items. The page should say that no fees are listed, or show Parking permit $40.00 and Records request $15.00."
+    },
+    "cart-template": {
+      "pattern": "Empty: Your fees has no items. The page should say that the cart is empty and keep a way back to city fees, or show Residential permit $120.00 and Checkout."
+    },
+    "checkout-template": {
+      "pattern": "Error: Pay $120.00 was sent with a blank receipt email. The page should keep Name on card, Receipt email, and the Residential permit summary, and name the missing email."
+    },
+    "orders-template": {
+      "pattern": "Empty: Your payments has no receipts. The page should say that no payments are recorded, or show Paid PER-20418 Residential permit and Receipt."
+    },
+    "landing-template": {
+      "pattern": "Empty: Find a service has no popular next step. The page should keep Pay a bill, apply for a permit, or find a public meeting, and name County, Library, and Transit."
+    },
+    "pricing-template": {
+      "pattern": "Selected: Standard $120 is the chosen review. The page should mark the chosen option and keep Express $240 with Decision in 3 business days."
+    },
+    "blog-index-template": {
+      "pattern": "Empty: Public notices has no items. The page should say that no notices are posted, or show Water main work on Oak Street and Council agenda posted."
+    },
+    "docs-template": {
+      "pattern": "Selected: Apply is the current guide. The page should mark Apply and keep Pay a fee and Track a request, with Start with the property address in the main column."
+    },
+    "map-template": {
+      "pattern": "Empty: Facilities has no open places. The page should say that no facilities are listed, or show City Hall, 100 Main Street, and the map."
+    },
+    "changelog-template": {
+      "pattern": "Empty: Service updates has no entries. The page should say that no updates are posted, or show March Online permits now accept site plans."
+    },
+    "split-auth-template": {
+      "pattern": "Error: Staff sign in failed because the city account password is wrong. The page should keep Email, Password, and Sign in, and name the failed attempt."
+    },
+    "flow-template": {
+      "pattern": "Error: Step 2 of 4 cannot continue because Street is blank. The page should keep Property address, Back, and Continue, and ask for the street."
+    },
+    "pricing-page": {
+      "pattern": "Empty: Permit review fees lists no options. The page should say that no review fees are published, or show Standard review $120 and Express review $240."
+    },
+    "signup-page": {
+      "pattern": "Error: Create account was sent with Name blank and the terms unchecked. The page should keep Name, I agree to the terms, and Create account, and name the missing answers."
+    },
+    "reset-page": {
+      "pattern": "Error: the reset code is wrong or expired. The page should keep Enter the code we sent to your email and Resend code, and say the code did not match."
+    },
+    "dashboard-page": {
+      "pattern": "Loading: Fees this month is still arriving. The page should keep Fees collected and Collections by week, and show $18,420 when the total is ready."
+    },
+    "team-page": {
+      "pattern": "Empty: Permit desk has no members. The page should say that no staff are assigned, or show Jordan Hale as Clerk and Alex Rivera as Reviewer, with Invite."
+    },
+    "kanban-page": {
+      "pattern": "Empty: Open permits has no cards. The page should say that no permits are on the board, or show Oak Street, Pine Avenue, and Harbor lot in Review, Inspection, and Issued."
+    },
+    "inbox-page": {
+      "pattern": "Empty: Inbox has no messages. The page should say that no permit questions are waiting, or show the online-application question with Reply."
+    },
+    "billing-page": {
+      "pattern": "Read-only: Invoice PER-20418 can be downloaded and cannot be edited. The page should keep Jordan Hale \u00b7 Permit desk, Download, and Update payment method."
+    },
+    "storefront-page": {
+      "pattern": "Empty: Parking permits lists no fees. The page should say that no parking permits are for sale, or show Residential parking $40.00 and Start."
+    },
+    "blog-page": {
+      "pattern": "Empty: Notices has no items. The page should say that no notices are posted, or show Water main work on Oak Street and Council agenda posted."
+    },
+    "denied-page": {
+      "pattern": "Error: the signed-in person cannot open this staff page. The page should say Access denied, You do not have access to this staff page, and offer Request access."
+    },
+    "paywall-page": {
+      "pattern": "Disabled: Express review stays visible and cannot start until the fee is chosen. The page should say Express review is available for this application and offer Compare options."
+    },
+    "stress-page": {
+      "pattern": "Error: a long unbroken title, a right-to-left line, a large amount, and a missing image overflow the page. The page should wrap the title, keep \u0627\u0644\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0628\u0644\u062f\u064a\u0629 readable, show 9,999,999.00, and name the missing image."
+    },
+    "description-list": {
+      "pattern": "Read-only: Office, Fee, and Decision can be read and cannot be edited. The page should show Planning, $120.00, and 10 business days as named pairs."
+    },
+    "link-list": {
+      "pattern": "Empty: related destinations are missing on the service page. The page should list Apply for a permit, Pay a fee, and Request a public record."
+    },
+    "action-list": {
+      "pattern": "Disabled: Renew stays visible and does not run because the parking permit is not yet due. The page should keep Residential permit Submitted 12 March and say when Renew can run."
+    },
+    "checklist": {
+      "pattern": "Empty: Site plan attached, Owner named, and Fee paid are all still open. The page should mark which requirements are complete and which are still open."
+    },
+    "ranked-list": {
+      "pattern": "Empty: the most requested services list has no counts. The page should say that no requests were counted, or rank Building permits 128, Parking renewals 86, and Records requests 41."
+    },
+    "nested-list": {
+      "pattern": "Empty: Permits has no child types. The page should say that no permit types are listed, or nest Building, Event, and Parking under Permits."
+    },
+    "media-list": {
+      "pattern": "Empty: the notice list has no rows. The page should say that no notices are posted, or show Water main work on Oak Street and Council agenda posted with office and date."
+    },
+    "directory-list": {
+      "pattern": "Empty: the office directory has no entries. The page should say that no offices are listed, or show Planning, Public Works, and City Clerk with a phone link."
+    },
+    "basic-table": {
+      "pattern": "Empty: Office hours has no rows. The page should keep the caption and header cells, and say that no hours are listed, or show Planning, Public Works, and City Clerk."
+    },
+    "striped-table": {
+      "pattern": "Empty: Fee schedule has no rows. The page should keep the header row and say that no fees are listed, or show Standard review, Express review, Records request, and Parking permit."
+    },
+    "comparison-table": {
+      "pattern": "Wrong component for the task: Standard and Express review sit in two unrelated lists. The page should read Decision, Fee, and Inspection across the same features."
+    },
+    "responsive-table": {
+      "pattern": "Empty: Open requests has no rows on a narrow screen. The page should say that no requests match, or stack PER-20418 In review and REC-118 Ready as labeled rows."
+    },
+    "card-list": {
+      "pattern": "Empty: the notice list has no cards. The page should say that no notices are posted, or show Water main work, Council agenda, and Parking permit with their links."
+    },
+    "card-grid": {
+      "pattern": "Empty: City services has no cards. The page should say that no services are listed, or show Permits, Utilities, and Records with Apply, Open, and Request."
+    },
+    "gallery": {
+      "pattern": "Empty: the photo set has no images. The page should say that no photos are posted, or show City Hall, Oak Street closure, and Harbor parking with captions."
+    },
+    "records-table-template": {
+      "pattern": "Empty: Permit requests has no rows. The page should keep Sort, select, and open, and say that no requests match, or show PER-20418, PER-20419, and PER-20420."
+    },
+    "card-list-template": {
+      "pattern": "Empty: Latest notices has no cards. The page should say that no notices are posted, or show Water main work and Council agenda."
+    },
+    "records-table-page": {
+      "pattern": "Empty: Requests assigned to Planning has no rows. The page should say that no requests match, or show PER-20418 18 Oak Street In review, PER-20421, and PER-20422."
+    },
+    "card-list-page": {
+      "pattern": "Empty: City services has no cards after a filter. The page should say that no services match, or show Permits, Parking, and Records with Apply, Renew, and Request."
+    },
+    "pill": {
+      "pattern": "Selected: Planning and Public Works are chosen filters. The page should name the remove control after each pill."
+    },
+    "extended-fab": {
+      "pattern": "Wrong component for the task: the permit list shows only a plus sign. The page should show New permit as the named create action."
+    },
+    "segmented-button": {
+      "pattern": "Selected: List is the current view. The page should mark List and leave Table and Map unselected until chosen."
+    },
+    "fab-menu": {
+      "pattern": "Empty: the create control opens with no choices. The page should list Building permit, Parking renewal, and Records request."
+    },
+    "path": {
+      "pattern": "Selected: In review is the current stage of PER-20418. The page should mark Submitted as done and Inspection and Issued as still ahead."
+    },
+    "datetime-picker": {
+      "pattern": "Empty: Inspection appointment has a date and no time. The page should label Date and Time and ask for both before booking."
+    },
+    "lookup": {
+      "pattern": "Empty: Office has no typed query and no match. The page should suggest Planning and Plan review desk as the person types."
+    },
+    "checkbox-button": {
+      "pattern": "Selected: Permit updates and Meeting agendas are on. The page should mark each chosen button and leave Street closures off until chosen."
+    },
+    "vertical-tabs": {
+      "pattern": "Selected: Applicant is the current section. The page should mark Applicant and keep Property and Documents, with Jordan Hale, 18 Oak Street in the panel."
+    },
+    "expandable-section": {
+      "pattern": "Empty: Inspection notes opens and shows no notes. The page should show Footing inspection passed on 8 March and that Final inspection is not scheduled."
+    },
+    "bottom-sheet": {
+      "pattern": "Empty: Filter requests opens with no choices. The page should show Open and Due, with Apply and Cancel."
+    },
+    "side-sheet": {
+      "pattern": "Empty: Details opens and no record is selected. The page should say that no permit is selected, or show PER-20418 Residential alteration on Oak Street, Status: In review."
+    },
+    "navigation-rail": {
+      "pattern": "Selected: Requests is the current staff destination. The page should mark Requests and keep Inspect and Reports named."
+    },
+    "docked-form-footer": {
+      "pattern": "Disabled: Continue stays visible and does not run because Full name is blank. The page should keep Back and Continue at the bottom and say the name is required."
+    },
+    "docked-utility-bar": {
+      "pattern": "Disabled: Assign stays visible and does not run because no permit is selected. The page should keep Notes, History, and Assign, and say to choose a request first."
+    },
+    "app-launcher": {
+      "pattern": "Empty: the services grid has no tiles. The page should say that no services are available, or show Permits, Records, Meetings, and Bills with a short description."
+    },
+    "welcome-mat": {
+      "pattern": "Empty: the morning queue has no waiting permits. The page should say that no permits are waiting, or show Three permits are waiting for review with Open queue and Dismiss."
+    },
+    "drop-zone": {
+      "pattern": "Empty: no site plan is attached. The page should say PDF or PNG, up to 10 MB, and keep Browse files."
+    },
+    "publisher": {
+      "pattern": "Empty: Add a case note is blank and Post note still runs. The page should ask for the note and keep Cancel."
+    },
+    "setup-assistant": {
+      "pattern": "Selected: Publish the fee schedule is the current incomplete step. The page should mark Add the office as ready and keep Add fees and Turn on email receipts named."
+    },
+    "split-view": {
+      "pattern": "Selected: PER-20418 \u00b7 Oak Street is the open record. The page should mark that row and show Residential alteration, In review with Planning beside the list."
+    },
+    "brand-band": {
+      "pattern": "Wrong component for the task: the public service page starts with no city name. The page should show City of Example and Planning and permits at the top."
+    },
+    "list-builder": {
+      "pattern": "Empty: Required for this permit has no items. The page should say that no requirements are selected, or show Application form with Remove and Site plan and Owner letter still available."
+    },
+    "search-results": {
+      "pattern": "Empty: the search for permit found no services. The page should say that the search found no services, or show 3 results for permit with Building, Parking, and Event permit."
+    }
+  }
+}
