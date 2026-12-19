@@ -158,7 +158,8 @@
     const groupBar = document.querySelector(".ia-toc");
     const mobileVisible = mobileBar && getComputedStyle(mobileBar).display !== "none";
     const mobileH = mobileVisible ? mobileBar.offsetHeight : 0;
-    const layerH = layerBar ? layerBar.offsetHeight : 0;
+    const layerVisible = layerBar && getComputedStyle(layerBar).display !== "none";
+    const layerH = layerVisible ? layerBar.offsetHeight : 0;
     const groupH = groupBar ? groupBar.offsetHeight : 0;
     const root = document.documentElement;
     root.style.setProperty("--layer-bar-top", mobileH + "px");
