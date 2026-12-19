@@ -105,12 +105,18 @@ code,
   position: sticky;
   top: 0;
   align-self: start;
+  display: flex;
+  flex-direction: column;
   height: 100vh;
   overflow: auto;
   padding: var(--s-3) var(--s-2) var(--s-4);
   border-right: 1px solid var(--line);
   background: color-mix(in srgb, var(--panel-2) 88%, white);
   backdrop-filter: blur(8px);
+}
+
+.rail > nav {
+  flex: 0 0 auto;
 }
 
 .explorer-skip {
@@ -602,8 +608,23 @@ table.spec tr.is-hidden {
   flex-direction: column;
   gap: 0;
   margin: 0 0 var(--s-1) var(--s-2);
-  padding: var(--s-1) 0 var(--s-1) var(--s-2);
+  padding: 0 0 var(--s-1) var(--s-2);
   border-left: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.subnav-find {
+  position: sticky;
+  top: calc(-1 * var(--s-3));
+  z-index: 2;
+  margin: 0 calc(-1 * var(--s-2)) var(--s-1) calc(-1 * (var(--s-2) + var(--s-2)));
+  padding: calc(var(--s-3) + var(--s-1)) var(--s-2) var(--s-1) calc(var(--s-2) + var(--s-2));
+  background: color-mix(in srgb, var(--panel-2) 96%, white);
+  border-bottom: 1px solid var(--line);
+}
+
+.subnav a,
+.subnav summary {
+  scroll-margin-top: 7.25rem;
 }
 
 .subnav__link {
@@ -630,7 +651,7 @@ table.spec tr.is-hidden {
 
 .subnav-filter {
   display: block;
-  margin: var(--s-1) 0 0.25rem;
+  margin: 0 0 0.25rem;
   font-family: var(--mono);
   font-size: 0.75rem;
   color: var(--mute);
@@ -1133,6 +1154,7 @@ table.spec tr.is-hidden {
     padding: var(--s-3);
     border-right: 1px solid var(--line);
     border-bottom: 0;
+    overflow: auto;
     transform: translateX(-105%);
     transition: transform 180ms ease;
     box-shadow: none;
@@ -1177,6 +1199,13 @@ table.spec tr.is-hidden {
     min-height: 44px;
     padding: 0 var(--s-2);
     font-size: 0.95rem;
+  }
+
+  .subnav-find {
+    margin-right: calc(-1 * var(--s-3));
+    margin-left: calc(-1 * (var(--s-3) + var(--s-2) + var(--s-2)));
+    padding-right: var(--s-3);
+    padding-left: calc(var(--s-3) + var(--s-2) + var(--s-2));
   }
 
   .subnav.layer-bar {

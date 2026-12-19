@@ -325,8 +325,10 @@ def components_subnav(current: str, catalog: dict) -> str:
         current_id = current[len("/components/") : -len(".html")]
     bits = [
         '<nav class="subnav" aria-label="Components">',
+        '<div class="subnav-find">',
         '<label class="subnav-filter" for="component-nav-q">Find a component</label>',
         '<input id="component-nav-q" type="search" data-component-nav-filter placeholder="button, table, card…" autocomplete="off">',
+        "</div>",
     ]
     overview_cur = ' aria-current="page"' if current == "/components.html" else ""
     bits.append(f'<a class="subnav__link" href="/components.html"{overview_cur}>Overview</a>')
