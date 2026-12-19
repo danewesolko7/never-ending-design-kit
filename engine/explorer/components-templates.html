@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · template</p>
         <h1>Templates</h1>
         <p class="lede">Page-level layouts that place organisms into structure — content is still placeholder.</p>
-        <p class="hint mono"><span data-comp-count>10</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>19</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -63,8 +63,8 @@
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#layout-templates">Layout templates</a> <span class="mono">(5)</span></li>
-<li><a href="#service-flows">Service flows</a> <span class="mono">(3)</span></li>
-<li><a href="#civic-content">Civic content</a> <span class="mono">(2)</span></li>
+<li><a href="#service-flows">Service flows</a> <span class="mono">(10)</span></li>
+<li><a href="#civic-content">Civic content</a> <span class="mono">(4)</span></li>
 </ul></div>
 <section class="section ia-group" id="layout-templates">
 <h3>Layout templates <span class="pill-count">5</span></h3>
@@ -163,15 +163,15 @@
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Service title</p>
 <p class="k-helper" style="margin:0">What residents need to know, with a clear next action.</p>
-<div class="k-tpl__ph" style="min-height:7rem">Service details</div>
+<a class="k-btn" href="#">Start now</a>
 </div>
-<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Need help?</p><p class="k-helper" style="margin:0">Hours, phone, and office location.</p><div class="k-tpl__ph">Contact slot</div></aside>
+<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Contact</p><p>Planning · 311<br>Weekdays 8 a.m. to 5 p.m.<br>100 Main Street</p></aside>
 </div></div></div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="service-flows">
-<h3>Service flows <span class="pill-count">3</span></h3>
+<h3>Service flows <span class="pill-count">10</span></h3>
 <p class="hint">Staff sign-in, civic forms, and fee payment</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="staff-signin-template staff sign-in template template stable centered card for agency staff sign-in and recovery. layout, form default service-flows service flows" id="staff-signin-template">
@@ -193,11 +193,11 @@
 </div></div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="civic-form-template civic form template template stable multi-step civic form with progress and action footer. layout, form default service-flows service flows" id="civic-form-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="civic-form-template civic form template template stable multi-step civic form with progress, a field, privacy line, and back. layout, form default service-flows service flows" id="civic-form-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
     <h4>Civic form template <span class="pill-count mono">civic-form-template</span></h4>
-    <p class="hint">Multi-step civic form with progress and action footer.</p>
+    <p class="hint">Multi-step civic form with progress, a field, privacy line, and Back.</p>
     <p class="hint mono">states: default · tags: layout, form</p>
   </header>
   <p class="demo-label">demo</p>
@@ -205,16 +205,18 @@
 <div class="k-tpl__bar"><a href="#">Permit application</a><p class="k-tpl__meta">Step 2 of 3</p></div>
 <div class="k-tpl__main">
 <ol class="k-progress-steps"><li data-state="complete"><span class="k-progress-steps__dot" aria-hidden="true">✓</span> Applicant</li><li data-state="current"><span class="k-progress-steps__dot" aria-hidden="true">2</span> Request</li><li data-state="future"><span class="k-progress-steps__dot" aria-hidden="true">3</span> Review</li></ol>
-<div class="k-tpl__ph" style="min-height:6rem">Form step</div>
-<div class="k-wizard__actions"><button type="button" class="k-btn k-btn--ghost">Back</button><button type="button" class="k-btn">Continue</button></div>
+<label class="k-label" for="cf-desc">Describe the work</label>
+<textarea class="k-textarea" id="cf-desc"></textarea>
+<p class="k-helper">We use this only to review the permit. <a class="k-link" href="#">Privacy notice</a>.</p>
+<div class="k-wizard__actions"><a class="k-back" href="#">Back</a><button type="button" class="k-btn">Continue</button></div>
 </div></div></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="fee-payment-template fee payment template template stable fee summary aside and payment form for city charges. layout, form default service-flows service flows" id="fee-payment-template">
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="fee-payment-template fee payment template template stable fee summary aside and card payment fields for city charges. layout, form default service-flows service flows" id="fee-payment-template">
   <header class="comp-card__head">
     <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
     <h4>Fee payment template <span class="pill-count mono">fee-payment-template</span></h4>
-    <p class="hint">Fee summary aside and payment form for city charges.</p>
+    <p class="hint">Fee summary aside and card payment fields for city charges.</p>
     <p class="hint mono">states: default · tags: layout, form</p>
   </header>
   <p class="demo-label">demo</p>
@@ -223,15 +225,152 @@
 <div class="k-tpl__body k-tpl__body--aside">
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Payment</p>
-<div class="k-tpl__ph" style="min-height:7rem">Payment form slot</div>
+<label class="k-label" for="pay-name">Name on card</label>
+<input class="k-input" id="pay-name" autocomplete="cc-name">
+<label class="k-label" for="pay-card">Card number</label>
+<input class="k-input" id="pay-card" inputmode="numeric" autocomplete="cc-number">
+<label class="k-label" for="pay-exp">Expiry</label>
+<input class="k-input" id="pay-exp" autocomplete="cc-exp" placeholder="MM/YY">
+<p class="k-helper">We use these details only to take this payment. <a class="k-link" href="#">Privacy notice</a>.</p>
 </div>
-<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Fee summary</p><div class="k-tpl__ph">Permit fee</div><button type="button" class="k-btn" style="width:100%">Pay fee</button></aside>
+<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Fee summary</p><p>Residential permit · $120.00</p><button type="button" class="k-btn" style="width:100%">Pay fee</button></aside>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="name-form-template name form template template stable collects given and family name as separate fields. form, civic default service-flows service flows" id="name-form-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Name form template <span class="pill-count mono">name-form-template</span></h4>
+    <p class="hint">Collects given and family name as separate fields.</p>
+    <p class="hint mono">states: default · tags: form, civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Name form template">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Your name</p>
+<form>
+<label class="k-label" for="nf-given">First or given name</label>
+<input class="k-input" id="nf-given" autocomplete="given-name">
+<label class="k-label" for="nf-family">Last or family name</label>
+<input class="k-input" id="nf-family" autocomplete="family-name">
+<button type="button" class="k-btn">Continue</button>
+</form></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="address-form-template address form template template stable collects a street address, city, and zip code. form, civic default service-flows service flows" id="address-form-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Address form template <span class="pill-count mono">address-form-template</span></h4>
+    <p class="hint">Collects a street address, city, and ZIP code.</p>
+    <p class="hint mono">states: default · tags: form, civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Address form template">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Property address</p>
+<form>
+<label class="k-label" for="af-street">Street address</label>
+<input class="k-input" id="af-street" autocomplete="address-line1">
+<label class="k-label" for="af-city">City</label>
+<input class="k-input" id="af-city" autocomplete="address-level2">
+<label class="k-label" for="af-zip">ZIP code</label>
+<input class="k-input" id="af-zip" autocomplete="postal-code" inputmode="numeric">
+<button type="button" class="k-btn">Continue</button>
+</form></div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="profile-form-template profile form template template stable asks for identity details a civic service actually needs. form, civic default service-flows service flows" id="profile-form-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Profile form template <span class="pill-count mono">profile-form-template</span></h4>
+    <p class="hint">Asks for identity details a civic service actually needs.</p>
+    <p class="hint mono">states: default · tags: form, civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Profile form template">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Applicant profile</p>
+<p class="k-helper">Ask only for identity details this service needs.</p>
+<div class="k-tpl__ph">Name, address, and date of birth</div>
+<button type="button" class="k-btn">Continue</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="question-template question template template stable one civic question per page, with back and continue. form, civic default service-flows service flows" id="question-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Question template <span class="pill-count mono">question-template</span></h4>
+    <p class="hint">One civic question per page, with Back and Continue.</p>
+    <p class="hint mono">states: default · tags: form, civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Question page template">
+<div class="k-tpl__main">
+<a class="k-back" href="#">Back</a>
+<fieldset class="k-fieldset"><legend class="k-heading k-heading--h3">What type of permit do you need?</legend>
+<label class="k-radio"><input type="radio" name="permit"> Residential</label>
+<label class="k-radio"><input type="radio" name="permit"> Commercial</label>
+</fieldset>
+<button type="button" class="k-btn">Continue</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="check-answers-template check answers template template stable review page with change links before submit. form, civic default service-flows service flows" id="check-answers-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Check answers template <span class="pill-count mono">check-answers-template</span></h4>
+    <p class="hint">Review page with Change links before submit.</p>
+    <p class="hint mono">states: default · tags: form, civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Check answers template">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Check your answers</p>
+<dl class="k-summary-list">
+<div class="k-summary-list__row"><dt>Name</dt><dd>Alex Rivera</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> name</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Permit</dt><dd>Residential alteration</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> permit</span></a></dd></div>
+</dl>
+<button type="button" class="k-btn">Submit application</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="confirmation-template confirmation template template stable receipt with reference number and what happens next. civic success service-flows service flows" id="confirmation-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Confirmation template <span class="pill-count mono">confirmation-template</span></h4>
+    <p class="hint">Receipt with reference number and what happens next.</p>
+    <p class="hint mono">states: success · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Confirmation template">
+<div class="k-tpl__main">
+<div class="k-panel" role="status"><h3 class="k-panel__title">Application complete</h3><p class="k-panel__body">Your reference number<br><strong>PER-20418</strong></p></div>
+<p>We sent a receipt to your email. Planning will contact you within 10 business days.</p>
+<p>What happens next: staff review the plans, then you can track status with this reference.</p>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="service-flows" data-filter-row="start-service-template start service template template stable start page with eligibility and a start now action. civic default service-flows service flows" id="start-service-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Service flows · <span class="mono">stable</span></p>
+    <h4>Start service template <span class="pill-count mono">start-service-template</span></h4>
+    <p class="hint">Start page with eligibility and a Start now action.</p>
+    <p class="hint mono">states: default · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Start service template">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Apply for a building permit</p>
+<p>Use this service to apply for residential or commercial work.</p>
+<ol class="k-process"><li><h3 class="k-process__title">Check eligibility</h3><p>Most interior work needs a permit.</p></li>
+<li><h3 class="k-process__title">Prepare files</h3><p>Upload PDF plans and a site sketch.</p></li></ol>
+<a class="k-btn" href="#">Start now</a>
 </div></div></div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="civic-content">
-<h3>Civic content <span class="pill-count">2</span></h3>
+<h3>Civic content <span class="pill-count">4</span></h3>
 <p class="hint">City home and public notice frames</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="civic-home-template civic home template template stable city home hero with popular service slots below. layout, civic default civic-content civic content" id="civic-home-template">
@@ -271,6 +410,39 @@
 </div>
 <aside class="k-tpl__side k-tpl__side--right"><p class="k-label">On this page</p><ul class="k-toc"><li><a href="#">Summary</a></li><li><a href="#">Dates</a></li></ul></aside>
 </div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="contact-template contact template template stable department hours, address, and phone. civic default civic-content civic content" id="contact-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
+    <h4>Contact template <span class="pill-count mono">contact-template</span></h4>
+    <p class="hint">Department hours, address, and phone.</p>
+    <p class="hint mono">states: default · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Contact department template">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Contact Planning</p>
+<p>City Hall, 100 Main Street<br>Monday to Friday, 8 a.m. to 5 p.m.<br>Phone 311</p>
+<p><a class="k-link" href="#">Send a message</a></p>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="template" data-group="civic-content" data-filter-row="legal-page-template legal page template template stable plain legal document frame for privacy, cookies, and accessibility. civic default civic-content civic content" id="legal-page-template">
+  <header class="comp-card__head">
+    <p class="eyebrow">template · Civic content · <span class="mono">stable</span></p>
+    <h4>Legal page template <span class="pill-count mono">legal-page-template</span></h4>
+    <p class="hint">Plain legal document frame for privacy, cookies, and accessibility.</p>
+    <p class="hint mono">states: default · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Legal page template">
+<div class="k-tpl__main k-prose">
+<p class="k-heading k-heading--h3" style="margin:0">Legal page</p>
+<p>One column, scannable headings, and a last-updated date. Used for privacy, cookies, and the accessibility statement.</p>
+</div>
+<footer class="k-footer" style="margin:0;padding:1rem 1.25rem"><nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a><a class="k-link" href="#">Cookies</a></nav></footer>
+</div></div>
 </div>
 </article>
 </div></section>

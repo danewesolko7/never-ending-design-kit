@@ -1,5 +1,5 @@
 {
-  "_about": "Atomic design catalog for the civic kit, plus common interface patterns. Explorer IA: atoms → molecules → organisms → templates → pages. components.css ships via build.py. Alias entries hidden from layer pages.",
+  "_about": "Atomic design catalog for the civic kit, plus common interface patterns. Explorer IA: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. components.css ships via build.py. Alias entries hidden from layer pages.",
   "layers": [
     "atom",
     "molecule",
@@ -49,7 +49,39 @@
     "Tree view",
     "UI shell header",
     "UI shell left panel",
-    "UI shell right panel"
+    "UI shell right panel",
+    "Alert",
+    "Back link",
+    "Character count",
+    "Collection",
+    "Data visualizations",
+    "Details",
+    "Error summary",
+    "Exit this page",
+    "Feedback",
+    "Icon",
+    "Icon list",
+    "Identifier",
+    "Input mask",
+    "Input prefix/suffix",
+    "Inset text",
+    "Memorable date",
+    "Official banner",
+    "Panel",
+    "Phase banner",
+    "Process list",
+    "Prose",
+    "Site alert",
+    "Summary box",
+    "Summary list",
+    "Task list",
+    "Typography",
+    "Validation",
+    "Warning text",
+    "Language selector",
+    "Skip link",
+    "Password input",
+    "Text area"
   ],
   "components": [
     {
@@ -1076,7 +1108,7 @@
       "name": "Structured list",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Term/definition style rows for scanning.",
+      "summary": "Term and value rows for scanning civic application details.",
       "tags": [
         "content",
         "data"
@@ -1678,7 +1710,7 @@
       "name": "Banner",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Site-wide or page banner for announcements.",
+      "summary": "Official city banner plus dismissible page notices.",
       "tags": [
         "feedback",
         "chrome"
@@ -2034,7 +2066,7 @@
       "name": "Site footer",
       "layer": "organism",
       "status": "stable",
-      "summary": "Footer with nav and legal links.",
+      "summary": "Civic footer with agency identity, contact, and legal links.",
       "tags": [
         "chrome",
         "page"
@@ -2823,7 +2855,7 @@
       "name": "Civic form template",
       "layer": "template",
       "status": "stable",
-      "summary": "Multi-step civic form with progress and action footer.",
+      "summary": "Multi-step civic form with progress, a field, privacy line, and Back.",
       "tags": [
         "layout",
         "form"
@@ -2844,7 +2876,7 @@
       "name": "Fee payment template",
       "layer": "template",
       "status": "stable",
-      "summary": "Fee summary aside and payment form for city charges.",
+      "summary": "Fee summary aside and card payment fields for city charges.",
       "tags": [
         "layout",
         "form"
@@ -3106,14 +3138,998 @@
         "css": "components.css",
         "demo": "pages/empty-services-page.html"
       }
+    },
+    {
+      "id": "back-link",
+      "name": "Back link",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Returns to the previous question in a civic flow.",
+      "tags": [
+        "navigation"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/back-link.html"
+      },
+      "order": 134,
+      "group": "actions",
+      "group_label": "Actions"
+    },
+    {
+      "id": "icon",
+      "name": "Icon",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Simple civic icons for hours, place, and status. Pair with text.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/icon.html"
+      },
+      "order": 135,
+      "group": "content",
+      "group_label": "Content"
+    },
+    {
+      "id": "typography",
+      "name": "Typography",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Heading, body, and small text roles for civic pages.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "h1",
+        "h2",
+        "body",
+        "small"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/typography.html"
+      },
+      "order": 136,
+      "group": "content",
+      "group_label": "Content"
+    },
+    {
+      "id": "character-count",
+      "name": "Character count",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Shows how many characters remain in a limited field.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "limit"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/character-count.html"
+      },
+      "order": 137,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "memorable-date",
+      "name": "Memorable date",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Day, month, and year fields for dates people know, such as a birth date.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default",
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/memorable-date.html"
+      },
+      "order": 138,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "input-mask",
+      "name": "Input mask",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Constrains input to a known format such as a 5-digit ZIP code.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/input-mask.html"
+      },
+      "order": 139,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "input-affix",
+      "name": "Input prefix/suffix",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Shows a currency or unit beside a text input.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "prefix",
+        "suffix"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/input-affix.html"
+      },
+      "order": 140,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "details",
+      "name": "Details",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "A single reveal for optional help text.",
+      "tags": [
+        "disclosure"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/details.html"
+      },
+      "order": 141,
+      "group": "disclosure",
+      "group_label": "Disclosure"
+    },
+    {
+      "id": "inset-text",
+      "name": "Inset text",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Quoted or supporting civic note with a side rule.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/inset-text.html"
+      },
+      "order": 142,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "warning-text",
+      "name": "Warning text",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Warns about an irreversible or important civic action.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/warning-text.html"
+      },
+      "order": 143,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "icon-list",
+      "name": "Icon list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Checklist of requirements with a leading icon.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/icon-list.html"
+      },
+      "order": 144,
+      "group": "data-molecules",
+      "group_label": "Data display"
+    },
+    {
+      "id": "process-list",
+      "name": "Process list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Numbered how-to stages for a civic process.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/process-list.html"
+      },
+      "order": 145,
+      "group": "data-molecules",
+      "group_label": "Data display"
+    },
+    {
+      "id": "summary-box",
+      "name": "Summary box",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Highlights next steps before a resident starts a service.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/summary-box.html"
+      },
+      "order": 146,
+      "group": "data-molecules",
+      "group_label": "Data display"
+    },
+    {
+      "id": "collection",
+      "name": "Collection",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Dated list of notices, meetings, or news items.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/collection.html"
+      },
+      "order": 147,
+      "group": "data-molecules",
+      "group_label": "Data display"
+    },
+    {
+      "id": "prose",
+      "name": "Prose",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Running text for notices, guidance, and legal pages.",
+      "tags": [
+        "content"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/prose.html"
+      },
+      "order": 148,
+      "group": "data-molecules",
+      "group_label": "Data display"
+    },
+    {
+      "id": "panel",
+      "name": "Panel",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Confirmation panel with a reference number.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "success"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/panel.html"
+      },
+      "order": 149,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "phase-banner",
+      "name": "Phase banner",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Marks a new or trial civic service and asks for feedback.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "new"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/phase-banner.html"
+      },
+      "order": 150,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "feedback",
+      "name": "Feedback",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Asks whether a civic page was helpful.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/feedback.html"
+      },
+      "order": 151,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "summary-list",
+      "name": "Summary list",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Check-your-answers rows with a Change link on each item.",
+      "tags": [
+        "form",
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/summary-list.html"
+      },
+      "order": 152,
+      "group": "data-molecules",
+      "group_label": "Data display"
+    },
+    {
+      "id": "data-viz",
+      "name": "Data visualizations",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Simple civic chart with a text table for the same values.",
+      "tags": [
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/data-viz.html"
+      },
+      "order": 153,
+      "group": "data-molecules",
+      "group_label": "Data display"
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Civic status message with a heading for info, success, or error.",
+      "tags": [
+        "feedback"
+      ],
+      "states": [
+        "info",
+        "success",
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/alert.html"
+      },
+      "order": 154,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "error-summary",
+      "name": "Error summary",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Top-of-page list of validation errors that links to each field.",
+      "tags": [
+        "form",
+        "feedback"
+      ],
+      "states": [
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/error-summary.html"
+      },
+      "order": 155,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "site-alert",
+      "name": "Site alert",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Sitewide emergency, closure, or outage message.",
+      "tags": [
+        "feedback",
+        "chrome"
+      ],
+      "states": [
+        "emergency"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/site-alert.html"
+      },
+      "order": 156,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "official-banner",
+      "name": "Official banner",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Identifies an official city or county website.",
+      "tags": [
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/official-banner.html"
+      },
+      "order": 157,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "identifier",
+      "name": "Identifier",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Parent agency identity and required civic links.",
+      "tags": [
+        "chrome"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/identifier.html"
+      },
+      "order": 158,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "exit-page",
+      "name": "Exit this page",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Lets a resident leave a sensitive civic page quickly.",
+      "tags": [
+        "navigation"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/exit-page.html"
+      },
+      "order": 159,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "task-list",
+      "name": "Task list",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Lets residents complete civic application sections in any order.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "completed",
+        "incomplete",
+        "blocked"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/task-list.html"
+      },
+      "order": 160,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "validation",
+      "name": "Validation",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Error summary, field errors, and a privacy line before submit.",
+      "tags": [
+        "form"
+      ],
+      "states": [
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/validation.html"
+      },
+      "order": 161,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "name-form-template",
+      "name": "Name form template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Collects given and family name as separate fields.",
+      "tags": [
+        "form",
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/name-form-template.html"
+      },
+      "order": 162,
+      "group": "service-flows",
+      "group_label": "Service flows"
+    },
+    {
+      "id": "address-form-template",
+      "name": "Address form template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Collects a street address, city, and ZIP code.",
+      "tags": [
+        "form",
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/address-form-template.html"
+      },
+      "order": 163,
+      "group": "service-flows",
+      "group_label": "Service flows"
+    },
+    {
+      "id": "profile-form-template",
+      "name": "Profile form template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Asks for identity details a civic service actually needs.",
+      "tags": [
+        "form",
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/profile-form-template.html"
+      },
+      "order": 164,
+      "group": "service-flows",
+      "group_label": "Service flows"
+    },
+    {
+      "id": "question-template",
+      "name": "Question template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "One civic question per page, with Back and Continue.",
+      "tags": [
+        "form",
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/question-template.html"
+      },
+      "order": 165,
+      "group": "service-flows",
+      "group_label": "Service flows"
+    },
+    {
+      "id": "check-answers-template",
+      "name": "Check answers template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Review page with Change links before submit.",
+      "tags": [
+        "form",
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/check-answers-template.html"
+      },
+      "order": 166,
+      "group": "service-flows",
+      "group_label": "Service flows"
+    },
+    {
+      "id": "confirmation-template",
+      "name": "Confirmation template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Receipt with reference number and what happens next.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "success"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/confirmation-template.html"
+      },
+      "order": 167,
+      "group": "service-flows",
+      "group_label": "Service flows"
+    },
+    {
+      "id": "start-service-template",
+      "name": "Start service template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Start page with eligibility and a Start now action.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/start-service-template.html"
+      },
+      "order": 168,
+      "group": "service-flows",
+      "group_label": "Service flows"
+    },
+    {
+      "id": "contact-template",
+      "name": "Contact template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Department hours, address, and phone.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/contact-template.html"
+      },
+      "order": 169,
+      "group": "civic-content",
+      "group_label": "Civic content"
+    },
+    {
+      "id": "legal-page-template",
+      "name": "Legal page template",
+      "layer": "template",
+      "status": "stable",
+      "summary": "Plain legal document frame for privacy, cookies, and accessibility.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "templates/legal-page-template.html"
+      },
+      "order": 170,
+      "group": "civic-content",
+      "group_label": "Civic content"
+    },
+    {
+      "id": "start-service-page",
+      "name": "Start service page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Building permit start page instance.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/start-service-page.html"
+      },
+      "order": 171,
+      "group": "service-pages",
+      "group_label": "Service pages"
+    },
+    {
+      "id": "question-page",
+      "name": "Question page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "One eligibility question in a permit flow.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/question-page.html"
+      },
+      "order": 172,
+      "group": "service-pages",
+      "group_label": "Service pages"
+    },
+    {
+      "id": "check-answers-page",
+      "name": "Check answers page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Permit review page with Change links.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/check-answers-page.html"
+      },
+      "order": 173,
+      "group": "service-pages",
+      "group_label": "Service pages"
+    },
+    {
+      "id": "confirmation-page",
+      "name": "Confirmation page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Permit receipt with reference number.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "success"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/confirmation-page.html"
+      },
+      "order": 174,
+      "group": "service-pages",
+      "group_label": "Service pages"
+    },
+    {
+      "id": "contact-page",
+      "name": "Contact page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Planning department contact instance.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/contact-page.html"
+      },
+      "order": 175,
+      "group": "civic-pages",
+      "group_label": "Civic pages"
+    },
+    {
+      "id": "privacy-page",
+      "name": "Privacy notice page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Privacy notice specimen required by kit policy.",
+      "tags": [
+        "civic",
+        "legal"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/privacy-page.html"
+      },
+      "order": 176,
+      "group": "utility-pages",
+      "group_label": "Utility pages"
+    },
+    {
+      "id": "accessibility-page",
+      "name": "Accessibility statement page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Accessibility statement specimen for public-sector sites.",
+      "tags": [
+        "civic",
+        "legal"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/accessibility-page.html"
+      },
+      "order": 177,
+      "group": "utility-pages",
+      "group_label": "Utility pages"
+    },
+    {
+      "id": "cookies-page",
+      "name": "Cookies page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Cookie policy and settings specimen.",
+      "tags": [
+        "civic",
+        "legal"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/cookies-page.html"
+      },
+      "order": 178,
+      "group": "utility-pages",
+      "group_label": "Utility pages"
+    },
+    {
+      "id": "error-500-page",
+      "name": "Service error page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "There is a problem with the service.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/error-500-page.html"
+      },
+      "order": 179,
+      "group": "utility-pages",
+      "group_label": "Utility pages"
+    },
+    {
+      "id": "error-503-page",
+      "name": "Service unavailable page",
+      "layer": "page",
+      "status": "stable",
+      "summary": "Service unavailable, with a way on.",
+      "tags": [
+        "civic"
+      ],
+      "states": [
+        "error"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "pages/error-503-page.html"
+      },
+      "order": 180,
+      "group": "utility-pages",
+      "group_label": "Utility pages"
+    },
+    {
+      "id": "menu-buttons",
+      "name": "Menu buttons",
+      "layer": "molecule",
+      "status": "alias",
+      "summary": "Primary action with a related menu (alias of Combo button).",
+      "tags": [
+        "action"
+      ],
+      "states": [
+        "default"
+      ],
+      "alias_of": "combo-button",
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/combo-button.html"
+      },
+      "order": 181,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
     }
   ],
   "_coverage": {
-    "mapped": 58,
-    "targets": 42,
+    "mapped": 74,
+    "targets": 74,
     "unmapped": [],
-    "primary": 131,
-    "aliases": 13
+    "primary": 178,
+    "aliases": 14
   },
   "groups": {
     "actions": {
@@ -3276,19 +4292,19 @@
         "id": "atom",
         "label": "Atoms",
         "href": "/components-atoms.html",
-        "summary": "Smallest UI units — buttons, inputs, tags, feedback atoms."
+        "summary": "Smallest UI units \u2014 buttons, inputs, tags, feedback atoms."
       },
       {
         "id": "molecule",
         "label": "Molecules",
         "href": "/components-molecules.html",
-        "summary": "Simple combinations — fields, tabs, accordions, notifications."
+        "summary": "Simple combinations \u2014 fields, tabs, accordions, notifications."
       },
       {
         "id": "organism",
         "label": "Organisms",
         "href": "/components-organisms.html",
-        "summary": "Distinct sections — forms, modals, tables, UI shell."
+        "summary": "Distinct sections \u2014 forms, modals, tables, UI shell."
       },
       {
         "id": "template",
@@ -3329,6 +4345,6 @@
         "label": "Pages"
       }
     ],
-    "notes": "Full atomic design stack in the explorer: atoms → molecules → organisms → templates → pages. Layout primitives stay in engine/primitives/ (not on the rail); S7 specimens stay project builds."
+    "notes": "Full atomic design stack in the explorer: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. Layout primitives stay in engine/primitives/ (not on the rail); S7 specimens stay project builds."
   }
 }
