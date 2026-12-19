@@ -557,7 +557,7 @@
         <h1>Select</h1>
         <p class="lede">Native single-select from a list.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="select select atom stable native single-select from a list. form default, focus form-controls form controls use a select when the person chooses one value from a list. keep a visible label, and put the options in a useful order. tab moves to the select. the label names it. arrow keys or the list choose one option.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="select">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="select select atom stable native single-select from a list. form default, focus form-controls form controls use a select when a resident or staff member must pick one council ward from a short list, such as harbor, oak street, mill road, or river street. tab moves to council ward. arrow keys or the platform list keys move through the wards. enter or space confirms the choice. the visible label names the field.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="select">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
     <h4><a href="/components/select.html">Select</a> <span class="pill-count mono">select</span></h4>
@@ -565,14 +565,23 @@
     <p class="hint mono">states: default, focus · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-sel">Region</label>
-<select class="k-select" id="demo-sel"><option>North</option><option>South</option><option>East</option></select></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field">
+<label class="k-label" for="demo-ward">Council ward</label>
+<p class="k-helper" id="demo-ward-hint">Choose the ward where the work will take place.</p>
+<select class="k-select" id="demo-ward" name="ward" aria-describedby="demo-ward-hint">
+<option value="">Select a ward</option>
+<option>Ward 1 — Harbor</option>
+<option>Ward 2 — Oak Street</option>
+<option>Ward 3 — Mill Road</option>
+<option>Ward 4 — River Street</option>
+</select>
+</div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use a select when the person chooses one value from a list. Keep a visible label, and put the options in a useful order.</p>
+    <p>Use a select when a resident or staff member must pick one council ward from a short list, such as Harbor, Oak Street, Mill Road, or River Street.</p>
     <h2>Keyboard and reading</h2>
-    <p>Tab moves to the select. The label names it. Arrow keys or the list choose one option.</p>
+    <p>Tab moves to Council ward. Arrow keys or the platform list keys move through the wards. Enter or Space confirms the choice. The visible label names the field.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

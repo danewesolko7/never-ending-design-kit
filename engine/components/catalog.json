@@ -790,7 +790,7 @@
       "name": "Search field",
       "layer": "molecule",
       "status": "alias",
-      "summary": "Alias of Search (kit naming).",
+      "summary": "Alias of Search.",
       "tags": [
         "form",
         "navigation"
@@ -2653,7 +2653,7 @@
       },
       "use": "Use a calendar when the person is choosing one day in a month, such as an inspection date. Name the month, the weekdays, and each day. Do not use it for a date the person already knows.",
       "keyboard": "Tab moves through Previous month, Next month, and each day. The visible hint says so. Arrow keys move between days. Home and End move to the first and last day of the week. Enter or Space selects the focused day.",
-      "a11y": "Checked on 19 December 2026. Needs review: aria-required-children, aria-required-parent."
+      "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
       "id": "date-range",
@@ -4711,7 +4711,7 @@
       "name": "Brand primary scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Brand primary scale specimen for the kit token checklist.",
+      "summary": "The city's main color scale for actions and identity.",
       "tags": [
         "token"
       ],
@@ -4734,7 +4734,7 @@
       "name": "Brand secondary scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Brand secondary scale specimen for the kit token checklist.",
+      "summary": "A supporting color scale for secondary actions and quiet surfaces.",
       "tags": [
         "token"
       ],
@@ -4757,7 +4757,7 @@
       "name": "Brand accent scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Brand accent scale specimen for the kit token checklist.",
+      "summary": "The accent scale for links, focus, and highlighted civic actions.",
       "tags": [
         "token"
       ],
@@ -4780,7 +4780,7 @@
       "name": "Neutral scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Neutral scale specimen for the kit token checklist.",
+      "summary": "Neutral grays for text, borders, and page backgrounds.",
       "tags": [
         "token"
       ],
@@ -4803,7 +4803,7 @@
       "name": "Success roles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Success roles specimen for the kit token checklist.",
+      "summary": "Success colors for a completed civic task, paired with the word Success.",
       "tags": [
         "token"
       ],
@@ -4826,7 +4826,7 @@
       "name": "Warning roles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Warning roles specimen for the kit token checklist.",
+      "summary": "Warning colors for a task that needs attention, paired with the word Warning.",
       "tags": [
         "token"
       ],
@@ -4849,7 +4849,7 @@
       "name": "Error roles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Error roles specimen for the kit token checklist.",
+      "summary": "Error colors for a field or notice that must be corrected.",
       "tags": [
         "token"
       ],
@@ -4872,7 +4872,7 @@
       "name": "Info roles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Info roles specimen for the kit token checklist.",
+      "summary": "Information colors for a notice that is not an error.",
       "tags": [
         "token"
       ],
@@ -4895,7 +4895,7 @@
       "name": "Surface roles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Surface roles specimen for the kit token checklist.",
+      "summary": "Surface colors for the page, cards, and raised panels.",
       "tags": [
         "token"
       ],
@@ -4918,7 +4918,7 @@
       "name": "Text roles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Text roles specimen for the kit token checklist.",
+      "summary": "Text colors for body copy, headings, and quiet supporting text.",
       "tags": [
         "token"
       ],
@@ -4941,7 +4941,7 @@
       "name": "Border roles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Border roles specimen for the kit token checklist.",
+      "summary": "Border colors that separate fields, cards, and sections.",
       "tags": [
         "token"
       ],
@@ -4964,7 +4964,7 @@
       "name": "Font families",
       "layer": "atom",
       "status": "stable",
-      "summary": "Font families specimen for the kit token checklist.",
+      "summary": "Font families for headings, body text, and code.",
       "tags": [
         "token"
       ],
@@ -4987,7 +4987,7 @@
       "name": "Font size scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Font size scale specimen for the kit token checklist.",
+      "summary": "The type size scale used on civic pages.",
       "tags": [
         "token"
       ],
@@ -5010,7 +5010,7 @@
       "name": "Font weights",
       "layer": "atom",
       "status": "stable",
-      "summary": "Font weights specimen for the kit token checklist.",
+      "summary": "Font weights for body text, labels, and headings.",
       "tags": [
         "token"
       ],
@@ -5033,7 +5033,7 @@
       "name": "Line heights",
       "layer": "atom",
       "status": "stable",
-      "summary": "Line heights specimen for the kit token checklist.",
+      "summary": "Line heights that keep civic copy readable.",
       "tags": [
         "token"
       ],
@@ -5056,7 +5056,7 @@
       "name": "Letter spacing",
       "layer": "atom",
       "status": "stable",
-      "summary": "Letter spacing specimen for the kit token checklist.",
+      "summary": "Letter spacing for headings and small labels.",
       "tags": [
         "token"
       ],
@@ -5079,7 +5079,7 @@
       "name": "Spacing scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Spacing scale specimen for the kit token checklist.",
+      "summary": "The spacing scale for gaps between labels, fields, and sections.",
       "tags": [
         "token"
       ],
@@ -5102,7 +5102,7 @@
       "name": "Icon sizes",
       "layer": "atom",
       "status": "stable",
-      "summary": "Icon sizes specimen for the kit token checklist.",
+      "summary": "Icon sizes that stay paired with visible text.",
       "tags": [
         "token"
       ],
@@ -5125,7 +5125,7 @@
       "name": "Container widths",
       "layer": "atom",
       "status": "stable",
-      "summary": "Container widths specimen for the kit token checklist.",
+      "summary": "Container widths for readable civic page layouts.",
       "tags": [
         "token"
       ],
@@ -5148,7 +5148,7 @@
       "name": "Breakpoints",
       "layer": "atom",
       "status": "stable",
-      "summary": "Breakpoints specimen for the kit token checklist.",
+      "summary": "Breakpoints where a civic page changes layout.",
       "tags": [
         "token"
       ],
@@ -5171,7 +5171,7 @@
       "name": "Grid columns",
       "layer": "atom",
       "status": "stable",
-      "summary": "Grid columns specimen for the kit token checklist.",
+      "summary": "Grid columns for arranging a civic page.",
       "tags": [
         "token"
       ],
@@ -5194,7 +5194,7 @@
       "name": "Shadow scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Shadow scale specimen for the kit token checklist.",
+      "summary": "Shadow steps for cards, menus, and dialogs.",
       "tags": [
         "token"
       ],
@@ -5217,7 +5217,7 @@
       "name": "Backdrop blur",
       "layer": "atom",
       "status": "stable",
-      "summary": "Backdrop blur specimen for the kit token checklist.",
+      "summary": "Backdrop blur behind a dialog, with the task kept readable.",
       "tags": [
         "token"
       ],
@@ -5240,7 +5240,7 @@
       "name": "Z-index layers",
       "layer": "atom",
       "status": "stable",
-      "summary": "Z-index layers specimen for the kit token checklist.",
+      "summary": "Stacking layers for menus, dialogs, and notices.",
       "tags": [
         "token"
       ],
@@ -5263,7 +5263,7 @@
       "name": "Border widths",
       "layer": "atom",
       "status": "stable",
-      "summary": "Border widths specimen for the kit token checklist.",
+      "summary": "Border widths for fields, cards, and focus.",
       "tags": [
         "token"
       ],
@@ -5286,7 +5286,7 @@
       "name": "Border styles",
       "layer": "atom",
       "status": "stable",
-      "summary": "Border styles specimen for the kit token checklist.",
+      "summary": "Border styles for fields, cards, and dashed drop areas.",
       "tags": [
         "token"
       ],
@@ -5309,7 +5309,7 @@
       "name": "Radius scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Radius scale specimen for the kit token checklist.",
+      "summary": "Corner radius steps for buttons, fields, and cards.",
       "tags": [
         "token"
       ],
@@ -5332,7 +5332,7 @@
       "name": "Motion durations",
       "layer": "atom",
       "status": "stable",
-      "summary": "Motion durations specimen for the kit token checklist.",
+      "summary": "Motion durations for short interface changes.",
       "tags": [
         "token"
       ],
@@ -5355,7 +5355,7 @@
       "name": "Easing curves",
       "layer": "atom",
       "status": "stable",
-      "summary": "Easing curves specimen for the kit token checklist.",
+      "summary": "Easing curves for short interface changes.",
       "tags": [
         "token"
       ],
@@ -5378,7 +5378,7 @@
       "name": "Opacity scale",
       "layer": "atom",
       "status": "stable",
-      "summary": "Opacity scale specimen for the kit token checklist.",
+      "summary": "Opacity steps for disabled controls and quiet overlays.",
       "tags": [
         "token"
       ],
@@ -7421,7 +7421,8 @@
       "group": "data-organisms",
       "group_label": "Data",
       "use": "Use grouped bars when a civic report compares two offices, or two years, in the same categories. Name each series with a solid or striped bar, print every value, and repeat the values in a table.",
-      "keyboard": "The grouped bars are hidden from assistive technology. The summary names both offices. The table lists each month, Planning, and Housing."
+      "keyboard": "The grouped bars are hidden from assistive technology. The summary names both offices. The table lists each month, Planning, and Housing.",
+      "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
       "id": "stacked-bar",
@@ -7443,7 +7444,8 @@
       "group": "data-organisms",
       "group_label": "Data",
       "use": "Use stacked bars when a civic report needs the mix of statuses inside each office. Name each status with a solid, striped, or dotted fill, print the counts in words under each bar, and repeat the values in a table.",
-      "keyboard": "The stacked bars are hidden from assistive technology. Each office has a text line of status counts. The table lists open, in review, closed, and total for each office."
+      "keyboard": "The stacked bars are hidden from assistive technology. Each office has a text line of status counts. The table lists open, in review, closed, and total for each office.",
+      "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
       "id": "rich-text",

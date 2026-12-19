@@ -557,7 +557,7 @@
         <h1>Text area</h1>
         <p class="lede">Multi-line free-form text.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="textarea text area atom stable multi-line free-form text. form default, focus form-controls form controls use a text area when the person needs to write more than one line, such as a description of work or a comment. tab moves into the text area. the label stays visible while typing.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="textarea">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="textarea text area atom stable multi-line free-form text. form default, focus form-controls form controls use a text area when a resident must describe work in more than one line, such as the rooms, materials, and whether anyone still lives at the property. keep the visible label and the hint. tab moves into the text area. the visible label stays describe the work. the hint about rooms, materials, and occupancy is read with the field.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="textarea">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
     <h4><a href="/components/textarea.html">Text area</a> <span class="pill-count mono">textarea</span></h4>
@@ -565,14 +565,17 @@
     <p class="hint mono">states: default, focus · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-ta">Message</label>
-<textarea class="k-textarea" id="demo-ta" rows="3"></textarea></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-field">
+<label class="k-label" for="demo-work">Describe the work</label>
+<p class="k-helper" id="demo-work-hint">Include the rooms, materials, and whether anyone still lives at the property.</p>
+<textarea class="k-textarea" id="demo-work" name="work" rows="4" aria-describedby="demo-work-hint"></textarea>
+</div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use a text area when the person needs to write more than one line, such as a description of work or a comment.</p>
+    <p>Use a text area when a resident must describe work in more than one line, such as the rooms, materials, and whether anyone still lives at the property. Keep the visible label and the hint.</p>
     <h2>Keyboard and reading</h2>
-    <p>Tab moves into the text area. The label stays visible while typing.</p>
+    <p>Tab moves into the text area. The visible label stays Describe the work. The hint about rooms, materials, and occupancy is read with the field.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

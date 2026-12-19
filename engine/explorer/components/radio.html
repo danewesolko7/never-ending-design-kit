@@ -557,7 +557,7 @@
         <h1>Radio button</h1>
         <p class="lede">Single choice in a mutually exclusive group.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="radio radio button atom stable single choice in a mutually exclusive group. form unchecked, checked form-controls form controls use radio buttons when the person must choose one option from a short list. ask one question, and show every option. tab moves into the radio group. arrow keys move between options. the selected option is named.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="radio">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="radio radio button atom stable single choice in a mutually exclusive group. form unchecked, checked form-controls form controls use a radio group when a resident must pick one way to receive hearing notices: email, paper mail, or collection from the clerk&#x27;s office. the legend names the question. tab moves into the group. arrow keys move among email, paper mail, and clerk&#x27;s office collection. space selects the focused choice. the legend names the question.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="radio">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
     <h4><a href="/components/radio.html">Radio button</a> <span class="pill-count mono">radio</span></h4>
@@ -565,15 +565,19 @@
     <p class="hint mono">states: unchecked, checked · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo">
-<label class="k-radio"><input type="radio" name="demo-r" checked> Option A</label>
-<label class="k-radio"><input type="radio" name="demo-r"> Option B</label></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><fieldset class="k-choice-group" aria-describedby="demo-notice-hint">
+<legend>How should we send hearing notices?</legend>
+<p class="k-helper" id="demo-notice-hint">Choose one method. We will use it for this application only.</p>
+<label class="k-radio"><input type="radio" name="demo-notice" value="email" checked> Email</label>
+<label class="k-radio"><input type="radio" name="demo-notice" value="mail"> Paper mail</label>
+<label class="k-radio"><input type="radio" name="demo-notice" value="pickup"> Collect from the clerk's office</label>
+</fieldset></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use radio buttons when the person must choose one option from a short list. Ask one question, and show every option.</p>
+    <p>Use a radio group when a resident must pick one way to receive hearing notices: email, paper mail, or collection from the clerk&#x27;s office. The legend names the question.</p>
     <h2>Keyboard and reading</h2>
-    <p>Tab moves into the radio group. Arrow keys move between options. The selected option is named.</p>
+    <p>Tab moves into the group. Arrow keys move among email, paper mail, and clerk&#x27;s office collection. Space selects the focused choice. The legend names the question.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>
