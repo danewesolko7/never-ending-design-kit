@@ -565,7 +565,13 @@
     <p class="hint mono">states: unchecked, checked · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-check"><input type="checkbox"> Unchecked</label><label class="k-check"><input type="checkbox" checked> Checked</label><label class="k-check"><input type="checkbox" data-indeterminate> Indeterminate</label></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><fieldset class="k-choice-group">
+<legend>Mailing address and notices</legend>
+<p class="k-helper" id="demo-mail-hint">Confirm the address, then choose how notices should arrive. The property group is partly selected.</p>
+<label class="k-check"><input type="checkbox" name="confirm-address" aria-describedby="demo-mail-hint"> Confirm the mailing address is 14 Oak Street</label>
+<label class="k-check"><input type="checkbox" name="paper-notice" checked> Send a paper notice to that address</label>
+<label class="k-check"><input type="checkbox" name="listed-properties" data-indeterminate> Include every listed property on this application</label>
+</fieldset></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
