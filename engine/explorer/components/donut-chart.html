@@ -387,8 +387,10 @@
           <a class="subnav__link subnav__component" href="/components/line-chart.html" data-component-nav="line-chart">Line chart</a>
           <a class="subnav__link subnav__component" href="/components/donut-chart.html" aria-current="page" data-component-nav="donut-chart">Share chart</a>
           <a class="subnav__link subnav__component" href="/components/heatmap.html" data-component-nav="heatmap">Heatmap</a>
+          <a class="subnav__link subnav__component" href="/components/grouped-bar.html" data-component-nav="grouped-bar">Grouped bar chart</a>
           <a class="subnav__link subnav__component" href="/components/pricing-matrix.html" data-component-nav="pricing-matrix">Pricing matrix</a>
           <a class="subnav__link subnav__component" href="/components/cart-item.html" data-component-nav="cart-item">Cart item</a>
+          <a class="subnav__link subnav__component" href="/components/stacked-bar.html" data-component-nav="stacked-bar">Stacked bar chart</a>
           <a class="subnav__link subnav__component" href="/components/code-viewer.html" data-component-nav="code-viewer">Code viewer</a>
           </details>
           <details class="subnav-group">
@@ -555,7 +557,7 @@
         <h1>Share chart</h1>
         <p class="lede">Share of a civic total by office, with a labeled list and a table.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="donut-chart share chart organism stable share of a civic total by office, with a labeled list and a table. data default data-organisms data use a share chart when the parts of one total need to be compared. name each part in text. do not rely on colour alone. the coloured bar is hidden from assistive technology. the list and the table give each office, its share, and its count.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="donut-chart">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="donut-chart share chart organism stable share of a civic total by office, with a labeled list and a table. data default data-organisms data use a share chart when the parts of one total need to be compared. name each part in text, mark each part with a solid, striped, or dotted fill, and repeat the values in a table. the share bar is hidden from assistive technology. the list and the table give each office, its fill, its share, and its count.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="donut-chart">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
     <h4><a href="/components/donut-chart.html">Share chart</a> <span class="pill-count mono">donut-chart</span></h4>
@@ -565,16 +567,16 @@
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz k-viz--wide">
 <figcaption>Open cases by office</figcaption>
-<p class="k-helper">Planning holds the largest share. The table repeats every value.</p>
+<p class="k-helper">Planning holds 62 percent of open cases. Housing holds 24 percent and Transport holds 14 percent.</p>
 <div class="k-share-bar" aria-hidden="true">
-<span class="k-share-bar__seg k-share-bar__seg--a" style="--v:62%"></span>
-<span class="k-share-bar__seg k-share-bar__seg--b" style="--v:24%"></span>
-<span class="k-share-bar__seg k-share-bar__seg--c" style="--v:14%"></span>
+<span class="k-share-bar__seg k-share-bar__seg--a" style="--v:62%"><span class="k-viz__chip">62%</span></span>
+<span class="k-share-bar__seg k-share-bar__seg--b" style="--v:24%"><span class="k-viz__chip">24%</span></span>
+<span class="k-share-bar__seg k-share-bar__seg--c" style="--v:14%"><span class="k-viz__chip">14%</span></span>
 </div>
-<ul class="k-list">
-<li>Planning, 62 percent, 124 cases</li>
-<li>Housing, 24 percent, 48 cases</li>
-<li>Transport, 14 percent, 28 cases</li>
+<ul class="k-list k-share-legend">
+<li><span class="k-viz__swatch k-viz__swatch--a"></span> Planning, solid, 62 percent, 124 cases</li>
+<li><span class="k-viz__swatch k-viz__swatch--b"></span> Housing, striped, 24 percent, 48 cases</li>
+<li><span class="k-viz__swatch k-viz__swatch--c"></span> Transport, dotted, 14 percent, 28 cases</li>
 </ul>
 <table class="k-structured"><caption>Open cases by office</caption>
 <thead><tr><th scope="col">Office</th><th scope="col">Share</th><th scope="col">Cases</th></tr></thead>
@@ -587,9 +589,9 @@
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use a share chart when the parts of one total need to be compared. Name each part in text. Do not rely on colour alone.</p>
+    <p>Use a share chart when the parts of one total need to be compared. Name each part in text, mark each part with a solid, striped, or dotted fill, and repeat the values in a table.</p>
     <h2>Keyboard and reading</h2>
-    <p>The coloured bar is hidden from assistive technology. The list and the table give each office, its share, and its count.</p>
+    <p>The share bar is hidden from assistive technology. The list and the table give each office, its fill, its share, and its count.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

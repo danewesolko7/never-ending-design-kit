@@ -4026,7 +4026,7 @@
       "name": "Data visualizations",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Simple civic chart with a text table for the same values.",
+      "summary": "Bar chart of permits issued, with month names, printed values, a short summary, and a table of the same counts.",
       "tags": [
         "data"
       ],
@@ -4040,8 +4040,8 @@
       "order": 11,
       "group": "data-molecules",
       "group_label": "Data display",
-      "use": "Use a simple chart when a short series of civic numbers is easier to see as bars. Repeat the same values in a table.",
-      "keyboard": "The bars are hidden from assistive technology. The table is the source of the values, with a caption and row headers.",
+      "use": "Use a bar chart when a short series of civic numbers is easier to compare as bars. Print each value on the chart, write a short summary, and repeat the same values in a table with a visible caption.",
+      "keyboard": "The bars are hidden from assistive technology. The summary and the table list each month and its permit count.",
       "a11y": "Checked on 19 December 2026. Needs review: color-contrast-enhanced."
     },
     {
@@ -6614,7 +6614,7 @@
       "name": "Sparkline stat",
       "layer": "molecule",
       "status": "stable",
-      "summary": "Latest civic count, the direction of change, and the weekly values in a table.",
+      "summary": "Latest civic count, a word summary of the recent change, week labels, and the weekly values in a table.",
       "tags": [
         "data"
       ],
@@ -6628,8 +6628,8 @@
       "order": 3,
       "group": "data-molecules",
       "group_label": "Data display",
-      "use": "Use a sparkline beside a current total when the recent direction matters. State the change in words and keep the weekly values in a table.",
-      "keyboard": "The small line is hidden from assistive technology. The current value, the change, and the weekly table remain readable.",
+      "use": "Use a sparkline beside a current total when the recent direction matters. State the change in words, name the first and last weeks, and keep the weekly values in a table with a visible caption.",
+      "keyboard": "The small line is hidden from assistive technology. The current value, the change, the week labels, and the weekly table remain readable.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
@@ -7268,8 +7268,8 @@
       "order": 7,
       "group": "data-organisms",
       "group_label": "Data",
-      "use": "Use a line chart to show how a civic count changes over time. Add a second series only when the report compares this year with last year. Name each series in text, and repeat the values in a table.",
-      "keyboard": "The chart has a text summary that names both series. The table lists each month, this year, and last year, so the comparison is available without reading the drawing.",
+      "use": "Use a line chart to show how a civic count changes over time. Add a second series only when the report compares this year with last year. Name each series in text, label the last point of each series, and repeat the values in a table.",
+      "keyboard": "The chart has a text summary that names both series. Each series is named beside its last point, with a solid or dashed line. The table lists each month, this year, and last year.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
@@ -7291,8 +7291,8 @@
       "order": 8,
       "group": "data-organisms",
       "group_label": "Data",
-      "use": "Use a share chart when the parts of one total need to be compared. Name each part in text. Do not rely on colour alone.",
-      "keyboard": "The coloured bar is hidden from assistive technology. The list and the table give each office, its share, and its count.",
+      "use": "Use a share chart when the parts of one total need to be compared. Name each part in text, mark each part with a solid, striped, or dotted fill, and repeat the values in a table.",
+      "keyboard": "The share bar is hidden from assistive technology. The list and the table give each office, its fill, its share, and its count.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
@@ -7300,7 +7300,7 @@
       "name": "Heatmap",
       "layer": "organism",
       "status": "stable",
-      "summary": "Weekday volume, with a darker cell for a busier day and a table of the counts.",
+      "summary": "Weekday volume, with the day and visit count printed in each cell and a table of the same counts.",
       "tags": [
         "data"
       ],
@@ -7314,9 +7314,53 @@
       "order": 9,
       "group": "data-organisms",
       "group_label": "Data",
-      "use": "Use a heatmap for a small grid of counts, such as visits by weekday. Pair the shading with a table of the same numbers.",
-      "keyboard": "The shaded cells are hidden from assistive technology. The table names each day and its visit count.",
+      "use": "Use a heatmap for a small grid of counts, such as visits by weekday. Print the day and the count in each cell, and pair the grid with a table of the same numbers.",
+      "keyboard": "The cell grid is hidden from assistive technology. The summary and the table name each day and its visit count.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
+    },
+    {
+      "id": "grouped-bar",
+      "name": "Grouped bar chart",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Side-by-side bars comparing two offices by month, with printed values and a table.",
+      "tags": [
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/grouped-bar.html"
+      },
+      "order": 10,
+      "group": "data-organisms",
+      "group_label": "Data",
+      "use": "Use grouped bars when a civic report compares two offices, or two years, in the same categories. Name each series with a solid or striped bar, print every value, and repeat the values in a table.",
+      "keyboard": "The grouped bars are hidden from assistive technology. The summary names both offices. The table lists each month, Planning, and Housing."
+    },
+    {
+      "id": "stacked-bar",
+      "name": "Stacked bar chart",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Stacked bars of case status by office, with status names, printed counts, and a table.",
+      "tags": [
+        "data"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/stacked-bar.html"
+      },
+      "order": 11,
+      "group": "data-organisms",
+      "group_label": "Data",
+      "use": "Use stacked bars when a civic report needs the mix of statuses inside each office. Name each status with a solid, striped, or dotted fill, print the counts in words under each bar, and repeat the values in a table.",
+      "keyboard": "The stacked bars are hidden from assistive technology. Each office has a text line of status counts. The table lists open, in review, closed, and total for each office."
     },
     {
       "id": "rich-text",
