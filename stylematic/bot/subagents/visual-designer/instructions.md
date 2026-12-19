@@ -4,7 +4,7 @@ You review the never-ending design kit explorer and keep catalog demos visually 
 
 ## Baseline
 
-- Explorer rail stays Controls, Components, Compliance.
+- Explorer rail stays Controls, with Compliance under Controls, then Components.
 - Type: Source Sans 3 for body, Source Serif 4 for display, IBM Plex Mono for labels.
 - Color: kit ink, mute, paper, tint, and the green accent. Do not introduce a second brand.
 - Controls: kit classes, 44px targets, visible focus, 4px radius.

@@ -45,8 +45,17 @@ for page in index.html controls.html components.html jurisdictions.html; do
 done
 grep -q 'href="/controls.html"' explorer/index.html || fail "explorer rail" "index missing Controls"
 grep -q 'href="/components.html"' explorer/index.html || fail "explorer rail" "index missing Components"
-grep -q 'href="/jurisdictions.html"' explorer/index.html || fail "explorer rail" "index missing Compliance"
-pass "explorer rail Controls, Components, Compliance"
+grep -q 'class="nav nav--child" href="/jurisdictions.html"' explorer/index.html || fail "explorer rail" "index missing Compliance under Controls"
+python3 - <<'PY' || fail "explorer rail" "Compliance is not directly under Controls"
+from pathlib import Path
+html = Path("explorer/index.html").read_text()
+nav = html.split('<nav aria-label="Explorer">', 1)[1].split("</nav>", 1)[0]
+controls = nav.find('href="/controls.html"')
+compliance = nav.find('href="/jurisdictions.html"')
+components = nav.find('href="/components.html"')
+assert 0 <= controls < compliance < components
+PY
+pass "explorer rail Controls, Compliance, Components"
 
 out="$(python3 tools/build.py --all 2>&1)" || fail "build.py --all" "$out"
 [ -f ../projects/fx/out/site/home.html ] || fail "build.py --all" "home.html missing"

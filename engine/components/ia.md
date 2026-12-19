@@ -3,7 +3,9 @@
 Explorer path for the living catalog:
 
 ```
-Controls → Components → Compliance
+Controls
+└── Compliance
+Components
 ```
 
 Layout primitives stay in `engine/primitives/` (not on the explorer rail).
