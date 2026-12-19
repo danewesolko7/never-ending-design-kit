@@ -1,5 +1,5 @@
 {
-  "_about": "Atomic design catalog for the civic kit, plus common interface patterns. Explorer IA: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. components.css ships via build.py. Alias entries hidden from layer pages.",
+  "_about": "Atomic design catalog for the civic kit, plus common interface patterns. Explorer IA: atoms → molecules → organisms → templates → pages. components.css ships via build.py. Alias entries hidden from layer pages.",
   "layers": [
     "atom",
     "molecule",
@@ -2693,11 +2693,11 @@
       "alias_of": "content-switcher"
     },
     {
-      "id": "app-shell-template",
-      "name": "App shell template",
+      "id": "site-shell-template",
+      "name": "Site shell template",
       "layer": "template",
       "status": "stable",
-      "summary": "Signed-in chrome with side nav and main content region.",
+      "summary": "Official header, section nav, content column, and legal footer.",
       "tags": [
         "layout",
         "chrome"
@@ -2710,15 +2710,15 @@
       "order": 114,
       "files": {
         "css": "components.css",
-        "demo": "templates/app-shell-template.html"
+        "demo": "templates/site-shell-template.html"
       }
     },
     {
-      "id": "dashboard-template",
-      "name": "Dashboard template",
+      "id": "department-hub-template",
+      "name": "Department hub template",
       "layer": "template",
       "status": "stable",
-      "summary": "Header, sidebar, and metric/content grid for operational views.",
+      "summary": "Department header, side nav, and status/content grid.",
       "tags": [
         "layout",
         "data"
@@ -2731,15 +2731,15 @@
       "order": 115,
       "files": {
         "css": "components.css",
-        "demo": "templates/dashboard-template.html"
+        "demo": "templates/department-hub-template.html"
       }
     },
     {
-      "id": "settings-template",
-      "name": "Settings template",
+      "id": "staff-settings-template",
+      "name": "Staff settings template",
       "layer": "template",
       "status": "stable",
-      "summary": "Secondary nav plus settings content column.",
+      "summary": "Secondary nav plus a staff settings column.",
       "tags": [
         "layout",
         "form"
@@ -2752,15 +2752,15 @@
       "order": 116,
       "files": {
         "css": "components.css",
-        "demo": "templates/settings-template.html"
+        "demo": "templates/staff-settings-template.html"
       }
     },
     {
-      "id": "listing-template",
-      "name": "Listing template",
+      "id": "services-listing-template",
+      "name": "Services listing template",
       "layer": "template",
       "status": "stable",
-      "summary": "Filter bar over a results list or table region.",
+      "summary": "Search and filters over a city services list.",
       "tags": [
         "layout",
         "data"
@@ -2773,15 +2773,15 @@
       "order": 117,
       "files": {
         "css": "components.css",
-        "demo": "templates/listing-template.html"
+        "demo": "templates/services-listing-template.html"
       }
     },
     {
-      "id": "detail-template",
-      "name": "Detail template",
+      "id": "service-detail-template",
+      "name": "Service detail template",
       "layer": "template",
       "status": "stable",
-      "summary": "Page header, primary content, and contextual aside.",
+      "summary": "Service header, primary content, and contact aside.",
       "tags": [
         "layout",
         "content"
@@ -2794,15 +2794,15 @@
       "order": 118,
       "files": {
         "css": "components.css",
-        "demo": "templates/detail-template.html"
+        "demo": "templates/service-detail-template.html"
       }
     },
     {
-      "id": "auth-template",
-      "name": "Auth template",
+      "id": "staff-signin-template",
+      "name": "Staff sign-in template",
       "layer": "template",
       "status": "stable",
-      "summary": "Centered card frame for sign-in and recovery flows.",
+      "summary": "Centered card for agency staff sign-in and recovery.",
       "tags": [
         "layout",
         "form"
@@ -2810,20 +2810,20 @@
       "states": [
         "default"
       ],
-      "group": "flow-templates",
-      "group_label": "Flow templates",
+      "group": "service-flows",
+      "group_label": "Service flows",
       "order": 119,
       "files": {
         "css": "components.css",
-        "demo": "templates/auth-template.html"
+        "demo": "templates/staff-signin-template.html"
       }
     },
     {
-      "id": "wizard-template",
-      "name": "Wizard template",
+      "id": "civic-form-template",
+      "name": "Civic form template",
       "layer": "template",
       "status": "stable",
-      "summary": "Multi-step frame with progress and action footer.",
+      "summary": "Multi-step civic form with progress and action footer.",
       "tags": [
         "layout",
         "form"
@@ -2831,20 +2831,20 @@
       "states": [
         "default"
       ],
-      "group": "flow-templates",
-      "group_label": "Flow templates",
+      "group": "service-flows",
+      "group_label": "Service flows",
       "order": 120,
       "files": {
         "css": "components.css",
-        "demo": "templates/wizard-template.html"
+        "demo": "templates/civic-form-template.html"
       }
     },
     {
-      "id": "checkout-template",
-      "name": "Checkout template",
+      "id": "fee-payment-template",
+      "name": "Fee payment template",
       "layer": "template",
       "status": "stable",
-      "summary": "Purchase flow with summary aside and payment main.",
+      "summary": "Fee summary aside and payment form for city charges.",
       "tags": [
         "layout",
         "form"
@@ -2852,41 +2852,41 @@
       "states": [
         "default"
       ],
-      "group": "flow-templates",
-      "group_label": "Flow templates",
+      "group": "service-flows",
+      "group_label": "Service flows",
       "order": 121,
       "files": {
         "css": "components.css",
-        "demo": "templates/checkout-template.html"
+        "demo": "templates/fee-payment-template.html"
       }
     },
     {
-      "id": "marketing-hero-template",
-      "name": "Marketing hero template",
+      "id": "civic-home-template",
+      "name": "Civic home template",
       "layer": "template",
       "status": "stable",
-      "summary": "Full-bleed hero with supporting sections below.",
+      "summary": "City home hero with popular service slots below.",
       "tags": [
         "layout",
-        "marketing"
+        "civic"
       ],
       "states": [
         "default"
       ],
-      "group": "marketing-templates",
-      "group_label": "Marketing templates",
+      "group": "civic-content",
+      "group_label": "Civic content",
       "order": 122,
       "files": {
         "css": "components.css",
-        "demo": "templates/marketing-hero-template.html"
+        "demo": "templates/civic-home-template.html"
       }
     },
     {
-      "id": "content-template",
-      "name": "Content template",
+      "id": "notice-template",
+      "name": "Notice template",
       "layer": "template",
       "status": "stable",
-      "summary": "Long-form reading layout with optional TOC aside.",
+      "summary": "Public notice layout with optional table of contents.",
       "tags": [
         "layout",
         "content"
@@ -2894,164 +2894,164 @@
       "states": [
         "default"
       ],
-      "group": "marketing-templates",
-      "group_label": "Marketing templates",
+      "group": "civic-content",
+      "group_label": "Civic content",
       "order": 123,
       "files": {
         "css": "components.css",
-        "demo": "templates/content-template.html"
+        "demo": "templates/notice-template.html"
       }
     },
     {
-      "id": "home-page",
-      "name": "Home page",
+      "id": "civic-home-page",
+      "name": "Civic home page",
       "layer": "page",
       "status": "stable",
-      "summary": "Marketing landing instance of the hero template.",
+      "summary": "City home instance of the civic home template.",
       "tags": [
-        "marketing"
+        "civic"
       ],
       "states": [
         "default"
       ],
-      "group": "marketing-pages",
-      "group_label": "Marketing pages",
+      "group": "civic-pages",
+      "group_label": "Civic pages",
       "order": 124,
       "files": {
         "css": "components.css",
-        "demo": "pages/home-page.html"
+        "demo": "pages/civic-home-page.html"
       }
     },
     {
-      "id": "pricing-page",
-      "name": "Pricing page",
+      "id": "services-page",
+      "name": "Services page",
       "layer": "page",
       "status": "stable",
-      "summary": "Plan comparison built on the marketing frame.",
+      "summary": "City services index with apply and pay actions.",
       "tags": [
-        "marketing"
+        "civic"
       ],
       "states": [
         "default"
       ],
-      "group": "marketing-pages",
-      "group_label": "Marketing pages",
+      "group": "civic-pages",
+      "group_label": "Civic pages",
       "order": 125,
       "files": {
         "css": "components.css",
-        "demo": "pages/pricing-page.html"
+        "demo": "pages/services-page.html"
       }
     },
     {
-      "id": "article-page",
-      "name": "Article page",
+      "id": "notice-page",
+      "name": "Notice page",
       "layer": "page",
       "status": "stable",
-      "summary": "Documentation article with TOC.",
+      "summary": "Public notice or news item with a table of contents.",
       "tags": [
         "content"
       ],
       "states": [
         "default"
       ],
-      "group": "marketing-pages",
-      "group_label": "Marketing pages",
+      "group": "civic-pages",
+      "group_label": "Civic pages",
       "order": 126,
       "files": {
         "css": "components.css",
-        "demo": "pages/article-page.html"
+        "demo": "pages/notice-page.html"
       }
     },
     {
-      "id": "dashboard-page",
-      "name": "Dashboard page",
+      "id": "department-hub-page",
+      "name": "Department hub page",
       "layer": "page",
       "status": "stable",
-      "summary": "Operational home with live-looking metrics and activity.",
+      "summary": "Department overview with programs, facilities, and notices.",
       "tags": [
-        "app",
+        "civic",
         "data"
       ],
       "states": [
         "default"
       ],
-      "group": "app-pages",
-      "group_label": "App pages",
+      "group": "service-pages",
+      "group_label": "Service pages",
       "order": 127,
       "files": {
         "css": "components.css",
-        "demo": "pages/dashboard-page.html"
+        "demo": "pages/department-hub-page.html"
       }
     },
     {
-      "id": "settings-page",
-      "name": "Settings page",
+      "id": "staff-settings-page",
+      "name": "Staff settings page",
       "layer": "page",
       "status": "stable",
-      "summary": "Account profile settings instance.",
+      "summary": "Agency staff profile settings instance.",
       "tags": [
-        "app",
+        "civic",
         "form"
       ],
       "states": [
         "default"
       ],
-      "group": "app-pages",
-      "group_label": "App pages",
+      "group": "service-pages",
+      "group_label": "Service pages",
       "order": 128,
       "files": {
         "css": "components.css",
-        "demo": "pages/settings-page.html"
+        "demo": "pages/staff-settings-page.html"
       }
     },
     {
-      "id": "project-detail-page",
-      "name": "Project detail page",
+      "id": "service-detail-page",
+      "name": "Service detail page",
       "layer": "page",
       "status": "stable",
-      "summary": "Single project view with meta aside.",
+      "summary": "Single city service with office aside and apply action.",
       "tags": [
-        "app",
+        "civic",
         "content"
       ],
       "states": [
         "default"
       ],
-      "group": "app-pages",
-      "group_label": "App pages",
+      "group": "service-pages",
+      "group_label": "Service pages",
       "order": 129,
       "files": {
         "css": "components.css",
-        "demo": "pages/project-detail-page.html"
+        "demo": "pages/service-detail-page.html"
       }
     },
     {
-      "id": "search-results-page",
-      "name": "Search results page",
+      "id": "service-search-page",
+      "name": "Service search page",
       "layer": "page",
       "status": "stable",
-      "summary": "Filtered library listing with sample hits.",
+      "summary": "Filtered city service results with sample hits.",
       "tags": [
-        "app",
+        "civic",
         "data"
       ],
       "states": [
         "default"
       ],
-      "group": "app-pages",
-      "group_label": "App pages",
+      "group": "service-pages",
+      "group_label": "Service pages",
       "order": 130,
       "files": {
         "css": "components.css",
-        "demo": "pages/search-results-page.html"
+        "demo": "pages/service-search-page.html"
       }
     },
     {
-      "id": "sign-in-page",
-      "name": "Sign-in page",
+      "id": "staff-signin-page",
+      "name": "Staff sign-in page",
       "layer": "page",
       "status": "stable",
-      "summary": "Email/password sign-in instance of the auth template.",
+      "summary": "Agency staff sign-in instance of the staff sign-in template.",
       "tags": [
         "auth"
       ],
@@ -3063,7 +3063,7 @@
       "order": 131,
       "files": {
         "css": "components.css",
-        "demo": "pages/sign-in-page.html"
+        "demo": "pages/staff-signin-page.html"
       }
     },
     {
@@ -3071,7 +3071,7 @@
       "name": "404 page",
       "layer": "page",
       "status": "stable",
-      "summary": "Not-found utility screen with recovery actions.",
+      "summary": "Not-found city page with search and home recovery actions.",
       "tags": [
         "utility"
       ],
@@ -3087,13 +3087,13 @@
       }
     },
     {
-      "id": "empty-collection-page",
-      "name": "Empty collection page",
+      "id": "empty-services-page",
+      "name": "Empty services page",
       "layer": "page",
       "status": "stable",
-      "summary": "First-run empty state inside the app shell.",
+      "summary": "No-results state for a city services search.",
       "tags": [
-        "app",
+        "civic",
         "utility"
       ],
       "states": [
@@ -3104,7 +3104,7 @@
       "order": 133,
       "files": {
         "css": "components.css",
-        "demo": "pages/empty-collection-page.html"
+        "demo": "pages/empty-services-page.html"
       }
     }
   ],
@@ -3203,37 +3203,37 @@
     "layout-templates": {
       "id": "layout-templates",
       "label": "Layout templates",
-      "summary": "App and content skeletons",
+      "summary": "Site shells, listings, and service detail frames",
       "layer": "template"
-    },
-    "flow-templates": {
-      "id": "flow-templates",
-      "label": "Flow templates",
-      "summary": "Auth, checkout, and multi-step frames",
-      "layer": "template"
-    },
-    "marketing-templates": {
-      "id": "marketing-templates",
-      "label": "Marketing templates",
-      "summary": "Campaign and content marketing frames",
-      "layer": "template"
-    },
-    "marketing-pages": {
-      "id": "marketing-pages",
-      "label": "Marketing pages",
-      "summary": "Public landing and content instances",
-      "layer": "page"
-    },
-    "app-pages": {
-      "id": "app-pages",
-      "label": "App pages",
-      "summary": "Signed-in product screens",
-      "layer": "page"
     },
     "utility-pages": {
       "id": "utility-pages",
       "label": "Utility pages",
-      "summary": "Auth, errors, and system screens",
+      "summary": "Staff sign-in, not-found, and empty results",
+      "layer": "page"
+    },
+    "service-flows": {
+      "id": "service-flows",
+      "label": "Service flows",
+      "summary": "Staff sign-in, civic forms, and fee payment",
+      "layer": "template"
+    },
+    "civic-content": {
+      "id": "civic-content",
+      "label": "Civic content",
+      "summary": "City home and public notice frames",
+      "layer": "template"
+    },
+    "civic-pages": {
+      "id": "civic-pages",
+      "label": "Civic pages",
+      "summary": "Public home, services, and notices",
+      "layer": "page"
+    },
+    "service-pages": {
+      "id": "service-pages",
+      "label": "Service pages",
+      "summary": "Department, search, and staff screens",
       "layer": "page"
     }
   },
@@ -3260,12 +3260,12 @@
     ],
     "template": [
       "layout-templates",
-      "flow-templates",
-      "marketing-templates"
+      "service-flows",
+      "civic-content"
     ],
     "page": [
-      "marketing-pages",
-      "app-pages",
+      "civic-pages",
+      "service-pages",
       "utility-pages"
     ]
   },
@@ -3276,19 +3276,19 @@
         "id": "atom",
         "label": "Atoms",
         "href": "/components-atoms.html",
-        "summary": "Smallest UI units \u2014 buttons, inputs, tags, feedback atoms."
+        "summary": "Smallest UI units — buttons, inputs, tags, feedback atoms."
       },
       {
         "id": "molecule",
         "label": "Molecules",
         "href": "/components-molecules.html",
-        "summary": "Simple combinations \u2014 fields, tabs, accordions, notifications."
+        "summary": "Simple combinations — fields, tabs, accordions, notifications."
       },
       {
         "id": "organism",
         "label": "Organisms",
         "href": "/components-organisms.html",
-        "summary": "Distinct sections \u2014 forms, modals, tables, UI shell."
+        "summary": "Distinct sections — forms, modals, tables, UI shell."
       },
       {
         "id": "template",
@@ -3329,6 +3329,6 @@
         "label": "Pages"
       }
     ],
-    "notes": "Full atomic design stack in the explorer: atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages. Layout primitives stay in engine/primitives/ (not on the rail); S7 specimens stay project builds."
+    "notes": "Full atomic design stack in the explorer: atoms → molecules → organisms → templates → pages. Layout primitives stay in engine/primitives/ (not on the rail); S7 specimens stay project builds."
   }
 }

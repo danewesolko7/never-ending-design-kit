@@ -25,8 +25,8 @@ Components
 | **Atoms** | Smallest UI units |
 | **Molecules** | Combinations of atoms |
 | **Organisms** | Distinct interface sections |
-| **Templates** | Page-level layouts (organisms in structure, placeholder content) |
-| **Pages** | Specific template instances with representative content |
+| **Templates** | Civic page frames: site shell, service listing/detail, forms, notices |
+| **Pages** | Civic instances: home, services, notices, department hub, staff screens |
 
 Engine-only (not explorer pages): layout primitives, S0–S10 studio pipeline, per-project S7 specimens, technique library / catalogue seeds / tools. Consent keeps a deep-link demo for Components → chrome.
 

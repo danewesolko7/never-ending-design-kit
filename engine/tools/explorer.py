@@ -124,13 +124,14 @@ def page_index() -> str:
         </div>
       </section>
       <section class="overview-paths" aria-labelledby="paths-title">
-        <h2 id="paths-title" class="section-title">Start here</h2>
-        <p class="hint">Three paths into the kit. Controls first if you are preparing a civic brief.</p>
+        <h2 id="paths-title" class="section-title">Civic workflow</h2>
+        <p class="hint">Work in this order: set the brief, pick civic patterns, check markets, then export.</p>
         <div class="tile-grid">
-          <a class="tile" href="/controls.html"><strong>Controls</strong><span>Civic presets, AA/AAA contrast gates, and a downloadable project brief your build can enforce.</span></a>
-          <a class="tile" href="/components.html"><strong>Components</strong><span>Atomic design: atoms → molecules → organisms → templates → pages.</span></a>
-          <a class="tile" href="/jurisdictions.html"><strong>Compliance</strong><span>Markets, consent modes, and laws that drive required pages and checks.</span></a>
+          <a class="tile" href="/controls.html"><strong>1 · Controls</strong><span>Civic presets, AA/AAA contrast gates, and a downloadable project brief your build can enforce.</span></a>
+          <a class="tile" href="/components.html"><strong>2 · Components</strong><span>Atomic design for civic sites: atoms through service templates and pages.</span></a>
+          <a class="tile" href="/jurisdictions.html"><strong>3 · Compliance</strong><span>Markets, consent modes, and laws that drive required pages and checks.</span></a>
         </div>
+        <p class="hint">When contrast pairs pass and a market is selected, download <code>brief.json</code> from Controls.</p>
       </section>
 """
     return shell("Overview", "/", body)
@@ -404,7 +405,7 @@ def page_components(catalog: dict) -> str:
       <header>
         <p class="eyebrow">Information architecture</p>
         <h1>Components</h1>
-        <p class="lede">Atomic design navigation: <strong>atoms → molecules → organisms → templates → pages</strong>. Layout primitives stay in the kit engine (not on this rail). UI follows your Controls tokens when a session theme is applied.</p>
+        <p class="lede">Atomic design for civic sites: <strong>atoms → molecules → organisms → templates → pages</strong>. Templates and pages are city service frames. Layout primitives stay in the kit engine (not on this rail). UI follows your Controls tokens when a session theme is applied.</p>
         <p class="hint mono">Catalog coverage: {len(catalog.get("coverage_targets") or [])} kit targets · {len(primary)} entries ({len(comps) - len(primary)} aliases) · {len(groups)} groups.</p>
       </header>
       <div class="tile-grid ia-layers">
