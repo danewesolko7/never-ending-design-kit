@@ -1,4 +1,5 @@
 (() => {
+  document.documentElement.classList.add("js");
   const navToggle = document.querySelector("[data-nav-toggle]");
   const rail = document.getElementById("explorer-rail");
   const backdrop = document.querySelector("[data-nav-backdrop]");
@@ -9,7 +10,7 @@
     if (navToggle) items.push(navToggle);
     if (!rail) return items;
     return items.concat(
-      Array.from(rail.querySelectorAll('a[href], button:not([disabled]), summary')).filter(
+      Array.from(rail.querySelectorAll('a[href], button:not([disabled]), summary, input:not([disabled])')).filter(
         (el) => el.offsetParent !== null || el === document.activeElement
       )
     );
@@ -188,6 +189,8 @@
     const navFilter = document.querySelector("[data-component-nav-filter]");
     if (!navFilter || navFilter.dataset.bound === "1") return;
     navFilter.dataset.bound = "1";
+    const groups = Array.from(document.querySelectorAll(".subnav-group, .subnav-layer"));
+    const openOnLoad = new Map(groups.map((group) => [group, group.open]));
     const applyNavFilter = () => {
       const links = Array.from(document.querySelectorAll("[data-component-nav]"));
       const q = navFilter.value.trim().toLowerCase();
@@ -195,27 +198,19 @@
         const hay = (link.textContent || "").toLowerCase() + " " + (link.getAttribute("data-component-nav") || "");
         link.hidden = Boolean(q) && !hay.includes(q);
       }
-      for (const group of document.querySelectorAll(".subnav-group, .subnav-layer")) {
+      for (const group of groups) {
         const any = Array.from(group.querySelectorAll("[data-component-nav]")).some((link) => !link.hidden);
         group.hidden = Boolean(q) && !any;
-        if (q && any) group.open = true;
+        if (q) group.open = any;
+        else group.open = Boolean(openOnLoad.get(group));
       }
     };
     navFilter.addEventListener("input", applyNavFilter);
   }
 
-  const navSlot = document.querySelector("[data-component-nav-slot]");
-  if (navSlot) {
-    fetch("/component-nav.html")
-      .then((res) => (res.ok ? res.text() : Promise.reject()))
-      .then((html) => {
-        navSlot.innerHTML = html;
-        markComponentNav();
-        bindComponentNav();
-      })
-      .catch(() => {
-        navSlot.innerHTML = '<p class="meta"><a href="/components.html">Browse every component</a></p>';
-      });
+  if (document.querySelector(".subnav")) {
+    markComponentNav();
+    bindComponentNav();
   }
 
   document.addEventListener("click", (event) => {
