@@ -8,6 +8,9 @@ contact.py contact.js milestone.py checkpoint.py pack.py refs.py hook.py setup.s
 policy.py comply.py comply.js tells.py designmd.py explorer.py smoke.sh
 
 [changes]
+2026-12-18 (CD): Catalog fills civic gaps from USWDS and GOV.UK: error summary, official
+  banner, identifier, site alert, date input, task list, check answers, confirmation,
+  and legal/service pages.
 2026-12-18 (CD): Explorer mobile nav: compact bar with Menu drawer, Escape/backdrop close,
   and a sticky component-layer strip on small screens.
 2026-12-18 (CD): Explorer structure is a civic workflow: Overview steps Controls → Components →

@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · page</p>
         <h1>Pages</h1>
         <p class="lede">Specific instances of templates with representative content — what users actually open.</p>
-        <p class="hint mono"><span data-comp-count>10</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>20</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,12 +62,12 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#civic-pages">Civic pages</a> <span class="mono">(3)</span></li>
-<li><a href="#service-pages">Service pages</a> <span class="mono">(4)</span></li>
-<li><a href="#utility-pages">Utility pages</a> <span class="mono">(3)</span></li>
+<li><a href="#civic-pages">Civic pages</a> <span class="mono">(4)</span></li>
+<li><a href="#service-pages">Service pages</a> <span class="mono">(8)</span></li>
+<li><a href="#utility-pages">Utility pages</a> <span class="mono">(8)</span></li>
 </ul></div>
 <section class="section ia-group" id="civic-pages">
-<h3>Civic pages <span class="pill-count">3</span></h3>
+<h3>Civic pages <span class="pill-count">4</span></h3>
 <p class="hint">Public home, services, and notices</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="civic-home-page civic home page page stable city home instance of the civic home template. civic default civic-pages civic pages" id="civic-home-page">
@@ -134,9 +134,24 @@
 </div></div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="civic-pages" data-filter-row="contact-page contact page page stable planning department contact instance. civic default civic-pages civic pages" id="contact-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Civic pages · <span class="mono">stable</span></p>
+    <h4>Contact page <span class="pill-count mono">contact-page</span></h4>
+    <p class="hint">Planning department contact instance.</p>
+    <p class="hint mono">states: default · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Contact page">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Contact Planning</p>
+<p>100 Main Street, Example City<br>Weekdays 8 a.m. to 5 p.m.<br>311 or planning@examplecity.gov</p>
+</div></div></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="service-pages">
-<h3>Service pages <span class="pill-count">4</span></h3>
+<h3>Service pages <span class="pill-count">8</span></h3>
 <p class="hint">Department, search, and staff screens</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="department-hub-page department hub page page stable department overview with programs, facilities, and notices. civic, data default service-pages service pages" id="department-hub-page">
@@ -197,9 +212,9 @@
 <p class="k-heading k-heading--h3" style="margin:0">Building permit</p>
 <p>Apply online, upload plans, and track review status. Most residential permits are reviewed within 10 business days.</p>
 <div class="k-banner" role="status"><div class="k-banner__text"><p class="k-banner__title">Have plans ready</p><p class="k-helper" style="margin:0">PDF drawings and a site sketch are required.</p></div></div>
-<button type="button" class="k-btn">Start application</button>
+<a class="k-btn" href="#">Start application</a>
 </div>
-<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Office</p><p class="k-status k-status--ok"><span class="k-status__dot" aria-hidden="true"></span> Open today</p><p class="k-helper">Planning · 311</p></aside>
+<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Contact Planning</p><p class="k-status k-status--ok"><span class="k-status__dot" aria-hidden="true"></span> Open today</p><p class="k-helper">100 Main Street<br>Weekdays 8 a.m. to 5 p.m.<br>311</p></aside>
 </div></div></div>
 </div>
 </article>
@@ -224,9 +239,81 @@
 </div></div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="start-service-page start service page page stable building permit start page instance. civic default service-pages service pages" id="start-service-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <h4>Start service page <span class="pill-count mono">start-service-page</span></h4>
+    <p class="hint">Building permit start page instance.</p>
+    <p class="hint mono">states: default · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Start service page">
+<div class="k-official"><p class="k-official__label">Official website of the City of Example</p></div>
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Apply for a building permit</p>
+<p>Apply online if the work is at a property in the city.</p>
+<a class="k-btn" href="#">Start now</a>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="question-page question page page stable one eligibility question in a permit flow. civic default service-pages service pages" id="question-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <h4>Question page <span class="pill-count mono">question-page</span></h4>
+    <p class="hint">One eligibility question in a permit flow.</p>
+    <p class="hint mono">states: default · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Question page">
+<div class="k-tpl__main">
+<a class="k-back" href="#">Back</a>
+<fieldset class="k-fieldset"><legend class="k-heading k-heading--h3">Is the property in Example City?</legend>
+<label class="k-radio"><input type="radio" name="in-city"> Yes</label>
+<label class="k-radio"><input type="radio" name="in-city"> No</label>
+</fieldset>
+<button type="button" class="k-btn">Continue</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="check-answers-page check answers page page stable permit review page with change links. civic default service-pages service pages" id="check-answers-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <h4>Check answers page <span class="pill-count mono">check-answers-page</span></h4>
+    <p class="hint">Permit review page with Change links.</p>
+    <p class="hint mono">states: default · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Check answers page">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Check your answers before you submit</p>
+<dl class="k-summary-list">
+<div class="k-summary-list__row"><dt>Name</dt><dd>Alex Rivera</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> name</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Address</dt><dd>18 Oak Street</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> address</span></a></dd></div>
+</dl>
+<p class="k-helper">We use these details only to process this permit. <a class="k-link" href="#">Privacy notice</a>.</p>
+<button type="button" class="k-btn">Accept and submit</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="service-pages" data-filter-row="confirmation-page confirmation page page stable permit receipt with reference number. civic success service-pages service pages" id="confirmation-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Service pages · <span class="mono">stable</span></p>
+    <h4>Confirmation page <span class="pill-count mono">confirmation-page</span></h4>
+    <p class="hint">Permit receipt with reference number.</p>
+    <p class="hint mono">states: success · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Confirmation page">
+<div class="k-tpl__main">
+<div class="k-panel" role="status"><h3 class="k-panel__title">Application complete</h3><p class="k-panel__body">Your reference number<br><strong>PER-20418</strong></p></div>
+<p>We have received your building permit application. Planning will email you within 10 business days.</p>
+<p><a class="k-link" href="#">Track this application</a></p>
+</div></div></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="utility-pages">
-<h3>Utility pages <span class="pill-count">3</span></h3>
+<h3>Utility pages <span class="pill-count">8</span></h3>
 <p class="hint">Staff sign-in, not-found, and empty results</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="staff-signin-page staff sign-in page page stable agency staff sign-in instance of the staff sign-in template. auth default utility-pages utility pages" id="staff-signin-page">
@@ -282,6 +369,86 @@
 <p class="k-heading k-heading--h3" style="margin:0">No matching services</p>
 <p class="k-helper">Try a broader search, or browse all city services.</p>
 <button type="button" class="k-btn">Browse services</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="privacy-page privacy notice page page stable privacy notice specimen required by kit policy. civic, legal default utility-pages utility pages" id="privacy-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Privacy notice page <span class="pill-count mono">privacy-page</span></h4>
+    <p class="hint">Privacy notice specimen required by kit policy.</p>
+    <p class="hint mono">states: default · tags: civic, legal</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl k-prose" aria-label="Privacy notice page">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Privacy notice</p>
+<p>The City of Example is responsible for personal data on this site. We collect application details to provide the service you request.</p>
+<p>You can ask to see, correct, or delete your data. Last updated 12 March 2026.</p>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="accessibility-page accessibility statement page page stable accessibility statement specimen for public-sector sites. civic, legal default utility-pages utility pages" id="accessibility-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Accessibility statement page <span class="pill-count mono">accessibility-page</span></h4>
+    <p class="hint">Accessibility statement specimen for public-sector sites.</p>
+    <p class="hint mono">states: default · tags: civic, legal</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl k-prose" aria-label="Accessibility statement page">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Accessibility statement</p>
+<p>This site aims to meet WCAG 2.1 Level AA. If a page or document is hard to use, call 311 or use the contact form to ask for another format.</p>
+<p>Prepared 12 March 2026.</p>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="cookies-page cookies page page stable cookie policy and settings specimen. civic, legal default utility-pages utility pages" id="cookies-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Cookies page <span class="pill-count mono">cookies-page</span></h4>
+    <p class="hint">Cookie policy and settings specimen.</p>
+    <p class="hint mono">states: default · tags: civic, legal</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl k-prose" aria-label="Cookie policy page">
+<div class="k-tpl__main">
+<p class="k-heading k-heading--h3" style="margin:0">Cookies</p>
+<p>This site uses a consent cookie to remember your choice. Analytics cookies run only if you allow them.</p>
+<p><button type="button" class="k-btn k-btn--secondary">Change cookie settings</button></p>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-500-page service error page page stable there is a problem with the service. civic error utility-pages utility pages" id="error-500-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Service error page <span class="pill-count mono">error-500-page</span></h4>
+    <p class="hint">There is a problem with the service.</p>
+    <p class="hint mono">states: error · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Service error page">
+<div class="k-tpl__main k-tpl__main--center">
+<p class="k-heading k-heading--h3" style="margin:0">Sorry, there is a problem with the service</p>
+<p class="k-helper">Try again later. Your answers have not been saved.</p>
+<button type="button" class="k-btn">Go to services</button>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="page" data-group="utility-pages" data-filter-row="error-503-page service unavailable page page stable service unavailable, with a way on. civic error utility-pages utility pages" id="error-503-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">page · Utility pages · <span class="mono">stable</span></p>
+    <h4>Service unavailable page <span class="pill-count mono">error-503-page</span></h4>
+    <p class="hint">Service unavailable, with a way on.</p>
+    <p class="hint mono">states: error · tags: civic</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-tpl" aria-label="Service unavailable page">
+<div class="k-tpl__main k-tpl__main--center">
+<p class="k-heading k-heading--h3" style="margin:0">This service is unavailable</p>
+<p class="k-helper">Permit applications reopen Tuesday at 8 a.m. Call 311 if you need help now.</p>
+<button type="button" class="k-btn">Go home</button>
 </div></div></div>
 </div>
 </article>

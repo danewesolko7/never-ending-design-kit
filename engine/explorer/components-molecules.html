@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · molecule</p>
         <h1>Molecules</h1>
         <p class="lede">Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.</p>
-        <p class="hint mono"><span data-comp-count>55</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>73</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,14 +62,14 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#form-patterns">Form patterns</a> <span class="mono">(21)</span></li>
+<li><a href="#form-patterns">Form patterns</a> <span class="mono">(25)</span></li>
 <li><a href="#navigation">Navigation</a> <span class="mono">(11)</span></li>
-<li><a href="#disclosure">Disclosure</a> <span class="mono">(5)</span></li>
-<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(5)</span></li>
-<li><a href="#data-molecules">Data display</a> <span class="mono">(13)</span></li>
+<li><a href="#disclosure">Disclosure</a> <span class="mono">(6)</span></li>
+<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(11)</span></li>
+<li><a href="#data-molecules">Data display</a> <span class="mono">(20)</span></li>
 </ul></div>
 <section class="section ia-group" id="form-patterns">
-<h3>Form patterns <span class="pill-count">21</span></h3>
+<h3>Form patterns <span class="pill-count">25</span></h3>
 <p class="hint">Fields, search, pickers, groups</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="dropdown dropdown molecule stable custom single-select menu (vs native select). form closed, open form-patterns form patterns" id="dropdown">
@@ -405,6 +405,68 @@
 </div>
 </div></div></div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="character-count character count molecule stable shows how many characters remain in a limited field. form default, limit form-patterns form patterns" id="character-count">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Character count <span class="pill-count mono">character-count</span></h4>
+    <p class="hint">Shows how many characters remain in a limited field.</p>
+    <p class="hint mono">states: default, limit · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" data-char-count>
+<label class="k-label" for="demo-cc">Describe the issue</label>
+<p class="k-helper" id="demo-cc-hint">You can enter up to 200 characters.</p>
+<textarea class="k-textarea" id="demo-cc" maxlength="200" aria-describedby="demo-cc-hint demo-cc-count"></textarea>
+<p class="k-helper" id="demo-cc-count" aria-live="polite">You have 200 characters remaining</p>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="memorable-date memorable date molecule stable day, month, and year fields for dates people know, such as a birth date. form default, error form-patterns form patterns" id="memorable-date">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Memorable date <span class="pill-count mono">memorable-date</span></h4>
+    <p class="hint">Day, month, and year fields for dates people know, such as a birth date.</p>
+    <p class="hint mono">states: default, error · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><fieldset class="k-fieldset">
+<legend class="k-label">Date of birth</legend>
+<p class="k-helper" id="demo-dob-hint">For example, 27 3 1984</p>
+<div class="k-date-input" role="group" aria-describedby="demo-dob-hint">
+<div><label class="k-label" for="demo-dob-day">Day</label><input class="k-input k-input--day" id="demo-dob-day" inputmode="numeric" autocomplete="bday-day"></div>
+<div><label class="k-label" for="demo-dob-month">Month</label><input class="k-input k-input--month" id="demo-dob-month" inputmode="numeric" autocomplete="bday-month"></div>
+<div><label class="k-label" for="demo-dob-year">Year</label><input class="k-input k-input--year" id="demo-dob-year" inputmode="numeric" autocomplete="bday-year"></div>
+</div></fieldset></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="input-mask input mask molecule stable constrains input to a known format such as a 5-digit zip code. form default form-patterns form patterns" id="input-mask">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Input mask <span class="pill-count mono">input-mask</span></h4>
+    <p class="hint">Constrains input to a known format such as a 5-digit ZIP code.</p>
+    <p class="hint mono">states: default · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-zip">ZIP code</label>
+<p class="k-helper" id="demo-zip-hint">5 digits, for example 94103</p>
+<input class="k-input" id="demo-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" aria-describedby="demo-zip-hint" placeholder="94103">
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="input-affix input prefix/suffix molecule stable shows a currency or unit beside a text input. form prefix, suffix form-patterns form patterns" id="input-affix">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Input prefix/suffix <span class="pill-count mono">input-affix</span></h4>
+    <p class="hint">Shows a currency or unit beside a text input.</p>
+    <p class="hint mono">states: prefix, suffix · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-fee">Permit fee</label>
+<div class="k-affix"><span class="k-affix__fix" aria-hidden="true">$</span><input class="k-input" id="demo-fee" inputmode="decimal" autocomplete="off"><span class="k-affix__fix">USD</span></div>
+<p class="k-helper">Enter the amount shown on your invoice.</p>
+</div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="navigation">
 <h3>Navigation <span class="pill-count">11</span></h3>
@@ -593,7 +655,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="disclosure">
-<h3>Disclosure <span class="pill-count">5</span></h3>
+<h3>Disclosure <span class="pill-count">6</span></h3>
 <p class="hint">Reveal related content in place</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="toggletip toggletip molecule stable disclosure tip that can hold interactive content. feedback closed, open disclosure disclosure" id="toggletip">
@@ -685,9 +747,23 @@
 </ul>
 </div></div></div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="details details molecule stable a single reveal for optional help text. disclosure closed, open disclosure disclosure" id="details">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
+    <h4>Details <span class="pill-count mono">details</span></h4>
+    <p class="hint">A single reveal for optional help text.</p>
+    <p class="hint mono">states: closed, open · tags: disclosure</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><details class="k-details">
+<summary>How we use your documents</summary>
+<p>Planning staff use uploaded drawings only to review this permit. We keep them with the application record.</p>
+</details></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="feedback-molecules">
-<h3>Feedback <span class="pill-count">5</span></h3>
+<h3>Feedback <span class="pill-count">11</span></h3>
 <p class="hint">Notifications and step progress</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline status messages (info/success/warning/error). feedback info, success, warning, error feedback-molecules feedback" id="notification">
@@ -758,26 +834,109 @@
 </aside></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="banner banner molecule stable site-wide or page banner for announcements. feedback, chrome info, warn feedback-molecules feedback" id="banner">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="banner banner molecule stable official city banner plus dismissible page notices. feedback, chrome info, warn feedback-molecules feedback" id="banner">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
     <h4>Banner <span class="pill-count mono">banner</span></h4>
-    <p class="hint">Site-wide or page banner for announcements.</p>
+    <p class="hint">Official city banner plus dismissible page notices.</p>
     <p class="hint mono">states: info, warn · tags: feedback, chrome</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-banner" role="status">
-<div class="k-banner__text"><p class="k-banner__title">Maintenance window</p><p class="k-helper" style="margin:0">Builds pause 02:00–03:00 UTC.</p></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-official">
+<p class="k-official__label">Official website of the City of Example</p>
+<details class="k-details"><summary>How you know</summary>
+<p>Look for this banner and a city address. Share personal details only on official city pages.</p>
+</details></div>
+<div class="k-banner" role="status" style="margin-top:0.75rem">
+<div class="k-banner__text"><p class="k-banner__title">Maintenance window</p><p class="k-helper" style="margin:0">Online payments pause 02:00–03:00.</p></div>
 <button type="button" class="k-btn k-btn--ghost k-btn--sm">Dismiss</button>
-</div>
-<div class="k-banner k-banner--warn" role="status" style="margin-top:0.75rem">
-<div class="k-banner__text"><p class="k-banner__title">AA contrast</p><p class="k-helper" style="margin:0">This project is set to WCAG AA.</p></div>
 </div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="inset-text inset text molecule stable quoted or supporting civic note with a side rule. content default feedback-molecules feedback" id="inset-text">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Inset text <span class="pill-count mono">inset-text</span></h4>
+    <p class="hint">Quoted or supporting civic note with a side rule.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><aside class="k-inset">
+<p>It can take up to 10 business days to register a new voter as a resident of this city.</p>
+</aside></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="warning-text warning text molecule stable warns about an irreversible or important civic action. feedback default feedback-molecules feedback" id="warning-text">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Warning text <span class="pill-count mono">warning-text</span></h4>
+    <p class="hint">Warns about an irreversible or important civic action.</p>
+    <p class="hint mono">states: default · tags: feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-warning"><span class="k-warning__icon" aria-hidden="true">!</span><span><strong class="k-vh">Warning</strong> You cannot change answers after you submit this application.</span></p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="panel panel molecule stable confirmation panel with a reference number. feedback success feedback-molecules feedback" id="panel">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Panel <span class="pill-count mono">panel</span></h4>
+    <p class="hint">Confirmation panel with a reference number.</p>
+    <p class="hint mono">states: success · tags: feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-panel" role="status">
+<h3 class="k-panel__title">Application complete</h3>
+<p class="k-panel__body">Your reference number<br><strong>PER-20418</strong></p>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="phase-banner phase banner molecule stable marks a new or trial civic service and asks for feedback. feedback new feedback-molecules feedback" id="phase-banner">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Phase banner <span class="pill-count mono">phase-banner</span></h4>
+    <p class="hint">Marks a new or trial civic service and asks for feedback.</p>
+    <p class="hint mono">states: new · tags: feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-phase"><span class="k-tag">New</span> This is a new service. <a class="k-link" href="#">Send feedback</a> to help us improve it.</p></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="feedback feedback molecule stable asks whether a civic page was helpful. feedback default feedback-molecules feedback" id="feedback">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Feedback <span class="pill-count mono">feedback</span></h4>
+    <p class="hint">Asks whether a civic page was helpful.</p>
+    <p class="hint mono">states: default · tags: feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><form class="k-feedback">
+<fieldset class="k-fieldset"><legend class="k-label">Was this page helpful?</legend>
+<label class="k-radio"><input type="radio" name="helpful" value="yes"> Yes</label>
+<label class="k-radio"><input type="radio" name="helpful" value="no"> No</label>
+</fieldset>
+<button type="button" class="k-btn k-btn--secondary">Send feedback</button>
+</form></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="alert alert molecule stable civic status message with a heading for info, success, or error. feedback info, success, error feedback-molecules feedback" id="alert">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Alert <span class="pill-count mono">alert</span></h4>
+    <p class="hint">Civic status message with a heading for info, success, or error.</p>
+    <p class="hint mono">states: info, success, error · tags: feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:0.75rem">
+<div class="k-alert" role="status"><h3 class="k-alert__title">Office closed Monday</h3><p>Permit counters reopen Tuesday at 8 a.m.</p></div>
+<div class="k-alert k-alert--success" role="status"><h3 class="k-alert__title">Payment received</h3><p>Keep the receipt for your records.</p></div>
+<div class="k-alert k-alert--error" role="alert"><h3 class="k-alert__title">There is a problem</h3><p>Fix the errors below and submit again.</p></div>
+</div>
 </div>
 </article>
 </div></section>
 <section class="section ia-group" id="data-molecules">
-<h3>Data display <span class="pill-count">13</span></h3>
+<h3>Data display <span class="pill-count">20</span></h3>
 <p class="hint">Tiles, lists, trees</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="tile tile molecule stable flexible content container; optional clickable. content, layout default, clickable data-molecules data display" id="tile">
@@ -809,19 +968,19 @@
 </ul></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="structured-list structured list molecule stable term/definition style rows for scanning. content, data default data-molecules data display" id="structured-list">
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="structured-list structured list molecule stable term and value rows for scanning civic application details. content, data default data-molecules data display" id="structured-list">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
     <h4>Structured list <span class="pill-count mono">structured-list</span></h4>
-    <p class="hint">Term/definition style rows for scanning.</p>
+    <p class="hint">Term and value rows for scanning civic application details.</p>
     <p class="hint mono">states: default · tags: content, data</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><table class="k-structured">
 <tbody>
-<tr><th scope="row">WCAG</th><td>AAA (kit default)</td></tr>
-<tr><th scope="row">Markets</th><td>EU, US, CA</td></tr>
-<tr><th scope="row">Lean</th><td>Off</td></tr>
+<tr><th scope="row">Name</th><td>Alex Rivera</td></tr>
+<tr><th scope="row">Address</th><td>18 Oak Street</td></tr>
+<tr><th scope="row">Permit</th><td>Residential alteration</td></tr>
 </tbody></table></div>
 </div>
 </article>
@@ -986,6 +1145,117 @@
 <div class="k-splitter__handle" role="separator" aria-orientation="vertical" aria-valuenow="40" tabindex="0" data-splitter-handle></div>
 <div class="k-splitter__pane" data-splitter-b>Secondary pane</div>
 </div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="icon-list icon list molecule stable checklist of requirements with a leading icon. content default data-molecules data display" id="icon-list">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Icon list <span class="pill-count mono">icon-list</span></h4>
+    <p class="hint">Checklist of requirements with a leading icon.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ul class="k-icon-list">
+<li><span class="k-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg></span> Photo identification</li>
+<li><span class="k-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg></span> Proof of address</li>
+<li><span class="k-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg></span> Site plan in PDF</li>
+</ul></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="process-list process list molecule stable numbered how-to stages for a civic process. content default data-molecules data display" id="process-list">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Process list <span class="pill-count mono">process-list</span></h4>
+    <p class="hint">Numbered how-to stages for a civic process.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ol class="k-process">
+<li><h3 class="k-process__title">Check you can apply</h3><p>Confirm the work needs a city permit.</p></li>
+<li><h3 class="k-process__title">Gather documents</h3><p>Have plans, a site sketch, and the owner’s details ready.</p></li>
+<li><h3 class="k-process__title">Submit and pay</h3><p>Send the application and pay the fee online.</p></li>
+</ol></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="summary-box summary box molecule stable highlights next steps before a resident starts a service. content default data-molecules data display" id="summary-box">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Summary box <span class="pill-count mono">summary-box</span></h4>
+    <p class="hint">Highlights next steps before a resident starts a service.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><aside class="k-summary-box">
+<h3 class="k-summary-box__title">Before you start</h3>
+<ul><li>You need the property address.</li><li>Have PDF plans ready to upload.</li></ul>
+<a class="k-btn" href="#">Start now</a>
+</aside></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="collection collection molecule stable dated list of notices, meetings, or news items. content default data-molecules data display" id="collection">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Collection <span class="pill-count mono">collection</span></h4>
+    <p class="hint">Dated list of notices, meetings, or news items.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ul class="k-collection">
+<li><p class="k-collection__meta"><time datetime="2026-03-12">12 March 2026</time></p><a class="k-link" href="#">Council agenda posted</a><p class="k-helper">Regular meeting on 18 March.</p></li>
+<li><p class="k-collection__meta"><time datetime="2026-03-04">4 March 2026</time></p><a class="k-link" href="#">Water main work on Oak Street</a><p class="k-helper">Expect delays through Friday.</p></li>
+</ul></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="prose prose molecule stable running text for notices, guidance, and legal pages. content default data-molecules data display" id="prose">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Prose <span class="pill-count mono">prose</span></h4>
+    <p class="hint">Running text for notices, guidance, and legal pages.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo k-prose">
+<h3>Public notice</h3>
+<p>The Planning Commission will hear the Oak Street rezoning on 18 March 2026 at 6 p.m. in Council Chamber.</p>
+<p>Read the <a class="k-link" href="#">staff report</a> or ask for another format by calling 311.</p>
+<ul><li>Written comments are due by 16 March.</li><li>The hearing is open to the public.</li></ul>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="summary-list summary list molecule stable check-your-answers rows with a change link on each item. form, data default data-molecules data display" id="summary-list">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Summary list <span class="pill-count mono">summary-list</span></h4>
+    <p class="hint">Check-your-answers rows with a Change link on each item.</p>
+    <p class="hint mono">states: default · tags: form, data</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><dl class="k-summary-list">
+<div class="k-summary-list__row"><dt>Name</dt><dd>Alex Rivera</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> name</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Address</dt><dd>18 Oak Street<br>Example City</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> address</span></a></dd></div>
+<div class="k-summary-list__row"><dt>Permit type</dt><dd>Residential alteration</dd><dd class="k-summary-list__act"><a class="k-link" href="#">Change<span class="k-vh"> permit type</span></a></dd></div>
+</dl></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="data-molecules" data-filter-row="data-viz data visualizations molecule stable simple civic chart with a text table for the same values. data default data-molecules data display" id="data-viz">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Data display · <span class="mono">stable</span></p>
+    <h4>Data visualizations <span class="pill-count mono">data-viz</span></h4>
+    <p class="hint">Simple civic chart with a text table for the same values.</p>
+    <p class="hint mono">states: default · tags: data</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz">
+<figcaption>Permits issued, last 3 months</figcaption>
+<div class="k-viz__bars" aria-hidden="true">
+<div class="k-viz__bar" style="--v:62%"><span>Jan</span></div>
+<div class="k-viz__bar" style="--v:78%"><span>Feb</span></div>
+<div class="k-viz__bar" style="--v:54%"><span>Mar</span></div>
+</div>
+<table class="k-structured"><caption class="k-vh">Permits issued by month</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">Permits</th></tr></thead>
+<tbody><tr><th scope="row">January</th><td>62</td></tr><tr><th scope="row">February</th><td>78</td></tr><tr><th scope="row">March</th><td>54</td></tr></tbody>
+</table></figure></div>
+</div>
 </article>
 </div></section>
 

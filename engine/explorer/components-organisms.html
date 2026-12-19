@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · organism</p>
         <h1>Organisms</h1>
         <p class="lede">Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.</p>
-        <p class="hint mono"><span data-comp-count>15</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>22</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,13 +62,13 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#forms">Forms</a> <span class="mono">(3)</span></li>
+<li><a href="#forms">Forms</a> <span class="mono">(6)</span></li>
 <li><a href="#overlays">Overlays</a> <span class="mono">(3)</span></li>
 <li><a href="#data-organisms">Data</a> <span class="mono">(1)</span></li>
-<li><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(8)</span></li>
+<li><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(12)</span></li>
 </ul></div>
 <section class="section ia-group" id="forms">
-<h3>Forms <span class="pill-count">3</span></h3>
+<h3>Forms <span class="pill-count">6</span></h3>
 <p class="hint">Complete form compositions</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="form form organism stable grouped fields with primary and secondary actions. form default forms forms" id="form">
@@ -137,6 +137,65 @@
 <ul class="k-transfer__list" data-transfer-to></ul>
 </div>
 </div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="error-summary error summary organism stable top-of-page list of validation errors that links to each field. form, feedback error forms forms" id="error-summary">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>Error summary <span class="pill-count mono">error-summary</span></h4>
+    <p class="hint">Top-of-page list of validation errors that links to each field.</p>
+    <p class="hint mono">states: error · tags: form, feedback</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-error-summary" role="alert" tabindex="-1">
+<h3 class="k-error-summary__title">There is a problem</h3>
+<ul><li><a class="k-link" href="#demo-err-name">Enter your full name</a></li>
+<li><a class="k-link" href="#demo-err-year">Date of birth must include a year</a></li></ul>
+</div>
+<div class="k-field" style="margin-top:1rem"><label class="k-label" for="demo-err-name">Full name</label>
+<input class="k-input k-input--error" id="demo-err-name" aria-invalid="true" aria-describedby="demo-err-name-msg">
+<span class="k-helper k-helper--error" id="demo-err-name-msg">Enter your full name</span></div>
+<div class="k-field" style="margin-top:1rem"><label class="k-label" for="demo-err-year">Year of birth</label>
+<input class="k-input k-input--error k-input--year" id="demo-err-year" inputmode="numeric" aria-invalid="true" aria-describedby="demo-err-year-msg">
+<span class="k-helper k-helper--error" id="demo-err-year-msg">Date of birth must include a year</span></div>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="task-list task list organism stable lets residents complete civic application sections in any order. form completed, incomplete, blocked forms forms" id="task-list">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>Task list <span class="pill-count mono">task-list</span></h4>
+    <p class="hint">Lets residents complete civic application sections in any order.</p>
+    <p class="hint mono">states: completed, incomplete, blocked · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ol class="k-tasks">
+<li><a class="k-link" href="#">Applicant details</a> <span class="k-tag">Completed</span></li>
+<li><a class="k-link" href="#">Property and plans</a> <span class="k-tag">Incomplete</span></li>
+<li><span>Review and submit</span> <span class="k-tag">Cannot start yet</span></li>
+</ol></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="validation validation organism stable error summary, field errors, and a privacy line before submit. form error forms forms" id="validation">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>Validation <span class="pill-count mono">validation</span></h4>
+    <p class="hint">Error summary, field errors, and a privacy line before submit.</p>
+    <p class="hint mono">states: error · tags: form</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><form class="k-form" novalidate>
+<div class="k-error-summary" role="alert" tabindex="-1">
+<h3 class="k-error-summary__title">There is a problem</h3>
+<ul><li><a class="k-link" href="#demo-val-email">Enter an email address</a></li></ul>
+</div>
+<div class="k-field"><label class="k-label" for="demo-val-email">Email</label>
+<p class="k-helper" id="demo-val-hint">We use this to send the receipt.</p>
+<input class="k-input k-input--error" id="demo-val-email" type="email" aria-invalid="true" aria-describedby="demo-val-hint demo-val-err" autocomplete="email">
+<span class="k-helper k-helper--error" id="demo-val-err">Enter an email address</span></div>
+<p class="k-helper">We use your details only to process this request. <a class="k-link" href="#">Privacy notice</a>.</p>
+<button type="button" class="k-btn">Submit</button>
+</form></div>
+</div>
 </article>
 </div></section>
 <section class="section ia-group" id="overlays">
@@ -247,7 +306,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="chrome">
-<h3>Chrome &amp; shell <span class="pill-count">8</span></h3>
+<h3>Chrome &amp; shell <span class="pill-count">12</span></h3>
 <p class="hint">Headers, nav, UI shell, consent</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="page-header page header organism stable title, description and primary actions. chrome, page default chrome chrome &amp; shell" id="page-header">
@@ -362,18 +421,79 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-helper">Organism shipped as kit primitive — open the <a class="k-link" href="/consent.html">Consent banner</a> page for the live interactive demo (<code>engine/primitives/consent.*</code>).</p></div>
 </div>
 </article>
-<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-footer site footer organism stable footer with nav and legal links. chrome, page default chrome chrome &amp; shell" id="site-footer">
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-footer site footer organism stable civic footer with agency identity, contact, and legal links. chrome, page default chrome chrome &amp; shell" id="site-footer">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h4>Site footer <span class="pill-count mono">site-footer</span></h4>
-    <p class="hint">Footer with nav and legal links.</p>
+    <p class="hint">Civic footer with agency identity, contact, and legal links.</p>
     <p class="hint mono">states: default · tags: chrome, page</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><footer class="k-footer">
-<p class="k-helper" style="margin:0">© Never-ending design kit</p>
-<nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a><a class="k-link" href="#">Imprint</a></nav>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><footer class="k-footer k-footer--civic">
+<div>
+<p class="k-footer__name">City of Example</p>
+<p class="k-helper" style="margin:0">100 Main Street · 311 · Weekdays 8 a.m. to 5 p.m.</p>
+</div>
+<nav aria-label="Legal"><a class="k-link" href="#">Privacy</a><a class="k-link" href="#">Accessibility</a><a class="k-link" href="#">Cookies</a><a class="k-link" href="#">Contact</a></nav>
 </footer></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="site-alert site alert organism stable sitewide emergency, closure, or outage message. feedback, chrome emergency chrome chrome &amp; shell" id="site-alert">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Site alert <span class="pill-count mono">site-alert</span></h4>
+    <p class="hint">Sitewide emergency, closure, or outage message.</p>
+    <p class="hint mono">states: emergency · tags: feedback, chrome</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-site-alert" role="alert">
+<p class="k-site-alert__kicker">Emergency</p>
+<p class="k-site-alert__title">City Hall is closed today</p>
+<p>Use online services or call 311. <a class="k-link" href="#">See storm updates</a>.</p>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="official-banner official banner organism stable identifies an official city or county website. chrome default chrome chrome &amp; shell" id="official-banner">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Official banner <span class="pill-count mono">official-banner</span></h4>
+    <p class="hint">Identifies an official city or county website.</p>
+    <p class="hint mono">states: default · tags: chrome</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-official">
+<p class="k-official__label">Official website of the City of Example</p>
+<details class="k-details"><summary>How you know</summary>
+<p>Official city sites use this banner and a cityofexample.gov address. A lock icon means the connection is secure. Share personal details only on official city pages.</p>
+</details></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="identifier identifier organism stable parent agency identity and required civic links. chrome default chrome chrome &amp; shell" id="identifier">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Identifier <span class="pill-count mono">identifier</span></h4>
+    <p class="hint">Parent agency identity and required civic links.</p>
+    <p class="hint mono">states: default · tags: chrome</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-identifier">
+<p class="k-identifier__domain">cityofexample.gov</p>
+<p>An official website of the City of Example, Planning Department.</p>
+<nav aria-label="Agency"><a class="k-link" href="#">About the city</a><a class="k-link" href="#">Accessibility</a><a class="k-link" href="#">FOIA requests</a></nav>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="exit-page exit this page organism stable lets a resident leave a sensitive civic page quickly. navigation default chrome chrome &amp; shell" id="exit-page">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Exit this page <span class="pill-count mono">exit-page</span></h4>
+    <p class="hint">Lets a resident leave a sensitive civic page quickly.</p>
+    <p class="hint mono">states: default · tags: navigation</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><a class="k-btn k-btn--danger k-exit" href="https://www.weather.gov/">Exit this page</a>
+<p class="k-helper">Leaves this service quickly and opens a neutral public page.</p>
+</div>
 </div>
 </article>
 </div></section>

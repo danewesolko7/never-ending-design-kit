@@ -755,4 +755,18 @@
       handle.addEventListener("pointerup", onUp);
     });
   });
+
+  // Character count
+  root.querySelectorAll("[data-char-count]").forEach((wrap) => {
+    const field = wrap.querySelector("textarea, input");
+    const out = wrap.querySelector("[aria-live]");
+    if (!field || !out) return;
+    const max = Number(field.getAttribute("maxlength") || 0);
+    const sync = () => {
+      const left = Math.max(0, max - field.value.length);
+      out.textContent = left === 1 ? "You have 1 character remaining" : `You have ${left} characters remaining`;
+    };
+    field.addEventListener("input", sync);
+    sync();
+  });
 })();

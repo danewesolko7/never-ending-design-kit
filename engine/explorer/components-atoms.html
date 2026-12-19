@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · atom</p>
         <h1>Atoms</h1>
         <p class="lede">Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.</p>
-        <p class="hint mono"><span data-comp-count>41</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>44</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,14 +62,14 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#actions">Actions</a> <span class="mono">(6)</span></li>
+<li><a href="#actions">Actions</a> <span class="mono">(7)</span></li>
 <li><a href="#form-controls">Form controls</a> <span class="mono">(15)</span></li>
 <li><a href="#status">Status &amp; labels</a> <span class="mono">(5)</span></li>
-<li><a href="#content">Content</a> <span class="mono">(8)</span></li>
+<li><a href="#content">Content</a> <span class="mono">(10)</span></li>
 <li><a href="#feedback-atoms">Feedback</a> <span class="mono">(7)</span></li>
 </ul></div>
 <section class="section ia-group" id="actions">
-<h3>Actions <span class="pill-count">6</span></h3>
+<h3>Actions <span class="pill-count">7</span></h3>
 <p class="hint">Triggers and navigational text</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="button button atom stable primary actions with secondary, tertiary, ghost and danger variants. action, form primary, secondary, tertiary, ghost, danger, disabled actions actions" id="button">
@@ -155,6 +155,17 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-fab-demo">
 <button type="button" class="k-fab" aria-label="Create">+</button>
 </div></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="back-link back link atom stable returns to the previous question in a civic flow. navigation default, focus actions actions" id="back-link">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h4>Back link <span class="pill-count mono">back-link</span></h4>
+    <p class="hint">Returns to the previous question in a civic flow.</p>
+    <p class="hint mono">states: default, focus · tags: navigation</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><a class="k-back" href="#">Back</a></div>
+</div>
 </article>
 </div></section>
 <section class="section ia-group" id="form-controls">
@@ -447,7 +458,7 @@ Dark preview</label></div>
 </article>
 </div></section>
 <section class="section ia-group" id="content">
-<h3>Content <span class="pill-count">8</span></h3>
+<h3>Content <span class="pill-count">10</span></h3>
 <p class="hint">Type, lists, code, dividers</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="heading heading atom stable display / section / subsection type roles. type h1, h2, h3 content content" id="heading">
@@ -548,6 +559,38 @@ Dark preview</label></div>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><img class="k-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect fill='%23d6d3d1' width='320' height='180'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2357534e' font-family='sans-serif' font-size='16'%3EProduct photo%3C/text%3E%3C/svg%3E" alt="Product photo placeholder" width="320" height="180"></div></div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="icon icon atom stable simple civic icons for hours, place, and status. pair with text. content default content content" id="icon">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h4>Icon <span class="pill-count mono">icon</span></h4>
+    <p class="hint">Simple civic icons for hours, place, and status. Pair with text.</p>
+    <p class="hint mono">states: default · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ul class="k-icon-row">
+<li><span class="k-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg></span> Hours</li>
+<li><span class="k-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-6h4v6"/></svg></span> Office</li>
+<li><span class="k-icon k-icon--ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span> Open</li>
+</ul></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="content" data-filter-row="typography typography atom stable heading, body, and small text roles for civic pages. content h1, h2, body, small content content" id="typography">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Content · <span class="mono">stable</span></p>
+    <h4>Typography <span class="pill-count mono">typography</span></h4>
+    <p class="hint">Heading, body, and small text roles for civic pages.</p>
+    <p class="hint mono">states: h1, h2, body, small · tags: content</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo k-type">
+<p class="k-heading k-heading--h1">City services</p>
+<p class="k-heading k-heading--h2">Apply or pay</p>
+<p class="k-heading k-heading--h3">Building permits</p>
+<p class="k-type__body">Use this page to start a residential permit. Most reviews finish within 10 business days.</p>
+<p class="k-type__small">Updated 12 March 2026. Call 311 if you need another format.</p>
+</div>
+</div>
 </article>
 </div></section>
 <section class="section ia-group" id="feedback-atoms">

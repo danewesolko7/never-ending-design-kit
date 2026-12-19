@@ -3,7 +3,13 @@
 <div class="k-tpl__body k-tpl__body--aside">
 <div class="k-tpl__main">
 <p class="k-heading k-heading--h3" style="margin:0">Payment</p>
-<div class="k-tpl__ph" style="min-height:7rem">Payment form slot</div>
+<label class="k-label" for="pay-name">Name on card</label>
+<input class="k-input" id="pay-name" autocomplete="cc-name">
+<label class="k-label" for="pay-card">Card number</label>
+<input class="k-input" id="pay-card" inputmode="numeric" autocomplete="cc-number">
+<label class="k-label" for="pay-exp">Expiry</label>
+<input class="k-input" id="pay-exp" autocomplete="cc-exp" placeholder="MM/YY">
+<p class="k-helper">We use these details only to take this payment. <a class="k-link" href="#">Privacy notice</a>.</p>
 </div>
-<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Fee summary</p><div class="k-tpl__ph">Permit fee</div><button type="button" class="k-btn" style="width:100%">Pay fee</button></aside>
+<aside class="k-tpl__side k-tpl__side--right"><p class="k-label">Fee summary</p><p>Residential permit · $120.00</p><button type="button" class="k-btn" style="width:100%">Pay fee</button></aside>
 </div></div></div>
