@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · organism</p>
         <h1>Organisms</h1>
         <p class="lede">Distinct sections of an interface — forms, modals, data tables, chrome and UI shell.</p>
-        <p class="hint mono"><span data-comp-count>71</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>85</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,15 +62,15 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#forms">Forms</a> <span class="mono">(10)</span></li>
-<li><a href="#overlays">Overlays</a> <span class="mono">(5)</span></li>
+<li><a href="#forms">Forms</a> <span class="mono">(15)</span></li>
+<li><a href="#overlays">Overlays</a> <span class="mono">(7)</span></li>
 <li><a href="#tables">Tables</a> <span class="mono">(8)</span></li>
 <li><a href="#cards">Cards</a> <span class="mono">(13)</span></li>
-<li><a href="#data-organisms">Data</a> <span class="mono">(12)</span></li>
-<li><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(23)</span></li>
+<li><a href="#data-organisms">Data</a> <span class="mono">(14)</span></li>
+<li><a href="#chrome">Chrome &amp; shell</a> <span class="mono">(28)</span></li>
 </ul></div>
 <section class="section ia-group" id="forms">
-<h3>Forms <span class="pill-count">10</span></h3>
+<h3>Forms <span class="pill-count">15</span></h3>
 <p class="hint">Complete form compositions</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="form form organism stable grouped fields with primary and secondary actions. form default forms forms" id="form">
@@ -230,9 +230,87 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><section><p class="k-heading k-heading--h3">Meeting notices</p><p>Get agenda updates.</p><label class="k-label" for="nl">Email</label><input class="k-input" id="nl" type="email"><button type="button" class="k-btn">Subscribe</button><p class="k-caption">See the privacy notice.</p></section></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="docked-form-footer docked form footer organism stable form actions that stay at the bottom of the form. forms, collection default forms forms" id="docked-form-footer">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>Docked form footer <span class="pill-count mono">docked-form-footer</span></h4>
+    <p class="hint">Form actions that stay at the bottom of the form.</p>
+    <p class="hint mono">states: default · tags: forms, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-dock-form">
+<p class="k-heading k-heading--h4">Applicant details</p>
+<label class="k-label" for="dock-name">Full name</label>
+<input class="k-input" id="dock-name" value="Jordan Hale">
+<div class="k-dock-form__footer">
+<button type="button" class="k-btn k-btn--secondary">Back</button>
+<button type="button" class="k-btn">Continue</button>
+</div>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="drop-zone drop zone organism stable drop files or browse to attach them. forms, collection default forms forms" id="drop-zone">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>Drop zone <span class="pill-count mono">drop-zone</span></h4>
+    <p class="hint">Drop files or browse to attach them.</p>
+    <p class="hint mono">states: default · tags: forms, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-drop" tabindex="0" role="button" aria-label="Drop files or browse">
+<p><strong>Drop site plans here</strong></p>
+<p class="k-helper">PDF or PNG, up to 10 MB.</p>
+<button type="button" class="k-btn k-btn--secondary">Browse files</button>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="publisher publisher organism stable compose a case note and post it. forms, collection default forms forms" id="publisher">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>Publisher <span class="pill-count mono">publisher</span></h4>
+    <p class="hint">Compose a case note and post it.</p>
+    <p class="hint mono">states: default · tags: forms, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><form class="k-publisher">
+<label class="k-label" for="note-body">Add a case note</label>
+<textarea class="k-textarea" id="note-body" rows="3" placeholder="Visible to staff on this request"></textarea>
+<div class="k-btn-group"><button type="button" class="k-btn">Post note</button><button type="button" class="k-btn k-btn--ghost">Cancel</button></div>
+</form></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="setup-assistant setup assistant organism stable guided checklist for getting a service ready. forms, collection complete, current, future forms forms" id="setup-assistant">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>Setup assistant <span class="pill-count mono">setup-assistant</span></h4>
+    <p class="hint">Guided checklist for getting a service ready.</p>
+    <p class="hint mono">states: complete, current, future · tags: forms, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ol class="k-setup">
+<li data-state="complete"><strong>Add the office</strong><span class="k-helper">Planning is ready.</span></li>
+<li data-state="current"><strong>Publish the fee schedule</strong><span class="k-helper">Residents need the current fees.</span><a class="k-btn" href="#">Add fees</a></li>
+<li data-state="future"><strong>Turn on email receipts</strong><span class="k-helper">Optional.</span></li>
+</ol></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="forms" data-filter-row="list-builder list builder organism stable move requirements between available and selected lists. forms, collection default forms forms" id="list-builder">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Forms · <span class="mono">stable</span></p>
+    <h4>List builder <span class="pill-count mono">list-builder</span></h4>
+    <p class="hint">Move requirements between available and selected lists.</p>
+    <p class="hint mono">states: default · tags: forms, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-builder">
+<div><p class="k-label">Available</p><ul class="k-contained-list"><li>Site plan <button type="button" class="k-btn k-btn--secondary">Add</button></li><li>Owner letter <button type="button" class="k-btn k-btn--secondary">Add</button></li></ul></div>
+<div><p class="k-label">Required for this permit</p><ul class="k-contained-list"><li>Application form <button type="button" class="k-btn k-btn--ghost">Remove</button></li></ul></div>
+</div></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="overlays">
-<h3>Overlays <span class="pill-count">5</span></h3>
+<h3>Overlays <span class="pill-count">7</span></h3>
 <p class="hint">Modals and focus traps</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="modal modal organism stable dialog chrome for a single task (demo traps focus, escape closes, returns focus). overlay, feedback open, closed overlays overlays" id="modal">
@@ -307,6 +385,43 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-lightbox"><div class="k-aspect" style="--k-aspect:16/9">Street closure photo</div><div class="k-btn-group"><button type="button" class="k-btn k-btn--secondary">Previous</button><button type="button" class="k-btn">Next</button></div><div class="k-lightbox__strip"><span></span><span></span><span></span></div><p class="k-caption">Oak Street closure</p></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="bottom-sheet bottom sheet organism stable secondary actions that rise from the bottom of the screen. overlays, collection open overlays overlays" id="bottom-sheet">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
+    <h4>Bottom sheet <span class="pill-count mono">bottom-sheet</span></h4>
+    <p class="hint">Secondary actions that rise from the bottom of the screen.</p>
+    <p class="hint mono">states: open · tags: overlays, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-sheet-demo" data-drawer>
+<button type="button" class="k-btn" data-drawer-open>Open filters</button>
+<div class="k-drawer-backdrop" hidden data-drawer-backdrop></div>
+<div class="k-sheet" hidden data-drawer-panel role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+<p class="k-heading k-heading--h4" id="sheet-title">Filter requests</p>
+<label class="k-check"><input type="checkbox" checked> Open</label>
+<label class="k-check"><input type="checkbox"> Due</label>
+<div class="k-btn-group"><button type="button" class="k-btn" data-drawer-close>Apply</button><button type="button" class="k-btn k-btn--ghost" data-drawer-close>Cancel</button></div>
+</div></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="overlays" data-filter-row="side-sheet side sheet organism stable supporting details in a side panel. overlays, collection open overlays overlays" id="side-sheet">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Overlays · <span class="mono">stable</span></p>
+    <h4>Side sheet <span class="pill-count mono">side-sheet</span></h4>
+    <p class="hint">Supporting details in a side panel.</p>
+    <p class="hint mono">states: open · tags: overlays, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-drawer-demo" data-drawer>
+<button type="button" class="k-btn" data-drawer-open>Open details</button>
+<div class="k-drawer-backdrop" hidden data-drawer-backdrop></div>
+<aside class="k-drawer" hidden data-drawer-panel role="dialog" aria-modal="true" aria-labelledby="side-title">
+<p class="k-heading k-heading--h3" id="side-title">PER-20418</p>
+<p>Residential alteration on Oak Street. Status: In review.</p>
+<button type="button" class="k-btn" data-drawer-close>Close</button>
+</aside></div></div>
 </div>
 </article>
 </div></section>
@@ -642,7 +757,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="data-organisms">
-<h3>Data <span class="pill-count">12</span></h3>
+<h3>Data <span class="pill-count">14</span></h3>
 <p class="hint">Charts, feeds, and dense records</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="facet-sidebar facet sidebar organism stable faceted filters. inventory default data-organisms data" id="facet-sidebar">
@@ -779,9 +894,47 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-faq"><p class="k-heading k-heading--h3">Questions</p><input class="k-input" type="search" aria-label="Search questions"><div class="k-accordion" data-accordion><button type="button" class="k-accordion__trigger" aria-expanded="false" aria-controls="faq-1">When is City Hall open?</button><div id="faq-1" hidden>Weekdays 8 to 5.</div></div></div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="split-view split view organism stable request list beside the selected record. data-organisms, collection selected data-organisms data" id="split-view">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
+    <h4>Split view <span class="pill-count mono">split-view</span></h4>
+    <p class="hint">Request list beside the selected record.</p>
+    <p class="hint mono">states: selected · tags: data-organisms, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-split">
+<div class="k-split__list" role="listbox" aria-label="Requests">
+<button type="button" role="option" aria-selected="true">PER-20418 · Oak Street</button>
+<button type="button" role="option" aria-selected="false">PER-20419 · Pine Avenue</button>
+</div>
+<div class="k-split__detail">
+<p class="k-heading k-heading--h4">PER-20418</p>
+<p>Residential alteration. In review with Planning.</p>
+</div>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="search-results search results organism stable matching services with a short description. data-organisms, collection default data-organisms data" id="search-results">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
+    <h4>Search results <span class="pill-count mono">search-results</span></h4>
+    <p class="hint">Matching services with a short description.</p>
+    <p class="hint mono">states: default · tags: data-organisms, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><section class="k-results" aria-labelledby="results-title">
+<p class="k-helper" id="results-title">3 results for “permit”</p>
+<ul class="k-link-list">
+<li><a class="k-link" href="#">Building permit</a><span class="k-helper">Apply online and upload plans.</span></li>
+<li><a class="k-link" href="#">Parking permit</a><span class="k-helper">Renew a residential permit.</span></li>
+<li><a class="k-link" href="#">Event permit</a><span class="k-helper">Reserve a park or street.</span></li>
+</ul>
+</section></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="chrome">
-<h3>Chrome &amp; shell <span class="pill-count">23</span></h3>
+<h3>Chrome &amp; shell <span class="pill-count">28</span></h3>
 <p class="hint">Headers, nav, UI shell, consent</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="page-header page header organism stable title, description and primary actions. chrome, page default chrome chrome &amp; shell" id="page-header">
@@ -1076,6 +1229,86 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-caption">Partner agencies</p><div class="k-logo-cloud"><span>County</span><span>Transit</span><span>Library</span></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="navigation-rail navigation rail organism stable compact vertical destinations for a staff desk. chrome, collection current chrome chrome &amp; shell" id="navigation-rail">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Navigation rail <span class="pill-count mono">navigation-rail</span></h4>
+    <p class="hint">Compact vertical destinations for a staff desk.</p>
+    <p class="hint mono">states: current · tags: chrome, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><nav class="k-railnav" aria-label="Staff">
+<a href="#" aria-current="page"><span aria-hidden="true">Rq</span>Requests</a>
+<a href="#"><span aria-hidden="true">In</span>Inspect</a>
+<a href="#"><span aria-hidden="true">Rp</span>Reports</a>
+</nav></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="docked-utility-bar docked utility bar organism stable persistent utilities along the bottom of a work queue. chrome, collection default chrome chrome &amp; shell" id="docked-utility-bar">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Docked utility bar <span class="pill-count mono">docked-utility-bar</span></h4>
+    <p class="hint">Persistent utilities along the bottom of a work queue.</p>
+    <p class="hint mono">states: default · tags: chrome, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-utility">
+<p>Permit queue</p>
+<div class="k-utility__bar" role="toolbar" aria-label="Utilities">
+<button type="button" class="k-btn k-btn--secondary">Notes</button>
+<button type="button" class="k-btn k-btn--secondary">History</button>
+<button type="button" class="k-btn">Assign</button>
+</div>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="app-launcher app launcher organism stable grid of city services a resident can open. chrome, collection default chrome chrome &amp; shell" id="app-launcher">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>App launcher <span class="pill-count mono">app-launcher</span></h4>
+    <p class="hint">Grid of city services a resident can open.</p>
+    <p class="hint mono">states: default · tags: chrome, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-launcher">
+<a class="k-launcher__item" href="#"><strong>Permits</strong><span>Apply and track</span></a>
+<a class="k-launcher__item" href="#"><strong>Records</strong><span>Request a file</span></a>
+<a class="k-launcher__item" href="#"><strong>Meetings</strong><span>Agendas and minutes</span></a>
+<a class="k-launcher__item" href="#"><strong>Bills</strong><span>Pay a city bill</span></a>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="welcome-mat welcome panel organism stable first-run guidance for a staff desk. chrome, collection default chrome chrome &amp; shell" id="welcome-mat">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Welcome panel <span class="pill-count mono">welcome-mat</span></h4>
+    <p class="hint">First-run guidance for a staff desk.</p>
+    <p class="hint mono">states: default · tags: chrome, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><section class="k-welcome" aria-labelledby="welcome-title">
+<p class="k-overline">Staff desk</p>
+<h3 class="k-heading k-heading--h3" id="welcome-title">Start the morning queue</h3>
+<p>Three permits are waiting for review. Assign one before noon.</p>
+<div class="k-btn-group"><a class="k-btn" href="#">Open queue</a><button type="button" class="k-btn k-btn--ghost">Dismiss</button></div>
+</section></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="brand-band brand band organism stable service header with the city name and purpose. chrome, collection default chrome chrome &amp; shell" id="brand-band">
+  <header class="comp-card__head">
+    <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
+    <h4>Brand band <span class="pill-count mono">brand-band</span></h4>
+    <p class="hint">Service header with the city name and purpose.</p>
+    <p class="hint mono">states: default · tags: chrome, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><header class="k-brand-band">
+<p class="k-overline">City of Example</p>
+<h3 class="k-heading k-heading--h3">Planning and permits</h3>
+<p>Apply, pay, and track a request.</p>
+</header></div>
 </div>
 </article>
 </div></section>

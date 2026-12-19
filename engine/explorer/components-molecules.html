@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · molecule</p>
         <h1>Molecules</h1>
         <p class="lede">Simple combinations of atoms — form fields, tabs, accordions, notifications, data tiles.</p>
-        <p class="hint mono"><span data-comp-count>111</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>122</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -62,15 +62,15 @@
       </div>
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
-<li><a href="#form-patterns">Form patterns</a> <span class="mono">(35)</span></li>
-<li><a href="#navigation">Navigation</a> <span class="mono">(19)</span></li>
+<li><a href="#form-patterns">Form patterns</a> <span class="mono">(40)</span></li>
+<li><a href="#navigation">Navigation</a> <span class="mono">(21)</span></li>
 <li><a href="#lists">Lists</a> <span class="mono">(14)</span></li>
-<li><a href="#disclosure">Disclosure</a> <span class="mono">(6)</span></li>
-<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(13)</span></li>
+<li><a href="#disclosure">Disclosure</a> <span class="mono">(7)</span></li>
+<li><a href="#feedback-molecules">Feedback</a> <span class="mono">(16)</span></li>
 <li><a href="#data-molecules">Data display</a> <span class="mono">(24)</span></li>
 </ul></div>
 <section class="section ia-group" id="form-patterns">
-<h3>Form patterns <span class="pill-count">35</span></h3>
+<h3>Form patterns <span class="pill-count">40</span></h3>
 <p class="hint">Fields, search, pickers, groups</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="dropdown dropdown molecule stable custom single-select menu (vs native select). form closed, open form-patterns form patterns" id="dropdown">
@@ -570,9 +570,95 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="promo">Assistance code</label><div class="k-icon-field"><input class="k-input" id="promo"><button type="button" class="k-btn">Apply</button></div><span class="k-tag">Fee waived</span></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="segmented-button segmented button molecule stable choose one view or sort from a connected set. form-patterns, collection selected form-patterns form patterns" id="segmented-button">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Segmented button <span class="pill-count mono">segmented-button</span></h4>
+    <p class="hint">Choose one view or sort from a connected set.</p>
+    <p class="hint mono">states: selected · tags: form-patterns, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-segment" role="group" aria-label="Request view">
+<button type="button" class="k-segment__btn" aria-pressed="true">List</button>
+<button type="button" class="k-segment__btn" aria-pressed="false">Table</button>
+<button type="button" class="k-segment__btn" aria-pressed="false">Map</button>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="fab-menu action button menu molecule stable primary action that opens related choices. form-patterns, collection open form-patterns form patterns" id="fab-menu">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Action button menu <span class="pill-count mono">fab-menu</span></h4>
+    <p class="hint">Primary action that opens related choices.</p>
+    <p class="hint mono">states: open · tags: form-patterns, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-fab-demo k-fab-menu">
+<button type="button" class="k-fab" aria-expanded="true" aria-controls="fab-actions" aria-label="Create">+</button>
+<div class="k-fab-menu__list" id="fab-actions">
+<a class="k-btn k-btn--secondary" href="#">Building permit</a>
+<a class="k-btn k-btn--secondary" href="#">Parking renewal</a>
+<a class="k-btn k-btn--secondary" href="#">Records request</a>
+</div>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="datetime-picker date and time molecule stable pick an inspection date and time together. form-patterns, collection default form-patterns form patterns" id="datetime-picker">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Date and time <span class="pill-count mono">datetime-picker</span></h4>
+    <p class="hint">Pick an inspection date and time together.</p>
+    <p class="hint mono">states: default · tags: form-patterns, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><fieldset class="k-fieldset">
+<legend class="k-label">Inspection appointment</legend>
+<div class="k-datetime">
+<div><label class="k-label" for="insp-date">Date</label><input class="k-input" id="insp-date" type="date" value="2026-03-18"></div>
+<div><label class="k-label" for="insp-time">Time</label><input class="k-input" id="insp-time" type="time" value="09:30"></div>
+</div>
+</fieldset></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="lookup lookup molecule stable search and select an office or record. form-patterns, collection open form-patterns form patterns" id="lookup">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Lookup <span class="pill-count mono">lookup</span></h4>
+    <p class="hint">Search and select an office or record.</p>
+    <p class="hint mono">states: open · tags: form-patterns, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-lookup">
+<label class="k-label" for="office-lookup">Office</label>
+<input class="k-input" id="office-lookup" type="search" value="Plan" role="combobox" aria-expanded="true" aria-controls="office-lookup-list" autocomplete="off">
+<ul class="k-lookup__list" id="office-lookup-list" role="listbox">
+<li role="option" aria-selected="true">Planning</li>
+<li role="option">Plan review desk</li>
+</ul>
+</div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="form-patterns" data-filter-row="checkbox-button checkbox button molecule stable checkbox choices presented as buttons. form-patterns, collection checked form-patterns form patterns" id="checkbox-button">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Form patterns · <span class="mono">stable</span></p>
+    <h4>Checkbox button <span class="pill-count mono">checkbox-button</span></h4>
+    <p class="hint">Checkbox choices presented as buttons.</p>
+    <p class="hint mono">states: checked · tags: form-patterns, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><fieldset class="k-fieldset">
+<legend class="k-label">Notify me about</legend>
+<div class="k-check-btns">
+<label class="k-check-btn"><input type="checkbox" checked> Permit updates</label>
+<label class="k-check-btn"><input type="checkbox"> Meeting agendas</label>
+<label class="k-check-btn"><input type="checkbox"> Street closures</label>
+</div>
+</fieldset></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="navigation">
-<h3>Navigation <span class="pill-count">19</span></h3>
+<h3>Navigation <span class="pill-count">21</span></h3>
 <p class="hint">Wayfinding across views</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="breadcrumb breadcrumb molecule stable hierarchy path with current page. navigation default navigation navigation" id="breadcrumb">
@@ -834,6 +920,40 @@
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-share"><button type="button" class="k-btn">Copy link</button><button type="button" class="k-btn k-btn--secondary">Email</button></div></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="path path molecule stable linear stages of a civic request. navigation, collection complete, current, future navigation navigation" id="path">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Path <span class="pill-count mono">path</span></h4>
+    <p class="hint">Linear stages of a civic request.</p>
+    <p class="hint mono">states: complete, current, future · tags: navigation, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><ol class="k-path" aria-label="Permit path">
+<li data-state="complete"><span>Submitted</span></li>
+<li data-state="current" aria-current="step"><span>In review</span></li>
+<li data-state="future"><span>Inspection</span></li>
+<li data-state="future"><span>Issued</span></li>
+</ol></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="navigation" data-filter-row="vertical-tabs vertical tabs molecule stable section tabs stacked beside the content. navigation, collection selected navigation navigation" id="vertical-tabs">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Navigation · <span class="mono">stable</span></p>
+    <h4>Vertical tabs <span class="pill-count mono">vertical-tabs</span></h4>
+    <p class="hint">Section tabs stacked beside the content.</p>
+    <p class="hint mono">states: selected · tags: navigation, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-vtabs">
+<div class="k-vtabs__list" role="tablist" aria-label="Application sections">
+<button type="button" role="tab" aria-selected="true" id="vt-1" aria-controls="vp-1">Applicant</button>
+<button type="button" role="tab" aria-selected="false" id="vt-2" aria-controls="vp-2">Property</button>
+<button type="button" role="tab" aria-selected="false" id="vt-3" aria-controls="vp-3">Documents</button>
+</div>
+<div role="tabpanel" id="vp-1" aria-labelledby="vt-1"><p>Jordan Hale, 18 Oak Street.</p></div>
+</div></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="lists">
 <h3>Lists <span class="pill-count">14</span></h3>
@@ -1051,7 +1171,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="disclosure">
-<h3>Disclosure <span class="pill-count">6</span></h3>
+<h3>Disclosure <span class="pill-count">7</span></h3>
 <p class="hint">Reveal related content in place</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="toggletip toggletip molecule stable disclosure tip that can hold interactive content. feedback closed, open disclosure disclosure" id="toggletip">
@@ -1157,9 +1277,23 @@
 </details></div>
 </div>
 </article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="disclosure" data-filter-row="expandable-section expandable section molecule stable a titled block that opens and closes in place. disclosure, collection open, closed disclosure disclosure" id="expandable-section">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Disclosure · <span class="mono">stable</span></p>
+    <h4>Expandable section <span class="pill-count mono">expandable-section</span></h4>
+    <p class="hint">A titled block that opens and closes in place.</p>
+    <p class="hint mono">states: open, closed · tags: disclosure, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><details class="k-expand" open>
+<summary>Inspection notes</summary>
+<p>Footing inspection passed on 8 March. Final inspection is not scheduled.</p>
+</details></div>
+</div>
+</article>
 </div></section>
 <section class="section ia-group" id="feedback-molecules">
-<h3>Feedback <span class="pill-count">13</span></h3>
+<h3>Feedback <span class="pill-count">16</span></h3>
 <p class="hint">Notifications and step progress</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline status messages (info/success/warning/error). feedback info, success, warning, error feedback-molecules feedback" id="notification">
@@ -1190,6 +1324,21 @@
 <li data-state="current"><span class="k-progress-steps__dot" aria-hidden="true">2</span> Direction</li>
 <li data-state="future"><span class="k-progress-steps__dot" aria-hidden="true">3</span> System</li>
 </ol></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="snackbar snackbar molecule stable short update at the bottom of a task, with an optional action. feedback-molecules, collection default feedback-molecules feedback" id="snackbar">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Snackbar <span class="pill-count mono">snackbar</span></h4>
+    <p class="hint">Short update at the bottom of a task, with an optional action.</p>
+    <p class="hint mono">states: default · tags: feedback-molecules, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-snackbar" role="status">
+<p>Permit PER-20418 saved.</p>
+<button type="button" class="k-btn k-btn--ghost">Undo</button>
+<button type="button" class="k-snackbar__close" aria-label="Dismiss">×</button>
+</div></div>
 </div>
 </article>
 <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="toast toast molecule stable transient toast messages with dismiss. feedback info, success, error feedback-molecules feedback" id="toast">
@@ -1333,6 +1482,34 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-countdown" data-countdown><span>02<small>Days</small></span><span>04<small>Hours</small></span><span>12<small>Min</small></span><span>09<small>Sec</small></span></div></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="illustration illustration molecule stable empty-state graphic with a short explanation. feedback-molecules, collection empty feedback-molecules feedback" id="illustration">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Illustration <span class="pill-count mono">illustration</span></h4>
+    <p class="hint">Empty-state graphic with a short explanation.</p>
+    <p class="hint mono">states: empty · tags: feedback-molecules, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-illustration">
+<div class="k-illustration__art" aria-hidden="true">No requests</div>
+<figcaption><strong>No open requests</strong><span class="k-helper">New permits appear here after a resident submits one.</span></figcaption>
+</figure></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="scoped-notification scoped notification molecule stable status message inside one section of a page. feedback-molecules, collection default feedback-molecules feedback" id="scoped-notification">
+  <header class="comp-card__head">
+    <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
+    <h4>Scoped notification <span class="pill-count mono">scoped-notification</span></h4>
+    <p class="hint">Status message inside one section of a page.</p>
+    <p class="hint mono">states: default · tags: feedback-molecules, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><section class="k-scoped" aria-labelledby="scoped-title">
+<h3 class="k-heading k-heading--h4" id="scoped-title">Uploaded documents</h3>
+<div class="k-alert" role="status"><p class="k-alert__title">Site plan is still required</p><p>Add the site plan before you submit this section.</p></div>
+</section></div>
 </div>
 </article>
 </div></section>

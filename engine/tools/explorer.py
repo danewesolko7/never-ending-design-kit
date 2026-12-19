@@ -115,39 +115,108 @@ def shell(title: str, current: str, body: str, extra_head: str = "", subnav: str
 
 
 
-def page_index() -> str:
-    body = """
-      <section class="overview-hero" aria-labelledby="kit-brand">
-        <div class="overview-hero__copy">
-          <h1 id="kit-brand" class="overview-hero__brand">Never-ending design kit</h1>
-          <p class="overview-hero__headline">Accessible front-ends for local government</p>
-          <p class="overview-hero__support">Set AA or AAA, pick markets, and export a contrast-safe project brief—toward public-sector duties through 2028.</p>
-          <div class="overview-hero__cta">
-            <a class="cta-primary" href="/controls.html">Open Controls</a>
-            <a class="cta-secondary" href="/components.html">Browse components</a>
+def page_index(catalog: dict | None = None) -> str:
+    catalog = catalog or {}
+    primary = [c for c in (catalog.get("components") or []) if not c.get("alias_of")]
+    counts: dict[str, int] = {}
+    for c in primary:
+        lid = c.get("layer") or ""
+        counts[lid] = counts.get(lid, 0) + 1
+    layers = (catalog.get("ia") or {}).get("layers") or []
+    layer_cards = []
+    for layer in layers:
+        lid = layer.get("id") or ""
+        n = counts.get(lid, 0)
+        layer_cards.append(
+            f'<a class="landing-card" href="{esc(layer.get("href") or "/components.html")}">'
+            f'<span class="landing-card__count mono">{n}</span>'
+            f'<strong>{esc(layer.get("label") or lid)}</strong>'
+            f'<span>{esc(layer.get("summary") or "")}</span></a>'
+        )
+    body = f"""
+      <section class="landing-hero" aria-labelledby="kit-brand">
+        <div class="landing-hero__copy">
+          <p class="landing-hero__kicker">Never-ending design kit</p>
+          <h1 id="kit-brand">Build civic services people can finish.</h1>
+          <p class="landing-hero__support">A complete interface kit for local government: tokens, components, service frames, and the checks that keep a site usable. Set AA or AAA, choose markets, and export a brief the build can enforce.</p>
+          <div class="landing-hero__cta">
+            <a class="cta-primary" href="/components.html">Browse components</a>
+            <a class="cta-secondary" href="/controls.html">Open Controls</a>
             <a class="cta-secondary" href="/jurisdictions.html">View compliance</a>
           </div>
+          <p class="landing-hero__meta mono">{len(primary)} components · atoms through pages<br>WCAG AA and AAA</p>
         </div>
-        <div class="overview-hero__visual" aria-hidden="true">
-          <div class="overview-hero__plane">
-            <span class="overview-hero__glyph">Aa</span>
-            <span class="overview-hero__rule"></span>
-            <span class="overview-hero__caption">Draft · gate · ship</span>
+        <div class="landing-stage k-comp-root" aria-label="Kit specimen">
+          <div class="landing-stage__bar">
+            <span>City of Example</span>
+            <span class="k-badge k-badge--accent">In review</span>
+          </div>
+          <p class="landing-stage__title">Building permit</p>
+          <p class="k-helper">PER-20418 · 18 Oak Street</p>
+          <ol class="k-path" aria-label="Permit path">
+            <li data-state="complete"><span>Submitted</span></li>
+            <li data-state="current" aria-current="step"><span>In review</span></li>
+            <li data-state="future"><span>Issued</span></li>
+          </ol>
+          <label class="k-label" for="land-search">Find a service</label>
+          <input class="k-input" id="land-search" type="search" placeholder="Permit, bill, or record">
+          <div class="k-btn-group">
+            <a class="k-btn" href="/components-organisms.html#data-table">Open queue</a>
+            <a class="k-btn k-btn--secondary" href="/components-molecules.html#lists">View lists</a>
           </div>
         </div>
       </section>
-      <section class="overview-paths" aria-labelledby="paths-title">
-        <h2 id="paths-title" class="section-title">Civic workflow</h2>
-        <p class="hint">Work in this order: set the brief, pick civic patterns, check markets, then export.</p>
-        <div class="tile-grid">
-          <a class="tile" href="/controls.html"><strong>1 · Controls</strong><span>Civic presets, AA/AAA contrast gates, and a downloadable project brief your build can enforce.</span></a>
-          <a class="tile" href="/components.html"><strong>2 · Components</strong><span>Atomic design for civic sites: atoms through service templates and pages.</span></a>
-          <a class="tile" href="/jurisdictions.html"><strong>3 · Compliance</strong><span>Markets, consent modes, and laws that drive required pages and checks.</span></a>
+      <section class="landing-section" aria-labelledby="start-title">
+        <p class="eyebrow">Start here</p>
+        <h2 id="start-title" class="section-title">Three steps from brief to a public page</h2>
+        <div class="landing-grid">
+          <a class="landing-card" href="/controls.html"><span class="landing-card__count mono">01</span><strong>Controls</strong><span>Civic presets, AA and AAA contrast gates, and a downloadable project brief.</span></a>
+          <a class="landing-card" href="/components.html"><span class="landing-card__count mono">02</span><strong>Components</strong><span>Atoms, molecules, organisms, templates, and pages for civic sites.</span></a>
+          <a class="landing-card" href="/jurisdictions.html"><span class="landing-card__count mono">03</span><strong>Compliance</strong><span>Markets, consent modes, and the laws that decide required pages.</span></a>
         </div>
-        <p class="hint">When contrast pairs pass and a market is selected, download <code>brief.json</code> from Controls.</p>
+      </section>
+      <section class="landing-section" aria-labelledby="foundations-title">
+        <p class="eyebrow">Foundations</p>
+        <h2 id="foundations-title" class="section-title">The decisions every screen shares</h2>
+        <div class="landing-grid landing-grid--five">
+          <a class="landing-card" href="/components-atoms.html#token-primary"><strong>Color</strong><span>Brand, text, surface, and status roles.</span></a>
+          <a class="landing-card" href="/components-atoms.html#token-font-family"><strong>Type</strong><span>Families, sizes, and line height.</span></a>
+          <a class="landing-card" href="/components-atoms.html#token-space"><strong>Space</strong><span>Spacing, grid, and container widths.</span></a>
+          <a class="landing-card" href="/components-atoms.html#button"><strong>Targets</strong><span>Controls sized for touch and keyboard focus.</span></a>
+          <a class="landing-card" href="/components-atoms.html#token-duration"><strong>Motion</strong><span>Durations and easing, with reduced motion respected.</span></a>
+        </div>
+      </section>
+      <section class="landing-section" aria-labelledby="layers-title">
+        <p class="eyebrow">Components</p>
+        <h2 id="layers-title" class="section-title">From a single control to a finished service</h2>
+        <div class="landing-grid">
+          {"".join(layer_cards)}
+        </div>
+      </section>
+      <section class="landing-section" aria-labelledby="collections-title">
+        <p class="eyebrow">Collections</p>
+        <h2 id="collections-title" class="section-title">Lists, tables, cards, and the rest of a working interface</h2>
+        <div class="landing-grid">
+          <a class="landing-card" href="/components-molecules.html#lists"><strong>Lists</strong><span>Description, action, directory, and collection lists.</span></a>
+          <a class="landing-card" href="/components-organisms.html#tables"><strong>Tables</strong><span>Basic, striped, selectable, and tree tables.</span></a>
+          <a class="landing-card" href="/components-organisms.html#cards"><strong>Cards</strong><span>Cards, card lists, card grids, and galleries.</span></a>
+          <a class="landing-card" href="/components-molecules.html#form-patterns"><strong>Forms</strong><span>Fields, lookups, date and time, and file upload.</span></a>
+          <a class="landing-card" href="/components-organisms.html#overlays"><strong>Overlays</strong><span>Dialogs, drawers, sheets, and menus.</span></a>
+          <a class="landing-card" href="/components-organisms.html#chrome"><strong>Shell</strong><span>Headers, navigation, launchers, and footers.</span></a>
+        </div>
+      </section>
+      <section class="landing-close" aria-labelledby="close-title">
+        <h2 id="close-title">Ready for the public counter</h2>
+        <p>Export the brief when contrast pairs pass and a market is selected. The catalog stays the place to check a pattern before it ships.</p>
+        <a class="cta-primary" href="/controls.html">Start with Controls</a>
       </section>
 """
-    return shell("Overview", "/", body)
+    return shell(
+        "Overview",
+        "/",
+        body,
+        extra_head='  <link rel="stylesheet" href="/css/components.css">\n',
+    )
 
 
 def controls_policy_payload(jurisdictions: dict) -> dict:
@@ -1025,7 +1094,7 @@ def build() -> None:
     components_catalog = json.loads(COMPONENTS_CATALOG.read_text(encoding="utf-8"))
 
     pages = {
-        "index.html": page_index(),
+        "index.html": page_index(components_catalog),
         "controls.html": page_controls(wcag_doc, jurisdictions),
         "components.html": page_components(components_catalog),
         "components-atoms.html": page_components_atoms(components_catalog),

@@ -83,7 +83,12 @@
     "Password input",
     "Text area",
     "Card",
-    "Table"
+    "Table",
+    "Chip",
+    "Badge",
+    "Snackbar",
+    "Pill",
+    "Path"
   ],
   "components": [
     {
@@ -162,14 +167,17 @@
       "id": "badge",
       "name": "Badge",
       "layer": "atom",
-      "status": "alias",
-      "summary": "Compact status chip (kit alias alongside Tag).",
+      "status": "stable",
+      "summary": "Status badge for draft, issued, due, and overdue.",
       "tags": [
-        "status"
+        "status",
+        "collection"
       ],
       "states": [
-        "default",
-        "accent"
+        "draft",
+        "issued",
+        "due",
+        "overdue"
       ],
       "files": {
         "css": "components.css",
@@ -177,8 +185,7 @@
       },
       "order": 4,
       "group": "status",
-      "group_label": "Status & labels",
-      "alias_of": "tag"
+      "group_label": "Status"
     },
     {
       "id": "ai-label",
@@ -2487,24 +2494,24 @@
       "id": "chip",
       "name": "Chip",
       "layer": "atom",
-      "status": "alias",
-      "summary": "Compact removable label (alias of Tag).",
+      "status": "stable",
+      "summary": "Filter, choice, and removable input chips.",
       "tags": [
-        "status"
+        "status",
+        "collection"
       ],
       "states": [
-        "default",
-        "accent",
-        "filter"
+        "filter",
+        "input",
+        "selected"
       ],
       "files": {
         "css": "components.css",
-        "demo": "atoms/tag.html"
+        "demo": "atoms/chip.html"
       },
       "order": 3,
       "group": "status",
-      "group_label": "Status & labels",
-      "alias_of": "tag"
+      "group_label": "Status"
     },
     {
       "id": "spinner",
@@ -2685,24 +2692,22 @@
       "id": "snackbar",
       "name": "Snackbar",
       "layer": "molecule",
-      "status": "alias",
-      "summary": "Transient snackbar (alias of Toast).",
+      "status": "stable",
+      "summary": "Short update at the bottom of a task, with an optional action.",
       "tags": [
-        "feedback"
+        "feedback-molecules",
+        "collection"
       ],
       "states": [
-        "info",
-        "success",
-        "error"
+        "default"
       ],
       "files": {
         "css": "components.css",
-        "demo": "molecules/toast.html"
+        "demo": "molecules/snackbar.html"
       },
       "order": 62,
       "group": "feedback-molecules",
-      "group_label": "Feedback",
-      "alias_of": "toast"
+      "group_label": "Feedback"
     },
     {
       "id": "segmented-control",
@@ -8104,14 +8109,565 @@
       "order": 379,
       "group": "civic-pages",
       "group_label": "Civic pages"
+    },
+    {
+      "id": "pill",
+      "name": "Pill",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Removable token for a selected office or filter.",
+      "tags": [
+        "status",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/pill.html"
+      },
+      "order": 380,
+      "group": "status",
+      "group_label": "Status"
+    },
+    {
+      "id": "extended-fab",
+      "name": "Extended action button",
+      "layer": "atom",
+      "status": "stable",
+      "summary": "Primary action with a short label.",
+      "tags": [
+        "actions",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "atoms/extended-fab.html"
+      },
+      "order": 381,
+      "group": "actions",
+      "group_label": "Actions"
+    },
+    {
+      "id": "segmented-button",
+      "name": "Segmented button",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Choose one view or sort from a connected set.",
+      "tags": [
+        "form-patterns",
+        "collection"
+      ],
+      "states": [
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/segmented-button.html"
+      },
+      "order": 382,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "fab-menu",
+      "name": "Action button menu",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Primary action that opens related choices.",
+      "tags": [
+        "form-patterns",
+        "collection"
+      ],
+      "states": [
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/fab-menu.html"
+      },
+      "order": 383,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "path",
+      "name": "Path",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Linear stages of a civic request.",
+      "tags": [
+        "navigation",
+        "collection"
+      ],
+      "states": [
+        "complete",
+        "current",
+        "future"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/path.html"
+      },
+      "order": 384,
+      "group": "navigation",
+      "group_label": "Navigation"
+    },
+    {
+      "id": "datetime-picker",
+      "name": "Date and time",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Pick an inspection date and time together.",
+      "tags": [
+        "form-patterns",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/datetime-picker.html"
+      },
+      "order": 385,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "lookup",
+      "name": "Lookup",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Search and select an office or record.",
+      "tags": [
+        "form-patterns",
+        "collection"
+      ],
+      "states": [
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/lookup.html"
+      },
+      "order": 386,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "checkbox-button",
+      "name": "Checkbox button",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Checkbox choices presented as buttons.",
+      "tags": [
+        "form-patterns",
+        "collection"
+      ],
+      "states": [
+        "checked"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/checkbox-button.html"
+      },
+      "order": 387,
+      "group": "form-patterns",
+      "group_label": "Form patterns"
+    },
+    {
+      "id": "illustration",
+      "name": "Illustration",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Empty-state graphic with a short explanation.",
+      "tags": [
+        "feedback-molecules",
+        "collection"
+      ],
+      "states": [
+        "empty"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/illustration.html"
+      },
+      "order": 388,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "scoped-notification",
+      "name": "Scoped notification",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Status message inside one section of a page.",
+      "tags": [
+        "feedback-molecules",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/scoped-notification.html"
+      },
+      "order": 389,
+      "group": "feedback-molecules",
+      "group_label": "Feedback"
+    },
+    {
+      "id": "vertical-tabs",
+      "name": "Vertical tabs",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "Section tabs stacked beside the content.",
+      "tags": [
+        "navigation",
+        "collection"
+      ],
+      "states": [
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/vertical-tabs.html"
+      },
+      "order": 390,
+      "group": "navigation",
+      "group_label": "Navigation"
+    },
+    {
+      "id": "expandable-section",
+      "name": "Expandable section",
+      "layer": "molecule",
+      "status": "stable",
+      "summary": "A titled block that opens and closes in place.",
+      "tags": [
+        "disclosure",
+        "collection"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "molecules/expandable-section.html"
+      },
+      "order": 391,
+      "group": "disclosure",
+      "group_label": "Disclosure"
+    },
+    {
+      "id": "bottom-sheet",
+      "name": "Bottom sheet",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Secondary actions that rise from the bottom of the screen.",
+      "tags": [
+        "overlays",
+        "collection"
+      ],
+      "states": [
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/bottom-sheet.html"
+      },
+      "order": 392,
+      "group": "overlays",
+      "group_label": "Overlays"
+    },
+    {
+      "id": "side-sheet",
+      "name": "Side sheet",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Supporting details in a side panel.",
+      "tags": [
+        "overlays",
+        "collection"
+      ],
+      "states": [
+        "open"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/side-sheet.html"
+      },
+      "order": 393,
+      "group": "overlays",
+      "group_label": "Overlays"
+    },
+    {
+      "id": "navigation-rail",
+      "name": "Navigation rail",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Compact vertical destinations for a staff desk.",
+      "tags": [
+        "chrome",
+        "collection"
+      ],
+      "states": [
+        "current"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/navigation-rail.html"
+      },
+      "order": 394,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "docked-form-footer",
+      "name": "Docked form footer",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Form actions that stay at the bottom of the form.",
+      "tags": [
+        "forms",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/docked-form-footer.html"
+      },
+      "order": 395,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "docked-utility-bar",
+      "name": "Docked utility bar",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Persistent utilities along the bottom of a work queue.",
+      "tags": [
+        "chrome",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/docked-utility-bar.html"
+      },
+      "order": 396,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "app-launcher",
+      "name": "App launcher",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Grid of city services a resident can open.",
+      "tags": [
+        "chrome",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/app-launcher.html"
+      },
+      "order": 397,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "welcome-mat",
+      "name": "Welcome panel",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "First-run guidance for a staff desk.",
+      "tags": [
+        "chrome",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/welcome-mat.html"
+      },
+      "order": 398,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "drop-zone",
+      "name": "Drop zone",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Drop files or browse to attach them.",
+      "tags": [
+        "forms",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/drop-zone.html"
+      },
+      "order": 399,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "publisher",
+      "name": "Publisher",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Compose a case note and post it.",
+      "tags": [
+        "forms",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/publisher.html"
+      },
+      "order": 400,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "setup-assistant",
+      "name": "Setup assistant",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Guided checklist for getting a service ready.",
+      "tags": [
+        "forms",
+        "collection"
+      ],
+      "states": [
+        "complete",
+        "current",
+        "future"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/setup-assistant.html"
+      },
+      "order": 401,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "split-view",
+      "name": "Split view",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Request list beside the selected record.",
+      "tags": [
+        "data-organisms",
+        "collection"
+      ],
+      "states": [
+        "selected"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/split-view.html"
+      },
+      "order": 402,
+      "group": "data-organisms",
+      "group_label": "Data"
+    },
+    {
+      "id": "brand-band",
+      "name": "Brand band",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Service header with the city name and purpose.",
+      "tags": [
+        "chrome",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/brand-band.html"
+      },
+      "order": 403,
+      "group": "chrome",
+      "group_label": "Chrome & shell"
+    },
+    {
+      "id": "list-builder",
+      "name": "List builder",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Move requirements between available and selected lists.",
+      "tags": [
+        "forms",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/list-builder.html"
+      },
+      "order": 404,
+      "group": "forms",
+      "group_label": "Forms"
+    },
+    {
+      "id": "search-results",
+      "name": "Search results",
+      "layer": "organism",
+      "status": "stable",
+      "summary": "Matching services with a short description.",
+      "tags": [
+        "data-organisms",
+        "collection"
+      ],
+      "states": [
+        "default"
+      ],
+      "files": {
+        "css": "components.css",
+        "demo": "organisms/search-results.html"
+      },
+      "order": 405,
+      "group": "data-organisms",
+      "group_label": "Data"
     }
   ],
   "_coverage": {
-    "mapped": 76,
-    "targets": 76,
+    "mapped": 81,
+    "targets": 81,
     "unmapped": [],
-    "primary": 377,
-    "aliases": 13
+    "primary": 406,
+    "aliases": 10
   },
   "groups": {
     "actions": {

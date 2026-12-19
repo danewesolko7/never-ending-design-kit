@@ -54,7 +54,7 @@
         <p class="eyebrow">Atomic design · atom</p>
         <h1>Atoms</h1>
         <p class="lede">Smallest UI units. They do not compose other kit components — buttons, inputs, tags, feedback atoms.</p>
-        <p class="hint mono"><span data-comp-count>114</span> components on this layer</p>
+        <p class="hint mono"><span data-comp-count>118</span> components on this layer</p>
       </header>
       <div class="toolbar">
         <label class="mono" for="comp-q">Filter</label>
@@ -63,9 +63,9 @@
       <p class="hint" data-comp-empty hidden role="status">No components match.</p>
       <div class="ia-toc"><p class="eyebrow">On this layer</p><ul>
 <li><a href="#tokens">Tokens</a> <span class="mono">(30)</span></li>
-<li><a href="#actions">Actions</a> <span class="mono">(15)</span></li>
+<li><a href="#actions">Actions</a> <span class="mono">(16)</span></li>
 <li><a href="#form-controls">Form controls</a> <span class="mono">(22)</span></li>
-<li><a href="#status">Status &amp; labels</a> <span class="mono">(6)</span></li>
+<li><a href="#status">Status &amp; labels</a> <span class="mono">(9)</span></li>
 <li><a href="#content">Content</a> <span class="mono">(31)</span></li>
 <li><a href="#feedback-atoms">Feedback</a> <span class="mono">(10)</span></li>
 </ul></div>
@@ -418,7 +418,7 @@
 </article>
 </div></section>
 <section class="section ia-group" id="actions">
-<h3>Actions <span class="pill-count">15</span></h3>
+<h3>Actions <span class="pill-count">16</span></h3>
 <p class="hint">Triggers and navigational text</p>
 <div class="comp-grid">
 <article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="button button atom stable primary actions with secondary, tertiary, ghost and danger variants. action, form primary, secondary, tertiary, ghost, danger, disabled actions actions" id="button">
@@ -596,6 +596,19 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><button type="button" class="k-btn k-btn--secondary" data-scroll-top>Back to top</button></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="actions" data-filter-row="extended-fab extended action button atom stable primary action with a short label. actions, collection default actions actions" id="extended-fab">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Actions · <span class="mono">stable</span></p>
+    <h4>Extended action button <span class="pill-count mono">extended-fab</span></h4>
+    <p class="hint">Primary action with a short label.</p>
+    <p class="hint mono">states: default · tags: actions, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-fab-demo">
+<button type="button" class="k-fab k-fab--extended">New permit</button>
+</div></div>
 </div>
 </article>
 </div></section>
@@ -884,9 +897,24 @@ Dark preview</label></div>
 </article>
 </div></section>
 <section class="section ia-group" id="status">
-<h3>Status &amp; labels <span class="pill-count">6</span></h3>
+<h3>Status &amp; labels <span class="pill-count">9</span></h3>
 <p class="hint">Tags, badges, AI markers</p>
 <div class="comp-grid">
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="chip chip atom stable filter, choice, and removable input chips. status, collection filter, input, selected status status" id="chip">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status · <span class="mono">stable</span></p>
+    <h4>Chip <span class="pill-count mono">chip</span></h4>
+    <p class="hint">Filter, choice, and removable input chips.</p>
+    <p class="hint mono">states: filter, input, selected · tags: status, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-chip-row" role="group" aria-label="Request filters">
+<button type="button" class="k-chip" aria-pressed="true">Open</button>
+<button type="button" class="k-chip" aria-pressed="false">Due this week</button>
+<span class="k-chip k-chip--input">Planning <button type="button" class="k-chip__remove" aria-label="Remove Planning">×</button></span>
+</div></div>
+</div>
+</article>
 <article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="tag tag atom stable labels for categories and filters. status, filter default, accent, filter status status &amp; labels" id="tag">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Status &amp; labels · <span class="mono">stable</span></p>
@@ -899,6 +927,22 @@ Dark preview</label></div>
 <span class="k-tag">Design</span>
 <span class="k-tag k-tag--accent">Stable</span>
 <span class="k-tag k-tag--filter">Filterable <button type="button" class="k-tag__close" aria-label="Remove filter">×</button></span>
+</div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="badge badge atom stable status badge for draft, issued, due, and overdue. status, collection draft, issued, due, overdue status status" id="badge">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status · <span class="mono">stable</span></p>
+    <h4>Badge <span class="pill-count mono">badge</span></h4>
+    <p class="hint">Status badge for draft, issued, due, and overdue.</p>
+    <p class="hint mono">states: draft, issued, due, overdue · tags: status, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo k-chip-row">
+<span class="k-badge">Draft</span>
+<span class="k-badge k-badge--accent">Issued</span>
+<span class="k-badge k-badge--warn">Due</span>
+<span class="k-badge k-badge--danger">Overdue</span>
 </div>
 </div>
 </article>
@@ -963,6 +1007,20 @@ Dark preview</label></div>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><span class="k-unread" aria-label="Unread"></span></div>
+</div>
+</article>
+<article class="comp-card" data-comp-card data-layer="atom" data-group="status" data-filter-row="pill pill atom stable removable token for a selected office or filter. status, collection default status status" id="pill">
+  <header class="comp-card__head">
+    <p class="eyebrow">atom · Status · <span class="mono">stable</span></p>
+    <h4>Pill <span class="pill-count mono">pill</span></h4>
+    <p class="hint">Removable token for a selected office or filter.</p>
+    <p class="hint mono">states: default · tags: status, collection</p>
+  </header>
+  <p class="demo-label">demo</p>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-chip-row" aria-label="Selected offices">
+<span class="k-pill">Planning <button type="button" class="k-pill__remove" aria-label="Remove Planning">×</button></span>
+<span class="k-pill">Public Works <button type="button" class="k-pill__remove" aria-label="Remove Public Works">×</button></span>
+</div></div>
 </div>
 </article>
 </div></section>
