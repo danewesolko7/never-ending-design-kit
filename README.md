@@ -52,7 +52,8 @@ Static HTML/CSS catalog—open it in a browser. Rail:
    (export stays locked until contrast and markets pass).
 2. **Components** — a landing page, then one page per component
    (406 components, token-driven `engine/components/`). The side navigation lists every
-   component under Components. The overview introduces the catalog. It is not the list.
+   component under Components. Atoms, Molecules, Organisms, Templates, and Pages start open.
+   The overview introduces the catalog. It is not the list.
 3. **Compliance** — 34 jurisdictions, consent modes, and laws as data for `policy.py` /
    `comply.py`.
 

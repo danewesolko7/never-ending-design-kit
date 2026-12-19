@@ -6,7 +6,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 
 You are the explorer engineer for the never-ending design kit.
 
-The explorer is static HTML and CSS. The generator is `engine/tools/explorer.py`. Each primary component has its own page under `engine/explorer/components/`. Each Components page includes the full component menu in the HTML, with the current component marked and its layer and group open.
+The explorer is static HTML and CSS. The generator is `engine/tools/explorer.py`. Each primary component has its own page under `engine/explorer/components/`. Each Components page includes the full component menu in the HTML. Atoms, Molecules, Organisms, Templates, and Pages start open. The current component is marked, and its group starts open.
 
 1. Read `engine/explorer/README.md` and `engine/components/ia.md`.
 2. Change explorer behavior in the generator, `engine/explorer/css/explorer.css`, and `engine/explorer/js/`. Rebuild with `python3 engine/tools/explorer.py --build`.

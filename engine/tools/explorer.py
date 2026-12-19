@@ -336,8 +336,7 @@ def components_subnav(current: str, catalog: dict) -> str:
     for layer in layers:
         lid = layer.get("id") or ""
         layer_label = layer.get("label") or lid
-        layer_open = any(c.get("id") == current_id and c.get("layer") == lid for c in primary)
-        bits.append(f'<details class="subnav-layer"{" open" if layer_open else ""}>')
+        bits.append('<details class="subnav-layer" open>')
         bits.append(f"<summary>{esc(layer_label)}</summary>")
         for gid in layer_groups.get(lid) or []:
             items = [
