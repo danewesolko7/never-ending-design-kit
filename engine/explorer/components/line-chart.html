@@ -553,22 +553,27 @@
       <header>
         <p class="eyebrow">organism · Data</p>
         <h1>Line chart</h1>
-        <p class="lede">Line chart of a civic series, with month labels and a table of the same values.</p>
+        <p class="lede">Line chart comparing this year and last year, with month labels and a table of the same values.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="line-chart line chart organism stable line chart of a civic series, with month labels and a table of the same values. data default data-organisms data use a line chart to show how one civic count changes over time. name the series, label the ends of the scale, and repeat the values in a table. the chart has a text summary. the table lists each month and its value, so the trend is available without reading the drawing." id="line-chart">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="data-organisms" data-filter-row="line-chart line chart organism stable line chart comparing this year and last year, with month labels and a table of the same values. data default data-organisms data use a line chart to show how a civic count changes over time. add a second series only when the report compares this year with last year. name each series in text, and repeat the values in a table. the chart has a text summary that names both series. the table lists each month, this year, and last year, so the comparison is available without reading the drawing.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="line-chart">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Data · <span class="mono">stable</span></p>
     <h4><a href="/components/line-chart.html">Line chart</a> <span class="pill-count mono">line-chart</span></h4>
-    <p class="hint">Line chart of a civic series, with month labels and a table of the same values.</p>
+    <p class="hint">Line chart comparing this year and last year, with month labels and a table of the same values.</p>
     <p class="hint mono">states: default · tags: data</p>
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo"><figure class="k-viz k-viz--wide">
 <figcaption>Service requests, January to May</figcaption>
-<p class="k-helper" id="line-chart-note">Requests rose from 42 in January to 71 in May.</p>
+<p class="k-helper" id="line-chart-note">This year rose from 42 to 71. Last year stayed lower, from 38 to 58.</p>
+<ul class="k-list">
+<li>This year, solid line</li>
+<li>Last year, dashed line</li>
+</ul>
 <svg class="k-chart-line" viewBox="0 0 320 160" role="img" aria-labelledby="line-chart-note" color="currentColor">
 <line x1="36" y1="16" x2="36" y2="124" stroke="currentColor" stroke-width="1"/>
 <line x1="36" y1="124" x2="304" y2="124" stroke="currentColor" stroke-width="1"/>
+<polyline fill="none" stroke="var(--kc-ink-2)" stroke-width="3" stroke-dasharray="6 4" points="52,102 112,90 172,86 232,80 292,72"/>
 <polyline fill="none" stroke="var(--kc-accent)" stroke-width="3" points="52,96 112,78 172,84 232,48 292,40"/>
 <circle cx="52" cy="96" r="4" fill="var(--kc-accent)"/>
 <circle cx="112" cy="78" r="4" fill="var(--kc-accent)"/>
@@ -583,22 +588,24 @@
 <text x="28" y="128" text-anchor="end" font-size="11">0</text>
 <text x="28" y="48" text-anchor="end" font-size="11">80</text>
 </svg>
-<table class="k-structured"><caption>Service requests by month</caption>
-<thead><tr><th scope="col">Month</th><th scope="col">Requests</th></tr></thead>
+<table class="k-structured"><caption>Service requests by month, this year and last year</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">This year</th><th scope="col">Last year</th></tr></thead>
 <tbody>
-<tr><th scope="row">January</th><td>42</td></tr>
-<tr><th scope="row">February</th><td>54</td></tr>
-<tr><th scope="row">March</th><td>50</td></tr>
-<tr><th scope="row">April</th><td>66</td></tr>
-<tr><th scope="row">May</th><td>71</td></tr>
+<tr><th scope="row">January</th><td>42</td><td>38</td></tr>
+<tr><th scope="row">February</th><td>54</td><td>46</td></tr>
+<tr><th scope="row">March</th><td>50</td><td>49</td></tr>
+<tr><th scope="row">April</th><td>66</td><td>52</td></tr>
+<tr><th scope="row">May</th><td>71</td><td>58</td></tr>
 </tbody></table>
 </figure></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use a line chart to show how one civic count changes over time. Name the series, label the ends of the scale, and repeat the values in a table.</p>
+    <p>Use a line chart to show how a civic count changes over time. Add a second series only when the report compares this year with last year. Name each series in text, and repeat the values in a table.</p>
     <h2>Keyboard and reading</h2>
-    <p>The chart has a text summary. The table lists each month and its value, so the trend is available without reading the drawing.</p>
+    <p>The chart has a text summary that names both series. The table lists each month, this year, and last year, so the comparison is available without reading the drawing.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>
 </article>
 

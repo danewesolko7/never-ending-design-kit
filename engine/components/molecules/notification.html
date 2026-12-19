@@ -1,5 +1,22 @@
 <div class="k-comp-demo" style="display:grid;gap:0.75rem">
-<div class="k-notification" role="status"><p class="k-notification__title">Info</p><p class="k-notification__body">Your application was received. We will email you when review starts.</p></div>
-<div class="k-notification k-notification--success" role="status"><p class="k-notification__title">Success</p><p class="k-notification__body">Payment of the permit fee is complete.</p></div>
-<div class="k-notification k-notification--warning" role="status"><p class="k-notification__title">Warning</p><p class="k-notification__body">The inspection window closes on Friday.</p></div>
-<div class="k-notification k-notification--error" role="alert"><p class="k-notification__title">Error</p><p class="k-notification__body">The form could not be sent. Check the highlighted fields and try again.</p></div></div>
+<div class="k-notification" role="status" data-notice>
+<div><p class="k-notification__title">Info</p><p class="k-notification__body">Your application was received. We will email you when review starts.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss information message">×</button>
+</div>
+<div class="k-notification k-notification--success" role="status" data-notice>
+<div><p class="k-notification__title">Success</p><p class="k-notification__body">Payment of the permit fee is complete.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss success message">×</button>
+</div>
+<div class="k-notification k-notification--warning" role="status" data-notice>
+<div><p class="k-notification__title">Warning</p><p class="k-notification__body">The inspection window closes on Friday.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss warning message">×</button>
+</div>
+<div class="k-notification k-notification--error" role="alert" data-notice>
+<div><p class="k-notification__title">Error</p><p class="k-notification__body">The form could not be sent. Check the highlighted fields and try again.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss error message">×</button>
+</div>
+<aside class="k-callout k-callout--warning" role="status">
+<p class="k-callout__title">City Hall counter is closed Monday</p>
+<p class="k-callout__body">This warning belongs to the page, not to one form action. Permit counters reopen Tuesday at 8 a.m.</p>
+</aside>
+</div>

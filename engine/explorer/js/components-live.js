@@ -297,33 +297,90 @@
       if (all) all.checked = shown.length > 0 && n === shown.length;
       if (all) all.indeterminate = n > 0 && n < shown.length;
     };
+    const pageSize = Number(wrap.getAttribute("data-page-size") || 0);
+    const pager = wrap.querySelector("[data-table-pager]");
+    const pageMeta = wrap.querySelector("[data-table-page-meta]");
+    const pageButtons = wrap.querySelector("[data-table-pages]");
+    const prev = wrap.querySelector("[data-table-prev]");
+    const next = wrap.querySelector("[data-table-next]");
+    let page = 1;
+    const detailOf = (line) =>
+      line.nextElementSibling && line.nextElementSibling.classList.contains("k-table__detail")
+        ? line.nextElementSibling
+        : null;
     const filter = () => {
       const q = ((search && search.value) || "").trim().toLowerCase();
-      let shown = 0;
+      const matches = [];
       wrap.querySelectorAll("[data-table-row-wrap]").forEach((line) => {
-        const detail = line.nextElementSibling && line.nextElementSibling.classList.contains("k-table__detail")
-          ? line.nextElementSibling
-          : null;
+        const detail = detailOf(line);
         const text = ((line.textContent || "") + " " + ((detail && detail.textContent) || "")).toLowerCase();
         const match = !q || text.includes(q);
-        line.hidden = !match;
         if (!match) {
           const box = line.querySelector("[data-table-row]");
           if (box) box.checked = false;
+          line.hidden = true;
+          if (detail) detail.hidden = true;
+        } else {
+          matches.push(line);
         }
+      });
+      const pages = pageSize ? Math.max(1, Math.ceil(matches.length / pageSize) || 1) : 1;
+      if (page > pages) page = pages;
+      if (page < 1) page = 1;
+      matches.forEach((line, index) => {
+        const onPage = !pageSize || (index >= (page - 1) * pageSize && index < page * pageSize);
+        const detail = detailOf(line);
+        line.hidden = !onPage;
         if (detail) {
           const expand = line.querySelector("[data-table-expand]");
           const open = expand && expand.getAttribute("aria-expanded") === "true";
-          detail.hidden = !match || !open;
+          detail.hidden = !onPage || !open;
         }
-        if (match) shown += 1;
       });
+      const shown = matches.length;
       if (empty) empty.hidden = shown !== 0;
-      if (status) status.textContent = shown === 1 ? "1 permit" : shown + " permits";
+      if (status) {
+        if (!shown) status.textContent = "0 permits";
+        else if (pageSize && shown > pageSize) {
+          const start = (page - 1) * pageSize + 1;
+          const end = Math.min(page * pageSize, shown);
+          status.textContent = "Showing " + start + " to " + end + " of " + shown + " permits";
+        } else status.textContent = shown === 1 ? "1 permit" : shown + " permits";
+      }
+      if (pager) {
+        const many = pageSize && shown > pageSize;
+        pager.hidden = !many;
+        if (pageMeta) pageMeta.textContent = "Page " + page + " of " + pages;
+        if (pageButtons) {
+          pageButtons.innerHTML = "";
+          for (let n = 1; n <= pages; n += 1) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "k-btn k-btn--tertiary";
+            btn.textContent = String(n);
+            btn.setAttribute("aria-label", "Page " + n);
+            if (n === page) btn.setAttribute("aria-current", "page");
+            btn.addEventListener("click", () => {
+              page = n;
+              filter();
+            });
+            pageButtons.appendChild(btn);
+          }
+        }
+        if (prev) prev.disabled = page <= 1;
+        if (next) next.disabled = page >= pages;
+      }
       paint();
     };
     rows.forEach((r) => r.addEventListener("change", paint));
-    if (search) search.addEventListener("input", filter);
+    if (search) {
+      search.addEventListener("input", () => {
+        page = 1;
+        filter();
+      });
+    }
+    if (prev) prev.addEventListener("click", () => { page -= 1; filter(); });
+    if (next) next.addEventListener("click", () => { page += 1; filter(); });
     if (all) {
       all.addEventListener("change", () => {
         visibleRows().forEach((r) => {
@@ -348,8 +405,8 @@
         const tbody = table && table.tBodies[0];
         if (!th || !tbody) return;
         const index = th.cellIndex;
-        const dir = btn.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
-        btn.setAttribute("aria-sort", dir);
+        const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+        th.setAttribute("aria-sort", dir);
         const packs = [];
         const rows = Array.from(tbody.rows);
         for (let i = 0; i < rows.length; i += 1) {
@@ -373,6 +430,7 @@
         });
         const emptyRow = tbody.querySelector("[data-table-empty]");
         if (emptyRow) tbody.appendChild(emptyRow);
+        filter();
       });
     });
     wrap.querySelectorAll("[data-table-expand]").forEach((btn) => {
@@ -397,12 +455,42 @@
     });
   });
 
-  // Toast dismiss
+  // Toast and notification dismiss
   root.querySelectorAll("[data-toast-close]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const toast = btn.closest("[data-toast]");
       if (toast) toast.remove();
     });
+  });
+  root.querySelectorAll("[data-notice-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const notice = btn.closest("[data-notice]");
+      if (notice) notice.remove();
+    });
+  });
+
+  // Shell panels collapse on a narrow screen only after this script runs.
+  root.querySelectorAll("[data-shell]").forEach((shell) => {
+    shell.classList.add("k-shell--ready");
+    const menu = shell.querySelector("[data-shell-menu]");
+    const panel = shell.querySelector("[data-shell-panel]");
+    const sync = () => {
+      if (menu) menu.setAttribute("aria-expanded", shell.classList.contains("k-shell--nav-open") ? "true" : "false");
+      if (panel) panel.setAttribute("aria-expanded", shell.classList.contains("k-shell--panel-open") ? "true" : "false");
+    };
+    if (menu) {
+      menu.addEventListener("click", () => {
+        shell.classList.toggle("k-shell--nav-open");
+        sync();
+      });
+    }
+    if (panel) {
+      panel.addEventListener("click", () => {
+        shell.classList.toggle("k-shell--panel-open");
+        sync();
+      });
+    }
+    sync();
   });
 
   // Pagination demo

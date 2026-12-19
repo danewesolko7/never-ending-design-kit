@@ -555,22 +555,31 @@
         <h1>Text input</h1>
         <p class="lede">Single-line free-form text.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="text-input text input atom stable single-line free-form text. form default, focus, invalid form-controls form controls use a text input for a short answer, such as a name or a reference number. give every input a visible label. tab moves into the field. the label stays visible while typing. an error is named in text beside the field." id="text-input">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="text-input text input atom stable single-line free-form text. form default, focus, invalid, readonly form-controls form controls use a text input for a short answer, such as a name or a reference number. give every input a visible label. tab moves into the field. the label stays visible while typing. an error is named in text beside the field. read-only review: the case number can be read and cannot be changed. use a read-only field for a value the person still needs. do not disable it. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="text-input">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
     <h4><a href="/components/text-input.html">Text input</a> <span class="pill-count mono">text-input</span></h4>
     <p class="hint">Single-line free-form text.</p>
-    <p class="hint mono">states: default, focus, invalid · tags: form</p>
+    <p class="hint mono">states: default, focus, invalid, readonly · tags: form</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><label class="k-label" for="demo-text">Name</label>
+  <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:1rem">
+<div><label class="k-label" for="demo-text">Name</label>
 <input class="k-input" id="demo-text" type="text" autocomplete="name"></div>
+<div><label class="k-label" for="demo-case">Case number</label>
+<p class="k-helper" id="demo-case-hint">Read-only. You can review this number. You cannot change it.</p>
+<input class="k-input" id="demo-case" type="text" value="PER-20418" readonly aria-describedby="demo-case-hint"></div>
+</div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
     <p>Use a text input for a short answer, such as a name or a reference number. Give every input a visible label.</p>
     <h2>Keyboard and reading</h2>
     <p>Tab moves into the field. The label stays visible while typing. An error is named in text beside the field.</p>
+    <h2>Pattern</h2>
+    <p>Read-only review: the case number can be read and cannot be changed. Use a read-only field for a value the person still needs. Do not disable it.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>
 </article>
 

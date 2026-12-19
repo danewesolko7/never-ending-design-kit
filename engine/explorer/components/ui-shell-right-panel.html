@@ -555,7 +555,7 @@
         <h1>UI shell right panel</h1>
         <p class="lede">Contextual right panel for details or filters.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-right-panel ui shell right panel organism stable contextual right panel for details or filters. chrome, shell default chrome chrome &amp; shell  " id="ui-shell-right-panel">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-right-panel ui shell right panel organism stable contextual right panel for details or filters. chrome, shell default chrome chrome &amp; shell use ui shell right panel when a civic page needs this: contextual right panel for details or filters. on a narrow screen, details opens the inspector. the button says whether the inspector is open.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="ui-shell-right-panel">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h4><a href="/components/ui-shell-right-panel.html">UI shell right panel</a> <span class="pill-count mono">ui-shell-right-panel</span></h4>
@@ -563,12 +563,26 @@
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><aside class="k-panel" aria-label="Details">
-<h4>Details</h4>
-<p class="k-helper" style="margin:0">Selected component metadata and token links.</p>
-<button type="button" class="k-btn k-btn--secondary k-btn--sm" style="margin-top:.75rem">Close</button>
-</aside></div>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell k-shell--with-right" data-shell>
+<div class="k-shell__header">
+<a href="#" data-specimen-link>Record</a>
+<button type="button" class="k-btn k-btn--secondary k-shell__menu" data-shell-panel aria-expanded="false" aria-controls="shell-right-panel">Details</button>
 </div>
+<main class="k-shell__main"><p class="k-heading k-heading--h3">PER-20418</p><p class="k-helper">The inspector holds details for the selected record.</p></main>
+<aside class="k-shell__right" id="shell-right-panel" aria-label="Details">
+<h4>Details</h4>
+<p class="k-helper" style="margin:0">Residential alteration. Planning office.</p>
+</aside>
+</div></div>
+</div>
+  <div class="comp-guide">
+    <h2>When to use</h2>
+    <p>Use UI shell right panel when a civic page needs this: Contextual right panel for details or filters.</p>
+    <h2>Keyboard and reading</h2>
+    <p>On a narrow screen, Details opens the inspector. The button says whether the inspector is open.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
+  </div>
 </article>
 
     </main>

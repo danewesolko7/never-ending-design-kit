@@ -555,7 +555,7 @@
         <h1>Notification</h1>
         <p class="lede">Inline messages for information, success, warning, and error.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline messages for information, success, warning, and error. feedback info, success, warning, error feedback-molecules feedback use an inline notification to tell the person what happened after an action, on the same page. use an error notification when the task cannot continue. information, success, and warning messages use a status role. an error uses an alert role so it is announced. the message names the result in text." id="notification">
+      <article class="comp-card" data-comp-card data-layer="molecule" data-group="feedback-molecules" data-filter-row="notification notification molecule stable inline messages for information, success, warning, and error. feedback info, success, warning, error feedback-molecules feedback use an inline notification to tell the person what happened after an action, on the same page. use an error notification when the task cannot continue. information, success, and warning messages use a status role. an error uses an alert role so it is announced. each dismiss button names the message it closes. the page warning is not tied to one form action.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="notification">
   <header class="comp-card__head">
     <p class="eyebrow">molecule · Feedback · <span class="mono">stable</span></p>
     <h4><a href="/components/notification.html">Notification</a> <span class="pill-count mono">notification</span></h4>
@@ -564,16 +564,35 @@
   </header>
   <p class="demo-label">demo</p>
   <div class="demo k-comp-root"><div class="k-comp-demo" style="display:grid;gap:0.75rem">
-<div class="k-notification" role="status"><p class="k-notification__title">Info</p><p class="k-notification__body">Your application was received. We will email you when review starts.</p></div>
-<div class="k-notification k-notification--success" role="status"><p class="k-notification__title">Success</p><p class="k-notification__body">Payment of the permit fee is complete.</p></div>
-<div class="k-notification k-notification--warning" role="status"><p class="k-notification__title">Warning</p><p class="k-notification__body">The inspection window closes on Friday.</p></div>
-<div class="k-notification k-notification--error" role="alert"><p class="k-notification__title">Error</p><p class="k-notification__body">The form could not be sent. Check the highlighted fields and try again.</p></div></div>
+<div class="k-notification" role="status" data-notice>
+<div><p class="k-notification__title">Info</p><p class="k-notification__body">Your application was received. We will email you when review starts.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss information message">×</button>
+</div>
+<div class="k-notification k-notification--success" role="status" data-notice>
+<div><p class="k-notification__title">Success</p><p class="k-notification__body">Payment of the permit fee is complete.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss success message">×</button>
+</div>
+<div class="k-notification k-notification--warning" role="status" data-notice>
+<div><p class="k-notification__title">Warning</p><p class="k-notification__body">The inspection window closes on Friday.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss warning message">×</button>
+</div>
+<div class="k-notification k-notification--error" role="alert" data-notice>
+<div><p class="k-notification__title">Error</p><p class="k-notification__body">The form could not be sent. Check the highlighted fields and try again.</p></div>
+<button type="button" class="k-close" data-notice-close aria-label="Dismiss error message">×</button>
+</div>
+<aside class="k-callout k-callout--warning" role="status">
+<p class="k-callout__title">City Hall counter is closed Monday</p>
+<p class="k-callout__body">This warning belongs to the page, not to one form action. Permit counters reopen Tuesday at 8 a.m.</p>
+</aside>
+</div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
     <p>Use an inline notification to tell the person what happened after an action, on the same page. Use an error notification when the task cannot continue.</p>
     <h2>Keyboard and reading</h2>
-    <p>Information, success, and warning messages use a status role. An error uses an alert role so it is announced. The message names the result in text.</p>
+    <p>Information, success, and warning messages use a status role. An error uses an alert role so it is announced. Each dismiss button names the message it closes. The page warning is not tied to one form action.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>
 </article>
 

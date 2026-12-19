@@ -555,7 +555,7 @@
         <h1>UI shell header</h1>
         <p class="lede">Product header bar.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-header ui shell header organism stable product header bar. chrome, shell default chrome chrome &amp; shell  " id="ui-shell-header">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-header ui shell header organism stable product header bar. chrome, shell default chrome chrome &amp; shell use ui shell header when a civic page needs this: product header bar. on a narrow screen, menu opens the header sections. the button says whether the sections are expanded.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="ui-shell-header">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h4><a href="/components/ui-shell-header.html">UI shell header</a> <span class="pill-count mono">ui-shell-header</span></h4>
@@ -563,13 +563,25 @@
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell__header" style="border-radius:var(--kc-r2)">
-<a href="#" data-specimen-link>Product name</a>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell" data-shell>
+<div class="k-shell__header" style="border-radius:var(--kc-r2)">
+<button type="button" class="k-btn k-shell__menu" data-shell-menu aria-expanded="false" aria-controls="shell-header-nav">Menu</button>
+<a href="#" data-specimen-link>City services</a>
 <div class="k-btn-group">
-<button type="button" class="k-btn k-btn--sm k-btn--ghost">Help</button>
-<button type="button" class="k-btn k-btn--sm" style="background:var(--kc-paper);color:var(--kc-ink)">Account</button>
-</div></div></div>
+<button type="button" class="k-btn k-btn--ghost">Help</button>
+<button type="button" class="k-btn" style="background:var(--kc-paper);color:var(--kc-ink)">Account</button>
+</div></div>
+<nav class="k-shell__left" id="shell-header-nav" aria-label="Header sections"><a href="#" data-specimen-link aria-current="page">Services</a><a href="#" data-specimen-link>Notices</a><a href="#" data-specimen-link>Contact</a></nav>
+</div></div>
 </div>
+  <div class="comp-guide">
+    <h2>When to use</h2>
+    <p>Use UI shell header when a civic page needs this: Product header bar.</p>
+    <h2>Keyboard and reading</h2>
+    <p>On a narrow screen, Menu opens the header sections. The button says whether the sections are expanded.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
+  </div>
 </article>
 
     </main>

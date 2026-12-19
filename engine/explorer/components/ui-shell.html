@@ -555,7 +555,7 @@
         <h1>UI shell</h1>
         <p class="lede">Header + left panel + main composed shell.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell ui shell organism stable header + left panel + main composed shell. chrome, shell default chrome chrome &amp; shell  " id="ui-shell">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell ui shell organism stable header + left panel + main composed shell. chrome, shell default chrome chrome &amp; shell use the ui shell for a civic app with a header, side navigation, main content, and an optional details panel. on a narrow screen, menu opens the side list and details opens the inspector. each toggle says whether its panel is open. without javascript, the panels stay visible.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="ui-shell">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h4><a href="/components/ui-shell.html">UI shell</a> <span class="pill-count mono">ui-shell</span></h4>
@@ -563,15 +563,25 @@
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell k-shell--with-right" aria-label="UI shell demo">
-<div class="k-shell__header"><a href="#" data-specimen-link>Kit Studio</a>
-<div class="k-combo"><button type="button" class="k-btn k-btn--sm">New</button>
-<button type="button" class="k-btn k-btn--sm" aria-label="More new options">▾</button></div></div>
-<aside class="k-shell__left" aria-label="Side"><a href="#" data-specimen-link aria-current="page">Components</a><a href="#" data-specimen-link>Tokens</a><a href="#" data-specimen-link>Controls</a></aside>
-<main class="k-shell__main"><p class="k-heading k-heading--h3">Main</p><p class="k-helper">Compose pages from shell + components.</p></main>
-<aside class="k-shell__right" aria-label="Context"><h4 style="margin:0 0 .35rem">Inspector</h4><p class="k-helper" style="margin:0">Selection details.</p></aside>
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell k-shell--with-right" data-shell aria-label="UI shell demo">
+<div class="k-shell__header">
+<button type="button" class="k-btn k-shell__menu" data-shell-menu aria-expanded="false" aria-controls="shell-demo-nav">Menu</button>
+<a href="#" data-specimen-link>City services</a>
+<button type="button" class="k-btn k-btn--secondary k-shell__menu" data-shell-panel aria-expanded="false" aria-controls="shell-demo-panel">Details</button>
+</div>
+<aside class="k-shell__left" id="shell-demo-nav" aria-label="Side"><a href="#" data-specimen-link aria-current="page">Components</a><a href="#" data-specimen-link>Tokens</a><a href="#" data-specimen-link>Controls</a></aside>
+<main class="k-shell__main"><p class="k-heading k-heading--h3">Main</p><p class="k-helper">On a narrow screen, Menu opens the side list and Details opens the inspector.</p></main>
+<aside class="k-shell__right" id="shell-demo-panel" aria-label="Context"><h4 style="margin:0 0 .35rem">Inspector</h4><p class="k-helper" style="margin:0">Selection details.</p></aside>
 </div></div>
 </div>
+  <div class="comp-guide">
+    <h2>When to use</h2>
+    <p>Use the UI shell for a civic app with a header, side navigation, main content, and an optional details panel.</p>
+    <h2>Keyboard and reading</h2>
+    <p>On a narrow screen, Menu opens the side list and Details opens the inspector. Each toggle says whether its panel is open. Without JavaScript, the panels stay visible.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
+  </div>
 </article>
 
     </main>

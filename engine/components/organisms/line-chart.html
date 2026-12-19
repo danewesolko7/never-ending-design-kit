@@ -1,9 +1,14 @@
 <div class="k-comp-demo"><figure class="k-viz k-viz--wide">
 <figcaption>Service requests, January to May</figcaption>
-<p class="k-helper" id="line-chart-note">Requests rose from 42 in January to 71 in May.</p>
+<p class="k-helper" id="line-chart-note">This year rose from 42 to 71. Last year stayed lower, from 38 to 58.</p>
+<ul class="k-list">
+<li>This year, solid line</li>
+<li>Last year, dashed line</li>
+</ul>
 <svg class="k-chart-line" viewBox="0 0 320 160" role="img" aria-labelledby="line-chart-note" color="currentColor">
 <line x1="36" y1="16" x2="36" y2="124" stroke="currentColor" stroke-width="1"/>
 <line x1="36" y1="124" x2="304" y2="124" stroke="currentColor" stroke-width="1"/>
+<polyline fill="none" stroke="var(--kc-ink-2)" stroke-width="3" stroke-dasharray="6 4" points="52,102 112,90 172,86 232,80 292,72"/>
 <polyline fill="none" stroke="var(--kc-accent)" stroke-width="3" points="52,96 112,78 172,84 232,48 292,40"/>
 <circle cx="52" cy="96" r="4" fill="var(--kc-accent)"/>
 <circle cx="112" cy="78" r="4" fill="var(--kc-accent)"/>
@@ -18,13 +23,13 @@
 <text x="28" y="128" text-anchor="end" font-size="11">0</text>
 <text x="28" y="48" text-anchor="end" font-size="11">80</text>
 </svg>
-<table class="k-structured"><caption>Service requests by month</caption>
-<thead><tr><th scope="col">Month</th><th scope="col">Requests</th></tr></thead>
+<table class="k-structured"><caption>Service requests by month, this year and last year</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">This year</th><th scope="col">Last year</th></tr></thead>
 <tbody>
-<tr><th scope="row">January</th><td>42</td></tr>
-<tr><th scope="row">February</th><td>54</td></tr>
-<tr><th scope="row">March</th><td>50</td></tr>
-<tr><th scope="row">April</th><td>66</td></tr>
-<tr><th scope="row">May</th><td>71</td></tr>
+<tr><th scope="row">January</th><td>42</td><td>38</td></tr>
+<tr><th scope="row">February</th><td>54</td><td>46</td></tr>
+<tr><th scope="row">March</th><td>50</td><td>49</td></tr>
+<tr><th scope="row">April</th><td>66</td><td>52</td></tr>
+<tr><th scope="row">May</th><td>71</td><td>58</td></tr>
 </tbody></table>
 </figure></div>

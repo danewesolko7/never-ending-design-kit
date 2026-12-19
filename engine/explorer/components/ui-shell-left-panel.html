@@ -555,7 +555,7 @@
         <h1>UI shell left panel</h1>
         <p class="lede">Side navigation panel for product IA.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-left-panel ui shell left panel organism stable side navigation panel for product ia. chrome, shell default chrome chrome &amp; shell  " id="ui-shell-left-panel">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="chrome" data-filter-row="ui-shell-left-panel ui shell left panel organism stable side navigation panel for product ia. chrome, shell default chrome chrome &amp; shell use ui shell left panel when a civic page needs this: side navigation panel for product ia. on a narrow screen, menu opens the side panel. the current section is marked in text.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="ui-shell-left-panel">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Chrome &amp; shell · <span class="mono">stable</span></p>
     <h4><a href="/components/ui-shell-left-panel.html">UI shell left panel</a> <span class="pill-count mono">ui-shell-left-panel</span></h4>
@@ -563,11 +563,26 @@
     <p class="hint mono">states: default · tags: chrome, shell</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><aside class="k-shell__left" style="max-width:13rem;border-radius:var(--kc-r2)" aria-label="Side nav">
+  <div class="demo k-comp-root"><div class="k-comp-demo"><div class="k-shell" data-shell>
+<div class="k-shell__header">
+<button type="button" class="k-btn k-shell__menu" data-shell-menu aria-expanded="false" aria-controls="shell-left-nav">Menu</button>
+<a href="#" data-specimen-link>Staff</a>
+</div>
+<aside class="k-shell__left" id="shell-left-nav" aria-label="Side nav">
 <a href="#" data-specimen-link aria-current="page">Dashboard</a>
 <a href="#" data-specimen-link>Catalog</a>
-<a href="#" data-specimen-link>Settings</a></aside></div>
+<a href="#" data-specimen-link>Settings</a></aside>
+<main class="k-shell__main"><p class="k-helper">The side panel lists staff sections. On a narrow screen, Menu opens and closes it.</p></main>
+</div></div>
 </div>
+  <div class="comp-guide">
+    <h2>When to use</h2>
+    <p>Use UI shell left panel when a civic page needs this: Side navigation panel for product IA.</p>
+    <h2>Keyboard and reading</h2>
+    <p>On a narrow screen, Menu opens the side panel. The current section is marked in text.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
+  </div>
 </article>
 
     </main>

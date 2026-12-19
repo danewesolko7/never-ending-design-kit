@@ -553,28 +553,28 @@
       <header>
         <p class="eyebrow">organism · Tables</p>
         <h1>Data table</h1>
-        <p class="lede">Search, sort, select, and expand rows in a staff list of records.</p>
+        <p class="lede">Search, sort, select, expand, and page through a staff list of records.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="data-table data table organism stable search, sort, select, and expand rows in a staff list of records. data default, selected, expanded, filtered, empty tables tables use a data table when staff need to find a record, compare columns, and open a row for more detail. keep a caption, and let the table scroll sideways on a narrow screen. search filters the rows and updates the count. the select-all checkbox applies to the visible rows. sort buttons and expand buttons are in tab order. without javascript, every row stays visible." id="data-table">
+      <article class="comp-card" data-comp-card data-layer="organism" data-group="tables" data-filter-row="data-table data table organism stable search, sort, select, expand, and page through a staff list of records. data default, selected, expanded, filtered, empty tables tables use a data table when staff need to find a record, compare columns, and open a row for more detail. keep a caption, and let the table scroll sideways on a narrow screen. search filters the rows and returns to the first page. the select-all checkbox applies to the rows on the current page. sort, expand, and page buttons are in tab order. without javascript, every row stays visible. empty results: when a search matches no permits, the table says so and the count is zero. checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="data-table">
   <header class="comp-card__head">
     <p class="eyebrow">organism · Tables · <span class="mono">stable</span></p>
     <h4><a href="/components/data-table.html">Data table</a> <span class="pill-count mono">data-table</span></h4>
-    <p class="hint">Search, sort, select, and expand rows in a staff list of records.</p>
+    <p class="hint">Search, sort, select, expand, and page through a staff list of records.</p>
     <p class="hint mono">states: default, selected, expanded, filtered, empty · tags: data</p>
   </header>
   <p class="demo-label">demo</p>
-  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-helper k-table-scroll-hint">Scroll sideways to see every column.</p><div class="k-table-wrap" data-table tabindex="0" role="region" aria-label="Permit requests">
+  <div class="demo k-comp-root"><div class="k-comp-demo"><p class="k-helper k-table-scroll-hint">Scroll sideways to see every column.</p><div class="k-table-wrap" data-table data-page-size="3" tabindex="0" role="region" aria-label="Permit requests">
 <div class="k-table-toolbar">
 <div class="k-table-toolbar__default"><label class="k-label" for="permit-search">Search permits</label><input class="k-input" id="permit-search" type="search" placeholder="Permit, street, status, or office" data-table-search></div>
 <div class="k-table-toolbar__batch"><span data-table-count>0 selected</span><button type="button" class="k-btn k-btn--secondary" data-table-clear>Clear</button><button type="button" class="k-btn">Export selected</button></div>
 </div>
-<p class="k-helper" data-table-status role="status">3 permits</p>
+<p class="k-helper" data-table-status role="status">7 permits</p>
 <table class="k-table">
 <caption class="k-vh">Permit requests</caption>
 <thead><tr>
-<th class="k-table__check" scope="col"><input type="checkbox" data-table-all aria-label="Select all visible permits"></th>
+<th class="k-table__check" scope="col"><input type="checkbox" data-table-all aria-label="Select all permits on this page"></th>
 <th scope="col"><span class="k-vh">Expand</span></th>
-<th scope="col"><button type="button" class="k-table__sort" data-sort aria-sort="ascending">Permit</button></th>
+<th scope="col" aria-sort="ascending"><button type="button" class="k-table__sort" data-sort>Permit</button></th>
 <th scope="col">Status</th>
 <th scope="col">Office</th>
 </tr></thead>
@@ -585,15 +585,35 @@
 <tr class="k-table__detail" id="permit-20419" hidden><td colspan="5">Fence permit issued 8 March. Inspection window closes 30 March.</td></tr>
 <tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20420"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20420" aria-label="Show details for PER-20420">▸</button></td><td>PER-20420 · Harbor lot</td><td>Due</td><td>Transportation</td></tr>
 <tr class="k-table__detail" id="permit-20420" hidden><td colspan="5">Parking renewal. Payment is due Friday.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20421"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20421" aria-label="Show details for PER-20421">▸</button></td><td>PER-20421 · Cedar Lane</td><td>In review</td><td>Planning</td></tr>
+<tr class="k-table__detail" id="permit-20421" hidden><td colspan="5">Deck permit. Plans are waiting for review.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20422"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20422" aria-label="Show details for PER-20422">▸</button></td><td>PER-20422 · Mill Road</td><td>Issued</td><td>Building</td></tr>
+<tr class="k-table__detail" id="permit-20422" hidden><td colspan="5">Water heater replacement issued 4 March.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20423"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20423" aria-label="Show details for PER-20423">▸</button></td><td>PER-20423 · River Street</td><td>Due</td><td>Transportation</td></tr>
+<tr class="k-table__detail" id="permit-20423" hidden><td colspan="5">Curb cut payment is due next week.</td></tr>
+<tr data-table-row-wrap><td class="k-table__check"><input type="checkbox" data-table-row aria-label="Select PER-20424"></td><td><button type="button" class="k-table__expand" data-table-expand aria-expanded="false" aria-controls="permit-20424" aria-label="Show details for PER-20424">▸</button></td><td>PER-20424 · Lake Court</td><td>In review</td><td>Building</td></tr>
+<tr class="k-table__detail" id="permit-20424" hidden><td colspan="5">Window replacement. Inspection is not scheduled yet.</td></tr>
 <tr data-table-empty hidden><td colspan="5">No permits match that search.</td></tr>
 </tbody></table>
+<nav class="k-pagination k-table-pager" data-table-pager hidden aria-label="Permit pages">
+<p class="k-pagination__meta" data-table-page-meta>Page 1 of 3</p>
+<div class="k-btn-group">
+<button type="button" class="k-btn k-btn--tertiary" data-table-prev>Previous</button>
+<span data-table-pages></span>
+<button type="button" class="k-btn k-btn--tertiary" data-table-next>Next</button>
+</div>
+</nav>
 </div></div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
     <p>Use a data table when staff need to find a record, compare columns, and open a row for more detail. Keep a caption, and let the table scroll sideways on a narrow screen.</p>
     <h2>Keyboard and reading</h2>
-    <p>Search filters the rows and updates the count. The select-all checkbox applies to the visible rows. Sort buttons and expand buttons are in tab order. Without JavaScript, every row stays visible.</p>
+    <p>Search filters the rows and returns to the first page. The select-all checkbox applies to the rows on the current page. Sort, expand, and page buttons are in tab order. Without JavaScript, every row stays visible.</p>
+    <h2>Pattern</h2>
+    <p>Empty results: when a search matches no permits, the table says so and the count is zero.</p>
+    <h2>Accessibility check</h2>
+    <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>
 </article>
 

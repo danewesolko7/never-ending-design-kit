@@ -423,16 +423,22 @@ def component_card(c: dict) -> str:
         )
     use = c.get("use") or ""
     keyboard = c.get("keyboard") or ""
+    pattern = c.get("pattern") or ""
+    a11y = c.get("a11y") or ""
     hay = esc(
-        f"{cid} {name} {layer} {status} {summary} {tags} {states} {group} {group_label} {use} {keyboard}".lower()
+        f"{cid} {name} {layer} {status} {summary} {tags} {states} {group} {group_label} {use} {keyboard} {pattern} {a11y}".lower()
     )
     guide = []
-    if use or keyboard:
+    if use or keyboard or pattern or a11y:
         guide.append('  <div class="comp-guide">')
         if use:
             guide.extend(['    <h2>When to use</h2>', f"    <p>{esc(use)}</p>"])
         if keyboard:
             guide.extend(['    <h2>Keyboard and reading</h2>', f"    <p>{esc(keyboard)}</p>"])
+        if pattern:
+            guide.extend(['    <h2>Pattern</h2>', f"    <p>{esc(pattern)}</p>"])
+        if a11y:
+            guide.extend(['    <h2>Accessibility check</h2>', f"    <p>{esc(a11y)}</p>"])
         guide.append("  </div>")
     return "\n".join(
         [
