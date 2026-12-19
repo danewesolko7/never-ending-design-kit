@@ -1,0 +1,37 @@
+{
+  "components": {
+    "calendar": {
+      "a11y": "Checked on 19 December 2026. At 320px the seven day targets stay 44px and the full week is visible. Tab order is Previous month, Next month, then each day. Arrow keys move between days, and focus stays visible. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "calendar-template": {
+      "a11y": "Checked on 19 December 2026. At 320px the weekday schedule keeps Monday through Friday and the meeting names visible. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "scheduler": {
+      "a11y": "Checked on 19 December 2026. At 320px the week grid keeps Monday through Friday and the hearing names visible. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "truncated-text": {
+      "a11y": "Checked on 19 December 2026. At 320px the full service title is visible instead of being cut off. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "typography": {
+      "a11y": "Checked on 19 December 2026. At 320px the truncated specimen lines show their full text. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "stress-page": {
+      "a11y": "Checked on 19 December 2026. At 320px the long unbroken title wraps and stays fully visible. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "tree-table": {
+      "a11y": "Checked on 19 December 2026. At 320px the Transportation group label stays fully visible. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "records-table-template": {
+      "a11y": "Checked on 19 December 2026. At 320px every table value, including Transportation, is visible without sideways scrolling. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "records-table-page": {
+      "a11y": "Checked on 19 December 2026. At 320px the caption and every status value are visible without sideways scrolling. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "dropdown": {
+      "a11y": "Checked on 19 December 2026. Enter opens the list, Tab moves through the options, and Escape closes the list and returns focus to the trigger. Axe on the demo found no WCAG A, AA, or AAA violations."
+    },
+    "menu": {
+      "a11y": "Checked on 19 December 2026. Enter opens the menu, Tab moves through the items, and Escape closes the menu and returns focus to the trigger. Axe on the demo found no WCAG A, AA, or AAA violations."
+    }
+  }
+}
