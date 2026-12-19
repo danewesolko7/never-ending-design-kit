@@ -669,6 +669,13 @@ table.spec tr.is-hidden {
   font: inherit;
 }
 
+.subnav input[type="search"]:focus,
+.subnav input[type="search"]:focus-visible,
+.subnav summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .subnav details {
   margin: 0;
 }
@@ -1060,7 +1067,27 @@ table.spec tr.is-hidden {
     align-items: center;
   }
 
+  /* Without JavaScript the Menu button cannot open the rail, so keep the rail in the page. */
+  .nav-toggle {
+    display: none;
+  }
+
+  html.js .nav-toggle {
+    display: inline-flex;
+  }
+
   .rail {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: var(--s-3);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+    transform: none;
+  }
+
+  html.js .rail {
     position: fixed;
     top: var(--mobile-bar-h);
     left: 0;
@@ -1077,16 +1104,21 @@ table.spec tr.is-hidden {
     box-shadow: none;
   }
 
-  body.nav-open {
+  html.js body.nav-open {
     overflow: hidden;
   }
 
-  body.nav-open .rail {
+  html.js body.nav-open .rail {
     transform: none;
     box-shadow: 8px 0 24px color-mix(in srgb, var(--ink) 16%, transparent);
   }
 
-  .nav-backdrop {
+  .nav-backdrop,
+  .nav-backdrop[hidden] {
+    display: none;
+  }
+
+  html.js .nav-backdrop {
     display: block;
     position: fixed;
     inset: var(--mobile-bar-h) 0 0;
@@ -1094,7 +1126,7 @@ table.spec tr.is-hidden {
     background: color-mix(in srgb, var(--ink) 40%, transparent);
   }
 
-  .nav-backdrop[hidden] {
+  html.js .nav-backdrop[hidden] {
     display: none;
   }
 
@@ -1231,6 +1263,7 @@ table.spec tr.is-hidden {
 .brand:focus-visible,
 .rail a.nav:focus-visible,
 .subnav__link:focus-visible,
+.subnav summary:focus-visible,
 .tile:focus-visible,
 .control-btn:focus-visible,
 .filter-chip:focus-visible,
