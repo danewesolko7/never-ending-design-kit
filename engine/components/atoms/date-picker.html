@@ -3,14 +3,15 @@
 <legend class="k-label">Date of birth</legend>
 <p class="k-helper" id="demo-birth-hint">For example, 27 3 1984. Use this when the person already knows the date.</p>
 <div class="k-date-input" role="group" aria-describedby="demo-birth-hint">
-<div><label class="k-label" for="demo-birth-day">Day</label><input class="k-input k-input--day" id="demo-birth-day" inputmode="numeric" autocomplete="bday-day"></div>
-<div><label class="k-label" for="demo-birth-month">Month</label><input class="k-input k-input--month" id="demo-birth-month" inputmode="numeric" autocomplete="bday-month"></div>
-<div><label class="k-label" for="demo-birth-year">Year</label><input class="k-input k-input--year" id="demo-birth-year" inputmode="numeric" autocomplete="bday-year"></div>
+<div><label class="k-label" for="demo-birth-day">Day</label><input class="k-input k-input--day" id="demo-birth-day" name="birth-day" inputmode="numeric" autocomplete="bday-day"></div>
+<div><label class="k-label" for="demo-birth-month">Month</label><input class="k-input k-input--month" id="demo-birth-month" name="birth-month" inputmode="numeric" autocomplete="bday-month"></div>
+<div><label class="k-label" for="demo-birth-year">Year</label><input class="k-input k-input--year" id="demo-birth-year" name="birth-year" inputmode="numeric" autocomplete="bday-year"></div>
 </div>
 </fieldset>
 <div class="k-field"><label class="k-label" for="demo-date">Appointment date</label>
 <p class="k-helper" id="demo-date-hint">Use the browser date field when the person is choosing a day from a calendar.</p>
-<input class="k-input k-date" id="demo-date" type="date" aria-describedby="demo-date-hint"></div>
+<input class="k-input k-date" id="demo-date" name="appointment-date" type="date" aria-describedby="demo-date-hint"></div>
 <div class="k-field"><label class="k-label" for="demo-time">Appointment time</label>
-<input class="k-input k-time" id="demo-time" type="time"></div>
+<p class="k-helper" id="demo-time-hint">For example, 09:30. Enter the time the appointment starts.</p>
+<input class="k-input k-time" id="demo-time" name="appointment-time" type="time" aria-describedby="demo-time-hint"></div>
 </div>

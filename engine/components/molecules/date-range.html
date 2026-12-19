@@ -1,5 +1,20 @@
-<div class="k-comp-demo"><div class="k-date-range" data-date-range>
-<div class="k-field"><label class="k-label" for="dr-start">Start</label><input class="k-input" id="dr-start" type="date" value="2026-12-01" data-range-start></div>
-<span class="k-date-range__sep" aria-hidden="true">→</span>
-<div class="k-field"><label class="k-label" for="dr-end">End</label><input class="k-input" id="dr-end" type="date" value="2026-12-18" data-range-end></div>
-</div></div>
+<div class="k-comp-demo">
+<form class="k-date-range-form" data-date-range novalidate>
+<fieldset class="k-fieldset">
+<legend class="k-label">Inspection window</legend>
+<p class="k-helper" id="dr-hint">Enter the first day, then the last day of the inspection window. The last day must be the same as or after the first day.</p>
+<div class="k-date-range">
+<div class="k-field">
+<label class="k-label" for="dr-start">Inspection start</label>
+<input class="k-input" id="dr-start" name="inspection-start" type="date" value="2026-12-01" data-range-start aria-describedby="dr-hint">
+</div>
+<span class="k-date-range__sep" aria-hidden="true">to</span>
+<div class="k-field">
+<label class="k-label" for="dr-end">Inspection end</label>
+<input class="k-input" id="dr-end" name="inspection-end" type="date" value="2026-12-18" data-range-end aria-describedby="dr-hint">
+<span class="k-helper k-helper--error" id="dr-err" hidden aria-live="polite">The inspection end must be the same as or after the inspection start.</span>
+</div>
+</div>
+</fieldset>
+</form>
+</div>

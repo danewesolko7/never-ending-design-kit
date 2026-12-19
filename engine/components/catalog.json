@@ -656,8 +656,8 @@
       "order": 16,
       "group": "form-controls",
       "group_label": "Form controls",
-      "use": "Use day, month, and year fields for a date the person already knows, such as a date of birth. Use a date field and a time field when the person is booking an appointment.",
-      "keyboard": "Each part of a known date has its own label. The hint gives an example before the fields. Tab moves through day, month, year, then the appointment fields.",
+      "use": "Use day, month, and year fields for a date the person already knows, such as a date of birth. Keep the example hint with those fields. Use a date field and a time field when the person is booking an appointment, and give each of those fields a hint.",
+      "keyboard": "Each part of a known date has its own label. The hint gives an example before the fields. Tab moves through day, month, year, then the appointment date and time. The appointment time hint stays with the time field.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {
@@ -2638,8 +2638,8 @@
         "css": "components.css",
         "demo": "molecules/calendar.html"
       },
-      "use": "Use Calendar when a civic page needs this: Month grid for picking a single date.",
-      "keyboard": "Tab reaches each control. The visible text or label names it. Enter or Space activates a button.",
+      "use": "Use a calendar when the person is choosing one day in a month, such as an inspection date. Name the month, the weekdays, and each day. Do not use it for a date the person already knows.",
+      "keyboard": "Tab moves through Previous month, Next month, and each day. The visible hint says so. Arrow keys move between days. Home and End move to the first and last day of the week. Enter or Space selects the focused day.",
       "a11y": "Checked on 19 December 2026. Needs review: aria-required-children, aria-required-parent, color-contrast-enhanced."
     },
     {
@@ -2662,8 +2662,8 @@
         "css": "components.css",
         "demo": "molecules/date-range.html"
       },
-      "use": "Use Date range when a civic page needs this: Start and end date pair for filters and booking.",
-      "keyboard": "Tab reaches each control. The visible text or label names it.",
+      "use": "Use a start and end pair for a civic window, such as an inspection window or a notice period. Label both fields and say that the end must be the same as or after the start.",
+      "keyboard": "Tab moves from the inspection start to the inspection end. Each field has its own label. The hint states the expected order. When JavaScript is available, an error appears if the end is before the start. Without JavaScript, both fields stay usable.",
       "a11y": "Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations."
     },
     {

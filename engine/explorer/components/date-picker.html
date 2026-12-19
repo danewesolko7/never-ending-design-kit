@@ -555,7 +555,7 @@
         <h1>Date picker</h1>
         <p class="lede">Ask for a known date in day, month, and year fields. Use a browser date field when the person is choosing a day.</p>
       </header>
-      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="date-picker date picker atom stable ask for a known date in day, month, and year fields. use a browser date field when the person is choosing a day. form known date, appointment form-controls form controls use day, month, and year fields for a date the person already knows, such as a date of birth. use a date field and a time field when the person is booking an appointment. each part of a known date has its own label. the hint gives an example before the fields. tab moves through day, month, year, then the appointment fields.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="date-picker">
+      <article class="comp-card" data-comp-card data-layer="atom" data-group="form-controls" data-filter-row="date-picker date picker atom stable ask for a known date in day, month, and year fields. use a browser date field when the person is choosing a day. form known date, appointment form-controls form controls use day, month, and year fields for a date the person already knows, such as a date of birth. keep the example hint with those fields. use a date field and a time field when the person is booking an appointment, and give each of those fields a hint. each part of a known date has its own label. the hint gives an example before the fields. tab moves through day, month, year, then the appointment date and time. the appointment time hint stays with the time field.  checked on 19 december 2026. the demo had no wcag a, aa, or aaa violations." id="date-picker">
   <header class="comp-card__head">
     <p class="eyebrow">atom · Form controls · <span class="mono">stable</span></p>
     <h4><a href="/components/date-picker.html">Date picker</a> <span class="pill-count mono">date-picker</span></h4>
@@ -568,23 +568,24 @@
 <legend class="k-label">Date of birth</legend>
 <p class="k-helper" id="demo-birth-hint">For example, 27 3 1984. Use this when the person already knows the date.</p>
 <div class="k-date-input" role="group" aria-describedby="demo-birth-hint">
-<div><label class="k-label" for="demo-birth-day">Day</label><input class="k-input k-input--day" id="demo-birth-day" inputmode="numeric" autocomplete="bday-day"></div>
-<div><label class="k-label" for="demo-birth-month">Month</label><input class="k-input k-input--month" id="demo-birth-month" inputmode="numeric" autocomplete="bday-month"></div>
-<div><label class="k-label" for="demo-birth-year">Year</label><input class="k-input k-input--year" id="demo-birth-year" inputmode="numeric" autocomplete="bday-year"></div>
+<div><label class="k-label" for="demo-birth-day">Day</label><input class="k-input k-input--day" id="demo-birth-day" name="birth-day" inputmode="numeric" autocomplete="bday-day"></div>
+<div><label class="k-label" for="demo-birth-month">Month</label><input class="k-input k-input--month" id="demo-birth-month" name="birth-month" inputmode="numeric" autocomplete="bday-month"></div>
+<div><label class="k-label" for="demo-birth-year">Year</label><input class="k-input k-input--year" id="demo-birth-year" name="birth-year" inputmode="numeric" autocomplete="bday-year"></div>
 </div>
 </fieldset>
 <div class="k-field"><label class="k-label" for="demo-date">Appointment date</label>
 <p class="k-helper" id="demo-date-hint">Use the browser date field when the person is choosing a day from a calendar.</p>
-<input class="k-input k-date" id="demo-date" type="date" aria-describedby="demo-date-hint"></div>
+<input class="k-input k-date" id="demo-date" name="appointment-date" type="date" aria-describedby="demo-date-hint"></div>
 <div class="k-field"><label class="k-label" for="demo-time">Appointment time</label>
-<input class="k-input k-time" id="demo-time" type="time"></div>
+<p class="k-helper" id="demo-time-hint">For example, 09:30. Enter the time the appointment starts.</p>
+<input class="k-input k-time" id="demo-time" name="appointment-time" type="time" aria-describedby="demo-time-hint"></div>
 </div>
 </div>
   <div class="comp-guide">
     <h2>When to use</h2>
-    <p>Use day, month, and year fields for a date the person already knows, such as a date of birth. Use a date field and a time field when the person is booking an appointment.</p>
+    <p>Use day, month, and year fields for a date the person already knows, such as a date of birth. Keep the example hint with those fields. Use a date field and a time field when the person is booking an appointment, and give each of those fields a hint.</p>
     <h2>Keyboard and reading</h2>
-    <p>Each part of a known date has its own label. The hint gives an example before the fields. Tab moves through day, month, year, then the appointment fields.</p>
+    <p>Each part of a known date has its own label. The hint gives an example before the fields. Tab moves through day, month, year, then the appointment date and time. The appointment time hint stays with the time field.</p>
     <h2>Accessibility check</h2>
     <p>Checked on 19 December 2026. The demo had no WCAG A, AA, or AAA violations.</p>
   </div>

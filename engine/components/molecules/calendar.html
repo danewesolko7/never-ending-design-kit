@@ -1,10 +1,71 @@
-<div class="k-comp-demo"><div class="k-calendar" role="application" aria-label="December 2026" data-calendar>
+<div class="k-comp-demo">
+<div class="k-calendar" data-calendar>
 <div class="k-calendar__head">
-<button type="button" class="k-icon-btn" aria-label="Previous month">‹</button>
-<p class="k-calendar__title">December 2026</p>
-<button type="button" class="k-icon-btn" aria-label="Next month">›</button>
+<button type="button" class="k-icon-btn" aria-label="Previous month" data-cal-prev>‹</button>
+<p class="k-calendar__title" id="demo-cal-title">December 2026</p>
+<button type="button" class="k-icon-btn" aria-label="Next month" data-cal-next>›</button>
 </div>
-<div class="k-calendar__dow" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
-<div class="k-calendar__grid" role="grid">
-<button type="button" role="gridcell" class="k-calendar__day">1</button><button type="button" role="gridcell" class="k-calendar__day">2</button><button type="button" role="gridcell" class="k-calendar__day">3</button><button type="button" role="gridcell" class="k-calendar__day">4</button><button type="button" role="gridcell" class="k-calendar__day">5</button><button type="button" role="gridcell" class="k-calendar__day">6</button><button type="button" role="gridcell" class="k-calendar__day">7</button><button type="button" role="gridcell" class="k-calendar__day">8</button><button type="button" role="gridcell" class="k-calendar__day">9</button><button type="button" role="gridcell" class="k-calendar__day">10</button><button type="button" role="gridcell" class="k-calendar__day">11</button><button type="button" role="gridcell" class="k-calendar__day">12</button><button type="button" role="gridcell" class="k-calendar__day">13</button><button type="button" role="gridcell" class="k-calendar__day">14</button><button type="button" role="gridcell" class="k-calendar__day">15</button><button type="button" role="gridcell" class="k-calendar__day">16</button><button type="button" role="gridcell" class="k-calendar__day">17</button><button type="button" role="gridcell" class="k-calendar__day is-selected" aria-selected="true">18</button><button type="button" role="gridcell" class="k-calendar__day">19</button><button type="button" role="gridcell" class="k-calendar__day">20</button><button type="button" role="gridcell" class="k-calendar__day">21</button><button type="button" role="gridcell" class="k-calendar__day">22</button><button type="button" role="gridcell" class="k-calendar__day">23</button><button type="button" role="gridcell" class="k-calendar__day">24</button><button type="button" role="gridcell" class="k-calendar__day">25</button><button type="button" role="gridcell" class="k-calendar__day">26</button><button type="button" role="gridcell" class="k-calendar__day">27</button><button type="button" role="gridcell" class="k-calendar__day">28</button><button type="button" role="gridcell" class="k-calendar__day">29</button><button type="button" role="gridcell" class="k-calendar__day">30</button><button type="button" role="gridcell" class="k-calendar__day">31</button>
-</div></div></div>
+<p class="k-helper" id="demo-cal-hint">Choose the inspection date. Tab moves through Previous month, Next month, and each day. Arrow keys also move between days.</p>
+<table class="k-calendar__grid" role="grid" aria-labelledby="demo-cal-title" aria-describedby="demo-cal-hint">
+<caption class="k-vh">Inspection dates in December 2026</caption>
+<thead>
+<tr role="row">
+<th role="columnheader" scope="col" aria-label="Sunday"><abbr title="Sunday">Su</abbr></th>
+<th role="columnheader" scope="col" aria-label="Monday"><abbr title="Monday">Mo</abbr></th>
+<th role="columnheader" scope="col" aria-label="Tuesday"><abbr title="Tuesday">Tu</abbr></th>
+<th role="columnheader" scope="col" aria-label="Wednesday"><abbr title="Wednesday">We</abbr></th>
+<th role="columnheader" scope="col" aria-label="Thursday"><abbr title="Thursday">Th</abbr></th>
+<th role="columnheader" scope="col" aria-label="Friday"><abbr title="Friday">Fr</abbr></th>
+<th role="columnheader" scope="col" aria-label="Saturday"><abbr title="Saturday">Sa</abbr></th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="gridcell"></td>
+<td role="gridcell"></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Tuesday 1 December 2026">1</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Wednesday 2 December 2026">2</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Thursday 3 December 2026">3</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Friday 4 December 2026">4</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Saturday 5 December 2026">5</button></td>
+</tr>
+<tr role="row">
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Sunday 6 December 2026">6</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Monday 7 December 2026">7</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Tuesday 8 December 2026">8</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Wednesday 9 December 2026">9</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Thursday 10 December 2026">10</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Friday 11 December 2026">11</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Saturday 12 December 2026">12</button></td>
+</tr>
+<tr role="row">
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Sunday 13 December 2026">13</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Monday 14 December 2026">14</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Tuesday 15 December 2026">15</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Wednesday 16 December 2026">16</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Thursday 17 December 2026">17</button></td>
+<td role="gridcell" aria-selected="true"><button type="button" class="k-calendar__day is-selected" aria-current="date" aria-label="Friday 18 December 2026, selected">18</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Saturday 19 December 2026">19</button></td>
+</tr>
+<tr role="row">
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Sunday 20 December 2026">20</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Monday 21 December 2026">21</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Tuesday 22 December 2026">22</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Wednesday 23 December 2026">23</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Thursday 24 December 2026">24</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Friday 25 December 2026">25</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Saturday 26 December 2026">26</button></td>
+</tr>
+<tr role="row">
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Sunday 27 December 2026">27</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Monday 28 December 2026">28</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Tuesday 29 December 2026">29</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Wednesday 30 December 2026">30</button></td>
+<td role="gridcell"><button type="button" class="k-calendar__day" aria-label="Thursday 31 December 2026">31</button></td>
+<td role="gridcell"></td>
+<td role="gridcell"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
