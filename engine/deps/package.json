@@ -4,7 +4,7 @@
   "description": "The kit's pinned tools, installed by tools/setup.sh into the cache with npm ci. Change a version only at G10, with the self-test passing.",
   "dependencies": {
     "@fontsource/flow-block": "5.3.1",
-    "@fontsource/public-sans": "5.3.1",
+    "@fontsource/public-sans": "6.0.1",
     "axe-core": "4.14.1",
     "impeccable": "4.13.16",
     "playwright": "1.66.0"
